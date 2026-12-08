@@ -1125,3 +1125,13 @@ picture { display: contents; }
 .match-note.ok { border-color: #c9d6a8; background: #f4f8ec; }
 .match-note.warn { border-color: #e9b8a8; background: #fff3ef; }
 .match-warn { color: var(--red-dark); font-weight: 600; margin-top: 2px; }
+
+/* Trang chi tiết: không để chuỗi dài (URL trong ghi chú) đẩy nội dung tràn khỏi thẻ trên điện thoại */
+.detail { grid-template-columns: minmax(0, 1fr); }
+.detail > * { min-width: 0; max-width: 100%; }
+.notes, .desc-body, .detail-sub, .hero-info h2, .people, .buy-info { overflow-wrap: anywhere; }
+.detail-top { flex-wrap: wrap; }
+@media (max-width: 600px) {
+  .detail-top { align-items: flex-start; }
+  .detail-actions { justify-content: flex-start; width: 100%; }
+}
