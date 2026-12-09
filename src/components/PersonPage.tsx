@@ -34,7 +34,7 @@ function Hub({ books, onPerson }: { books: Book[]; onPerson: (n: string) => void
       .filter((p) => (!role || p.roles[role].length) && (!f || p.variants.some((v) => foldVi(v).includes(f))))
       .sort((a, b) => b.books.length - a.books.length || a.label.localeCompare(b.label, 'vi'))
   }, [idx, q, role])
-  const exact = list.some((p) => foldVi(p.label) === foldVi(q.trim()))
+  const exact = list.find((p) => p.key === personKey(q))
   return (
     <div className="people-hub">
       <section className="card">
@@ -47,7 +47,7 @@ function Hub({ books, onPerson }: { books: Book[]; onPerson: (n: string) => void
           className="people-search"
           onSubmit={(e) => {
             e.preventDefault()
-            if (q.trim()) onPerson(list[0] && foldVi(list[0].label) === foldVi(q.trim()) ? list[0].label : q.trim())
+            if (q.trim()) onPerson(exact?.label ?? q.trim())
           }}
         >
           <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Tên tác giả hoặc nhân vật lịch sử…" aria-label="Tên người cần tra" autoFocus />

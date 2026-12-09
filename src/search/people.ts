@@ -6,8 +6,16 @@ import { foldVi } from './normalizeVi'
 export type Role = 'author' | 'translator' | 'editor'
 export const ROLE_LABEL: Record<Role, string> = { author: 'Tác giả', translator: 'Dịch giả', editor: 'Biên soạn' }
 
-/** Khóa so khớp: bỏ dấu, bỏ dấu chấm, khoảng trắng và gạch nối. */
-export const personKey = (s: string) => foldVi(s).replace(/[.\s\-‐–_,']/g, '')
+const ambiguousNames = new Set(['nguyenvantan', 'nguyenvantuan'])
+const nameSeparators = /[.\s\-‐–_,']/g
+
+/** Giữ dấu khi các tên trùng nhau sau khi bỏ dấu thuộc về những người khác nhau. */
+export const personKey = (name: string) => {
+  const folded = foldVi(name).replace(nameSeparators, '')
+  return ambiguousNames.has(folded)
+    ? name.toLowerCase().normalize('NFC').replace(nameSeparators, '')
+    : folded
+}
 
 export type Person = {
   key: string

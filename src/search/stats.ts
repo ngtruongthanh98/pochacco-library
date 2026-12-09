@@ -3,6 +3,7 @@ import { nameToString, type Book } from '../types/book'
 import { foldVi } from './normalizeVi'
 import { printCount } from '../data/printCopies'
 import { groupEditions } from './editions'
+import { personKey } from './people'
 
 export type Row = { key: string; label: string; count: number; pages?: number; extra?: string }
 
@@ -128,7 +129,7 @@ export const computeStats = (all: Book[]) => {
   const languages = tally(books, (b) => [{ key: b.language ?? '?', label: b.language ? (LANG_LABEL[b.language] ?? b.language) : 'Chưa ghi' }])
   const translated = books.filter((b) => b.translators?.length || b.originalTitle).length
 
-  const person = (n: Parameters<typeof nameToString>[0]) => ({ key: foldVi(nameToString(n)), label: nameToString(n) })
+  const person = (n: Parameters<typeof nameToString>[0]) => ({ key: personKey(nameToString(n)), label: nameToString(n) })
   const authors = tally(books, (b) => (b.authors ?? []).map(person))
   const translators = tally(books, (b) => (b.translators ?? []).map(person))
   const publishers = tally(books, (b) => (b.publisher ? [{ key: foldVi(b.publisher), label: b.publisher }] : []))
