@@ -6,7 +6,7 @@ import { foldVi } from './normalizeVi'
 export type Role = 'author' | 'translator' | 'editor'
 export const ROLE_LABEL: Record<Role, string> = { author: 'Tác giả', translator: 'Dịch giả', editor: 'Biên soạn' }
 
-const ambiguousNames = new Set(['nguyenvantan', 'nguyenvantuan'])
+const ambiguousNames = new Set(['nguyendinhle', 'nguyenvantan', 'nguyenvantuan', 'thieukhanh'])
 const nameSeparators = /[.\s\-‐–_,']/g
 
 /** Giữ dấu khi các tên trùng nhau sau khi bỏ dấu thuộc về những người khác nhau. */
