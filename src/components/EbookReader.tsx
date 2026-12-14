@@ -1,12 +1,13 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { drivePreviewUrl, driveViewUrl } from '../data/drive'
 import type { Book, EbookHolding } from '../types/book'
-import { driveFileMeta, driveHeaders, driveMediaUrl, readerKind, type DriveMeta } from '../data/configStore'
+import { docKind, driveFileMeta, driveHeaders, driveMediaUrl, readerKind, type DriveMeta } from '../data/configStore'
 import type { Excerpt } from '../types/excerpt'
 import { QuoteForm, type ExcerptActions } from './Quotes'
 
 const PdfReader = lazy(() => import('./PdfReader'))
 const BookReader = lazy(() => import('./BookReader'))
+const DocReader = lazy(() => import('./DocReader'))
 
 /**
  * Đọc sách điện tử ngay trong ứng dụng: nhúng trình xem của Google Drive (/preview) toàn màn hình.
@@ -32,7 +33,7 @@ export default function EbookReader({
   const hasKey = !!holding.fileId && !!driveApiKey
   const ownReader = holding.format === 'epub' || holding.format === 'mobi'
   // Có khóa API: hỏi Drive tên/kiểu tệp thật rồi chọn trình đọc (định dạng khai báo có thể sai).
-  const [mode, setMode] = useState<'detect' | 'pdfjs' | 'book' | 'drive' | 'nokey' | 'error'>(
+  const [mode, setMode] = useState<'detect' | 'pdfjs' | 'book' | 'doc' | 'drive' | 'nokey' | 'error'>(
     hasKey ? 'detect' : ownReader ? 'nokey' : 'drive',
   )
   const [meta, setMeta] = useState<DriveMeta | null>(null)
@@ -55,7 +56,7 @@ export default function EbookReader({
         if (cancelled) return
         setMeta(m)
         const k = readerKind(m)
-        setMode(k === 'pdf' ? 'pdfjs' : k === 'book' ? 'book' : 'drive')
+        setMode(k === 'pdf' ? 'pdfjs' : k === 'book' ? 'book' : k === 'doc' ? 'doc' : 'drive')
       })
       .catch((e: Error) => {
         if (cancelled) return
@@ -97,7 +98,7 @@ export default function EbookReader({
           </div>
         </div>
         {hasKey && meta && readerKind(meta) && (
-          <button className="link reader-switch" onClick={() => setMode(mode === 'drive' ? (readerKind(meta) === 'pdf' ? 'pdfjs' : 'book') : 'drive')}>
+          <button className="link reader-switch" onClick={() => setMode(mode === 'drive' ? ({ pdf: 'pdfjs', book: 'book', doc: 'doc' } as const)[readerKind(meta)!] : 'drive')}>
             {mode === 'drive' ? 'Xem bằng trình đọc của ứng dụng' : 'Xem bằng Google Drive'}
           </button>
         )}
@@ -164,6 +165,22 @@ export default function EbookReader({
             />
           </Suspense>
         </div>
+      ) : mode === 'doc' && driveApiKey && meta && docKind(meta) ? (
+        <div className="reader-frame pdfjs">
+          <Suspense fallback={<div className="reader-loading">Đang tải trình đọc văn bản…</div>}>
+            <DocReader
+              fileId={id}
+              kind={docKind(meta)!}
+              apiKey={driveApiKey}
+              headers={driveHeaders(id, rk)}
+              onQuote={
+                excerptActions
+                  ? (text, where) => setQuote({ text, ...(where.chapter ? { note: `Chương/mục: ${where.chapter}` } : {}) })
+                  : undefined
+              }
+            />
+          </Suspense>
+        </div>
       ) : mode === 'pdfjs' && driveApiKey ? (
         <div className="reader-frame pdfjs">
           <Suspense fallback={<div className="reader-loading">Đang tải trình đọc PDF…</div>}>
@@ -210,6 +227,20 @@ export default function EbookReader({
             'Cài đặt'
           )}{' '}
           để dùng trình đọc PDF riêng của ứng dụng: mở được tệp lớn, tải dần từng trang, bôi đen chữ để trích dẫn.
+        </div>
+      )}
+
+      {mode === 'drive' && !driveApiKey && holding.format === 'other' && loaded && (
+        <div className="reader-help">
+          Muốn bôi đen để trích dẫn từ Google Docs hoặc tệp Word (.docx)? Thêm khóa Google Drive API ở{' '}
+          {onOpenSettings ? (
+            <button className="link" onClick={onOpenSettings}>
+              Cài đặt
+            </button>
+          ) : (
+            'Cài đặt'
+          )}{' '}
+          để dùng trình đọc văn bản của ứng dụng: có mục lục theo tiêu đề, chỉnh cỡ chữ, nhớ chỗ đang đọc.
         </div>
       )}
 

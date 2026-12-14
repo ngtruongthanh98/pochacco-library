@@ -76,11 +76,30 @@ export async function driveFileMeta(fileId: string, key: string, resourceKey?: s
   return { name: j.name, mimeType: j.mimeType, size: j.size ? Number(j.size) : undefined }
 }
 
-/** Trình đọc phù hợp: pdf (PDF.js), book (EPUB, MOBI, AZW, AZW3, PRC, FB2, CBZ), hoặc null (để Drive xem). */
-export function readerKind(meta: DriveMeta): 'pdf' | 'book' | null {
+export const GDOC_MIME = 'application/vnd.google-apps.document'
+const DOCX_MIME = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+
+/** Loại văn bản mà trình đọc văn bản của ứng dụng mở được. */
+export type DocKind = 'gdoc' | 'docx' | 'html' | 'text'
+export function docKind(meta: DriveMeta): DocKind | null {
+  const n = meta.name.toLowerCase()
+  if (meta.mimeType === GDOC_MIME) return 'gdoc'
+  if (meta.mimeType === DOCX_MIME || n.endsWith('.docx')) return 'docx'
+  if (meta.mimeType === 'text/html' || /\.html?$/.test(n)) return 'html'
+  if (meta.mimeType === 'text/plain' || meta.mimeType === 'text/markdown' || /\.(txt|md)$/.test(n)) return 'text'
+  return null
+}
+
+/** Trình đọc phù hợp: pdf (PDF.js), book (EPUB, MOBI, AZW, AZW3, PRC, FB2, CBZ), doc (Google Docs, DOCX, HTML, TXT) hoặc null (để Drive xem). */
+export function readerKind(meta: DriveMeta): 'pdf' | 'book' | 'doc' | null {
   const n = meta.name.toLowerCase()
   if (meta.mimeType === 'application/pdf' || n.endsWith('.pdf')) return 'pdf'
   if (/\.(epub|mobi|azw3?|prc|kf8|fb2|fbz|cbz)$/.test(n)) return 'book'
   if (/epub|mobipocket|kindle|fictionbook|x-cbz/.test(meta.mimeType)) return 'book'
+  if (docKind(meta)) return 'doc'
   return null
 }
+
+/** Xuất Google Docs thành HTML qua Drive API (tệp phải chia sẻ "Bất kỳ ai có đường liên kết"). */
+export const driveExportUrl = (fileId: string, key: string, mime = 'text/html') =>
+  `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}/export?mimeType=${encodeURIComponent(mime)}&key=${encodeURIComponent(key)}`
