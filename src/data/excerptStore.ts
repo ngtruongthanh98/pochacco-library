@@ -1,5 +1,5 @@
 import type { Excerpt } from '../types/excerpt'
-import { API, b64ToUtf8, headers, utf8ToB64, type StoreConfig } from './githubStore'
+import { API, contentJson, headers, utf8ToB64, type StoreConfig } from './githubStore'
 
 const DIR = 'excerpts'
 const SIZE = 2000
@@ -21,9 +21,9 @@ const readShard = async (cfg: StoreConfig, path: string): Promise<Shard> => {
   const res = await fetch(`${API}/repos/${cfg.owner}/${cfg.repo}/contents/${path}?ref=${ref}`, { headers: headers(cfg), cache: 'no-store' })
   if (res.status === 404) return { path, sha: null, items: [] }
   if (!res.ok) throw new Error(`Không đọc được ${path} (HTTP ${res.status})`)
-  const j = (await res.json()) as { sha: string; content: string }
-  const items = JSON.parse(b64ToUtf8(j.content)) as Excerpt[]
-  return { path, sha: j.sha, items: Array.isArray(items) ? items : [] }
+  const sha = ((await res.clone().json()) as { sha: string }).sha
+  const items = await contentJson<Excerpt[]>(cfg, path, ref, res)
+  return { path, sha, items: Array.isArray(items) ? items : [] }
 }
 
 export const fetchExcerpts = async (cfg: StoreConfig): Promise<Excerpt[]> => {

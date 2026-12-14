@@ -1,4 +1,4 @@
-import { API, b64ToUtf8, headers, utf8ToB64, type StoreConfig } from './githubStore'
+import { API, contentJson, headers, utf8ToB64, type StoreConfig } from './githubStore'
 
 /** Đọc một tệp cấu hình JSON trong repo dữ liệu (config/<name>.json). Chưa có thì trả null. */
 export async function readConfigFile<T>(cfg: StoreConfig, name: string): Promise<{ sha: string; data: T } | null> {
@@ -9,8 +9,8 @@ export async function readConfigFile<T>(cfg: StoreConfig, name: string): Promise
   })
   if (res.status === 404) return null
   if (!res.ok) throw new Error(`Không đọc được config/${name}.json (HTTP ${res.status})`)
-  const j = (await res.json()) as { sha: string; content: string }
-  return { sha: j.sha, data: JSON.parse(b64ToUtf8(j.content)) as T }
+  const sha = ((await res.clone().json()) as { sha: string }).sha
+  return { sha, data: await contentJson<T>(cfg, `config/${name}.json`, ref, res) }
 }
 
 export async function writeConfigFile(cfg: StoreConfig, name: string, data: unknown, sha: string | null, message: string): Promise<string> {

@@ -61,8 +61,8 @@ export const fetchTaxonomy = async (cfg: StoreConfig): Promise<{ sha: string; da
   })
   if (res.status === 404) return null
   if (!res.ok) throw new Error(`Không đọc được cấu hình phân loại (HTTP ${res.status})`)
-  const j = (await res.json()) as { sha: string; content: string }
-  return { sha: j.sha, data: JSON.parse(b64ToUtf8(j.content)) }
+  const sha = ((await res.clone().json()) as { sha: string }).sha
+  return { sha, data: await contentJson<unknown>(cfg, 'config/categories.json', ref, res) }
 }
 
 /** Ghi cấu hình phân loại; trả sha mới. Tệp vừa bị nơi khác sửa (409/422) thì báo lỗi để người dùng tải lại. */
@@ -144,6 +144,21 @@ export const utf8ToB64 = (text: string) => {
 export const b64ToUtf8 = (b64: string) =>
   new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\n/g, '')), (c) => c.charCodeAt(0)))
 
+/**
+ * Lấy nội dung JSON từ kết quả Contents API. Với tệp trên 1 MB, GitHub không gửi nội dung kèm theo
+ * (content rỗng, encoding "none"), nên phải đọc lại bản thô bằng kiểu media raw.
+ */
+export const contentJson = async <T>(cfg: StoreConfig, path: string, ref: string, res: Response): Promise<T> => {
+  const j = (await res.json()) as { content?: string; encoding?: string }
+  if (j.content && j.encoding !== 'none') return JSON.parse(b64ToUtf8(j.content)) as T
+  const raw = await fetch(`${API}/repos/${cfg.owner}/${cfg.repo}/contents/${path}?ref=${ref}`, {
+    headers: headers(cfg, 'application/vnd.github.raw+json'),
+    cache: 'no-store',
+  })
+  if (!raw.ok) throw new Error(`Không đọc được ${path} (HTTP ${raw.status})`)
+  return (await raw.json()) as T
+}
+
 const shardName = (n: number) => `books-${String(n).padStart(3, '0')}.json`
 
 type FileRead = { sha: string | null; books: Book[] }
@@ -155,8 +170,7 @@ const readShard = async (cfg: StoreConfig, path: string, ref: string): Promise<F
   })
   if (res.status === 404) return { sha: null, books: [] }
   if (!res.ok) throw new Error(`Không đọc được ${path} (HTTP ${res.status})`)
-  const j = (await res.json()) as { sha: string; content: string }
-  return { sha: j.sha, books: JSON.parse(b64ToUtf8(j.content)) as Book[] }
+  return { sha: (await res.clone().json()).sha, books: await contentJson<Book[]>(cfg, path, ref, res) }
 }
 
 const writeShard = async (
