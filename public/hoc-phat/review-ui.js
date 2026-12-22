@@ -205,7 +205,7 @@ function toggleSuttaDone(id) {
   button.setAttribute('aria-pressed',String(Boolean(state.suttas[id].done)));
 }
 
-const suttaFinder = () => '<form id="sutta-finder" class="card sutta-finder" role="search"><label for="sutta-search">Mở nhanh một bài trong Tam tạng</label>'+
+const suttaFinder = () => '<form id="sutta-finder" class="card sutta-finder" role="search"><label for="sutta-search">Mở nhanh một bài trong Tam tạng, Thanh Tịnh Đạo, Đại Phật Sử</label>'+
   '<input id="sutta-search" type="search" autocomplete="off" enterkeyhint="go" placeholder="Mã hoặc tên: MN 10, SN 22.59, niệm xứ, Paṭṭhāna"><div id="sutta-results" class="stack" aria-live="polite"></div></form>';
 let suttaRequest = 0;
 async function searchSuttas(text) {
@@ -213,7 +213,7 @@ async function searchSuttas(text) {
   const target = document.querySelector('#sutta-results');
   if (!target) return;
   if (text.trim().length < 2) { target.innerHTML = ''; return; }
-  const places = researchAreas.filter(area=>area.group==='Tam tạng').flatMap(area=>area.chapters.map(section=>({area,section})));
+  const places = researchAreas.filter(area=>textGroups.includes(area.group)).flatMap(area=>area.chapters.map(section=>({area,section})));
   if (!canonIndex.size) target.innerHTML = '<p class="meta">Đang tải mục lục…</p>';
   const lists = await Promise.allSettled(places.map(({section})=>loadCanonIndex(section.id)));
   if (mine !== suttaRequest || !target.isConnected) return;

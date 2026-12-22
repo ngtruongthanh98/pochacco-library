@@ -28,13 +28,13 @@ function researchRoute(path, query) {
   return {area,section,tab,group,query:params};
 }
 function researchLanding(group) {
-  const groups = group ? [group] : ['Tam tạng','Thiền'];
+  const groups = group === 'Tam tạng' ? textGroups : group ? [group] : [...textGroups,'Thiền'];
   return '<div class="page-head head-split"><div><h1>Nghiên cứu Phật giáo Nam tông</h1><p>Mở mảng đang làm để tra mục lục, lưu tư liệu và ghi chép theo từng chủ đề.</p></div>'+
     '<a class="btn secondary" href="'+commentaryBase+'">'+icon('book')+'Thư mục Theravāda</a></div>' +
-    (group ? '<a class="text-button" href="'+researchBase+'">Xem cả năm mảng</a>' : '')+suttaFinder()+
+    (group ? '<a class="text-button" href="'+researchBase+'">Xem mọi mảng</a>' : '')+suttaFinder()+
     groups.map(group => '<section class="area-group"><div class="section-head"><h2>'+group+'</h2></div><div class="area-grid">'+
-      researchAreas.filter(area => area.group === group).map(area =>
-        '<a class="card area-card" href="'+researchHref(area)+'"><span class="icon-tile">'+icon(area.icon)+'</span><div><h3>'+area.title+'</h3><p class="kicker">'+area.pali+'</p><p class="meta">'+area.desc+'</p></div></a>'
+      researchAreas.filter(area => area.group === group).flatMap(area => area.id === 'luan-su' ? area.chapters.map(section => ({...section,icon:area.icon,href:researchHref(area,section,'van-ban')})) : [{...area,href:researchHref(area)}]).map(area =>
+        '<a class="card area-card" href="'+area.href+'"><span class="icon-tile">'+icon(area.icon)+'</span><div><h3>'+area.title+'</h3><p class="kicker">'+area.pali+'</p><p class="meta">'+area.desc+'</p></div></a>'
       ).join('')+'</div></section>').join('');
 }
 function researchCardList() {
@@ -106,7 +106,7 @@ function workspaceResearch({area,section,tab,group,query}) {
   return '<div class="page-head"><a class="text-button" href="'+researchBase+'">Các mảng nghiên cứu</a><h1>'+area.title+'</h1><p class="kicker">'+area.pali+'</p><p>'+area.desc+'</p></div>'+
     '<div class="research-grid'+(tab==='van-ban'&&query?.has('vb')?' canon-reading-layout':'')+'"><section class="panel"><nav class="tabs workspace-tabs" aria-label="'+area.title+'">'+links+'</nav>'+
     (tab !== 'muc-luc' && tab !== 'van-ban' && section ? '<p class="meta workspace-scope">Đang xem · '+section.title+'</p>' : '')+content+'</section>'+
-    '<aside class="panel side-panel area-aside"><h2>'+(area.group === 'Thiền'?'Chủ đề':'Các mục trong tạng')+'</h2><nav aria-label="Mục con '+area.title+'"><a href="'+researchHref(area,null,tab)+'"'+(!section?' aria-current="page"':'')+'>Toàn mảng</a>'+chapterLinks+'</nav><p class="area-tip">'+area.focus+'</p><a class="text-button" href="'+commentaryHref(area,section)+'">Thư mục chú giải</a></aside></div>';
+    '<aside class="panel side-panel area-aside"><h2>'+(area.group === 'Thiền'?'Chủ đề':area.group === 'Tam tạng'?'Các mục trong tạng':'Hai bộ')+'</h2><nav aria-label="Mục con '+area.title+'"><a href="'+researchHref(area,null,tab)+'"'+(!section?' aria-current="page"':'')+'>Toàn mảng</a>'+chapterLinks+'</nav>'+(area.id==='tang-kinh'?'<p class="area-tip">Đọc kèm · '+areaById('luan-su').chapters.map(ch=>'<a class="text-button" href="'+researchHref(areaById('luan-su'),ch,'van-ban')+'">'+ch.title+'</a>').join(' · ')+'</p>':'')+'<p class="area-tip">'+area.focus+'</p><a class="text-button" href="'+commentaryHref(area,section)+'">Thư mục chú giải</a></aside></div>';
 }
 function formField(label, name, value, {required=false, type='text', max=160, textarea=false}={}) {
   return '<label>'+label+(textarea ? '<textarea name="'+name+'" rows="4" maxlength="'+max+'"'+(required?' required':'')+'>'+esc(value)+'</textarea>' :

@@ -11,6 +11,7 @@ const library = {status:'idle', books:[], texts:new Map(), error:''};
 const libraryRules = {
   'truong-bo':/trường bộ|digha/, 'trung-bo':/trung bộ|majjhima/, 'tuong-ung-bo':/tương ưng bộ|samyutta|chuyển pháp luân/, 'tang-chi-bo':/tăng chi|anguttara/,
   'tieu-bo':/tiểu bộ|pháp cú|dhammapada|tiền thân|jataka|trưởng lão ni kệ|trưởng lão tăng kệ|mi tiên|milinda|khuddaka/,
+  'thanh-tinh-dao':/thanh tịnh đạo|visuddhimagga/, 'dai-phat-su':/đại phật sử|buddhavamsa/, 'luan-su':/thanh tịnh đạo|visuddhimagga|đại phật sử/,
   'tang-kinh':/trường bộ|trung bộ|tương ưng bộ|tăng chi|tiểu bộ|pháp cú|tiền thân|jataka|ni kệ|mi tiên|chuyển pháp luân|bài kinh phật|kinh điển pāli|tam tạng|nikaya/,
   'tang-luat':/luật|vinaya|kathina|ngũ giới|pháp hành giới/,
   'phap-tu':/pháp tụ|dhammasangani/, 'phan-tich':/bộ phân tích|vibhanga/, 'chat-ngu':/chất ngữ|dhatukatha/, 'nhan-che-dinh':/nhân chế định|puggalapannatti/,
@@ -128,6 +129,17 @@ function libraryBook(book) {
     (read?'<a class="text-button" href="'+esc(bookHref(book))+'/doc/'+read.at+'">Đọc</a>':'')+
     (book.files.some(f=>library.texts.has(f.id))?'<a class="text-button" href="'+esc(findHref('','sach:'+book.id))+'">Tìm trong sách</a>':'')+'</p></div></article>';
 }
+/** Đại Phật Sử: "2:171" là tập 2, trang 171. Mở đúng trang ấy trong sách của thư viện. */
+function chronicleLink(place) {
+  const [volume,page] = place.split(':');
+  const where = 'Tập '+volume+', trang '+page;
+  if (library.status !== 'ready') return '<p class="meta">'+esc(where)+' của bản dịch Tỳ khưu Minh Huệ.</p>'+libraryNotice();
+  const book = library.books.find(b=>b.match.includes('đại phật sử') && b.volume.toUpperCase() === volume);
+  const file = book && (book.files.find(f=>library.texts.has(f.id)) || book.files[0]);
+  if (!file) return '<p class="meta">'+esc(where)+'. Thư viện chưa có tệp của tập này.</p>';
+  return '<div class="buttons"><a class="btn" data-open-page="'+esc(page)+'" data-file="'+esc(file.id)+'" href="'+esc(bookHref(book))+'/doc/'+file.at+'">Đọc '+esc(where.replace('Tập','tập'))+'</a>'+
+    (library.texts.has(file.id)?'<a class="btn secondary" href="'+esc(findHref('','sach:'+book.id))+'">Tìm trong tập này</a>':'')+'</div><p class="meta">Mở bằng trình đọc sách của Thư viện, cần đăng nhập.</p>';
+}
 /** Chỗ chờ: điền sau khi có danh mục, để trang hiện ngay. */
 const libraryBox = (key, title, term = '') => '<section class="source-list library-box" data-library="'+esc(key)+'" data-title="'+esc(title)+'" data-term="'+esc(term)+'"></section>';
 const libraryNotice = () => ({
@@ -145,6 +157,7 @@ function fillLibrary() {
       (books.length>6?'<details><summary>Xem thêm '+(books.length-6)+' cuốn</summary>'+books.slice(6).map(libraryBook).join('')+'</details>':'')+
       (term?'<p class="library-find">'+term.split('|').map(t=>'<a class="btn secondary" href="'+esc(findHref(t))+'">Tìm “'+esc(t)+'” trong sách</a>').join('')+'</p>':'');
   }
+  for (const box of document.querySelectorAll('[data-chronicle]')) box.innerHTML = chronicleLink(box.dataset.chronicle);
   const passage = document.querySelector('#pt-tinh-su');
   if (passage && !passage.querySelector('blockquote') && library.status==='ready') fillConditionPassage(ptLessons.find(l=>l.id===route().id) || ptLessons[0]);
   const shelf = document.querySelector('#library-shelf');

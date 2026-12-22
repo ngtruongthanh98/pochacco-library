@@ -274,3 +274,10 @@ D > Cách dùng | Chọn đoạn kinh > Xác định thuộc loại kinh nào > 
 T Milindapañha ghi cuộc đối đáp giữa vua Milinda (Menander, gốc Hy Lạp) và trưởng lão Nāgasena, giải các câu hỏi khó bằng ví dụ: chiếc xe và vô ngã, ngọn đèn và tái sinh. Ở Miến Điện sách được xếp vào Tiểu bộ.
 D : Các phần chính | Mở đầu = tiền thân hai nhân vật | Câu hỏi ngắn = vô ngã; tái sinh; các trạng thái tâm; Niết-bàn | Câu hỏi song quan = những lời kinh có vẻ trái nhau | Cuối = câu hỏi suy luận; hạnh đầu-đà; các ví dụ
 D > Ví dụ chiếc xe | Bánh có phải là xe? Không > Trục, thùng, cương? Không > "Xe" là tên gọi khi các phần tụ lại > "Nāgasena" cũng vậy
+#vism
+T Thanh Tịnh Đạo (Visuddhimagga) do luận sư Buddhaghosa soạn ở Tích Lan, khoảng thế kỷ V. Bộ luận gom lời dạy trong Tam tạng thành một con đường tu theo giới, định, tuệ, xếp theo bảy thanh tịnh của MN 24. Đây là sách chú giải, không thuộc Tam tạng.
+D : Hai mươi ba chương | Giới = I giới; II hạnh đầu-đà | Định = III đề mục; IV–V biến xứ; VI bất tịnh; VII–VIII tùy niệm; IX phạm trú; X vô sắc; XI bốn đại; XII–XIII thắng trí | Tuệ = XIV uẩn; XV xứ, giới; XVI căn, đế; XVII duyên khởi; XVIII–XXII năm thanh tịnh; XXIII lợi ích
+D > Bảy thanh tịnh | Giới (I–II) > Tâm (III–XIII) > Kiến (XVIII) > Đoạn nghi (XIX) > Đạo phi đạo (XX) > Hành đạo tri kiến (XXI) > Tri kiến (XXII)
+#dps
+T Đại Phật Sử (The Great Chronicle of Buddhas) do Mingun Sayadaw soạn bằng tiếng Miến ở thế kỷ XX, Tỳ khưu Minh Huệ dịch Việt. Sách gom Tam tạng, chú giải và phụ chú giải để kể cuộc đời các vị Phật từ khi phát nguyện đến Niết-bàn, rồi chuyện các đại đệ tử. Đây là sách biên soạn thời nay, nhiều chi tiết đến từ chú giải.
+D > Sáu tập | 1: ba-la-mật, 24 vị Phật quá khứ > 2: đản sinh, thành đạo, năm đầu > 3: đến mùa an cư thứ 9 > 4: đến chuyện Ajātasattu > 5: Niết-bàn, ân đức Tam bảo > 6: các đại đệ tử

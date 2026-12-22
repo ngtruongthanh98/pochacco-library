@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest'
+import { gunzipSync } from 'node:zlib'
+import { readFileSync } from 'node:fs'
+import libraryUi from '../../public/hoc-phat/library-ui.js?raw'
 import summaryUi from '../../public/hoc-phat/summary-ui.js?raw'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -42,5 +45,32 @@ describe('khung tóm tắt', () => {
   it('không có gì thì không hiện khung rỗng', () => {
     expect(api.summaryPanel({ own: {}, group: {}, en: {} }, ['x', 'x', '', '', '', 'y'], '')).toBe('')
     expect(api.summaryOverview(summaries, null, 'Trung bộ')).toBe('')
+  })
+})
+
+describe('Thanh Tịnh Đạo và Đại Phật Sử', () => {
+  const load = (path: string) => JSON.parse(gunzipSync(readFileSync('public/hoc-phat/' + path + '.json.gz')).toString('utf8'))
+  it('mục nào cũng có tóm tắt; Thanh Tịnh Đạo có chánh văn, Đại Phật Sử có tập và trang', () => {
+    const pali = load('van-ban/thanh-tinh-dao')
+    const vism = load('tom-tat/thanh-tinh-dao').own
+    for (const [id] of load('canon/thanh-tinh-dao').entries) {
+      expect(pali[id].length, id).toBeGreaterThan(1)
+      expect(vism[id], id).toBeTruthy()
+    }
+    const dps = load('tom-tat/dai-phat-su').own
+    for (const entry of load('canon/dai-phat-su').entries) {
+      expect(entry[8]).toMatch(/^(1A|1B|2|3|4|5|6A):\d+$/)
+      expect(dps[entry[0]], entry[0]).toBeTruthy()
+    }
+  })
+  it('mở đúng tập và trang trong thư viện, thiếu tập thì nói rõ', () => {
+    const link = libraryUi.slice(libraryUi.indexOf('function chronicleLink'), libraryUi.indexOf('/** Chỗ chờ: điền sau'))
+    const make = new Function('library', `const esc=String, libraryNotice=()=>'chờ', bookHref=b=>'#/sach/'+b.id, findHref=()=>'#/tim';${link};return chronicleLink`)
+    const books = [{ id: 'x', volume: '2', match: 'đại phật sử – tập 2', files: [{ at: 0, id: 'tep' }] }]
+    const chronicleLink = make({ status: 'ready', books, texts: new Map([['tep', 'sha']]) })
+    expect(chronicleLink('2:171')).toContain('data-open-page="171"')
+    expect(chronicleLink('2:171')).toContain('#/sach/x/doc/0')
+    expect(chronicleLink('6A:5')).toContain('chưa có tệp của tập này')
+    expect(make({ status: 'login', books: [], texts: new Map() })('2:171')).toContain('chờ')
   })
 })

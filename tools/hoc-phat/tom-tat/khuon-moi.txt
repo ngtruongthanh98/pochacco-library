@@ -1,0 +1,48 @@
+# muoipara
+D : Mười ba-la-mật | Bố thí | Trì giới | Xuất gia | Trí tuệ | Tinh tấn | Nhẫn nại | Chân thật | Quyết định | Từ | Xả
+K dāna=bố thí; sīla=giới; nekkhamma=xuất gia; paññā=tuệ; vīriya=tấn; khantī=nhẫn; sacca=thật; adhiṭṭhāna=quyết định; mettā=từ; upekkhā=xả
+# phat
+D > Điều mọi vị Phật đều trải qua | Từ cõi Tusitā giáng sinh > Thấy bốn điềm, có con rồi xuất gia > Thành đạo dưới cội cây > Chuyển Pháp Luân > Thọ ký cho Bồ-tát > Niết-bàn
+K vyākaraṇa=thọ ký; bodhirukkha=cây giác ngộ
+# phatgotama
+D : Đức Phật Gotama | Thành = Kapilavatthu | Cha, mẹ = Suddhodana; Māyā | Vợ, con = Yasodharā; Rāhula | Cội giác ngộ = assattha | Đại đệ tử = Sāriputta; Moggallāna | Thị giả = Ānanda
+K Buddhavaṁsa=Phật sử; assattha=cây bồ-đề
+# chinphat
+D : Chín ân đức Phật | A-la-hán = xa phiền não, đáng cúng dường | Chánh đẳng giác = tự mình biết đúng tất cả | Minh hạnh túc = đủ trí và hạnh | Thiện thệ = khéo đi, khéo nói | Thế gian giải = biết rõ thế gian | Điều ngự trượng phu = thuần phục người khó thuần | Thầy của trời và người | Phật = giác ngộ, làm người khác giác ngộ | Thế Tôn = đủ phước đức
+K arahaṁ=A-la-hán; sammāsambuddha=Chánh đẳng giác; vijjācaraṇasampanna=Minh hạnh túc; sugata=Thiện thệ; lokavidū=Thế gian giải; bhagavā=Thế Tôn
+# sauphap
+D : Sáu ân đức Pháp | Khéo được giảng | Tự thấy được | Không chờ thời | Đến để mà thấy | Đưa vào trong, hướng thượng | Người trí tự mình biết
+K svākkhāta=khéo giảng; sandiṭṭhika=tự thấy; akālika=không chờ thời; ehipassika=đến mà thấy; opanayika=hướng thượng
+# chintangbao
+D : Chín ân đức Tăng | Bốn cách hành = tốt; thẳng; đúng lý; đúng phép | Năm sự xứng đáng = được cung kính; được tiếp đãi; được cúng dường; được chắp tay; là ruộng phước vô thượng
+K suppaṭipanna=hành trì tốt; puññakkhetta=ruộng phước
+# totthang
+D > Khuôn chuyện các đại đệ tử | Phát nguyện dưới chân một vị Phật quá khứ > Làm phước nhiều đời > Gặp Đức Phật Gotama > Đắc A-la-hán > Được tuyên bố đứng đầu
+K etadagga=đứng đầu; patthanā=lời nguyện
+# dauda
+D : Mỗi hạnh đều có | Cách nhận = tự nguyện, nói lời thọ trì | Ba bậc = nghiêm; vừa; nhẹ | Hỏng khi = làm trái điều đã nhận | Lợi ích = ít muốn; biết đủ; nhẹ nhàng; bớt phiền não
+K dhutaṅga=hạnh đầu-đà; appicchatā=ít muốn; santuṭṭhi=biết đủ
+# bontangthien
+D > Bỏ dần cái thô | Sơ thiền: tầm, tứ, hỷ, lạc, nhất tâm > Nhị thiền: hỷ, lạc, nhất tâm > Tam thiền: lạc, nhất tâm > Tứ thiền: xả, nhất tâm
+K jhānaṅga=thiền chi; ekodibhāva=nhất tâm; upekkhāsatipārisuddhi=xả niệm thanh tịnh
+# kasina
+D > Cách tu chung | Lấy đối tượng làm đĩa > Nhìn và niệm tên > Học tướng > Tợ tướng > Cận định > Bốn tầng thiền
+K kasiṇa=biến xứ; uggahanimitta=học tướng; paṭibhāganimitta=tợ tướng
+# phamtru
+D : Bốn phạm trú | Từ = mong được an lạc | Bi = mong hết khổ | Hỷ = vui theo thành công | Xả = nhìn quân bình, ai chủ nghiệp nấy
+K karuṇā=bi; muditā=hỷ; upekkhā=xả
+# bonvosac
+D > Vượt qua đối tượng | Hư không vô biên: gỡ biến xứ > Thức vô biên: vượt hư không > Không có gì: vượt thức > Phi tưởng phi phi tưởng: vượt "không có gì"
+K āruppa=vô sắc; ākāsānañcāyatana=không vô biên xứ
+# thangtri
+D : Năm thắng trí thế gian | Thần thông | Thiên nhĩ | Biết tâm người | Nhớ đời trước | Thiên nhãn
+K dibbasota=thiên nhĩ; cetopariya=biết tâm người; dibbacakkhu=thiên nhãn
+# baythanhtinh
+D > Bảy thanh tịnh (MN 24) | Giới > Tâm > Kiến > Đoạn nghi > Đạo phi đạo > Hành đạo tri kiến > Tri kiến
+K diṭṭhivisuddhi=kiến thanh tịnh; nāmarūpa=danh sắc
+# tuequan
+D > Chín trí của tuệ quán | Sinh diệt > Hoại > Đáng sợ > Nguy hiểm > Nhàm chán > Muốn thoát > Suy xét lại > Hành xả > Thuận thứ
+K vipassanā=tuệ quán; bhaṅga=hoại; nibbidā=nhàm chán; muñcitukamyatā=muốn thoát
+# bondao
+D > Bốn đạo cắt gì | Dự lưu: thân kiến, nghi, giới cấm thủ > Nhất lai: làm mỏng dục tham, sân > Bất lai: hết dục tham, sân > A-la-hán: hết sắc ái, vô sắc ái, mạn, trạo cử, vô minh
+K sakadāgāmī=Nhất lai; anāgāmī=Bất lai; arahatta=quả A-la-hán

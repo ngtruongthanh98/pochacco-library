@@ -5,12 +5,12 @@ const canonPageSize = 30;
 const canonLanguageNames = {vi:'Tiếng Việt',pli:'Pāli',en:'Tiếng Anh',th:'Tiếng Thái',my:'Tiếng Miến'};
 const scOrigin = 'https://suttacentral.net';
 const entryAt = {
-  id:0, code:1, pali:2, vietnamese:3, english:4, group:5, subgroup:6, editions:7,
+  id:0, code:1, pali:2, vietnamese:3, english:4, group:5, subgroup:6, editions:7, place:8,
 };
 
-const canonSection = (area,section) => area?.group === 'Tam tạng' && !!section;
+const canonSection = (area,section) => textGroups.includes(area?.group) && !!section;
 const canonUnit = (area) => area.id === 'tang-kinh' ? 'bài hoặc nhóm bài' :
-  area.id === 'tang-luat' ? 'điều học hoặc mục' : 'đơn vị văn bản';
+  area.id === 'tang-luat' ? 'điều học hoặc mục' : area.id === 'luan-su' ? 'mục' : 'đơn vị văn bản';
 
 function canonHref(area,section,query,entryId) {
   const params=new URLSearchParams(query);
@@ -118,9 +118,11 @@ function canonList(data,area,section,query,summaries) {
       groupOptions.map(([key,label])=>'<option value="'+esc(key)+'"'+(key===groupValue?' selected':'')+'>'+esc(label)+'</option>').join('')+'</select></label>':'')+
     '</form><div id="canon-overview">'+canonOverview(data,section,query,summaries)+'</div><div id="canon-list-results">'+canonResultPane(data,area,section,query,summaries)+'</div>'+
     (section.id==='vi-tri'?'<div class="buttons"><a class="btn secondary" href="#/doc">Bài đọc mẫu về 24 duyên</a><a class="btn secondary" href="#/de-tai">Đề tài Trưởng lão Tịnh Sự</a></div>':'')+
-    '<p class="meta">Mục lục theo <a href="https://suttacentral.net" target="_blank" rel="noopener noreferrer">SuttaCentral</a>. Mã theo dải được giữ nguyên khi ấn bản gộp nhiều bài hoặc điều học trong một mục.</p></div>';
+    (area.id==='luan-su'?'<p class="meta">'+(section.id==='thanh-tinh-dao'?'Tiểu mục theo ấn bản Pāli Chaṭṭha Saṅgāyana của Vipassana Research Institute. Số § là số đoạn của ấn bản ấy, khác số trong bản dịch của Ñāṇamoli.':'Số mục là tập, chương rồi tiểu mục, theo mục lục bản dịch Việt.')+'</p></div>':
+    '<p class="meta">Mục lục theo <a href="https://suttacentral.net" target="_blank" rel="noopener noreferrer">SuttaCentral</a>. Mã theo dải được giữ nguyên khi ấn bản gộp nhiều bài hoặc điều học trong một mục.</p></div>');
 }
 function canonEditionLink(id, language, author) {
+  if (author==='vri') return 'https://tipitaka.org/romn/';
   return scOrigin+'/'+[id,language,author].map(encodeURIComponent).join('/');
 }
 function canonDetail(data,area,section,query,id,summaries) {
@@ -138,7 +140,7 @@ function canonDetail(data,area,section,query,id,summaries) {
   const aligned=editions.find(([lang,author,,segmented])=>lang==='en' && segmented && canonAlignedAuthors.has(author));
   const vietnameseEdition=canonVietnameseEdition(editions);
   const abhi=area.id==='vi-dieu-phap' && abhidhammaEdition(section.id,id,'vi');
-  const inlineRead=canonReaderMarkup(root,aligned,id,vietnameseEdition,abhi);
+  const inlineRead=canonReaderMarkup(root,aligned,id,vietnameseEdition,abhi,entry[entryAt.place]);
   return '<article class="stack canon-detail"><div><a class="text-button" href="'+esc(lookup)+'">Danh sách '+esc(section.title)+'</a></div>'+
     '<div><span class="status canon-code">'+esc(code)+'</span><h2>'+esc(canonName(entry))+'</h2><p class="meta">'+esc(groupLabel)+'</p></div>'+
     summaryPanel(summaries,entry,data.groups[group]?.startsWith('Nhóm mã')||!data.groups[group]?section.title:data.groups[group])+inlineRead+suttaDoneButton(id)+
@@ -146,10 +148,10 @@ function canonDetail(data,area,section,query,id,summaries) {
     (vietnamese?'<div><dt>Tiếng Việt</dt><dd>'+esc(vietnamese)+'</dd></div>':'')+
     (pali?'<div><dt>Pāli</dt><dd>'+esc(pali)+'</dd></div>':'')+
     (english?'<div><dt>Tiếng Anh</dt><dd>'+esc(english)+'</dd></div>':'')+
-    '<div><dt>Mã SuttaCentral</dt><dd>'+esc(id)+'</dd></div></dl>'+
+    (area.id==='luan-su'?'<div><dt>Mã mục</dt>':'<div><dt>Mã SuttaCentral</dt>')+'<dd>'+esc(id)+'</dd></div></dl>'+
     (range?'<p class="meta">Ấn bản nguồn xếp các số trong dải này vào cùng một văn bản.</p>':'')+
     '<ul class="canon-editions">'+editionRows+'</ul>'+
-    '<a class="text-button" href="'+scOrigin+'/'+encodeURIComponent(id)+'" target="_blank" rel="noopener noreferrer">Xem mục này trên SuttaCentral</a></details>'+
+    (area.id==='luan-su'?'':'<a class="text-button" href="'+scOrigin+'/'+encodeURIComponent(id)+'" target="_blank" rel="noopener noreferrer">Xem mục này trên SuttaCentral</a>')+'</details>'+
     libraryBox(libraryRules[section.id]?section.id:area.id,'Bản in và sách liên quan trong thư viện')+
     '<nav class="buttons canon-neighbors" aria-label="Các văn bản liền kề">'+neighbor(data.entries[index-1],'Mục trước')+neighbor(data.entries[index+1],'Mục sau')+'</nav></article>';
 }
@@ -202,7 +204,8 @@ let canonReadingRequest;
 const canonVietnameseEdition = editions =>
   editions.find(([lang,,,segmented])=>lang==='vi' && segmented) || editions.find(([lang])=>lang==='vi');
 
-function canonReaderMarkup(root,aligned,id,vietnameseEdition,abhi) {
+function canonReaderMarkup(root,aligned,id,vietnameseEdition,abhi,place) {
+  if (place) return '<section class="canon-inline"><h3>Đọc trong sách</h3><div data-chronicle="'+esc(place)+'"></div></section>';
   const opensInVietnamese=!!(vietnameseEdition||abhi);
   if (!root && !opensInVietnamese) return '<p class="empty">Ấn bản này có thể đọc tại <a class="text-button" href="'+
     esc(scOrigin+'/'+encodeURIComponent(id))+'" target="_blank" rel="noopener noreferrer">SuttaCentral</a>.</p>';
@@ -278,7 +281,7 @@ function renderCanonReaderPage(target, page, moveToText=false) {
   }
 
   const source=readerElement('div','canon-source');
-  source.append(readerElement('p','meta canon-text-credit',credit),canonSourceLink(sourceUrl));
+  source.append(readerElement('p','meta canon-text-credit',credit),canonSourceLink(sourceUrl,sourceUrl.startsWith(scOrigin)?undefined:'Trang của ấn bản gốc'));
   const pageInfo=readerElement('p','meta canon-page-range','Đoạn '+(start+1)+'–'+end+' / '+segments.length);
   sheet.append(source,pageInfo,passage);
   if (pageCount>1) {
@@ -377,7 +380,21 @@ function extractCanonVietnamese(payload,id,author) {
   return rows;
 }
 
+let canonLocalText;
+/** Chánh văn Thanh Tịnh Đạo nằm sẵn trong trang (bản Pāli của Vipassana Research Institute). */
+async function localCanonText(id) {
+  canonLocalText ??= fetch('van-ban/thanh-tinh-dao.json.gz?v=1').then(async response=>{
+    if (!response.ok) throw new Error('Không tải được chánh văn');
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    if (bytes[0] !== 0x1f || bytes[1] !== 0x8b) return JSON.parse(new TextDecoder().decode(bytes));
+    return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+  }).catch(error=>{canonLocalText = undefined;throw error;});
+  const rows = (await canonLocalText)[id];
+  if (!rows?.length) throw new Error('Văn bản trống');
+  return rows.map(([key,text,kind])=>[key,text,'',kind]);
+}
 async function fetchCanonReader(id,author,signal,language='pli',segmented=true) {
+  if(author==='vri') return localCanonText(id);
   if(!/^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$/.test(id)||!/^[a-z0-9_-]+$/.test(author)) throw new Error('Mã nguồn không hợp lệ');
   const legacy=language==='vi'&&!segmented;
   const method=legacy?'suttas':'bilarasuttas';
@@ -488,13 +505,13 @@ async function loadCanonReading(mode) {
     const segments=activeMode==='vi'?rows.filter(([, ,translation])=>translation.trim()):rows;
     if(!segments.length || (parallel && !rows.some(([, ,translation])=>translation.trim()))) throw new Error('Thiếu bản dịch');
     const sourceName=root?.[2]||root?.[1]||'Nguyên văn Pāli';
-    const credit=(activeMode==='vi'?'Bản Việt '+(edition[2]||edition[1]):sourceName+(parallel?' · Bản Anh '+(aligned[2]||aligned[1]):''))+' · Nguồn SuttaCentral';
+    const credit=(activeMode==='vi'?'Bản Việt '+(edition[2]||edition[1]):sourceName+(parallel?' · Bản Anh '+(aligned[2]||aligned[1]):''))+(edition[1]==='vri'?'':' · Nguồn SuttaCentral');
     target.reading={segments,mode:activeMode,credit,sourceUrl:canonEditionLink(id,edition[0],edition[1])};
     const resume=!mode&&state.lastSutta?.id===id?state.lastSutta:null;
     renderCanonReaderPage(target,resume?.mode===activeMode?resume.page:1);
   } catch {
     if(!current())return;
-    const message=readerElement('p','empty','Chưa tải được văn bản từ SuttaCentral.');
+    const message=readerElement('p','empty',edition[1]==='vri'?'Chưa tải được chánh văn.':'Chưa tải được văn bản từ SuttaCentral.');
     const actions=readerElement('div','buttons');
     const retry=readerElement('button','btn secondary','Thử lại');
     retry.type='button';

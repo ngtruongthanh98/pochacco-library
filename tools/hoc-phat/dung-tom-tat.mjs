@@ -2,6 +2,7 @@
 // Nguồn: các tệp tom-tat/*.txt (soạn tay), mau.mjs (khuôn) và lời giới thiệu CC0 của SuttaCentral.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { gunzipSync, gzipSync } from 'node:zlib'
+import { dps, vism } from './nguon-moi.mjs'
 import { appendix, chronicle, controversy, niddesa, patthana, rule, yamaka } from './mau.mjs'
 
 const here = new URL('./tom-tat/', import.meta.url)
@@ -38,25 +39,31 @@ for (const [id, extra] of blocks('so-do-them.txt')) {
 for (const [id, value] of lines('gioi.txt')) { const key = 'pli-tv-' + id.replace('-', '-vb-'); own.set(key, rule(key, value)) }
 for (const [id, value] of lines('kv.txt')) own.set('kv' + id, controversy(value))
 
-// Tương Ưng Bộ: mỗi bài một dòng "<số>|<tóm tắt> ## <sơ đồ hoặc @khuôn>"; khuôn dùng chung nằm ở khuon-sn.txt.
-const shared = blocks('khuon-sn.txt'), sharedUsed = new Set()
-for (const name of ['sn-1.txt', 'sn-2.txt', 'sn-3.txt', 'sn-4.txt', 'sn-5.txt']) for (const line of text(name).trim().split('\n')) {
-  const bar = line.indexOf('|'), id = 'sn' + line.slice(0, bar)
+// Mỗi bài một dòng "<số>|<tóm tắt> ## <sơ đồ, @khuôn hoặc K thuật ngữ>"; khuôn dùng chung ở khuon-sn.txt và khuon-moi.txt.
+const shared = new Map([...blocks('khuon-sn.txt'), ...blocks('khuon-moi.txt')]), sharedUsed = new Set()
+function compact(id, line) {
   if (own.has(id)) throw new Error('Trùng mã ' + id)
-  const [summary, ...parts] = line.slice(bar + 1).split(' ## ')
+  // "@phat" và "@totthang <về việc gì>" đứng ngay trong câu, trước sơ đồ riêng.
+  line = line.replace(/ @totthang (.+?)(?= ## |$)/, ' Được Đức Phật khen đứng đầu về $1. ## @totthang').replace(/ @phat$/, ' ## @phat')
+  const [summary, ...parts] = line.split(' ## ')
   const diagrams = [], terms = new Map()
   for (const part of parts) {
+    if (part.startsWith('K ')) { for (const pair of part.slice(2).split('; ').map(p => p.split('=').map(s => s.trim()))) terms.set(pair[0], pair); continue }
     if (part[0] !== '@') { if (/^>[^|]*\|.*\|/.test(part)) throw new Error(`${id}: dòng chảy thừa dấu |`); diagrams.push(part); continue }
     for (const word of part.trim().split(/\s+/)) {
       const item = shared.get(word.slice(1))
       if (word[0] !== '@' || !item) throw new Error(`${id}: khuôn lạ ${word}`)
       sharedUsed.add(word.slice(1))
       diagrams.push(...item[1])
-      for (const pair of item[2]) terms.set(pair[0], pair)
+      for (const pair of item[2]) if (!terms.has(pair[0])) terms.set(pair[0], pair)
     }
   }
+  if (summary.includes('@')) throw new Error(`${id}: còn sót khuôn trong câu`)
   own.set(id, [summary.trim(), diagrams, [...terms.values()]])
 }
+for (const [prefix, files] of [['sn', ['sn-1.txt', 'sn-2.txt', 'sn-3.txt', 'sn-4.txt', 'sn-5.txt']], ['an', readdirSync(here).filter(f => /^an-\d/.test(f))], ['', readdirSync(here).filter(f => /^kn-/.test(f))]])
+  for (const name of files) for (const line of text(name).trim().split('\n')) { const bar = line.indexOf('|'); compact(prefix + line.slice(0, bar), line.slice(bar + 1)) }
+for (const item of [...vism, ...dps]) compact(item.id, item.note)
 for (const key of shared.keys()) if (!sharedUsed.has(key)) throw new Error('Khuôn không dùng: ' + key)
 const groups = blocks('nhom.txt')
 const english = unzip(new URL('gioi-thieu-en.json.gz', here))
@@ -78,7 +85,7 @@ for (const [id, item] of groups) check(id, item)
 
 const curly = (key, value) => typeof value === 'string' && value.includes('"') ? value.replace(/"([^"]*)"/g, '“$1”') : value
 
-const whole = { 'tuong-ung-bo': 'sn', 'tang-chi-bo': 'an', 'tieu-bo': 'kn' }
+const whole = { 'tuong-ung-bo': 'sn', 'tang-chi-bo': 'an', 'tieu-bo': 'kn', 'thanh-tinh-dao': 'vism', 'dai-phat-su': 'dps' }
 const used = new Set()
 let total = 0, ownTotal = 0
 for (const file of readdirSync(canon).sort()) {
@@ -99,7 +106,7 @@ for (const file of readdirSync(canon).sort()) {
       const twin = own.get(id.replace('pp1', 'pp2'))
       item = ['Mẫu đề, chỉ nêu tên. Phần giải thích: ' + twin[0], twin[1], twin[2]]
     }
-    if (section === 'tuong-ung-bo' && !item) throw new Error('Tương Ưng còn thiếu ' + id)
+    if (!item && ['tuong-ung-bo', 'thanh-tinh-dao', 'dai-phat-su'].includes(section)) throw new Error('Còn thiếu tóm tắt ' + id)
     if (item) { check(id, item); result.own[id] = item; ownTotal++ }
     if (groups.has(entry[5])) result.group[entry[5]] ??= groups.get(entry[5])
     if (!item && !result.group[entry[5]]) throw new Error('Chưa có tóm tắt cho ' + id)

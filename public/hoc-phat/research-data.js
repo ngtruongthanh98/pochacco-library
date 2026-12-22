@@ -83,6 +83,20 @@ const researchAreas = [
     extra:[reference('Thắng Pháp Tập Yếu Luận · Mục luận giải',vihara+'u-vdp/vdp-index.html','Abhidhammatthasaṅgaha · Xem phần luận giải để chọn bản dịch','Chú giải / luận giải')],
   },
   {
+    id:'luan-su', title:'Thanh Tịnh Đạo và Đại Phật Sử', pali:'Visuddhimagga · Mahābuddhavaṁsa', icon:'book', group:'Luận và sử truyện',
+    desc:'Hai bộ đọc kèm Nikāya: con đường tu theo giới, định, tuệ và cuộc đời các vị Phật.',
+    focus:'Đây là chú giải và sách biên soạn, không thuộc Tam tạng. Khi trích dẫn, tách lời kinh với lời luận sư hoặc soạn giả.',
+    sources:[],
+    chapters:[
+      chapter('thanh-tinh-dao','Thanh Tịnh Đạo','Visuddhimagga · Buddhaghosa','Hai mươi ba chương theo giới, định, tuệ. Có chánh văn Pāli, tóm tắt và sơ đồ cho từng tiểu mục.',
+        ['Giới · chương I–II','Định · chương III–XIII','Tuệ · chương XIV–XXIII'],
+        [reference('Visuddhimagga · Nguyên văn Pāli','https://tipitaka.org/romn/','Vipassana Research Institute · Ấn bản Chaṭṭha Saṅgāyana'),
+          reference('The Path of Purification','https://www.accesstoinsight.org/lib/authors/nanamoli/PathofPurification2011.pdf','Bhikkhu Ñāṇamoli dịch tiếng Anh · Buddhist Publication Society')]),
+      chapter('dai-phat-su','Đại Phật Sử','Mahābuddhavaṁsa · Mingun Sayadaw','Tỳ khưu Minh Huệ dịch Việt. Mỗi mục có tóm tắt, sơ đồ và chỗ mở đúng trang sách trong thư viện của bạn. Chưa có tập 6B.',
+        ['Tập 1 · Ba-la-mật và 24 vị Phật','Tập 2–4 · Cuộc đời Đức Phật','Tập 5 · Niết-bàn và ân đức Tam bảo','Tập 6A · Các đại trưởng lão'],[]),
+    ],
+  },
+  {
     id:'thien-chi', title:'Thiền chỉ', pali:'Samatha', icon:'leaf', group:'Thiền',
     desc:'Tập hợp kinh văn, khảo cứu và ghi chép thực hành về sự an tĩnh, đề mục và định.',
     focus:'Khi ghi chép, nêu đề mục, nguồn hoặc lời hướng dẫn và điều đã quan sát trong buổi thực hành.',
@@ -116,6 +130,8 @@ const researchAreas = [
   },
 ];
 
+/** Các nhóm có văn bản để đọc theo từng mục. */
+const textGroups = ['Tam tạng','Luận và sử truyện'];
 const researchTabsByArea = (area,section) => [
   ...(canonSection(area,section)?[{id:'van-ban',label:'Văn bản'}]:[]),
   {id:'muc-luc',label:area.group === 'Thiền' ? 'Chủ đề' : 'Mục lục'},
