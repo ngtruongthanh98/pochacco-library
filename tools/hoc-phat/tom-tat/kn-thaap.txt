@@ -1,0 +1,563 @@
+tha-ap1|Phật Toàn giác tự kể các đời trước Ngài dựng trong tâm những cõi Phật bằng châu báu, mời chư Phật và Tăng đến, cúng bằng ý. Ngài dạy: chư Phật không thể nghĩ bàn, tin bậc ấy thì quả cũng vậy. ## > Con đường thành Phật Toàn giác | Làm việc lớn nơi các Phật xưa > Quyết định vì giác ngộ > Bố thí, giữ giới, xuất ly > Trí, tấn, nhẫn, thật, từ, xả > Quả Phật
+tha-ap2|Phật Độc giác tự giác ngộ nhờ một cảnh nhỏ, không thầy, sống một mình như tê ngưu một sừng. Phần lớn là các kệ của Kinh Tê Ngưu, Snp 1.3. ## : Hạnh của Phật Độc giác | Bỏ gậy với mọi loài | Thương mà không dính | Bạn tốt thì đi cùng, không có thì đi một mình | Như sư tử, như gió, như sen
+tha-ap3|Trưởng lão Sāriputta: xưa là đạo sĩ bên núi Lambaka có hai mươi bốn ngàn học trò; quét dọn, dâng hoa, khen trí Phật Anomadassī, được thọ ký làm đệ tử bậc nhất về trí tuệ. ## > Đến ngôi vị trí tuệ thứ nhất | Dâng hoa cho Phật > Khen trí Ngài không gì sánh > Được thọ ký > Nhiều đời trời, người > Gặp Assaji, thấy Pháp > Đại đệ tử
+tha-ap4|Trưởng lão Mahāmoggallāna: xưa là vua rồng Varuṇa, mời Phật Anomadassī và Tăng, tấu nhạc, cúng cơm; được thọ ký thần thông thứ nhất. Vì xưa nghe bạn ác hại cha mẹ nên đời chót bị đánh chết. ## vs Hai dòng nghiệp cùng chín | Cúng Phật Anomadassī = thần thông thứ nhất | Hại cha mẹ = địa ngục, rồi thân bị đánh nát
+tha-ap5|Trưởng lão Mahākassapa: khi Phật Padumuttara tịch, rủ bà con dựng tháp, xây lầu; nhờ vậy nhiều đời có lầu báu, đời chót bỏ gia tài mà đi tu. ## @kysu
+tha-ap6|Trưởng lão Anuruddha: xưa thắp đèn cúng Phật Sumedha ngồi thiền dưới gốc cây bảy ngày; nhờ vậy có thiên nhãn, thấy xa ngày đêm. ## > Đèn thành mắt | Gom đèn thắp quanh Phật > Bảy ngày > Nhiều đời thấy xa một do-tuần > Đời này: thiên nhãn thứ nhất
+tha-ap7|Trưởng lão Puṇṇa Mantāniputta: xưa là thầy Bà-la-môn, nghe Phật Padumuttara giảng gọn mà hiểu rộng, lại giảng cho học trò; nay khéo cả giảng gọn lẫn giảng rộng. ## @kysu
+tha-ap8|Trưởng lão Upāli: xưa là Bà-la-môn giàu Sujāta, xây tu viện cúng Phật Padumuttara, được thọ ký bậc nhất về Luật; rồi có đời cưỡi voi xúc phạm Phật Độc giác nên nay sinh làm thợ cạo. ## vs Hai việc hai quả | Cúng tu viện = nắm Luật thứ nhất | Khinh Phật Độc giác = sinh nhà thấp ## : Thành phố Pháp trong bài | Hào, tường, cổng = giới, trí, tín | Kho = Tạng Luật
+tha-ap9|Trưởng lão Aññā Koṇḍañña: xưa là vị trời dâng bữa ăn đầu tiên cho Phật Padumuttara vừa thành đạo; vì cho cái đầu tiên nên đời này là người đầu tiên thấy Pháp. ## > Cho trước, được trước | Phật vừa thành đạo bảy ngày > Dâng bữa đầu > Được thọ ký > Nghe Kinh Chuyển Pháp Luân > Thấy Pháp trước mọi người
+tha-ap10|Trưởng lão Piṇḍolabhāradvāja: xưa là sư tử trong núi, ngậm hoa sen dâng Phật Padumuttara, rống lên; nay bậc nhất về rống tiếng sư tử. ## @kysu
+tha-ap11|Trưởng lão Khadiravaniya Revata: xưa là người lái đò sông Gaṅgā, kết thuyền làm mái đưa Phật Padumuttara và trăm ngàn vị qua sông; nay bậc nhất sống trong rừng. ## @kysu
+tha-ap12|Trưởng lão Ānanda: xưa ngồi trên voi che lọng trắng cho Phật Padumuttara, nghe Pháp; được thọ ký làm thị giả đa văn. ## @kysu
+tha-ap13|Trưởng lão Sīhāsanadāyaka: xưa dựng tòa sư tử, ghế kê chân và ngôi nhà che cho Phật Siddhattha; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap14|Trưởng lão Ekatthambhika: xưa vào rừng tìm và dâng cây cột cho hội trường của người cư sĩ, thời Phật Siddhattha; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap15|Trưởng lão Nanda: xưa dâng Phật Padumuttara tấm vải lanh, được thọ ký có da vàng; đời này là em Phật, bỏ dục mà đắc quả. ## @kysu
+tha-ap16|Trưởng lão Cūḷapanthaka: xưa là đạo sĩ dâng Phật Padumuttara chiếc lọng hoa; đời này chậm trí, được Phật cho mảnh vải lau mà giác ngộ. Xem Thag 10.4. ## @kysu
+tha-ap17|Trưởng lão Piḷindivaccha: xưa bôi hương thơm lên tháp sau khi Phật Sumedha tịch, cúng Tăng; nên được chư thiên quý; ba mươi ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap18|Trưởng lão Rāhula: xưa trải nền gương trong lâu đài bảy tầng cho Phật Padumuttara; được thọ ký làm con Phật. ## @kysu
+tha-ap19|Trưởng lão Upasena Vaṅgantaputta: xưa kết hoa kaṇikāra thành lọng che Phật Padumuttara, dâng cơm ngon cho Ngài cùng tám vị; được thọ ký đáng mến khắp nơi. ## @kysu
+tha-ap20|Trưởng lão Raṭṭhapāla: xưa dâng Phật Padumuttara con voi quý, chuộc lại giá trị ấy xây tu viện năm mươi bốn ngàn lầu; được thọ ký bậc nhất xuất gia vì lòng tin. ## @kysu
+tha-ap21|Trưởng lão Sopāka: đang dọn hang núi thì Phật Siddhattha đến; trải thảm, dâng tòa hoa; bỏ tà kiến, tu tưởng vô thường rồi sinh cõi Phạm thiên. ## @kysu
+tha-ap22|Trưởng lão Sumaṅgala: xưa dâng Phật Piyadassī bữa ăn soạn tại nhà mình, tự tay; một ngàn tám trăm kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap23|Trưởng lão Subhūti: xưa là đạo sĩ được Phật Padumuttara cho đề mục niệm Phật; tu đến không còn chướng, được thọ ký bậc nhất đáng cúng dường. ## @kysu
+tha-ap24|Trưởng lão Upavāna: xưa nghèo, lấy tấm áo choàng của mình treo làm cờ ở tháp Phật Padumuttara; thần giữ tháp đem cờ bay lên. ## > Lá cờ người nghèo | Mọi người cúng ngọc báu > Mình chỉ có tấm áo > Giặt, buộc lên cây sào > Cờ bay quanh tháp > Được thọ ký
+tha-ap25|Trưởng lão Tisaraṇagamaniya: nuôi cha mẹ mù nên không đi tu được, nhận ba quy y từ ngài Nisabha, đại đệ tử của Phật; đời này bảy tuổi nhớ lại, đắc quả. ## > Ba quy y mang theo | Nuôi cha mẹ mù > Nhận ba quy y > Lúc chết nhớ đến > Các đời được kính > Bảy tuổi nghe lại, đắc A-la-hán
+tha-ap26|Trưởng lão Pañcasīlasamādāniya: làm thuê, nghèo không có gì cho, nên giữ năm giới dưới Phật Anomadassī; năm tuổi nghe cha mẹ thọ giới, nhớ lại mà đắc quả. ## > Không có gì để cho thì giữ giới | Làm thuê, nghèo > Năm giới trọn vẹn > Trời đem xe đón > Đời này năm tuổi đắc quả
+tha-ap27|Trưởng lão Annasaṁsāvaka: xưa mời Phật Siddhattha đang đi giữa chợ về dâng cơm, Ngài đem tâm từ mà trùm; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap28|Trưởng lão Dhūpadāyaka: xưa đốt hương thơm cúng am của Phật Siddhattha; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap29|Trưởng lão Pulinapūjaka: xưa thay lớp cát cũ quanh cội Bồ-đề bằng cát mới sạch, thời Phật Vipassī; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap30|Trưởng lão Uttariya: xưa là con cá sấu ở sông Candabhāgā, cho Phật Siddhattha ngồi lên lưng qua sông; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap31|Trưởng lão Ekañjalika: xưa vừa thấy Phật Vipassī giữa chợ thì chắp tay; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap32|Trưởng lão Khomadāyaka: xưa là người buôn, dâng Phật Vipassī một tấm vải lanh; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap33|Trưởng lão Kuṇḍadhāna: xưa dâng Phật Padumuttara nải chuối lớn khi Ngài xuất định; được thọ ký bậc nhất rút thẻ cơm trước. ## @kysu
+tha-ap34|Trưởng lão Sāgata: xưa là Bà-la-môn, thấy Phật Padumuttara ra cổng chùa cùng Tăng thì khen: cây nhờ đất mà lớn, người trí nhờ giáo pháp mà lớn. ## @kysu
+tha-ap35|Trưởng lão Mahākaccāna: xưa dựng tòa đá phủ vàng, dâng lọng báu và quạt cho Phật Padumuttara; được thọ ký khéo giảng rộng điều nói gọn. ## @kysu
+tha-ap36|Trưởng lão Kāḷudāyī: xưa dâng Phật Padumuttara sen, hoa nhài và cơm ngon giữa đường; nay là người mời Phật về thăm quê. ## @kysu
+tha-ap37|Trưởng lão Mogharāja: xưa khen trí Phật Atthadassī bằng ví dụ tấm lưới bao cả nước: mọi loài đều nằm trong trí Ngài. Dâng mật ong đầy bát. Xem Snp 5.16. ## @kysu
+tha-ap38|Trưởng lão Adhimutta: xưa sau khi Phật Atthadassī tịch, làm mái che bằng mía, mời Tăng đến cúng cơm; một ngàn tám trăm kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap39|Trưởng lão Lasuṇadāyaka: xưa sống bằng tỏi, đem gánh tỏi cúng Tăng, thời Phật Vipassī; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap40|Trưởng lão Āyāgadāyaka: xưa bàn với thợ, góp tiền dựng ngôi nhà dài ở tháp Phật Sikhī; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap41|Trưởng lão Dhammacakkika: xưa đặt bánh xe Pháp trước tòa sư tử của Phật Siddhattha; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap42|Trưởng lão Kapparukkhiya: xưa treo vải nhiều màu lên cây như ý trước tháp Phật Siddhattha; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap43|Trưởng lão Upāli, cháu gọi bằng cậu: xưa là đạo sĩ khen giới và trí Phật Padumuttara: mùi hương núi không bằng một phần hương giới của Ngài. ## @kysu
+tha-ap44|Trưởng lão Soṇa Koḷivisa: xưa trét vôi, rải hoa đường kinh hành, dâng ngôi nhà dài cho Phật Anomadassī; đời này chân mềm, tinh tấn thứ nhất. Xem AN 6.55. ## @kysu
+tha-ap45|Trưởng lão Bhaddiya con bà Kāḷigodhā: xưa mời Phật Padumuttara và Tăng về nhà, soạn chiếc ghế quý, cúng cơm; được thọ ký sinh nhà cao, đi tu. Xem Ud 2.10. ## @kysu
+tha-ap46|Trưởng lão Sanniṭṭhāpaka: xưa làm am trong rừng, trải cỏ mời Phật Padumuttara, dâng trái āmaṇḍa và nước; một trăm ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap47|Trưởng lão Pañcahatthiya: xưa dâng năm bó sen xanh cho Phật Sumedha đang đi giữa chợ; ba mươi ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap48|Trưởng lão Padumacchadaniya: xưa đặt hoa sen lên giàn thiêu Phật Vipassī; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap49|Trưởng lão Sayanadāyaka: xưa dâng Phật Siddhattha chiếc giường tốt có trải nệm; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap50|Trưởng lão Caṅkamadāyaka: xưa gom gạch xây đường kinh hành cho Phật Atthadassī; một ngàn tám trăm kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap51|Trưởng lão Subhadda: xưa bôi hương, rải hoa lên thân Phật Padumuttara lúc sắp tịch, treo cờ; đời này là đệ tử chót được Phật độ trước giờ Niết-bàn. Xem DN 16. ## > Lần cuối gặp lần cuối | Cúng Phật xưa lúc Ngài sắp tịch > Được thọ ký > Đời này đến Kusinārā đêm cuối > Đệ tử chót
+tha-ap52|Trưởng lão Cunda, em ngài Sāriputta: xưa dâng Phật Siddhattha cây cột hoa nhài; đời này đem bát, y và xá-lợi của anh về trình Phật. Xem SN 47.13. ## @kysu
+tha-ap53|Trưởng lão Vidhūpanadāyaka: xưa dâng Phật Padumuttara cây quạt rồi chắp tay lễ; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap54|Trưởng lão Sataraṁsika: xưa khen Phật Padumuttara giữa hội chúng khi Ngài ngồi trên đá; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap55|Trưởng lão Sayanadāyaka: xưa dâng Phật Padumuttara chiếc giường; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap56|Trưởng lão Gandhodakiya: xưa dâng nước thơm trong lễ lớn ở cội Bồ-đề, thời Phật Padumuttara; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap57|Trưởng lão Opavayha: xưa dâng Phật Padumuttara con ngựa Sindh, rồi đổi giá trị ấy thành vật Ngài dùng được; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap58|Trưởng lão Saparivārāsana: xưa dâng cơm và rải hoa nhài quanh chỗ Phật Padumuttara ngồi ăn; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap59|Trưởng lão Pañcadīpaka: xưa đi nghe Pháp hết chùa này đến chùa khác, tin cội Bồ-đề, thắp đèn ở đấy, thời Phật Padumuttara; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap60|Trưởng lão Dhajadāyaka: xưa treo cờ lên cội Bồ-đề, quét lá rụng, lạy như lạy Phật còn sống, thời Phật Padumuttara; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap61|Trưởng lão Paduma: xưa ném hoa sen lên không cúng Phật Padumuttara đang giảng Tứ đế; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap62|Trưởng lão Asanabodhiya: xưa bảy tuổi, trồng cây Bồ-đề asana cho Phật Tissa; chín mươi hai kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap63|Trưởng lão Sakacintaniya: xưa không gặp Phật trong rừng vắng, nên đắp tháp cát, rải hoa, lễ như trước mặt Ngài; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap64|Trưởng lão Avopupphiya: xưa nghe tiếng Phật Sikhī giảng thì tung hoa lên không; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap65|Trưởng lão Paccāgamaniya: xưa là con ngỗng đỏ, ngậm hoa sāla dâng Phật Vipassī bay trên không; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap66|Trưởng lão Parappasādaka: xưa khen Phật Siddhattha: thấy Ngài ai mà không tin; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap67|Trưởng lão Bhisadāyaka: xưa đi lấy củ sen trong rừng, gặp Phật Vessabhū thì dâng; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap68|Trưởng lão Sucintita: xưa là thợ săn, gặp Phật Atthadassī thì dâng miếng thịt ngon; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap69|Trưởng lão Vatthadāyaka: xưa là kim sí điểu, hóa thanh niên dâng Phật Atthadassī tấm vải; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap70|Trưởng lão Ambadāyaka: xưa là con khỉ ở Himalaya, dâng Phật Anomadassī trái xoài và mật; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap71|Trưởng lão Sumana: xưa là thợ kết hoa, dâng Phật Sikhī hoa nhài bằng hai tay; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap72|Trưởng lão Pupphacaṅgoṭiya: xưa đựng hoa anojā trong giỏ mà dâng Phật Sikhī; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap73|Trưởng lão Nāgasamāla: xưa đặt hoa pāṭalī ở tháp Phật Sikhī bên đường lớn; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap74|Trưởng lão Padasaññaka: xưa thấy dấu chân Phật Tissa thì vui, đặt lòng tin nơi dấu ấy; chín mươi hai kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap75|Trưởng lão Buddhasaññaka: xưa thấy y lượm của Phật Tissa treo trên cây thì chắp tay lễ; chín mươi hai kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap76|Trưởng lão Bhisāluvadāyaka: xưa dâng Phật Vipassī ngó và củ sen; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap77|Trưởng lão Ekasaññaka: xưa dâng muỗng cơm cho ngài Khaṇḍa, đại đệ tử Phật Vipassī; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap78|Trưởng lão Tiṇasantharadāyaka: xưa là con nai, dùng sừng gom cỏ làm chỗ cho Phật ngồi; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap79|Trưởng lão Sūcidāyaka: xưa dâng Phật Sumedha năm cây kim để may y; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap80|Trưởng lão Pāṭalipupphiya: xưa là con trưởng giả, ôm hoa pāṭalī dâng Phật Tissa giữa chợ; chín mươi hai kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap81|Trưởng lão Ṭhitañjaliya: xưa là thợ săn, chắp tay lễ Phật Tissa rồi đi, bị sét đánh, chết trong tâm ấy; chín mươi hai kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap82|Trưởng lão Tipadumiya: xưa là người làm vườn hoa cho vua, có ba bông sen quý mà không dâng vua, đem ném lên cúng Phật Padumuttara; một trăm ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap83|Trưởng lão Timirapupphiya: xưa đi dọc sông thấy Phật Siddhattha ngồi, đem hoa timira rải trên đầu Ngài; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap84|Trưởng lão Gatasaññaka: xưa bảy tuổi xuất gia, ném bảy bông hoa theo đường Phật Tissa đã đi; chín mươi hai kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap85|Trưởng lão Nipannañjaliya: xưa bệnh nặng nằm trong rừng, thấy Phật Tissa thương ghé qua thì chắp tay mà chết; chín mươi hai kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap86|Trưởng lão Adhopupphiya: xưa là đạo sĩ, rải bảy bông hoa lên đầu ngài Abhibhū, đại đệ tử Phật Sikhī; sau bị trăn nuốt mà tâm vẫn an; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap87|Trưởng lão Raṁsisaññaka: xưa là đạo sĩ áo da, tin nơi hào quang của Phật Vipassī; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap88|Trưởng lão Dutiyaraṁsisaññaka: xưa là đạo sĩ áo vỏ cây, tin nơi hào quang Phật Phussa ngồi thiền; chín mươi hai kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap89|Trưởng lão Phaladāyaka: xưa là đạo sĩ, dâng Phật Phussa trái cây đang cầm trong tay; chín mươi hai kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap90|Trưởng lão Saddasaññaka: xưa là đạo sĩ, nghe tiếng Phật Phussa giảng thì sinh tín; chín mươi hai kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap91|Trưởng lão Bodhisiñcaka: xưa cầm nước hoa tưới cội Bồ-đề trong ngày lễ, thời Phật Vipassī; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap92|Trưởng lão Padumapupphiya: xưa đang hái sen thấy Phật Phussa, ném sen lên không mà cúng; chín mươi hai kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap93|Trưởng lão Sudhāpiṇḍiya: xưa bỏ cục vữa trám khe nứt trên tháp Phật Siddhattha. Cúng bậc đáng cúng, dù còn hay đã tịch, phước ấy không ai đếm nổi. Chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap94|Trưởng lão Sucintita: xưa dâng Phật Tissa chiếc ghế sạch; chín mươi hai kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap95|Trưởng lão Aḍḍhacelaka: xưa đang túng quẫn vẫn dâng Phật Tissa nửa tấm vải; chín mươi hai kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap96|Trưởng lão Sūcidāyaka: xưa là thợ rèn ở Bandhumatī, dâng Phật Vipassī cây kim; nhờ vậy trí bén; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap97|Trưởng lão Gandhamāliya: xưa làm tháp hương phủ hoa nhài cho Phật Siddhattha; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap98|Trưởng lão Tipupphiya: xưa đặt ba bông hoa và nhặt lá héo ở cội pāṭalī, thời Phật Vipassī; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap99|Trưởng lão Madhupiṇḍika: xưa làm am bên sông Sindhu, dâng mật cho Phật vừa xuất thiền, thời Phật Siddhattha; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap100|Trưởng lão Senāsanadāyaka: xưa trải thảm lá cho Phật Siddhattha, đặt đồ dùng và hoa chung quanh; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap101|Trưởng lão Veyyāvaccaka: xưa không có gì để dâng, nên làm mọi việc phục dịch cho đoàn người đến với Phật Vipassī; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap102|Trưởng lão Buddhupaṭṭhāka: xưa là người thổi tù và cho Phật Vipassī, hầu Ngài thường xuyên; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap103|Trưởng lão Bhikkhādāyaka: xưa dâng Phật Siddhattha một muỗng cơm; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap104|Trưởng lão Ñāṇasaññaka: xưa thấy Phật Siddhattha giữa rừng, đặt lòng tin nơi trí của Ngài; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap105|Trưởng lão Uppalahatthi: xưa là thợ kết hoa, dâng Phật Siddhattha bó sen xanh; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap106|Trưởng lão Padapūjaka: xưa rải hoa nhài dưới chân Phật Siddhattha; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap107|Trưởng lão Muṭṭhipupphiya: xưa là thợ kết hoa, dâng Phật Padumuttara nắm hoa nhài; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap108|Trưởng lão Udakapūjaka: xưa thấy Phật Padumuttara bay trên không, hất nước sạch lên cúng; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap109|Trưởng lão Naḷamāliya: xưa lấy hoa lau bện thành quạt dâng Phật Padumuttara; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap110|Trưởng lão Āsanūpaṭṭhāpaka: xưa dâng Phật Atthadassī tòa sư tử giữa rừng vắng; một ngàn tám trăm kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap111|Trưởng lão Biḷālidāyaka: xưa là đạo sĩ sống bằng củ rừng, dâng Phật Padumuttara củ biḷālī; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap112|Trưởng lão Reṇupūjaka: xưa rải phấn hoa cúng Phật Vipassī; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap113|Trưởng lão Mahāparivāra: xưa là dạ-xoa có đông quyến thuộc, dâng Phật Vipassī tấm vải trời; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap114|Trưởng lão Sumaṅgala: xưa thấy Phật Atthadassī tắm xong đứng bên hồ, vỗ tay múa hát mà cúng; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap115|Trưởng lão Saraṇagamaniya: xưa đang dự trận của hai vua trời thì Phật Padumuttara hiện giữa không, dạy tâm từ; bỏ khí giới, quy y Ngài; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap116|Trưởng lão Ekāsaniya: xưa là vua trời Varuṇa, đem hết nhạc cụ cúng cội Bồ-đề như cúng Phật còn sống, thời Phật Atthadassī; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap117|Trưởng lão Suvaṇṇapupphiya: xưa nghe Pháp xong, dâng bốn bông hoa vàng, thời Phật Vipassī; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap118|Trưởng lão Citakapūjaka: xưa tấu nhạc, dâng hương hoa ở giàn thiêu Phật Sikhī; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap119|Trưởng lão Buddhasaññaka: xưa thấy nhà mình rung khi Phật Vipassī buông thọ hành, nhớ đến Phật mà tin; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap120|Trưởng lão Maggasaññaka: xưa chỉ đường và dâng thức ăn cho các đệ tử Phật Padumuttara lạc trong rừng; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap121|Trưởng lão Paccupaṭṭhānasaññaka: xưa Phật vừa tịch, tiếc mình không kịp gặp; vị Sāgara dạy: cúng Phật còn sống hay cúng xá-lợi mà tâm bằng nhau thì phước bằng nhau, thời Phật Atthadassī; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap122|Trưởng lão Jātipūjaka: xưa nghe tiên tri nói Phật ra đời thì mở lễ mừng đản sinh, thời Phật Vipassī; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap123|Trưởng lão Sereyyaka: xưa là thầy Bà-la-môn, bảo học trò gom hoa rồi rải lên Phật; hoa thành mái che Ngài bảy ngày; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap124|Trưởng lão Pupphathūpiya: xưa cùng năm ngàn học trò; khi ông đắp tháp hoa nhớ Phật mới ra đời, bệnh mà lòng vẫn vui; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap125|Trưởng lão Pāyāsadāyaka: xưa đem mâm cơm sữa định cúng tế, gặp Phật Vipassī thì dâng Ngài; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap126|Trưởng lão Gandhodakiya: xưa ngồi trên lầu thấy Phật Vipassī đi, rảy nước thơm xuống; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap127|Trưởng lão Sammukhāthavika: xưa là Bà-la-môn xem tướng, thấy điềm lúc Phật ra đời, khen Ngài giữa dân chúng, thời Phật Vipassī; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap128|Trưởng lão Kusumāsaniya: xưa đặt năm bó sen xanh trên ghế chờ cúng cha mẹ, dâng Phật Vipassī cả hoa lẫn cơm; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap129|Trưởng lão Phaladāyaka: xưa là thầy Bà-la-môn ở rừng, dâng Phật Padumuttara sen trắng và trái cây bọc trong gói; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap130|Trưởng lão Ñāṇasaññaka: xưa đi trong núi thấy bãi cát sạch, nhớ đến trí Phật sâu rộng; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap131|Trưởng lão Gandhapupphiya: xưa dâng Phật Vipassī chùm hoa thơm; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap132|Trưởng lão Padumapūjaka: xưa nhờ học trò đi hái sen, đốt đuốc cỏ mà cúng Phật; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap133|Trưởng lão Sobhita: xưa nghe Phật Padumuttara giảng, chắp tay khen: biển là lớn nhất trong nước, núi Neru là nhất trong núi, Phật là nhất; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap134|Trưởng lão Sudassana: xưa cắt hoa ketaka dâng Phật Sikhī, tin nơi trí Ngài; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap135|Trưởng lão Candanapūjaka: xưa là tiên kinnara, dâng Phật Atthadassī bột trầm hương; một ngàn tám trăm kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap136|Trưởng lão Pupphachadaniya: xưa là Bà-la-môn Sunanda, đang làm lễ tế thấy Phật Padumuttara, tung hoa lên thành mái che khắp thành phố; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap137|Trưởng lão Rahosaññaka: xưa sống với học trò trong rừng, một mình nhớ đến trí Phật; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap138|Trưởng lão Campakapupphiya: xưa rải bảy bông hoa campaka cúng Phật Vessabhū ngồi trong núi; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap139|Trưởng lão Atthasandassaka: xưa thấy Phật Padumuttara giữa Tăng trong rừng, khen Ngài bằng ba bài kệ; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap140|Trưởng lão Ekapasādaniya: xưa là Bà-la-môn Nārada, nghe lời Phật Atthadassī từ bi, đặt lòng tin một lần rồi đi; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap141|Trưởng lão Sālapupphadāyaka: xưa là con sư tử, bẻ nhánh sālā đầy hoa dâng Phật; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap142|Trưởng lão Piyālaphaladāyaka: xưa là người giết thú, thấy Phật Sikhī mà không có gì, đem trái piyāla dâng Ngài; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap143|Trưởng lão Atichattiya: xưa sau khi Phật Atthadassī tịch, đặt lọng chồng lên lọng trên tháp, rải hoa; một ngàn bảy trăm kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap144|Trưởng lão Thambhāropaka: xưa dựng cột cờ, làm thang lên tháp Phật Dhammadassī, đặt hoa nhài; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap145|Trưởng lão Vedikāraka: xưa làm lan can ngọc quanh tháp Phật Piyadassī; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap146|Trưởng lão Saparivāriya: xưa làm hàng rào gỗ trầm quanh tháp Phật Padumuttara; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap147|Trưởng lão Ummāpupphiya: xưa dâng hoa ummā ở lễ tháp Phật Siddhattha; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap148|Trưởng lão Anulepadāyaka: xưa trét vữa, làm rào ở cội Bồ-đề, thời Phật Anomadassī; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap149|Trưởng lão Maggadāyaka: xưa thấy Phật Siddhattha vào rừng, lấy cuốc giỏ san con đường cho Ngài; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap150|Trưởng lão Phalakadāyaka: xưa là thợ mộc đóng thuyền, dâng Phật tấm ván trầm hương; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap151|Trưởng lão Vaṭaṁsakiya: xưa kết hoa salala thành vòng dâng Phật Sumedha; ba mươi ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap152|Trưởng lão Pallaṅkadāyaka: xưa dâng Phật Sumedha ghế dài có mái che; ba mươi ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap153|Trưởng lão Bandhujīvaka: xưa xâu hoa bandhujīvaka thành chuỗi dâng Phật Sikhī; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap154|Trưởng lão Tambapupphiya: xưa đang trốn vì phạm tội thì thấy cội Bồ-đề có người chăm, đem hoa tới dâng, rồi bị bắt giết mà tâm không sợ; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap155|Trưởng lão Vīthisammajjaka: xưa quét sạch con đường Phật sắp đi, treo cờ; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap156|Trưởng lão Kakkārupūjaka: xưa là thiên tử, dâng Phật Sikhī hoa kakkāru; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap157|Trưởng lão Mandāravapūjaka: xưa là thiên tử, đem hoa mandārava che trên đầu Phật Sikhī; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap158|Trưởng lão Kadambapupphiya: xưa thấy bảy vị Phật Độc giác trong núi, dâng hoa kadamba; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap159|Trưởng lão Tiṇasūlaka: xưa dâng hoa tiṇasūla cho vị ở núi Bhūtagaṇa; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap160|Trưởng lão Nāgapupphiya: xưa là Bà-la-môn, rải hoa nāga trên đường Phật Padumuttara đi; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap161|Trưởng lão Punnāgapupphiya: xưa thấy hoa punnāga nhớ đến Phật, đắp tháp cát mà cúng; chín mươi hai kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap162|Trưởng lão Kumudadāyaka: xưa là con chim ở hồ, ngậm sen trắng dâng Phật Padumuttara; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap163|Trưởng lão Supāricariya: xưa là dạ-xoa, nghe Phật Paduma giảng thì vỗ tay phục vụ; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap164|Trưởng lão Kaṇaverapupphiya: xưa có vua vây quanh, rải hoa kaṇavera cúng Phật Siddhattha; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap165|Trưởng lão Khajjakadāyaka: xưa dâng Phật Tissa trái cây và trái dừa; chín mươi hai kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap166|Trưởng lão Desapūjaka: xưa cúng chỗ đất Phật Atthadassī từng đứng; một ngàn tám trăm kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap167|Trưởng lão Kaṇikāracchadaniya: xưa kết hoa kaṇikāra thành lọng che Phật Vessabhū; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap168|Trưởng lão Sappidāyaka: xưa thấy Phật Phussa đi khất thực, dâng bơ lỏng và dầu; chín mươi hai kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap169|Trưởng lão Yūthikāpupphiya: xưa đi xuôi sông gặp Phật, dâng hoa yūthika; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap170|Trưởng lão Dussadāyaka: xưa là con vua, có tấm vải quà thì dâng Phật Siddhattha; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap171|Trưởng lão Samādapaka: xưa rủ bạn bè cùng dâng Phật Vipassī vòng hoa; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap172|Trưởng lão Pañcaṅguliya: xưa sợ làm ồn chỗ Phật Tissa ngồi, lặng lẽ dâng dấu hương năm ngón tay; chín mươi hai kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap173|Trưởng lão Kumudamāliya: xưa là quỷ ở hồ lớn, dâng Phật Atthadassī bông súng to như bánh xe; một ngàn tám trăm kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap174|Trưởng lão Nisseṇidāyaka: xưa làm cầu thang cho Phật Koṇḍañña lên lầu; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap175|Trưởng lão Rattipupphiya: xưa là thợ săn, hái hoa nở đêm dâng Phật Vipassī; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap176|Trưởng lão Udapānadāyaka: xưa đào giếng cho Phật Vipassī, dâng cả cơm; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap177|Trưởng lão Sīhāsanadāyaka: xưa sau khi Phật Padumuttara tịch, dâng tòa sư tử, hương hoa; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap178|Trưởng lão Maggadattika: xưa rải hoa trên đầu Phật Anomadassī đang kinh hành ngoài trời; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap179|Trưởng lão Ekadīpiya: xưa thắp một ngọn đèn ở cội salala, cội Bồ-đề của Phật Padumuttara; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap180|Trưởng lão Maṇipūjaka: xưa dâng Phật chiếc ghế làm bằng ngọc; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap181|Trưởng lão Tikicchaka: xưa là thầy thuốc giỏi ở Bandhumatī, cho tỳ-khưu bệnh thuốc, thời Phật Vipassī; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap182|Trưởng lão Saṅghupaṭṭhāka: xưa là người làm việc trong chùa, phục vụ Tăng, thời Phật Vessabhū; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap183|Trưởng lão Kuṭajapupphiya: xưa hái hoa kuṭaja dâng Phật Phussa; chín mươi hai kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap184|Trưởng lão Bandhujīvaka: xưa đi tìm hoa ở hồ, thấy hoa bandhujīva thì hái dâng Phật Siddhattha ngồi trong núi; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap185|Trưởng lão Koṭumbariya: xưa dâng bảy bông hoa bọc trong vải mịn, thời Phật Sikhī; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap186|Trưởng lão Pañcahatthiya: xưa dâng năm bó sen xanh khi Phật Tissa đi giữa chợ; chín mươi hai kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap187|Trưởng lão Isimuggadāyaka: xưa xay đậu trộn mật dâng Phật và Tăng; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap188|Trưởng lão Bodhi-upaṭṭhāka: xưa là người đánh trống nhỏ, sớm chiều phục vụ cội Bồ-đề; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap189|Trưởng lão Ekacintika: xưa là vị trời sắp hết thọ, được các vị khuyên hãy tin Tam bảo; tin rồi sinh làm người, đi tu, thời Phật Padumuttara; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap190|Trưởng lão Tikaṇṇipupphiya: xưa được tiên nữ vây quanh, nhớ Phật xưa, dâng hoa tikaṇṇi, thời Phật Vipassī; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap191|Trưởng lão Ekacāriya: xưa là thiên nam, nghe tiếng khóc lúc Phật tịch, dâng hoa mandārava; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap192|Trưởng lão Tivaṇṭipupphiya: xưa được Sunanda, đệ tử Phật Dhammadassī, đến giúp; ông đem hoa người ta tặng mình dâng lại; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap193|Trưởng lão Tamālapupphiya: xưa ở lầu trời, dâng Phật Sikhī hoa tamāla; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap194|Trưởng lão Tiṇasantharadāyaka: xưa là đạo sĩ cắt cỏ, làm mái cỏ che Phật Siddhattha bảy ngày; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap195|Trưởng lão Khaṇḍaphulliya: xưa sửa chỗ lồi lõm ở tháp Phật Phussa, dâng vôi; chín mươi hai kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap196|Trưởng lão Asokapūjaka: xưa là người giữ vườn của vua ở Tivarā, dâng chùm hoa asoka cho Phật; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap197|Trưởng lão Aṅkolaka: xưa đợi Phật Siddhattha ở hang, dâng hoa aṅkola; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap198|Trưởng lão Kisalayapūjaka: xưa có vườn trong thành, dâng Phật Siddhattha chồi lá asoka non; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap199|Trưởng lão Tindukadāyaka: xưa là con khỉ ở khe núi, dâng Phật Siddhattha trái tinduka; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap200|Trưởng lão Muṭṭhipūjaka: xưa dâng nắm hoa girinela cho Phật Sumedha đang kinh hành; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap201|Trưởng lão Kiṅkaṇipupphiya: xưa dâng hoa kiṅkaṇi cho Phật giữa núi; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap202|Trưởng lão Yūthikāpupphiya: xưa dâng Phật Padumuttara hoa yūthika bằng hai tay; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap203|Trưởng lão Kaṇikārapupphiya: xưa dâng Phật Tissa hoa kaṇikāra; chín mươi hai kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap204|Trưởng lão Minelapupphiya: xưa dâng Phật Sikhī hoa minela; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap205|Trưởng lão Kiṅkiṇikapupphiya: xưa dâng Phật Vipassī hoa kiṅkaṇi; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap206|Trưởng lão Taraṇiya: xưa chở Phật Atthadassī và Tăng qua sông Gaṅgā đang tràn bờ; một ngàn tám trăm kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap207|Trưởng lão Nigguṇḍipupphiya: xưa là người làm chùa, dâng hoa nigguṇḍi, thời Phật Vipassī; chín mươi một kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap208|Trưởng lão Udakadāyaka: xưa thấy Phật Siddhattha đang ăn, dâng bình nước; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap209|Trưởng lão Salalamāliya: xưa lấy cung bắn cắt chùm hoa salala mà dâng Phật Siddhattha; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap210|Trưởng lão Koraṇḍapupphiya: xưa thấy dấu chân Phật Vipassī, dâng hoa koraṇḍa lên dấu ấy; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap211|Trưởng lão Ādhāradāyaka: xưa dâng Phật Sikhī cái đế đặt bát; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap212|Trưởng lão Vātātapanivāriya: xưa dâng Phật Tissa chiếc lọng; chín mươi hai kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap213|Trưởng lão Hatthidāyaka: xưa dâng Phật Siddhattha con voi quý; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap214|Trưởng lão Pānadhidāyaka: xưa dâng vị ẩn sĩ già ở rừng đôi dép; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap215|Trưởng lão Saccasaññaka: xưa nghe Phật Vessabhū giảng Tứ đế giữa Tăng; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap216|Trưởng lão Ekasaññaka: xưa thấy y lượm của Phật trên ngọn cây thì chắp tay lễ; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap217|Trưởng lão Raṁsisaññaka: xưa tin nơi hào quang Phật Sujāta tỏa trong núi; ba mươi ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap218|Trưởng lão Saṇṭhita: xưa dưới gốc Assattha xanh, tưởng nhớ Phật; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap219|Trưởng lão Tālavaṇṭadāyaka: xưa dâng Phật Tissa cây quạt lá cọ, nay dập được ba ngọn lửa tham, sân, si; chín mươi hai kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap220|Trưởng lão Akkantasaññaka: xưa trải tấm vải thô cho Phật Tissa bước lên; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap221|Trưởng lão Sappidāyaka: xưa mời Phật Siddhattha ngồi, dâng bơ lỏng và dầu cho Ngài hết mệt; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap222|Trưởng lão Pāpanivāriya: xưa quét đường kinh hành của Phật Piyadassī, che lau chắn gió nắng; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap223|Trưởng lão Ālambanadāyaka: xưa dâng Phật Atthadassī tấm tựa lưng; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap224|Trưởng lão Ajinadāyaka: xưa dâng Phật Sikhī tấm da; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap225|Trưởng lão Dvirataniya: xưa là thợ săn, dâng Phật Vipassī miếng thịt; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap226|Trưởng lão Ārakkhadāyaka: xưa làm hàng rào bảo vệ cho Phật Siddhattha; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap227|Trưởng lão Avyādhika: xưa dâng nhà sưởi và chỗ ở, nước nóng cho người bệnh; nên các đời không bệnh, thời Phật Vipassī; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap228|Trưởng lão Aṅkolapupphiya: xưa dâng Phật Vipassī hoa aṅkola; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap229|Trưởng lão Sovaṇṇavaṭaṁsakiya: xưa đang cưỡi voi ra vườn thấy Phật Sikhī, xuống dâng vòng hoa vàng; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap230|Trưởng lão Miñjavaṭaṁsakiya: xưa treo vòng hoa ở cội Bồ-đề sau khi Phật Sikhī tịch; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap231|Trưởng lão Sukatāveliya: xưa là thợ hoa, cầm vòng hoa định dâng vua, gặp Phật Sikhī thì dâng Ngài; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap232|Trưởng lão Ekavandiya: xưa đứng lại một lần, cúi đầu lễ Phật Vessabhū; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap233|Trưởng lão Udakāsanadāyaka: xưa trải tấm ván làm chỗ ngồi và để nước trước cổng chùa; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap234|Trưởng lão Bhājanadāyaka: xưa là thợ gốm ở Bandhumatī, lo bát đĩa cho Tăng; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap235|Trưởng lão Sālapūpiya: xưa là người làm bánh ở Aruṇavatī, dâng Phật Sikhī bánh ngọt; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap236|Trưởng lão Kilañjadāyaka: xưa là thợ đan ở Tivarā, cho chiếu để người ta cúng Phật Siddhattha; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap237|Trưởng lão Vedikāraka: xưa làm hàng rào quanh cội Bồ-đề, thời Phật Vipassī; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap238|Trưởng lão Vaṇṇakāra: xưa là thợ nhuộm ở Aruṇavatī, nhuộm vải treo ở tháp; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap239|Trưởng lão Piyālapupphiya: xưa là thợ săn, rải hoa piyāla trên đường Phật đi; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap240|Trưởng lão Ambayāgadāyaka: xưa đi rừng làm nghề, thấy Phật thì dâng trái xoài; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap241|Trưởng lão Jagatikāraka: xưa lo việc đắp nền tháp sau khi Phật Atthadassī tịch; một ngàn tám trăm kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap242|Trưởng lão Vāsidāyaka: xưa là thợ rèn ở Tivarā, dâng chiếc rìu; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap243|Trưởng lão Tuvaradāyaka: xưa là thợ săn, rang hạt tuvara cúng Tăng; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap244|Trưởng lão Nāgakesariya: xưa mang cung vào rừng, hái đóa hoa đầy tua nhụy, chắp tay dâng Phật Tissa; chín mươi hai kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap245|Trưởng lão Naḷinakesariya: xưa là con chim, lấy mỏ ngắt sen dâng Phật Tissa; chín mươi hai kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap246|Trưởng lão Viravipupphiya: xưa dâng hoa viravi khi Phật đi cùng ngàn vị; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap247|Trưởng lão Kuṭidhūpaka: xưa là người trông am Phật Siddhattha, thỉnh thoảng xông hương; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap248|Trưởng lão Pattadāyaka: xưa dâng Phật Siddhattha bình bát; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap249|Trưởng lão Dhātupūjaka: xưa được một phần xá-lợi, chăm năm năm như chăm Phật còn sống, thời Phật Siddhattha; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap250|Trưởng lão Sattalipupphapūjaka: xưa đội bảy bông hoa sattali trên đầu mà dâng Phật Vessabhū; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap251|Trưởng lão Bimbijāliya: xưa dâng Phật Padumuttara hoa bimbijāla; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap252|Trưởng lão Uddāladāyaka: xưa dâng hoa uddālaka cho Phật bên sông; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap253|Trưởng lão Thomaka: xưa ở cõi trời nghe Phật Vipassī giảng, khen Ngài: qua rồi, Ngài giúp người qua; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap254|Trưởng lão Ekāsanadāyaka: xưa cùng vợ bỏ dáng trời xuống dâng cơm cho ngài Devala, đệ tử Phật Padumuttara; một trăm ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap255|Trưởng lão Citakapūjaka: xưa từ cõi trời xuống lo lễ thiêu vị Phật Độc giác Ānanda tịch giữa rừng vắng; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap256|Trưởng lão Ticampakapupphiya: xưa rải ba bông campaka cho vị ở núi Vikata thấy đang an tịnh; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap257|Trưởng lão Sattapāṭaliya: xưa dâng bảy bông pāṭalī cho Phật ngồi trong núi; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap258|Trưởng lão Upāhanadākaya: xưa dâng đôi dép cho Candana, con của bậc Giác Ngộ; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap259|Trưởng lão Mañjaripūjaka: xưa kết chùm hoa, gặp Phật giữa đường thì dâng; chín mươi hai kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap260|Trưởng lão Paṇṇadāyaka: xưa là đạo sĩ ăn lá với muối, sáng ấy dâng hết cho Phật Siddhattha; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap261|Trưởng lão Kuṭidāyaka: xưa dựng chòi lá dâng vị ở gốc cây; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap262|Trưởng lão Aggajapupphiya: xưa dâng Phật Sikhī bông hoa cao nhất; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap263|Trưởng lão Ākāsukkhipiya: xưa dâng một bông dưới chân Phật Siddhattha, ném một bông lên không; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap264|Trưởng lão Telamakkhiya: xưa thoa dầu lan can cội Bồ-đề, thời Phật Siddhattha; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap265|Trưởng lão Aḍḍhacandiya: xưa dâng hoa aḍḍhacanda ở cội Bồ-đề, thời Phật Tissa; chín mươi hai kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap266|Trưởng lão Padīpiya: xưa là vị trời xuống trần, dâng năm ngọn đèn; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap267|Trưởng lão Biḷālidāyaka: xưa dâng củ biḷālī cho sa-môn ở chân núi Romasa; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap268|Trưởng lão Macchadāyaka: xưa là chim ưng, gắp cá dâng Phật Siddhattha; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap269|Trưởng lão Javahaṁsaka: xưa là lính kiểm lâm, ngước nhìn Phật Siddhattha bay mà lễ; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap270|Trưởng lão Salalapupphiya: xưa là tiên kinnara, rải hoa salala cúng Phật Vipassī; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap271|Trưởng lão Upāgatāsaya: xưa là quỷ trong hồ giữa Himalaya, ra khỏi hang lễ Phật Vipassī; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap272|Trưởng lão Taraṇiya: xưa không có thuyền, tự mình chở Phật Vipassī qua sông; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap273|Trưởng lão Suvaṇṇabimbohaniya: xưa dâng ghế và chiếc gối; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap274|Trưởng lão Tilamuṭṭhidāyaka: xưa dâng nắm hạt mè; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap275|Trưởng lão Caṅgoṭakiya: xưa ra đón Phật Siddhattha, dâng hộp hoa; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap276|Trưởng lão Abbhañjanadāyaka: xưa dâng Phật Koṇḍañña thuốc cao xoa; vô lượng kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap277|Trưởng lão Ekañjaliya: xưa chắp tay, trải thảm hoa cho Phật Tissa; chín mươi hai kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap278|Trưởng lão Potthadāyaka: xưa dâng tấm vải lên Phật, Pháp, Tăng; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap279|Trưởng lão Citakapūjaka: xưa xuôi sông gặp giàn thiêu Phật, đặt bảy bông mālu; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap280|Trưởng lão Āluvadāyaka: xưa dâng rễ āluva cho vị an tịnh trong rừng; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap281|Trưởng lão Ekapuṇḍarīka: xưa dâng đóa sen trắng cho vị Phật Độc giác; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap282|Trưởng lão Taraṇīya: xưa xây cầu qua chỗ đường gập ghềnh cho mọi người; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap283|Trưởng lão Paṇṇadāyaka: xưa ngồi ăn lá trước am, Phật Siddhattha ghé thì dâng lá; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap284|Trưởng lão Phaladāyaka: xưa dâng Phật Siddhattha trái cây cùng thức ăn; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap285|Trưởng lão Paccuggamaniya: xưa bước ra đón Phật Siddhattha đang đến; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap286|Trưởng lão Ekapupphiya: xưa là dạ-xoa ở cổng phía nam, dâng Phật Vipassī một bông hoa; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap287|Trưởng lão Maghavapupphiya: xưa dâng hoa maghava cho Phật bên sông Nammadā; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap288|Trưởng lão Upaṭṭhākadāyaka: xưa mời Phật Siddhattha, dâng Ngài một người giúp việc; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap289|Trưởng lão Apadāniya: xưa khen công hạnh các Phật, lạy dưới chân; chín mươi hai kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap290|Trưởng lão Sattāhapabbajita: xưa gặp cảnh họ hàng chia lìa, xuất gia bảy ngày dưới Phật Vipassī; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap291|Trưởng lão Buddhupaṭṭhāka: xưa được cha dắt tới các Phật, tự tay phục vụ; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap292|Trưởng lão Pubbaṅgamiya: xưa đứng đầu tám mươi bốn ngàn người cùng xuất gia, phục vụ các vị ấy; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap293|Trưởng lão Citakapūjaka: xưa đang mang hoa thì gặp giàn thiêu Phật Sikhī, rải hoa lên; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap294|Trưởng lão Pupphadhāraka: xưa là đạo sĩ, thấy Phật Vipassī tới thì cầm hoa pāricchattaka che trên Ngài; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap295|Trưởng lão Chattadāyaka: xưa nghe con xuất gia đã tịch, đến giàn thiêu lễ và dâng lọng trắng; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap296|Trưởng lão Saddasaññaka: xưa nghe tiếng mà không thấy Phật, vẫn sinh tín; lúc chết nhớ lại điều ấy; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap297|Trưởng lão Gosīsanikkhepaka: xưa lót xương đầu bò qua chỗ lầy trước cổng chùa; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap298|Trưởng lão Pādapūjaka: xưa rải trầm và hương dưới chân Phật Vipassī; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap299|Trưởng lão Desakittaka: xưa là Bà-la-môn Upasāḷhaka, lạy Phật giữa rừng, khen cả chỗ đất ấy; chín mươi hai kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap300|Trưởng lão Saraṇagamaniya: xưa là thợ săn, hầu Phật Vipassī rồi quy y; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap301|Trưởng lão Ambapiṇḍiya: xưa là người khổng lồ Romasa, dâng Phật Vipassī chùm xoài; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap302|Trưởng lão Anusaṁsāvaka: xưa dâng Phật Vipassī một vá cơm rồi khen Ngài; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap303|Trưởng lão Padumakesariya: xưa là voi, rải nhụy sen cúng các bậc ẩn sĩ; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap304|Trưởng lão Sabbagandhiya: xưa dâng Phật Vipassī hương thơm và tấm lụa; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap305|Trưởng lão Paramannadāyaka: xưa rước Phật Vipassī về nhà dâng cơm ngon; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap306|Trưởng lão Dhammasaññaka: xưa nghe Phật Vipassī giảng Tứ đế ngắn gọn ở lễ cội Bồ-đề; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap307|Trưởng lão Phaladāyaka: xưa tới am bên sông Bhāgīrathī, đem hết trái cây đang cầm dâng Phật Vipassī; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap308|Trưởng lão Sampasādaka: xưa gặp nạn, kêu xin Phật Siddhattha làm chỗ nương; Ngài thương mà đứng lại; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap309|Trưởng lão Ārāmadāyaka: xưa trồng vườn có bóng mát dâng Phật Siddhattha; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap310|Trưởng lão Anulepadāyaka: xưa dâng vữa trét ngôi nhà một đệ tử Phật vừa xây xong, thời Phật Atthadassī; một ngàn tám trăm kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap311|Trưởng lão Buddhasaññaka: xưa thấy Phật Siddhattha trong mơ mà sinh tín; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap312|Trưởng lão Pabbhāradāyaka: xưa dọn sườn núi, đặt chum nước cho Phật Piyadassī dùng; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap313|Trưởng lão Ārakkhadāyaka: xưa làm hàng rào canh cho Phật Dhammadassī; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap314|Trưởng lão Bhojanadāyaka: xưa dâng cơm cho Phật Vessabhū; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap315|Trưởng lão Gatasaññaka: xưa thấy Phật Siddhattha bay, y động nhẹ, nghĩ bậc ấy thật lạ; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap316|Trưởng lão Sattapadumiya: xưa là Bà-la-môn Nesāda, rước Phật Siddhattha về am rải sen; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap317|Trưởng lão Pupphāsanadāyaka: xưa rước Phật Siddhattha vào am, dâng tòa hoa; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap318|Trưởng lão Āsanatthavika: xưa đi trong rừng gặp tòa sư tử của Phật Sikhī, khen Ngài rồi lễ tòa ấy; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap319|Trưởng lão Saddasaññaka: xưa thấy và nghe tiếng Phật Siddhattha, đặt lòng tin nơi tiếng ấy; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap320|Trưởng lão Tiraṁsiya: xưa ở núi thấy ba thứ sáng: trời, trăng và Phật Siddhattha, khen Ngài hơn cả; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap321|Trưởng lão Kandalipupphiya: xưa là nông dân bên sông Sindhu, dâng Phật Siddhattha hoa kandalī; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap322|Trưởng lão Kumudamāliya: xưa rải vòng hoa kumuda cúng Phật Vipassī giữa đường; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap323|Trưởng lão Ummāpupphiya: xưa dâng hoa ummā cho Phật Siddhattha đang nhập thiền; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap324|Trưởng lão Pulinapūjaka: xưa túm cát sạch bằng vạt áo rải trên đường Phật Vipassī đi; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap325|Trưởng lão Hāsajanaka: xưa thấy y lượm của Phật trên cây, mỉm cười, chắp tay; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap326|Trưởng lão Yaññasāmika: xưa bảy tuổi thuộc chú, sửa soạn tế tám mươi bốn ngàn con thú; nhớ lời Phật Siddhattha nói về tế không đổ máu mà thả hết. ## > Thả hết thú | Giỏi chú, nối nghiệp tế > Thú đã cột vào cột > Phật tới, bảo thả > Nghe bốn điều dẫn tới an > Thả hết, tin Phật. Chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap327|Trưởng lão Nimittasaññaka: xưa thấy con nai vàng, từ đó nhớ tới Phật; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap328|Trưởng lão Annasaṁsāvaka: xưa rước Phật Siddhattha giữa chợ về dâng cơm; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap329|Trưởng lão Nigguṇḍipupphiya: xưa là vị trời, nghe Pháp, nhớ nghiệp xưa; dâng hoa nigguṇḍi trên đầu Phật Padumuttara; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap330|Trưởng lão Sumanāveliya: xưa kết hoa nhài thành vòng đặt trước tòa Phật Vessabhū ở ngày lễ; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap331|Trưởng lão Pupphachattiya: xưa hái sen làm lọng hoa che Phật Siddhattha đang giảng; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap332|Trưởng lão Saparivārachattadāyaka: xưa nghe Pháp, tung chiếc lọng có đủ đồ phụ lên không cúng Phật Padumuttara; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap333|Trưởng lão Gandhadhūpiya: xưa dâng hương xứng với Phật Siddhattha, bọc trong hoa nhài; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap334|Trưởng lão Udakapūjaka: xưa hất nước lên không cúng Phật Padumuttara; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap335|Trưởng lão Punnāgapupphiya: xưa thấy hoa punnāga nhớ Phật, đắp tháp cát; chín mươi hai kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap336|Trưởng lão Ekadussadāyaka: xưa là người cắt cỏ nghèo, có một tấm vải thì dâng Phật Padumuttara; một trăm ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap337|Trưởng lão Phusitakampiya: xưa là đạo sĩ, rảy nước hoa lên Phật Vipassī và Tăng; một trăm ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap338|Trưởng lão Pabhaṅkara: xưa thấy tháp Phật Padumuttara bị cây dại phủ trong rừng, dọn sạch rồi lạy tám lần; một trăm ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap339|Trưởng lão Tiṇakuṭidāyaka: xưa làm thuê, xin nghỉ một ngày vào rừng dựng cái lều cỏ cho Tăng; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap340|Trưởng lão Uttareyyadāyaka: xưa là Bà-la-môn, đi giữa đám đông gặp Phật Padumuttara, dâng tấm áo choàng; một trăm ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap341|Trưởng lão Dhammasavaṇiya: xưa là đạo sĩ bay ngang, bị oai Phật Padumuttara cản, xuống nghe Pháp về vô thường; giữ tưởng ấy đến lúc chết; một trăm ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap342|Trưởng lão Ukkhittapadumiya: xưa là thợ hoa ở Haṁsavatī, hái sen cho vua mà ném một đóa cúng Phật Padumuttara; một trăm ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap343|Trưởng lão Ekapadumiya: xưa là thiên nga chúa, lấy mỏ ngậm sen tung lên cúng Phật Padumuttara; một trăm ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap344|Trưởng lão Ti-uppalamāliya: xưa là con khỉ, dâng Phật Vipassī ba bông sen xanh rồi té xuống đá mà chết trong tâm an; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap345|Trưởng lão Dhajadāyaka: xưa treo cờ khi Phật Tissa tịch; chín mươi hai kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap346|Trưởng lão Tikiṅkiṇipūjaka: xưa dâng ba bông kiṅkaṇi trước tấm y lượm; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap347|Trưởng lão Naḷāgārika: xưa dựng nhà bằng lau và dọn đường kinh hành cho Phật Độc giác Nārada; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap348|Trưởng lão Campakapupphiya: xưa đội tám bông campaka mà dâng vị Phật Độc giác; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap349|Trưởng lão Padumapūjaka: xưa cầm sen che cho Phật Độc giác Sambhava trọn một ngày; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap350|Trưởng lão Tiṇamuṭṭhidāyaka: xưa là thợ săn, dâng nắm cỏ cho Phật Độc giác Upatissa ngồi; bị sư tử giết mà sinh thiên; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap351|Trưởng lão Tindukaphaladāyaka: xưa dâng Phật Vessabhū trái tinduka; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap352|Trưởng lão Ekañjaliya: xưa chắp tay lễ Phật Độc giác Revata bên sông; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap353|Trưởng lão Saddasaññaka: xưa nghe giọng Phật Sikhī dịu như chim karavīka; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap354|Trưởng lão Yavakalāpiya: xưa là người trồng lúa mạch, trải bó rơm mời Phật Sikhī ngồi; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap355|Trưởng lão Kiṁsukapūjaka: xưa thấy hoa kiṁsuka, nhớ Phật Siddhattha mà tung lên không; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap356|Trưởng lão Sakoṭakakoraṇḍadāyaka: xưa thấy dấu chân Phật Sikhī, dâng hoa koraṇḍa còn cả nụ; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap357|Trưởng lão Daṇḍadāyaka: xưa vào rừng đốn tre làm gậy dâng Tăng; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap358|Trưởng lão Ambayāgudāyaka: xưa dâng Phật Độc giác món cháo xoài; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap359|Trưởng lão Supuṭakapūjaka: xưa Phật Vipassī nghỉ trưa ra khất thực, dâng Ngài gói muối; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap360|Trưởng lão Mañcadāyaka: xưa dâng Phật Vipassī chiếc giường; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap361|Trưởng lão Saraṇagamaniya: xưa là đạo sĩ lõa thể, thuyền đắm, được vị tỳ-khưu cho ba quy y; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap362|Trưởng lão Piṇḍapātika: xưa dâng cơm cho Phật vừa từ cõi trời Đâu-suất trở về, thời Phật Tissa; chín mươi hai kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap363|Trưởng lão Mandāravapupphiya: xưa là thiên tử, cầm hoa mandārava che Phật Vipassī nhập định bảy ngày; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap364|Trưởng lão Kakkārupupphiya: xưa từ cõi trời Dạ-ma xuống dâng Phật Gotama hoa kakkāru; chín mươi hai kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap365|Trưởng lão Bhisamuḷāladāyaka: xưa dâng Phật Phussa ngó và củ sen; chín mươi hai kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap366|Trưởng lão Kesarapupphiya: xưa đội ba bông kesarī dâng Phật Vessabhū; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap367|Trưởng lão Aṅkolapupphiya: xưa dâng hoa aṅkola cho Phật Độc giác Paduma ở núi Cittakūṭa; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap368|Trưởng lão Kadambapupphiya: xưa ngồi trên lầu thấy Phật Vipassī đi, dâng hoa kadamba; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap369|Trưởng lão Uddālapupphiya: xưa dâng hoa uddālaka cho Phật Độc giác Anoma; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap370|Trưởng lão Ekacampakapupphiya: xưa dâng một bông campaka cho vị Phật Độc giác Upasanta; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap371|Trưởng lão Timirapupphiya: xưa rải hoa timira trên đầu vị Phật Độc giác; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap372|Trưởng lão Salalapupphiya: xưa là tiên kinnara, dâng Phật Vipassī hoa salala; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap373|Trưởng lão Bodhivandaka: xưa lễ cây pāṭalī, cội Bồ-đề của Phật Vipassī; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap374|Trưởng lão Pāṭalipupphiya: xưa là con trưởng giả, ôm hoa đi, gặp Phật Vipassī dâng ba bông pāṭalī; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap375|Trưởng lão Ti-uppalamāliya: xưa là con khỉ, dâng Phật Phussa ba bông sen xanh rồi té mà chết; chín mươi hai kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap376|Trưởng lão Paṭṭipupphiya: xưa rải hoa paṭṭi khi rước thân Phật Padumuttara; một trăm ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap377|Trưởng lão Sattapaṇṇiya: xưa dâng Phật Sumana hoa sattapaṇṇi; một trăm ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap378|Trưởng lão Gandhamuṭṭhiya: xưa bỏ nắm hương vào giàn thiêu Phật; một trăm ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap379|Trưởng lão Citakapūjaka: xưa rải hoa sālā lên giàn thiêu Phật Padumuttara; một trăm ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap380|Trưởng lão Sumanatālavaṇṭiya: xưa dâng Phật Siddhattha cây quạt lá cọ phủ hoa nhài; chín mươi hai kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap381|Trưởng lão Sumanadāmiya: xưa cầm vòng hoa nhài đứng trước Phật Siddhattha; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap382|Trưởng lão Kāsumāriphaladāyaka: xưa dâng Phật trái kāsumārī; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap383|Trưởng lão Avaṇṭaphaladāyaka: xưa dâng trái avaṭa cho vị Phật Độc giác; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap384|Trưởng lão Labujadāyaka: xưa là người làm chùa ở Bandhumatī, dâng trái mít nài cho Phật đang bay; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap385|Trưởng lão Udumbaraphaladāyaka: xưa dâng trái sung cho Phật bên sông Vinatā; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap386|Trưởng lão Pilakkhaphaladāyaka: xưa dâng Phật Atthadassī trái pilakkha; một ngàn tám trăm kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap387|Trưởng lão Phārusaphaladāyaka: xưa dâng trái phārusa cho Phật giữa đường; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap388|Trưởng lão Valliphaladāyaka: xưa dâng trái valli cho Phật đang đi; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap389|Trưởng lão Kadaliphaladāyaka: xưa dâng trái chuối cho Phật; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap390|Trưởng lão Panasaphaladāyaka: xưa đựng trái mít trong đĩa lá dâng vị Phật Độc giác Ajjuna; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap391|Trưởng lão Soṇa Koṭivīsa: dưới Phật Vipassī, dọn một hang núi, trải tấm nệm lông cúng Tăng bốn phương; đời này chân có lông mềm, gắng quá, được dạy ví dụ dây đàn. Xem AN 6.55. ## @kysu
+tha-ap392|Chính Phật Gotama kể mười hai nghiệp cũ còn dư quả trong đời chót: bị vu cáo, bị đá trúng chân, bị voi xông, đau đầu, đau lưng, bệnh lỵ, ăn lúa ngựa, khổ hạnh sáu năm. (Milinda nói không phải thọ nào cũng do nghiệp, xem Mil 5.1.8.) ## : Nghiệp cũ và quả dư | Vu cáo Phật Độc giác = Sundarī, Ciñcā vu cáo | Xô đá giết em = mảnh đá trúng chân | Vui khi thấy cá bị giết = đau đầu | Vật gãy lưng đối thủ = đau lưng | Chê Phật Kassapa = khổ hạnh sáu năm
+tha-ap393|Trưởng lão Pilindavaccha: xưa là người gác cổng giàu có, dâng Phật Padumuttara đủ thứ đồ dùng: lọng, y, bát, dao, kim, dép, quạt, gậy…; bài kể từng món cho quả gì. ## @kysu
+tha-ap394|Trưởng lão Sela: xưa rủ cả phường hội xây hội trường cúng Phật Padumuttara; đời này cùng ba trăm học trò gặp Phật, thấy tướng, xuất gia. Xem Snp 3.7. ## @kysu
+tha-ap395|Trưởng lão Sabbakittika: xưa khen Phật Padumuttara: Ngài qua được dòng lũ, giúp đời qua; khen rồi, các đời được nói hay, được kính. ## @kysu
+tha-ap396|Trưởng lão Madhudāyaka: xưa là đạo sĩ bên sông Sindhu, trải cỏ mời Phật Sumedha ngồi, dâng mật ong rừng; nơi nào sinh ra cũng có mưa mật. ## @kysu
+tha-ap397|Trưởng lão Padumakūṭāgāriya: xưa là thợ săn, bỏ cung, dựng nhà mái nhọn phủ sen cho Phật Piyadassī, thay hoa mỗi khi héo suốt bảy ngày. ## @kysu
+tha-ap398|Trưởng lão Bākula: xưa là đạo sĩ, lên núi hái thuốc chữa bệnh gió cho Phật Anomadassī; nhờ vậy các đời ít bệnh, đời này không bệnh lần nào. Xem MN 124. ## > Chữa một người, khỏe nhiều đời | Phật bị gió > Lên núi hái đủ thuốc > Ngài khỏi > Được thọ ký > Bậc nhất ít bệnh
+tha-ap399|Trưởng lão Girimānanda: xưa vợ con, cha mẹ, anh em chết, phát điên vào rừng; Phật Sumedha thương đến giảng, tỉnh lại, dâng hoa giri. Xem AN 10.60. ## > Tỉnh khỏi sầu | Mất hết người thân > Bỏ ăn, nằm trong rừng > Dâng nắm lá, Phật ngồi xuống dạy > "Không mời mà đến, không hỏi mà đi" > Tâm an, dâng hoa
+tha-ap400|Trưởng lão Salalamaṇḍapiya: xưa lấy hoa salala làm mái che sau khi Phật Kakusandha tịch; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap401|Trưởng lão Sabbadāyaka: xưa cung ở giữa biển, mời Phật Sumedha và Tăng đến, cúng tất cả thứ mình có; nhờ vậy đi đâu cũng có lọng che. ## @kysu
+tha-ap402|Trưởng lão Ajita: xưa ở Himalaya gặp Phật Padumuttara, thắp ngọn đèn suốt bảy ngày đêm; gió không tắt được. Xem Snp 5.2. ## @kysu
+tha-ap403|Trưởng lão Tissametteyya: xưa là đạo sĩ thờ lửa, được Phật Padumuttara dạy lửa trong lòng; dâng trái rừng. Xem Snp 5.3. ## vs Hai ngọn lửa | Lửa ngoài = nuôi bằng củi | Lửa Phật dạy = hổ thẹn, đốt phiền não
+tha-ap404|Trưởng lão Puṇṇaka: xưa ở gần một vị Phật Độc giác bệnh; ngài tịch, ông dựng giàn thiêu rồi rưới nước thơm; dạ-xoa đặt cho tên Puṇṇaka. Xem Snp 5.4. ## @kysu
+tha-ap405|Trưởng lão Mettagū: xưa ở núi Asoka, gặp Phật Sumedha khất thực, dâng đầy bát bơ lỏng và dầu. Xem Snp 5.5. ## @kysu
+tha-ap406|Trưởng lão Dhotaka: xưa thấy Phật Padumuttara và Tăng phải lội sông, bỏ trăm ngàn xây cầu qua sông Gaṅgā. Xem Snp 5.6. ## @kysu
+tha-ap407|Trưởng lão Upasīva: xưa là đạo sĩ, trải cỏ, rải hoa sālā mời Phật Padumuttara, dâng trái mít. Xem Snp 5.7. ## @kysu
+tha-ap408|Trưởng lão Nandaka: xưa là thợ săn gặp Phật Độc giác Anuruddha, lấy cọc và hoa sen làm mái che cho ngài, bỏ nghề, đi tu. Xem Snp 5.8. ## @kysu
+tha-ap409|Trưởng lão Hemaka: xưa là đạo sĩ Anoma có thần thông, hóa chiếc ghế báu mời Phật Piyadassī ngồi, dâng trái cây. Xem Snp 5.9. ## @kysu
+tha-ap410|Trưởng lão Todeyya: xưa là vua Vijaya, chán việc binh đao, bỏ nước làm đạo sĩ; nghe dạ-xoa báo có Phật Sumedha thì đi tìm, đặt trầm hương trên đầu mà khen. Xem Snp 5.10. ## @kysu
+tha-ap411|Trưởng lão Jatukaṇṇī: xưa là con triệu phú ở Haṁsavatī, đang vui nhạc thấy hào quang Phật Padumuttara qua cửa sổ, xuống mời Ngài về nhà cúng cơm và nhạc. Xem Snp 5.12. ## @kysu
+tha-ap412|Trưởng lão Udena: xưa là đạo sĩ ở núi Paduma, nghe dạ-xoa báo Phật Padumuttara ra đời, đi tìm, dâng sen và khen Ngài. Xem Snp 5.14. ## @kysu
+tha-ap413|Trưởng lão Bhaddāli: xưa thấy Phật Sumedha ngồi định giữa rừng, dựng bốn cọc, phủ hoa sālā che Ngài. Xem MN 65. ## @kysu
+tha-ap414|Trưởng lão Ekachattiya: xưa là đạo sĩ bên sông Candabhāgā, nghe có Phật Atthadassī thì dẫn học trò tới, cầm lọng trắng che Ngài trọn một ngày. ## @kysu
+tha-ap415|Trưởng lão Tiṇasūlakachadaniya: xưa ở am bên núi, dâng Phật Tissa hoa nāga và hoa tiṇasūla; chín mươi hai kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap416|Trưởng lão Madhumaṁsadāyaka: xưa là người bán thịt heo ở Bandhumatī, nấu món ngon đầy bát cúng Tăng; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap417|Trưởng lão Nāgapallavaka: xưa dâng Phật chồi non cây nāga khi Ngài ngồi gần am; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap418|Trưởng lão Ekadīpiya: xưa thắp một ngọn đèn ở giàn thiêu Phật Siddhattha; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap419|Trưởng lão Ucchaṅgapupphiya: xưa đựng hoa trong vạt áo đi ra phố, gặp Phật Vipassī thì dâng; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap420|Trưởng lão Yāgudāyaka: xưa gặp nước lũ, các tỳ-khưu ở rừng không đi khất thực được, nấu gạo mình thành cháo cúng năm vị; ba mươi ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap421|Trưởng lão Patthodanadāyaka: xưa là thợ rừng, gặp Phật thì nhường gói cơm; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap422|Trưởng lão Mañcadāyaka: xưa là người hạ tiện làm ghế, đem chiếc giường mình đóng cúng Tăng sau khi Phật Siddhattha tịch; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap423|Trưởng lão Sakiṁsammajjaka: xưa lấy chổi quét cội pāṭalī một lần, thời Phật Vipassī; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap424|Trưởng lão Ekadussadāyaka: xưa là người cắt cỏ nghèo, dâng Phật Padumuttara tấm vải duy nhất; một trăm ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap425|Trưởng lão Ekāsanadāyaka: xưa là đạo sĩ Nārada, thấy hào quang trên rừng, dọn giường gỗ, trải da mời Phật Padumuttara ngồi; một trăm ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap426|Trưởng lão Sattakadambapupphiya: xưa dâng bảy bông kadamba cho bảy vị Phật Độc giác; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap427|Trưởng lão Koraṇḍapupphiya: xưa là thợ rừng, thấy dấu chân Phật Tissa thì dâng hoa koraṇḍa; chín mươi hai kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap428|Trưởng lão Ghatamaṇḍadāyaka: xưa dâng phần bơ lỏng trong cho Phật Độc giác đau gió; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap429|Trưởng lão Ekadhammasavaṇiya: xưa là đạo sĩ bay ngang, xuống nghe một bài Pháp về vô thường; đời này bảy tuổi nhớ lại, thời Phật Padumuttara; một trăm ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap430|Trưởng lão Sucintita: xưa là nông dân, dâng Phật Tissa và Tăng lúa mới trước khi mình dùng; một trăm ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap431|Trưởng lão Soṇṇakiṅkaṇiya: xưa là đạo sĩ, ra khỏi am thấy Phật Atthadassī, rải hoa kiṅkaṇi vàng; một ngàn tám trăm kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap432|Trưởng lão Soṇṇakontarika: xưa rửa chân Phật Padumuttara, dâng chiếc bầu nước vàng, được Ngài sai lấy nước; một trăm ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap433|Trưởng lão Ekavihāriya: xưa dưới Phật Kassapa, sống một mình như Ngài, bỏ nhà không nhìn lại; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap434|Trưởng lão Ekasaṁkhiya: xưa thổi tù và cả ngày cúng cội Bồ-đề, thời Phật Vipassī; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap435|Trưởng lão Pāṭihīrasaññaka: xưa thấy điềm lạ khi Phật Padumuttara vào thành: nhà rung, nhạc cụ tự kêu; sinh tín; một trăm ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap436|Trưởng lão Ñāṇatthavika: xưa đang gánh đồ trong núi thấy Phật, khen trí Ngài như mặt trời; một trăm ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap437|Trưởng lão Ucchukhaṇḍika: xưa là người gác cổng ở Bandhumatī, dâng Phật Vipassī khúc mía; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap438|Trưởng lão Kalambadāyaka: xưa dâng hoa kalamba cho Phật Độc giác Romasa; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap439|Trưởng lão Ambāṭakadāyaka: xưa dâng trái ambāṭaka cho Phật Độc giác giữa rừng; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap440|Trưởng lão Harītakadāyaka: xưa gặp vị Phật Độc giác bệnh giữa núi, dâng trái harītaka làm thuốc, ngài khỏi; nên các đời không bệnh; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap441|Trưởng lão Ambapiṇḍiya: xưa là voi chúa, nhổ xoài dâng Phật Siddhattha; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap442|Trưởng lão Jambuphaliya: xưa là người làm rừng, dâng Phật Padumuttara trái đầu mùa; một trăm ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap443|Trưởng lão Vibhīṭakamiñjiya: xưa buộc hột và ruột trái vibhītaka bằng dây leo mà dâng Phật Kakusandha; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap444|Trưởng lão Koladāyaka: xưa là đạo sĩ áo da, dâng Phật Sikhī trái táo; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap445|Trưởng lão Billaphaliya: xưa ngửi trái billa thơm nhớ Phật Kakusandha, đem đầy sọt dâng Ngài; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap446|Trưởng lão Bhallātakadāyaka: xưa trải cỏ mời Phật Atthadassī, dâng trái bhallāta; một ngàn tám trăm kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap447|Trưởng lão Uttalipupphiya: xưa dâng vòng hoa uttalī ở cội Nigrodha; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap448|Trưởng lão Ambāṭakiya: xưa vào rừng sālā, dâng Phật Vessabhū hoa ambāṭaka; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap449|Trưởng lão Sīhāsanika: xưa dâng Phật Padumuttara tòa sư tử; một trăm ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap450|Trưởng lão Pādapīṭhiya: xưa làm ghế kê chân cạnh tòa sư tử của Phật Sumedha; ba mươi ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap451|Trưởng lão Vedikāraka: xưa làm lan can quanh cội Bồ-đề, thời Phật Padumuttara; một trăm ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap452|Trưởng lão Bodhighariya: xưa xây nhà che cội Bồ-đề, thời Phật Siddhattha; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap453|Trưởng lão Jagatidāyaka: xưa đắp nền đất quanh cội Bồ-đề, thời Phật Dhammadassī; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap454|Trưởng lão Morahatthiya: xưa cầm quạt lông công đến gần Phật mà dâng; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap455|Trưởng lão Sīhāsanavījaka: xưa cầm quạt hầu tòa sư tử ở cội Bồ-đề, thời Phật Tissa; chín mươi hai kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap456|Trưởng lão Ti-ukkādhāraka: xưa cầm ba ngọn đuốc ở cội Bồ-đề, thời Phật Padumuttara; một trăm ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap457|Trưởng lão Akkamanadāyaka: xưa dâng tấm lót chân lúc Phật Kakusandha nghỉ trưa; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap458|Trưởng lão Vanakoraṇḍiya: xưa dâng hoa koraṇḍa rừng, thời Phật Siddhattha; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap459|Trưởng lão Ekachattiya: xưa thấy Phật Padumuttara đi giữa trưa nắng, dâng chiếc lọng; một trăm ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap460|Trưởng lão Jātipupphiya: xưa kết hoa thành vòng đặt lên thân Phật Padumuttara khi Ngài tịch; một trăm ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap461|Trưởng lão Paṭṭipupphiya: xưa rải hoa paṭṭi khi rước thân Phật; một trăm ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap462|Trưởng lão Gandhapūjaka: xưa bỏ nắm hương ở giàn thiêu Phật; một trăm ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap463|Trưởng lão Sālakusumiya: xưa dâng hoa sālā ở giàn thiêu Phật Padumuttara; một trăm ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap464|Trưởng lão Citakapūjaka: xưa dâng tám bông campaka ở giàn thiêu Phật Sikhī; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap465|Trưởng lão Citakanibbāpaka: xưa lấy nước thơm tưới nguội giàn thiêu Phật Vessabhū; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap466|Trưởng lão Setudāyaka: xưa bắc cầu trước đường Phật Vipassī kinh hành; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap467|Trưởng lão Sumanatālavaṇṭiya: xưa dâng Phật Siddhattha cây quạt lá cọ phủ hoa nhài; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap468|Trưởng lão Avaṇṭaphaliya: xưa dâng trái avaṭa cho Phật Độc giác Sataraṁsī; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap469|Trưởng lão Labujadāyaka: xưa là người làm chùa, dâng trái mít nài cho Phật đang bay; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap470|Trưởng lão Pilakkhaphaladāyaka: xưa dâng trái pilakkha cho Phật Atthadassī ở bìa rừng; một ngàn tám trăm kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap471|Trưởng lão Sayampaṭibhāṇiya: xưa đứng giữa đường bật lời khen: ai thấy Ngài mà không tin; một trăm ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap472|Trưởng lão Nimittavyākaraṇiya: xưa là thầy xem tướng ở Himalaya, thấy điềm Phật ra đời, báo cho mọi người, thời Phật Tissa; chín mươi hai kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap473|Trưởng lão Naḷamāliya: xưa dâng vòng hoa lau cho Phật giữa núi; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap474|Trưởng lão Maṇipūjaka: xưa là thần rồng, thấy Phật Padumuttara mà không có hoa, dâng viên ngọc trên đầu; một trăm ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap475|Trưởng lão Ukkāsatika: xưa thắp trăm ngọn đuốc quanh Phật Độc giác Kosika bảy ngày, dâng cơm; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap476|Trưởng lão Sumanavījaniya: xưa quạt cội Bồ-đề bằng quạt hoa nhài, thời Phật Vipassī; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap477|Trưởng lão Kummāsadāyaka: xưa thấy bát Phật Vipassī trống thì bỏ đầy kummāsa; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap478|Trưởng lão Kusaṭṭhadāyaka: xưa dâng tám phiếu cơm cho Tăng của Phật Kassapa; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap479|Trưởng lão Giripunnāgiya: xưa dâng hoa punnāga núi cho Phật Độc giác Sobhita; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap480|Trưởng lão Vallikāraphaladāyaka: xưa dâng trái vallikāra cho Phật Độc giác Sumana ở Takkarā; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap481|Trưởng lão Pānadhidāyaka: xưa mang đôi dép đặt dưới chân Phật Anomadassī, mời Ngài bước lên; vô lượng kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap482|Trưởng lão Pulinacaṅkamiya: xưa túm cát rải đường kinh hành của Phật; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap483|Trưởng lão Paṁsukūlasaññaka: xưa đi săn thấy y lượm của Phật Tissa treo trên cây, bỏ cung, nhớ Phật mà lễ; chín mươi hai kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap484|Trưởng lão Buddhasaññaka: xưa là thầy Veda, nghe học trò báo có Phật Siddhattha, dẫn học trò đi tìm; còn một do-tuần rưỡi thì bệnh, chết trong tâm nhớ Phật; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap485|Trưởng lão Bhisadāyaka: xưa đang nhổ ngó sen để ăn, thấy Phật Padumuttara bay qua thì mời Ngài nhận; rồi bị sét đánh, chết khi còn đang nhớ việc dâng ấy; một trăm ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap486|Trưởng lão Ñāṇatthavika: xưa nghe có Phật Sumedha, dập lửa thờ, bỏ am đi tìm, khen trí Ngài; ba mươi ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap487|Trưởng lão Candanamāliya: xưa gặp Phật Sumedha trong rừng, trải da mời ngồi, rắc bột trầm và hoa; ba mươi ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap488|Trưởng lão Dhātupūjaka: xưa đưa bà con đến cúng xá-lợi, thời Phật Siddhattha; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap489|Trưởng lão Pulinuppādaka: xưa là đạo sĩ, đắp tháp cát lễ như lễ Phật, dạy học trò về Phật; lúc Phật vừa nhập thai thì ông bệnh, nhớ Phật mà mất; một trăm ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap490|Trưởng lão Taraṇiya: xưa là con rùa ở sông Vinatā, cõng Phật Atthadassī qua sông; một ngàn tám trăm kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap491|Trưởng lão Dhammaruci: xưa là Megha, bạn của Sumedha lúc Phật Dīpaṅkara thọ ký, đi tu rồi theo bạn ác, giết mẹ, đọa Avīci; làm cá lớn ngoài biển, nghe người gọi "Gotama" mà nhớ lại. ## > Rất lâu mới gặp | Có mặt lúc thọ ký > Theo bạn ác, đọa > Làm cá lớn, há miệng nuốt thuyền > Nghe tiếng "Gotama", nhớ lại > Sinh làm người: "Lâu quá, Dhammaruci"
+tha-ap492|Trưởng lão Sālamaṇḍapiya: xưa phủ hoa sālā làm mái che Phật Piyadassī nhập diệt tận bảy ngày; một ngàn tám trăm kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap493|Trưởng lão Tikiṅkaṇipupphiya: xưa dâng Phật Vipassī ba bông kiṅkaṇi; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap494|Trưởng lão Paṁsukūlapūjaka: xưa dâng ba bông kiṅkaṇi lên tấm y lượm trên cây; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap495|Trưởng lão Koraṇḍapupphiya: xưa thấy dấu chân Phật Tissa, dâng nắm hoa koraṇḍa; chín mươi hai kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap496|Trưởng lão Kiṁsukapupphiya: xưa thấy hoa kiṁsuka, chắp tay nhớ Phật, tung hoa; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap497|Trưởng lão Upaḍḍhadussadāyaka: xưa làm thuê, có một tấm vải thì chia nửa dâng ngài Sujāta, đệ tử Phật Padumuttara; một trăm ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap498|Trưởng lão Ghatamaṇḍadāyaka: xưa dâng phần bơ trong cho Phật bệnh gió; chín mươi sáu kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap499|Trưởng lão Udakadāyaka: xưa đổ đầy bình nước uống cho Tăng của Phật Padumuttara; một trăm ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap500|Trưởng lão Pulinathūpiya: xưa là đạo sĩ Nārada, không có gì để lễ nên đắp tháp cát, dâng hoa vàng, coi như Phật trước mặt; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap501|Trưởng lão Naḷakuṭidāyaka: xưa dựng nhà lau cho Phật Độc giác Nārada; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap502|Trưởng lão Piyālaphaladāyaka: xưa là thợ săn, dâng trái piyāla; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap503|Trưởng lão Tikaṇikārapupphiya: xưa là người có thần thông bay ngang, dâng Phật Sumedha ba bông kaṇikāra; hoa thành lọng theo Ngài; ba mươi ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap504|Trưởng lão Ekapattadāyaka: xưa là thợ gốm ở Haṁsavatī, dâng Phật bát đất làm khéo; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap505|Trưởng lão Kāsumāriphaladāyaka: xưa dâng trái kāsumārika; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap506|Trưởng lão Avaṭaphaliya: xưa dâng trái avaṭa cho Phật Độc giác Sahassaraṁsī; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap507|Trưởng lão Vāraphaliya: xưa dâng trái cây vāra cho Phật giữa đường; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap508|Trưởng lão Mātuluṅgaphaladāyaka: xưa dâng Phật trái chanh; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap509|Trưởng lão Ajeliphaladāyaka: xưa dâng Phật Độc giác Ajjuna chậu trái ajeli; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap510|Trưởng lão Amodaphaliya: xưa dâng trái amoda cho Phật giữa đường; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap511|Trưởng lão Tālaphaladāyaka: xưa dâng trái thốt nốt cho Phật Độc giác Sataraṁsī; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap512|Trưởng lão Nāḷikeradāyaka: xưa là người làm chùa ở Bandhumatī, dâng trái dừa cho Phật đang bay; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap513|Trưởng lão Kurañjiyaphaladāyaka: xưa là thợ săn, dâng trái kurañjiya; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap514|Trưởng lão Kapitthaphaladāyaka: xưa dâng trái kapittha cho Phật giữa đường; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap515|Trưởng lão Kosumbhaphaladāyaka: xưa dâng trái kosumbha cho Phật giữa đường; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap516|Trưởng lão Ketakapupphiya: xưa dâng hoa ketaka cho Phật bên sông Vinatā; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap517|Trưởng lão Nāgapupphiya: xưa dâng hoa nāga cho Phật giữa đường; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap518|Trưởng lão Ajjunapupphiya: xưa là tiên kinnara, dâng hoa ajjuna cho Phật Độc giác; nhờ đó sinh cõi lành, nay đắc A-la-hán. ## @kysu
+tha-ap519|Trưởng lão Kuṭajapupphiya: xưa dâng hoa kuṭaja cho Phật Độc giác Sudassana; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap520|Trưởng lão Ghosasaññaka: xưa là thợ săn, nghe tiếng Phật Sikhī giảng Tứ đế, tin nơi giọng ấy; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap521|Trưởng lão Sabbaphaladāyaka: xưa là đạo sĩ Varuṇa, bỏ am đi tìm Phật Padumuttara, đựng đầy trái cây dâng Ngài; một trăm ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap522|Trưởng lão Padumadhāraka: xưa cầm sen che Phật Độc giác Sambhava một ngày; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap523|Trưởng lão Tiṇamuṭṭhidāyaka: xưa là thợ săn, dâng nắm cỏ cho Phật Độc giác Upatissa; bị sư tử giết, sinh thiên; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap524|Trưởng lão Mañcadāyaka: xưa dâng Phật Vipassī chiếc giường; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap525|Trưởng lão Saraṇagamaniya: xưa là đạo sĩ lõa thể, lúc thuyền vỡ được tỳ-khưu cho ba quy y; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap526|Trưởng lão Abbhañjanadāyaka: xưa dâng dầu xoa cho Phật ở vườn của vua; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap527|Trưởng lão Supaṭadāyaka: xưa dâng Phật Vipassī tấm vải đẹp và nhẹ; chín mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap528|Trưởng lão Daṇḍadāyaka: xưa đốn tre làm gậy chống dâng Tăng; chín mươi bốn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap529|Trưởng lão Girinelapūjaka: xưa là thợ săn, dâng hoa girinela; ba mươi mốt kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap530|Trưởng lão Bodhisammajjaka: xưa nhặt lá Bồ-đề rụng ở sân tháp đem đổ, được hai mươi điều lợi: thân đủ, da sáng, không mắc bệnh, được quý, tâm không dính bụi… ## @kysu
+tha-ap531|Trưởng lão Āmaṇḍaphaladāyaka: xưa dâng trái āmaṇḍa cho Phật Padumuttara đang kinh hành; một trăm ngàn kiếp không vào đường khổ, nay đắc A-la-hán. ## @kysu
+tha-ap532|Trưởng lão Sugandha: xưa đi tu dưới Phật Kassapa, giảng mãi về các đức của Phật; đời này thân có hương thơm như trầm, sen. ## @kysu
+tha-ap533|Trưởng lão Mahākaccāna: xưa thấy một tỳ-khưu được Phật Padumuttara khen khéo giảng rộng, nguyện được như vậy; đời này vua Caṇḍapajjota sai đi mời Phật, nghe Pháp, đắc quả. ## @kysu
+tha-ap534|Trưởng lão Vakkali: xưa nguyện làm bậc nhất về tín; đời này mê ngắm sắc thân Phật, Ngài dạy "Ai thấy Pháp là thấy Ta". Xem SN 22.87. ## > Từ ngắm thân đến thấy Pháp | Say mê hình dáng Phật > "Đủ rồi, thân này có gì!" > "Ai thấy Pháp, người ấy thấy Ta" > Quán uẩn > Bậc nhất về lòng tin
+tha-ap535|Trưởng lão Mahākappina: xưa nguyện bậc nhất về dạy tỳ-khưu; đời này là vua, nghe tin Phật ra đời thì bỏ nước, dùng lời thật cưỡi ngựa qua ba con sông lớn. ## @kysu
+tha-ap536|Trưởng lão Dabba Mallaputta: xưa nguyện bậc nhất về xếp chỗ ở; có đời vu cáo một A-la-hán, vì vậy đời này bị vu cáo; đời khác cùng bạn leo núi tu, tháo thang. Xem luật Saṅghādisesa 8. ## @kysu
+tha-ap537|Trưởng lão Kumārakassapa: xưa nguyện bậc nhất về nói hay; thời Phật Kassapa cùng bạn lên núi tu, tháo thang; đời này sinh ra khi mẹ đã đi tu, được vua Pasenadi nuôi. Xem MN 23. ## @kysu
+tha-ap538|Trưởng lão Bāhiya Dārucīriya: xưa nguyện bậc nhất về chứng nhanh; đời này đắm tàu, mặc vỏ cây, tưởng mình A-la-hán, chạy tìm Phật; nghe một câu là xong. Xem Ud 1.10. ## > Chỉ một câu | Người ta tôn là A-la-hán > Vị trời nhắc: chưa phải > Chạy một đêm đến Sāvatthī > "Trong thấy chỉ là thấy" > Lậu hoặc hết > Bị bò húc, tịch
+tha-ap539|Trưởng lão Mahākoṭṭhita: xưa cúng Phật Padumuttara bảy ngày, nguyện bậc nhất về bốn vô ngại giải. ## @kysu
+tha-ap540|Trưởng lão Uruvelakassapa: xưa nguyện bậc nhất về đông đồ chúng; đời này cùng hai em và ngàn đạo sĩ thờ lửa quy y, nghe Kinh Lửa mà đắc quả. Xem SN 35.28. ## @kysu
+tha-ap541|Trưởng lão Rādha: xưa nguyện bậc nhất về biện tài gợi ý; đời này già yếu không ai cho xuất gia, Sāriputta nhớ ơn một muỗng cơm mà nhận. ## @kysu
+tha-ap542|Trưởng lão Mogharāja: xưa nguyện bậc nhất mặc y thô; có đời đốt lửa làm hỏng nền nhà nghỉ nên bị bệnh da; đời này lượm vải bỏ mà mặc. Xem Snp 5.16. ## @kysu
+tha-ap543|Trưởng lão Lakuṇḍaka Bhaddiya: xưa nguyện bậc nhất về giọng hay; có đời làm chim dâng xoài cho Phật; lại có đời bàn thu tháp Phật Kassapa từ bảy do-tuần còn một nên đời này thân lùn. Xem Ud 7.1–2. ## @kysu
+tha-ap544|Trưởng lão Kaṅkhārevata: xưa nguyện bậc nhất về thiền; đời này hay nghi điều gì được phép, tu thiền mà hết nghi. Xem Ud 5.7. ## @kysu
+tha-ap545|Trưởng lão Sīvali: xưa đúng lúc dân thi cúng Phật Vipassī, dâng sữa đông với mật; đời này bậc nhất về được cúng. Nằm trong thai bảy năm vì từng vây thành. Xem Ja 100, Ud 2.8. ## @kysu
+tha-ap546|Trưởng lão Vaṅgīsa: xưa nguyện bậc nhất về ứng khẩu; đời này gõ sọ đoán nơi tái sinh, gõ sọ A-la-hán thì không biết, đi tu để học. Xem SN 8. ## > Gõ sọ người | Gõ sọ nào cũng biết sinh đâu > Phật đưa sọ A-la-hán > Không đoán được > "Cho tôi học chú ấy" > Đi tu, đắc quả
+tha-ap547|Trưởng lão Nandaka: xưa nguyện bậc nhất về dạy ni; đời này giảng một lần cho năm trăm ni đắc quả. Xem MN 146. ## @kysu
+tha-ap548|Trưởng lão Kāḷudāyī: xưa nguyện bậc nhất làm nhà mình tin; đời này sinh cùng ngày với Phật, là người mời Ngài về Kapilavatthu. Xem Thag 10.1. ## @kysu
+tha-ap549|Trưởng lão Abhaya: xưa khen Phật Padumuttara; đời này là hoàng tử con vua Bimbisāra, bị Nigaṇṭha xúi hỏi vặn Phật, nghe đáp thì phục, xin tu. Xem MN 58. ## @kysu
+tha-ap550|Trưởng lão Lomasakaṅgiya: xưa cùng Candana tu dưới Phật Kassapa, rồi sinh cõi trời; đời này Candana từ cõi trời đến hỏi bài Một Đêm Hiền. Xem MN 134. ## @kysu
+tha-ap551|Trưởng lão Vanavaccha: xưa tu dưới Phật Kassapa; có đời làm chim bồ câu gần một vị thiền, thương vị ấy; đời này sinh trong rừng, là bạn của thái tử Siddhattha, lại về rừng tu. ## @kysu
+tha-ap552|Trưởng lão Cūḷasugandha: xưa trét hương quanh hương thất Phật Kassapa bốn lần mỗi tháng; đời này sinh ra đã có hương thơm. ## @kysu
+tha-ap553|Trưởng lão Yasa: xưa có cung giữa biển, cúng Phật Sumedha mọi thứ; đời này là con nhà giàu Bārāṇasī, đêm thấy phòng nhạc như nghĩa địa mà bỏ đi. Xem Đại phẩm I. ## @kysu
+tha-ap554|Trưởng lão Nadīkassapa: xưa dâng Phật Padumuttara trái đầu mùa. Xem Thag 5.6. ## @kysu
+tha-ap555|Trưởng lão Gayākassapa: xưa là đạo sĩ áo da, dâng Phật trái táo. Xem Thag 5.7. ## @kysu
+tha-ap556|Trưởng lão Kimila: xưa lấy hoa salala làm mái che sau khi Phật Kakusandha tịch. ## @kysu
+tha-ap557|Trưởng lão Vajjīputta: xưa dâng trái cây cho Phật Độc giác Sahassaraṁsī. ## @kysu
+tha-ap558|Trưởng lão Uttara: xưa dâng Phật Sumedha ba bông kaṇikāra; cùng nội dung Tha Ap 503. ## @kysu
+tha-ap559|Trưởng lão Apara-Uttara: xưa đưa bà con đến cúng xá-lợi Phật Siddhattha. ## @kysu
+tha-ap560|Trưởng lão Bhaddaji: xưa ở ao sen, dâng Phật Padumuttara ngó sen; cùng nội dung Tha Ap 485. ## @kysu
+tha-ap561|Trưởng lão Sivaka: xưa thấy bát Phật Vipassī trống thì bỏ đầy kummāsa. ## @kysu
+tha-ap562|Trưởng lão Upavāna: treo tấm áo làm cờ ở tháp Phật Padumuttara; cùng chuyện Tha Ap 24. ## @kysu
+tha-ap563|Trưởng lão Raṭṭhapāla: dâng voi, xây tu viện cho Phật Padumuttara; cùng chuyện Tha Ap 20. ## @kysu

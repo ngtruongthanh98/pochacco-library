@@ -1,0 +1,248 @@
+mil1|Lời mở: vua Milinda ở thành Sāgala đến gặp Nāgasena như sông Gaṅgā về biển; tả thành Sāgala phồn thịnh. ## : Sách gồm gì | Chuyện quá khứ | Câu hỏi về tướng trạng | Câu hỏi đối nghịch | Câu hỏi suy luận | Câu hỏi về ví dụ
+mil2|Duyên xưa: thời Phật Kassapa, một tỳ-khưu và một sa-di quét sân, mỗi người phát nguyện; sau thành Nāgasena và Milinda. Vua tranh luận thắng mọi người; các A-la-hán nhờ Mahāsena giáng sinh làm Nāgasena, được Rohaṇa cho xuất gia, học ở Pāṭaliputta. ## > Hai người quét sân | Sa-di bị sai đổ rác, nguyện được trí nhanh > Tỳ-khưu nguyện giải được mọi câu hỏi > Milinda hỏi không ai đáp nổi > Mahāsena sinh làm Nāgasena > Gặp nhau ở Sāgala
+mil3.1.1|Nāgasena nói không có con người nào trong tên "Nāgasena". Vua hỏi vậy ai mặc y, ai giữ giới? Đáp bằng cỗ xe: bánh, trục, càng không phải xe; "xe" là tên gọi nương các phần. ## vs Cỗ xe và con người | Cỗ xe = bánh, trục, thùng, càng: gọi chung là "xe" | Con người = tóc, xương, năm uẩn: gọi chung là "Nāgasena" ## K paññatti=tên gọi, chế định; puggala=con người
+mil3.1.2|Hỏi hạ lạp: số bảy là ngài hay là số? Như bóng vua trên chậu nước, bóng không phải vua, mà nhờ vua mới có bóng.
+mil3.1.3|Bàn luận kiểu bậc trí hay kiểu vua chúa? Vua hứa nói kiểu bậc trí. ## vs Hai lối bàn | Bậc trí = gỡ, bắt lỗi, nhận sai mà không giận | Vua chúa = ai cãi thì phạt
+mil3.1.4|Quan Anantakāya hỏi hơi thở có phải là linh hồn: người thổi kèn, thổi tù và, hơi ra không vào lại mà vẫn sống. Hơi thở chỉ là hành của thân.
+mil3.1.5|Xuất gia để làm gì? Để khổ này diệt, khổ khác không sinh; mục đích tột cùng là vô dư y Niết-bàn. Có người đi tu vì sợ vua, sợ cướp, vì nợ, vì miếng ăn. ## vs Vì sao đi tu | Đúng = để dứt khổ, không dính | Sai = trốn vua, trốn cướp, trốn nợ, để nuôi thân
+mil3.1.6|Có ai chết rồi không tái sinh? Người còn phiền não thì tái sinh, người hết phiền não thì không.
+mil3.1.7|Người không tái sinh là nhờ tác ý đúng, tuệ và các pháp thiện khác. Dê, bò cũng có tác ý mà không có tuệ.
+mil3.1.8|Tác ý có tướng nắm giữ, tuệ có tướng cắt đứt, như người gặt: tay trái nắm bó lúa, tay phải cầm liềm. ## vs Người gặt lúa | Tác ý = tay nắm bó lúa | Tuệ = lưỡi liềm cắt
+mil3.1.9|Giới có tướng làm nền cho mọi pháp thiện. ## : Giới như gì | Đất cho cây mọc | Nền thành phố | Sân cho người nhào lộn
+mil3.1.10|Tín có hai tướng: làm trong và làm tiến tới. Làm trong như viên ngọc của vua chuyển luân thả vào nước đục. ## > Ngọc lọc nước | Nước bị voi ngựa khuấy đục > Thả viên ngọc > Bùn lắng > Nước trong uống được > Tín làm triền cái lắng, tâm trong
+mil3.1.11|Tín làm tiến tới: thấy người khác giải thoát thì tâm mình nhảy theo, như người khỏe nhảy qua sông, cả đám đông theo sau.
+mil3.1.12|Tấn có tướng nâng đỡ, như cột chống nhà nghiêng, như viện binh cứu quân đang thua.
+mil3.1.13|Niệm có tướng nhắc nhớ và nắm giữ, như quan giữ kho nhắc vua mỗi sáng có bao nhiêu voi, ngựa, vàng. ## : Niệm làm hai việc | Nhắc = đây thiện, đây bất thiện; đây niệm xứ, đây giác chi | Nắm = điều lợi thì giữ, điều hại thì bỏ, như viên tướng cận vệ
+mil3.1.14|Định có tướng đứng đầu: mọi pháp thiện nghiêng về định như rui kèo về nóc, như quân theo vua.
+mil3.1.15|Tuệ có tướng soi sáng: như đem đèn vào nhà tối, bóng tối tan, vật hiện ra; thấy vô thường, khổ, vô ngã.
+mil3.1.16|Các pháp ấy khác nhau mà cùng một việc: dứt phiền não. Như voi, ngựa, xe, bộ binh cùng thắng trận. ## : Năm quyền, mỗi cái một tướng | Tín = làm trong, làm tiến | Tấn = nâng đỡ | Niệm = nhắc, nắm | Định = đứng đầu | Tuệ = cắt, soi
+mil3.2.1|Người tái sinh là chính người ấy hay người khác? Không phải cả hai: như đứa bé và người lớn, như ngọn đèn cháy ba canh, như sữa thành sữa đông. ## > Sữa đổi dần | Sữa > Sữa đông > Bơ > Bơ lỏng > Không phải một, không phải khác
+mil3.2.2|Người không tái sinh có biết điều đó không? Biết, vì nhân đã hết, như nông dân thôi cày gieo thì biết kho không đầy thêm.
+mil3.2.3|Trí và tuệ là một? Người có trí thì có tuệ. Làm xong việc, tuệ không còn làm nữa mà cái nó đạt vẫn còn, như viết thư xong tắt đèn, chữ vẫn đó.
+mil3.2.4|Bậc sẽ không tái sinh còn đau không? Còn đau thân, không đau tâm. Vậy sao ngài không tịch luôn? Bậc A-la-hán không ưa không ghét, không hái trái non, chờ chín.
+mil3.2.5|Thọ vui là thiện, bất thiện hay vô ký? Có đủ cả ba. Như cầm sắt nóng và cục tuyết: cả hai đều đau mà không cùng nóng. ## : Một trăm lẻ tám thọ | Ba mươi sáu = sáu vui, sáu buồn, sáu xả thuộc nhà và thuộc xuất ly | Nhân ba thời | Thành một trăm lẻ tám
+mil3.2.6|Cái gì tái sinh? Danh sắc. Không phải chính danh sắc này, nhưng nghiệp do nó làm sinh danh sắc khác; nên không thoát nghiệp. ## : Các ví dụ | Trộm xoài = "xoài gieo khác xoài hái", vẫn có tội | Để lửa cháy làng = lửa thắp đèn và lửa cháy làng nối nhau | Sữa để qua ngày thành sữa đông
+mil3.2.7|Ngài có tái sinh không? Đã đáp rồi: còn chấp thủ thì có. Như người được vua thưởng mà còn hỏi vua có thưởng không.
+mil3.2.8|Danh là pháp tâm vi tế, sắc là phần thô. Chúng sinh cùng nhau, như lòng đỏ và vỏ trứng gà.
+mil3.2.9|Thời gian là gì? Quá khứ, hiện tại, vị lai. Có thời với người còn tái sinh; không có thời với người đã tịch diệt.
+mil3.3.1|Gốc của thời gian là vô minh; từ vô minh nối chuỗi duyên khởi đến khối khổ. ## @duyenkhoimil
+mil3.3.2|Điểm đầu không thấy được: hạt sinh cây, cây sinh hạt; gà và trứng; vẽ vòng tròn dưới đất thì đâu là đầu? ## > Hạt và cây, không có đầu | Hạt > Mầm > Cây > Trái
+mil3.3.3|Điểm đầu nào? Của quãng quá khứ thì không thấy; của cái chưa có rồi có, có rồi mất thì thấy được.
+mil3.3.4|Có hành nào được sinh không? Có mắt và sắc thì có nhãn thức, rồi xúc, thọ, ái… Không có mắt và sắc thì không.
+mil3.3.5|Không có hành nào sinh mà không có gì trước đó: nhà do gỗ, đất, cỏ; cây do hạt; tiếng đàn do thùng, da, cần, dây và người gảy. ## > Tiếng đàn | Thùng, da, cần, dây > Người gảy > Có tiếng > Thiếu một thứ thì không
+mil3.3.6|Có một "người biết" ở trong nhìn qua sáu cửa không? Nếu có, mở toang con mắt ra thì nó phải thấy rõ hơn, và phải nghe bằng mắt được. Không có. ## vs Người ngồi trong lầu | Người thật = nhìn qua cửa sổ nào cũng được | "Hồn" trong thân = không thể nghe bằng mắt, thấy bằng tai
+mil3.3.7|Nhãn thức sinh thì ý thức cũng sinh, không do lệnh ai: do dốc, do cửa, do quen, do tập, như nước mưa chảy theo rãnh. ## : Bốn lý do | Dốc = mưa chảy theo chỗ thấp | Cửa = thành chỉ có một cổng | Quen = xe trước đi, xe sau theo | Tập = viết mãi thì thạo
+mil3.3.8|Xúc có tướng chạm: như hai con dê húc nhau, như hai bàn tay vỗ, hai chũm chọe đánh.
+mil3.3.9|Thọ có tướng nếm và hưởng: như viên quan được vua thưởng thì hưởng.
+mil3.3.10|Tưởng có tướng nhận ra xanh, vàng, đỏ; như người giữ kho vào kho nhận từng món.
+mil3.3.11|Tư có tướng quyết định và sửa soạn: như người pha thuốc độc rồi uống và cho người uống.
+mil3.3.12|Thức có tướng nhận biết: như người gác giữa ngã tư thấy khách từ mọi hướng.
+mil3.3.13|Tầm có tướng đặt vào: như thợ mộc đặt gỗ vào mộng.
+mil3.3.14|Tứ có tướng xoa theo: như đánh chiêng, tiếng đánh là tầm, tiếng ngân là tứ. ## vs Tiếng chiêng | Tầm = cú gõ | Tứ = tiếng ngân theo
+mil3.4.1|Các pháp chung một lúc có tách ra chỉ riêng được không? Không, như canh đã nêm: chua, mặn, cay lẫn nhau, nhưng mỗi vị có tướng riêng.
+mil3.4.2|Muối có thấy bằng mắt không? Mắt thấy màu trắng; vị mặn thì lưỡi biết. Không cân được vị mặn, chỉ cân được sức nặng.
+mil3.4.3|Năm xứ sinh từ nhiều nghiệp, không phải một, như năm giống hạt gieo cho năm cây.
+mil3.4.4|Vì sao người ta không giống nhau: thọ, yểu, bệnh, khỏe, xấu, đẹp? Do nghiệp khác, như cây khác vì hạt khác. Xem MN 135. ## : Hạt nào trái nấy | Sát sinh = yểu mạng | Hại loài vật = nhiều bệnh | Giận = xấu | Ganh = ít quyền | Không cho = nghèo
+mil3.4.5|Phải gắng từ trước, không đợi việc tới: ai lại khát mới đào giếng, đói mới cày? ## vs Khi nào thì gắng | Lúc việc đã đến = muộn, như khát mới đào giếng | Từ trước = xong việc
+mil3.4.6|Lửa địa ngục nóng hơn lửa thường mà chúng sinh trong đó không tan? Vì nghiệp giữ, như cá sấu nuốt sạn thì tan mà thai trong bụng không tan.
+mil3.4.7|Đất nương nước, nước nương gió, gió nương hư không: ngài lấy bình lọc nước bịt miệng, nước không rơi vì có không khí đỡ.
+mil3.4.8|Niết-bàn là diệt? Đúng: không thích sáu xứ thì ái diệt, ái diệt thì thủ, hữu, sinh, già chết diệt.
+mil3.4.9|Không phải ai cũng được Niết-bàn; người biết điều cần biết, bỏ điều cần bỏ, tu, chứng thì được. ## : Bốn việc | Biết trọn điều cần biết trọn | Bỏ điều cần bỏ | Tu điều cần tu | Chứng điều cần chứng
+mil3.4.10|Chưa được Niết-bàn mà biết là an? Như chưa bị chặt tay mà biết đau, vì nghe tiếng người bị chặt.
+mil3.5.1|Ngài chưa thấy Phật thì có Phật không? Vua chưa thấy sông Ūhā trên Himalaya thì sông ấy có không?
+mil3.5.2|Phật có cao nhất không? Có, dù ta chưa thấy: như chưa ra biển vẫn biết biển lớn vì sông lớn đều đổ vào.
+mil3.5.3|Người khác có biết được Phật cao nhất không? Biết nhờ Pháp còn lại, như nhờ chữ viết mà biết thầy Tissa đã mất lâu.
+mil3.5.4|Ngài đã thấy Pháp chưa? Đệ tử phải sống theo Pháp Phật dạy, chế đặt đến trọn đời.
+mil3.5.5|Tái sinh mà không có gì chạy sang: như mồi đèn này qua đèn khác, như thuộc bài từ thầy. ## vs Không chuyển mà nối | Ngọn đèn = lửa mới sáng, lửa cũ không chạy sang | Bài thơ = trò thuộc, thầy không mất
+mil3.5.6|Theo nghĩa rốt ráo không có "người biết" nào cả.
+mil3.5.7|Không có chúng sinh nào từ thân này nhảy sang thân khác, nhưng không vì vậy mà thoát nghiệp. Như trộm xoài: trái hái khác trái gieo vẫn mang tội.
+mil3.5.8|Nghiệp nằm ở đâu? Theo như bóng không rời, nhưng không chỉ được "ở đây"; như trái chưa ra không chỉ được trên cây.
+mil3.5.9|Người sắp tái sinh biết không? Biết, như nông dân gieo rồi mưa đúng thì biết sẽ có lúa.
+mil3.5.10|Có Phật không? Có. Chỉ ở đâu được không? Ngài đã tịch, như lửa tắt không chỉ được chỗ; nhưng chỉ được bằng thân Pháp. ## vs Lửa đã tắt | Thân = không nói là ở đây hay kia | Pháp thân = chỉ được, vì Pháp do Ngài dạy còn đó
+mil3.6.1|Người tu yêu thân không? Không; băng bó vết thương đâu phải vì yêu nó. Thân như vết thương chín miệng, chăm để tu phạm hạnh.
+mil3.6.2|Phật biết hết sao không đặt giới một lượt? Thầy thuốc biết hết thuốc cũng đợi có bệnh mới cho.
+mil3.6.3|Cha mẹ Phật không có 32 tướng sao Ngài có? Như sen mọc từ bùn mà không giống bùn.
+mil3.6.4|Phật sống phạm hạnh (brahmacārī), vậy là học trò của Phạm thiên (Brahmā)? Voi kêu như cò, voi có phải học trò của cò không?
+mil3.6.5|Ai truyền giới cho Phật? Ngài tự thọ dưới cội Bồ-đề cùng với trí Toàn tri.
+mil3.6.6|Khóc mẹ mất và khóc vì mến Pháp, nước mắt nào là thuốc? Nước mắt vì Pháp thì mát. ## vs Hai giọt nước mắt | Vì tham sân si = nóng, dơ | Vì hỷ với Pháp = mát, sạch: là thuốc
+mil3.6.7|Người còn tham và hết tham khác gì? Cùng thích ăn ngon không ăn dở: một người nếm vị và tham vị, người kia nếm vị mà không tham.
+mil3.6.8|Tuệ ở đâu? Không ở đâu cả, như gió cũng không ở đâu mà vẫn có.
+mil3.6.9|Luân hồi là sinh đây chết đây, sinh kia chết kia; như ăn xoài gieo hạt, cây lớn lại cho trái. ## o Luân hồi | Sinh ở đây > Chết ở đây > Sinh ở kia > Chết ở kia
+mil3.6.10|Nhớ việc xa là nhờ niệm, không phải nhờ tâm: khi quên, đâu phải là không có tâm.
+mil3.6.11|Niệm sinh từ mình hay do người nhắc? Cả hai, nên mới cần thầy dạy nghề.
+mil3.7.1|Mười sáu cách nhớ lại. ## : Vài cách nhớ | Tự nhớ, như Ānanda | Có người nhắc | Việc lớn, như ngày lên ngôi | Do vui, do khổ | Do giống, do khác | Do dấu, chữ, cách đếm, học thuộc, sách, vật để lại
+mil3.7.2|Trăm năm làm ác mà lúc chết nhớ Phật thì sinh thiên, một lần sát sinh thì đọa? Hòn sỏi thả thì chìm; trăm xe đá trên thuyền thì nổi. Thiện là chiếc thuyền.
+mil3.7.3|Ngài gắng để bỏ khổ thời nào? Không quá khứ, vị lai, hiện tại: gắng để khổ này diệt, khổ khác không sinh, như vua đào hào trước khi có giặc.
+mil3.7.4|Cõi Phạm thiên xa đến mức đá rơi bốn tháng mới tới, sao người có thần thông đến trong chớp mắt? Như vua nghĩ đến quê Alasanda cách hai trăm do-tuần là thấy ngay. ## > Đi bằng tâm | Quê vua: đảo Alasanda, làng Kalasi > Cách hai trăm do-tuần > "Vua nghĩ đến xong chưa?" > "Xong rồi" > "Nhanh thật"
+mil3.7.5|Chết ở đây sinh cõi Phạm thiên hay sinh ở Kasmīra, nơi nào tới trước? Bằng nhau, như hai chim đậu cây cao, cây thấp, bóng tới đất cùng lúc.
+mil3.7.6|Bảy giác chi, giác ngộ bằng một là trạch pháp; nhưng cần cả bảy, như gươm còn trong vỏ, không có tay cầm thì không chém được.
+mil3.7.7|Phước nhiều hơn tội, vì làm ác thì hối nên không lớn, làm phước thì vui, vui thì định, phước lớn thêm.
+mil3.7.8|Làm ác mà không biết nặng hơn làm ác mà biết: cầm sắt nóng, người không biết bị bỏng nặng hơn.
+mil3.7.9|Có người đi được tới Uttarakuru hay cõi Phạm thiên bằng thân này: khởi tâm thì thân nhẹ, như vua nhảy: "tới chỗ kia!".
+mil3.7.10|Có xương dài trăm do-tuần: vì có cá biển dài năm trăm do-tuần.
+mil3.7.11|Hơi thở ra vào có thể ngưng: tiếng ngáy còn ngưng khi trở mình, huống người tu thân, giới, tâm, tuệ vào thiền thứ tư.
+mil3.7.12|Vì sao gọi là biển (samudda)? Vì nước và muối bằng nhau.
+mil3.7.13|Vì sao biển một vị mặn? Vì nước ở đó đã lâu.
+mil3.7.14|Có thể cắt vật vi tế nhất không? Vi tế nhất là pháp, và chỉ tuệ mới cắt được; không có gì cắt được tuệ.
+mil3.7.15|Thức, tuệ và "hồn" khác nhau chỗ nào? Thức nhận biết, tuệ hiểu rõ, còn hồn thì không tìm thấy.
+mil3.7.16|Việc khó Phật đã làm: phân ra được các pháp vô sắc cùng sinh trong một cảnh: đây xúc, đây thọ, đây tưởng. ## > Khó hơn nếm nước biển | Lấy nắm nước biển > Nói: đây Gaṅgā, đây Yamunā, đây Sarabhū > Khó > Khó hơn: "đây xúc, đây thọ, đây tưởng, đây tư, đây tâm"
+mil3.8|Nửa đêm hết chuyện, đuốc thắp, vua cúng tấm chăn quý, cả hai vui: hỏi khéo, đáp khéo. Sáng hôm sau đều nghĩ lại điều mình hỏi, mình đáp.
+mil4.1|Milinda giữ tám điều bảy ngày, rồi mời ngài vào rừng bàn chuyện khó. Tám chỗ nên tránh khi bàn việc sâu. ## : Tám chỗ nên tránh | Chỗ gồ ghề | Chỗ đáng sợ | Chỗ gió mạnh | Chỗ kín khuất | Miếu thần | Đường lớn | Lối qua lại | Bến nước
+mil4.2|Tám hạng người làm hỏng cuộc bàn. ## : Tám hạng | Tham ái | Sân | Si | Mạn | Tham của | Lười | Chỉ một ý | Dại
+mil4.3|Chín hạng người không giữ được điều kín. ## : Theo bản kinh | Vì ái | Vì sân | Vì si | Vì sợ | Vì của | Nghiện rượu | Trẻ con và vài hạng khác
+mil4.4|Tám nhân làm trí chín thêm. ## : Trí chín nhờ | Tuổi | Danh tiếng | Hỏi han | Gần thầy | Tự suy xét đúng | Đàm luận | Gần người đáng mến | Ở nơi thích hợp
+mil4.5|Vua tự nhận là bạn bàn tốt, rồi kể hai mươi lăm đức của người thầy với trò. ## : Vài đức của thầy | Luôn trông coi trò | Biết trò siêng hay lười | Lo cơm, lo bệnh | Dạy không giấu | "Đừng sợ, con sẽ qua" | Không bỏ khi trò gặp nạn | Thương như con
+mil4.6|Nāgasena kể mười đức của cư sĩ; vua có đủ. ## : Vài đức của cư sĩ | Cùng vui cùng khổ với Tăng | Lấy Pháp làm chủ | Vui chia sẻ | Lo cho đạo khi suy | Chánh kiến | Giữ thân, lời | Hòa hợp | Quy y Phật, Pháp, Tăng
+mil5.1.1|Phật đã tịch, có nhận lễ đâu, sao cúng xá-lợi lại có quả? Như lửa lớn tắt rồi người ta vẫn tự quay mà lấy lửa, như gió, đất, trống: không nhận mà vẫn cho quả. ## vs Hai vế | Nếu Phật nhận = Ngài còn dính đời | Nếu không nhận = cúng thành vô ích ## : Gỡ bằng ví dụ | Lửa đã tắt, người vẫn cọ gỗ lấy lửa | Gió ngừng, quạt vẫn mát | Đất không ưng, hạt vẫn mọc
+mil5.1.2|Phật toàn tri nhưng không phải lúc nào cũng thấy biết mọi thứ: Ngài hướng tâm đến đâu thì biết đến đó, nhanh như người đưa của từ tay này sang tay kia. ## : Bảy bậc tâm | Phàm phu = nặng chậm | Nhập lưu | Nhất lai | Bất lai | A-la-hán | Phật Độc giác | Phật Toàn giác = nhẹ, nhanh khắp nơi
+mil5.1.3|Biết Devadatta sẽ chia rẽ Tăng sao còn cho xuất gia? Vì nếu ở đời ông tạo ác vô tận; xuất gia thì khổ có hạn, sau sẽ thành Phật Độc giác. Như thầy thuốc cắt để cứu.
+mil5.1.4|Kinh nói tám nhân động đất, còn đất rung bảy lần khi Vessantara cho con là việc ngoài lệ, như mưa trái mùa không kể vào ba loại mưa.
+mil5.1.5|Vua Sivi cho mắt rồi có mắt lại: nhờ sức lời nói thật, như nước sông Gaṅgā chảy ngược vì lời thật của kỹ nữ Bindumatī. ## > Sức của lời thật | Vua Asoka: "Ai làm Gaṅgā chảy ngược?" > Kỹ nữ Bindumatī nói lời thật > "Ai trả tiền, tôi không khinh không trọng" > Sông chảy ngược
+mil5.1.6|Kinh nói thụ thai cần ba điều, mà Sāma, Isisiṅga sinh cách lạ; đó là vài trường hợp có nhân riêng, không trái lệ chung. ## : Đủ ba điều | Cha mẹ gặp nhau | Đúng kỳ | Có chúng sinh đến tái sinh
+mil5.1.7|Phật nói Chánh pháp còn năm trăm năm, lại nói nếu tỳ-khưu sống đúng thì đời không vắng A-la-hán. Một câu nói về giới hạn của giáo pháp, một câu nói về việc tu, như hồ có mưa thêm thì không cạn.
+mil5.1.8|Phật đã đốt hết bất thiện, sao còn bị đá đâm, bị lỵ, đau lưng? Thọ có tám nguồn, không phải cái gì cũng do nghiệp. Xem SN 36.21. ## : Tám nguồn của đau | Gió | Mật | Đàm | Cả ba | Thời tiết | Sinh hoạt sai | Bị làm hại | Quả của nghiệp
+mil5.1.9|Phật đã xong việc dưới cội Bồ-đề sao còn thiền ba tháng? Vì thiền an, vì nhớ ơn nó, vì nó có nhiều đức, như người lập công nhờ vua vẫn hầu vua.
+mil5.1.10|Phật nói có thể sống trọn kiếp nhờ như ý túc mà lại hẹn ba tháng? "Kiếp" là trọn tuổi thọ; Ngài nói để cho thấy sức thần thông, không phải vì ham sống.
+mil5.2.1|Phật cho Tăng bỏ giới nhỏ nếu muốn: để thử đệ tử, như vua dặn con bỏ bớt đất. Các vị càng giữ kỹ hơn.
+mil5.2.2|Phật nói không giữ kín nắm tay thầy, mà không trả lời Māluṅkyaputta: vì câu ấy là loại nên gác lại, không phải vì giấu. Xem MN 63. ## : Bốn cách đáp | Đáp thẳng | Phân tích rồi đáp | Hỏi lại | Gác lại
+mil5.2.3|"Ai cũng sợ chết" không kể bậc A-la-hán, như lệnh thu thuế không kể bốn quan được miễn.
+mil5.2.4|"Không nơi nào trốn được chết", sao còn kinh hộ trì (paritta)? Kinh giúp người còn thọ và không bị nghiệp nặng, như thuốc, như nước giữ lúa đang lớn. ## vs Khi nào kinh hộ trì có lực | Có = còn thọ, không nghiệp chướng, không phiền não, có tin | Không = hết thọ, bị một trong ba thứ ngăn
+mil5.2.5|Phật được cúng nhiều mà ở làng Pañcasāla về bát không: Ma vương che lòng dân, một lần, như lính gác lén chặn quà vua. Xem SN 4.18.
+mil5.2.6|"Làm ác không biết thì tội nặng hơn" và "không biết thì không phạm": câu sau nói về giới Luật có trường hợp không tưởng thì miễn.
+mil5.2.7|Phật nói Ngài không nghĩ "ta dẫn dắt Tăng", lại nói về Metteyya dẫn vài nghìn. Ngài không có ý chiếm, nhưng người ta theo Ngài như mưa, như đất cho người ở.
+mil5.2.8|"Hội chúng Như Lai không thể bị chia", mà Devadatta chia được năm trăm vị? Không do lỗi nào của Phật; do người khác phá, như bạn tốt vẫn bị lời ác chia.
+mil5.3.1|Pháp là cao nhất, sao cư sĩ Nhập lưu phải lạy tỳ-khưu phàm? Vì tỳ-khưu mang dấu hiệu và sống trong hai mươi điều của sa-môn, đi cùng với bậc A-la-hán.
+mil5.3.2|Phật đem lợi cho mọi loài, sao nghe Kinh Đống Lửa có sáu mươi vị hộc máu? Do các vị ấy có lỗi, không do Phật; như rung cây, trái sâu tự rụng. Xem AN 7.72.
+mil5.3.3|Phật dạy giữ thân lời, sao cho Bà-la-môn Sela thấy chỗ kín? Ngài chỉ hiện hình bóng bằng thần thông để người ấy hết nghi, như thầy thuốc dùng thuốc hợp bệnh.
+mil5.3.4|Phật không nói lời thô, sao gọi Sudinna là "kẻ rỗng"? Nói thật, không giận, để ngăn lỗi, như thuốc đắng cứu bệnh.
+mil5.3.5|Cây vô tri sao nói chuyện với Bhāradvāja? Là vị thần ở cây nói, gọi tắt là cây, như gọi xe lúa dù xe không phải bằng lúa.
+mil5.3.6|Bữa cơm Cunda làm Phật bệnh mà quả lại lớn nhất? Bệnh có sẵn trong thân, không do cơm; bữa ấy và bữa trước khi thành đạo quả bằng nhau, lớn hơn mọi bữa. Xem DN 16. ## vs Hai bữa cơm quả bằng nhau | Bữa Sujātā = ăn xong, thành Chánh giác | Bữa Cunda = ăn xong, nhập Niết-bàn
+mil5.3.7|Phật bảo Ānanda đừng bận cúng xá-lợi, mà lại nói cúng thì sinh thiên. Câu trước dạy tỳ-khưu lo tu; câu sau cho người đời.
+mil5.3.8|Đất chỗ trũng tự nâng cho Phật bước mà mảnh đá vẫn trúng chân? Vì Devadatta cố ý xô; hai tảng chặn lại, mảnh văng ra không biết đi đâu.
+mil5.3.9|Sa-môn là hết lậu hoặc, lại cũng gọi người có bốn điều nhẫn, ăn ít, bỏ ham, không của. Câu trước nói bậc cao nhất, câu sau nói người đang đi.
+mil5.3.10|Phật dạy đừng vui khi được khen, mà Ngài tự khen mình là vua Pháp với Sela? Ngài nói vì thương, để ba trăm người thấy Pháp.
+mil5.3.11|Dạy không hại ai, lại dạy phạt kẻ đáng phạt? Phạt là nhắc, đuổi; giết hay tù là do nghiệp của kẻ trộm, Phật không dạy giết.
+mil5.3.12|Phật hết giận sao đuổi Sāriputta và Moggallāna cùng năm trăm vị ở Cātumā? Vì lỗi ồn của họ, như đất không giận mà người vẫn vấp. Xem MN 67.
+mil5.4.1|Moggallāna thần thông nhất mà bị cướp đánh đến chết? Vì nghiệp mạnh hơn thần thông, như vua dập tội phạm, như lửa rừng. ## vs Nghiệp và thần thông | Thần thông = lớn mà vẫn có hạn | Nghiệp nặng đã chín = át cả thần thông
+mil5.4.2|Pháp Luật Phật dạy sáng như mặt trời, sao giới bổn lại tụng kín? Vì truyền thống các Phật, vì quý trọng Pháp, vì giữ người chưa thọ; như của quý không phơi giữa chợ.
+mil5.4.3|Nói dối thì phạm pārājika, lại nói chỉ tội nhẹ? Khác ở chỗ dối điều gì: khoe pháp thượng nhân thì nặng nhất, dối thường thì nhẹ.
+mil5.4.4|Cha mẹ, cội cây của mọi Bồ-tát định sẵn, sao Ngài còn xem dòng tộc? Xem trước là lẽ thường, như lái buôn xem hàng, voi thử chân trước. ## : Tám người nên xem trước | Người bán xem hàng | Voi thử bước chân | Người đánh xe xem lối | Hoa tiêu xem bờ | Thầy thuốc xem tuổi | Người qua cầu xem cầu | Tỳ-khưu xem giờ ăn | Bồ-tát xem dòng họ
+mil5.4.5|Phật cấm tự hại mình, lại dạy bỏ sinh, già, bệnh, chết. Người có giới sống là để lợi cho muôn người nên phải giữ mạng; còn việc bỏ là bỏ sinh già chết bằng con đường tu tập. (Đây là chủ đề nhạy cảm; nếu bạn đang thấy khổ, hãy nói với người thân hay người có chuyên môn.)
+mil5.4.6|Tâm từ có mười một lợi ích, không gì hại được, sao Sāma bị tên bắn? Lợi ích thuộc về tâm từ đang tu, không thuộc người; lúc ấy chàng lơi tâm từ. ## vs Cây lá tàng hình | Cầm trong tay = không ai thấy | Đặt xuống = ai cũng thấy
+mil5.4.7|Devadatta nhiều kiếp làm vua, giàu hơn Bồ-tát: vậy thiện ác như nhau? Không; ông cũng từng làm phước. Mỗi việc cho quả của nó. ## vs Hai người qua các đời | Devadatta = ác nhiều, có lúc bố thí nên có lúc làm vua | Bồ-tát = tu dần đến Phật quả
+mil5.4.8|Kinh nói người nữ gặp dịp thì phạm lỗi, sao Amarā giữ mình? Bà không thấy có dịp nào: không ai nhìn nhưng chính mình nhìn. Xem Ja 542.
+mil5.4.9|A-la-hán không sợ, sao năm trăm vị chạy khi voi say tới, chỉ Ānanda ở lại? Không vì sợ, mà để tình thương của Ānanda và oai Phật lộ ra.
+mil5.4.10|Phật toàn tri, sao Phạm thiên và dòng Sākya phải dùng ví dụ hạt giống, bê non mới xin được? Ví dụ ấy chính Phật dạy; họ dâng lại, như người hầu dâng cho vua chính của vua.
+mil5.5.1|"Không nhà là hạnh ẩn sĩ", lại khen xây trú xá? Câu trước nói về tâm không dính; cúng nhà thì người cho được lợi, ni và tỳ-khưu dễ gặp để nghe Pháp.
+mil5.5.2|Dạy ăn ít, mà Phật có lần ăn đầy bát hơn? Người chưa xong thì phải tự chế; Ngài xong rồi, như ngọc sạch không cần lau.
+mil5.5.3|Bakkula ít bệnh hơn Phật, vậy ai cao hơn? Phật vẫn cao nhất về giới, định, tuệ; Bakkula ít bệnh vì xưa cho thuốc Phật Anomadassī và Vipassī.
+mil5.5.4|Phật là người mở con đường chưa ai mở, lại nói đi theo đường cũ? Đường cũ của các Phật trước đã mất, Ngài tìm lại, như dọn rừng làm lại đường cũ. Xem SN 12.65.
+mil5.5.5|Bồ-tát không hại ai, mà kiếp Lomasakassapa giết thú tế? Vì mê mà mất tự chủ, sau tỉnh. Người mê không làm chủ mình như người điên. Xem Ja 433.
+mil5.5.6|Kiếp voi Chaddanta kính áo cà-sa, kiếp Jotipāla lại chê Phật Kassapa? Vì sinh trong nhà không tin, như nước mát gần lửa thì nóng. Xem MN 81.
+mil5.5.7|Nhà Ghaṭīkāra không mái suốt ba tháng mà không ướt, còn am Phật Kassapa dột? Phật để người ta được phước; nhà kia không dột vì oai đức giới của ông và lòng tin. Xem MN 81.
+mil5.5.8|Phật tự nhận là Bà-la-môn, lại là vua? Bà-la-môn vì đã trừ ác, dạy dỗ; vua vì trị bằng Pháp, có đệ tử, có luật.
+mil5.5.9|Phật không ăn đồ đổi lấy kệ, mà thuyết pháp rồi người ta cúng? Ngài giảng vì lợi người, họ tin mà cúng; chỉ không nhận khi cúng để trả công. Xem SN 7.1.
+mil5.5.10|Tu bốn a-tăng-kỳ để cứu đời, thành Phật lại ngại thuyết? Vì Pháp sâu, người dính; như thầy thuốc suy nghĩ dùng thuốc gì. Và để Phạm thiên thỉnh cho đời quý. Xem MN 26.
+mil5.5.11|"Ta không có thầy", lại nhắc Āḷāra là thầy? Āḷāra dạy lúc chưa giác ngộ về việc đời; sau khi đủ trí thì không có ai. Kinh kể năm vị thầy trước. ## : Năm thầy khi chưa giác ngộ | Tám Bà-la-môn đoán tướng | Sabbamitta dạy chữ | Vị trời khiến Ngài xúc động | Āḷāra Kālāma | Uddaka Rāmaputta
+mil6.1.1|Vì sao một thế giới không thể có hai Phật cùng lúc? Đất không gánh nổi hai, như thuyền chỉ chở một người; và đệ tử sẽ chia phe. Bậc cao nhất thì chỉ một. ## : Vì chỉ một | Đất không đỡ nổi hai đức | Đệ tử sẽ tranh "Phật tôi, Phật anh" | Bậc tột đỉnh thì không có hai
+mil6.1.2|Gotamī dâng vải cho Phật mà Ngài bảo dâng Tăng: để Tăng được kính sau này, không phải Phật kém Tăng. Xem MN 142.
+mil6.1.3|Cư sĩ tu đúng cũng thành, vậy xuất gia hơn gì? Xuất gia ít bận nên làm xong nhanh; ai tu đúng cũng được khen.
+mil6.1.4|Bồ-tát khổ hạnh mà không giác ngộ, rồi bỏ; vậy khổ hạnh có sai không? Con đường không sai, chỉ vì kiệt sức nên chưa được; như người mặc áo dơ, chạy quá mệt.
+mil6.1.5|Có người hoàn tục, đạo có mất tiếng không? Không; họ làm lộ năm đức của đạo: lớn, sạch, không ở chung với ác, khó thấu, cần giữ nhiều. Như nước hồ vẫn sạch dù có kẻ không tắm.
+mil6.1.6|A-la-hán đau thân không đau tâm; sao không làm chủ thân? Vì thân nương bốn đại, còn tâm đã tu; như thân cây lay gió, gốc không động. ## vs Đau khi chưa tu và đã tu | Chưa tu = thân đau, tâm run, la hét | Đã tu = tâm buộc vào định, thân đau mà tâm yên
+mil6.1.7|Người từng phạm trọng tội rồi quên, tu mà không chứng: vì điều kiện chứng đã bị cắt, như giống gieo trên đá.
+mil6.1.8|Tỳ-khưu phá giới khác cư sĩ phá giới? Còn mười điều hơn: còn kính Phật Pháp Tăng, còn học, còn hổ khi vào chúng, còn che lỗi…
+mil6.1.9|Nước sôi kêu tí tách: nước có sống không? Không; tiếng do lửa đun, như trống kêu vì người đánh.
+mil6.2.1|"Hãy vui trong chỗ không hý luận" là bốn quả thánh và Niết-bàn. Vậy sao còn học, còn hỏi? Vì các việc ấy giúp đi đến, như ruộng cần cày.
+mil6.2.2|Cư sĩ đắc A-la-hán thì trong ngày phải xuất gia hoặc tịch. Lỗi không ở quả A-la-hán, mà ở đời cư sĩ yếu, không đỡ nổi, như dạ dày yếu không giữ được cơm.
+mil6.2.3|A-la-hán có thất niệm không? Không. Vẫn phạm lỗi nhỏ như làm am, tưởng sai giờ: vì không biết, không phải vì thất niệm.
+mil6.2.4|Ba thứ không có ở đời. ## : Ba thứ không có | Vật có biết hay không biết mà không già chết | Hành nào thường | Chúng sinh theo nghĩa rốt ráo
+mil6.2.5|Ở đời có gì không do nghiệp, nhân, thời tiết? Hư không và Niết-bàn. Con đường đến Niết-bàn thì có chỉ, nhưng Niết-bàn không do gì sinh. ## vs Chỉ đường và tạo ra | Đi tới Himalaya = chỉ đường được | Đem Himalaya về đây = không làm được; Niết-bàn cũng vậy
+mil6.2.6|Loài hữu tình do nghiệp; lửa và cây từ hạt do nhân; đất, núi, nước, gió do thời tiết; hư không và Niết-bàn không do cả ba. ## : Sinh từ đâu | Do nghiệp = loài có ý | Do nhân = lửa, cây từ hạt | Do thời tiết = đất, núi, nước, gió | Không do gì = hư không, Niết-bàn
+mil6.2.7|Dạ-xoa có chết không, sao không thấy xác? Có, xác hiện như xác sâu, kiến, bướm, rắn, chim, thú.
+mil6.2.8|Phật biết trước sao không đặt cả trăm năm mươi giới một lần? Sợ người ta thấy nhiều mà nản, không vào; đặt khi có việc thì dễ nhận.
+mil6.2.9|Mặt trời luôn nóng mạnh, sao có lúc yếu? Có bốn thứ che: mây, sương, bụi khói, nhật thực.
+mil6.2.10|Sao mùa lạnh nắng gắt hơn mùa nóng? Mùa nóng bụi, mây, gió làm mờ; mùa lạnh trời trong.
+mil6.3.1|Mọi Bồ-tát đều cho vợ con. Vessantara cho mà con khóc, có đáng khen không? Vì giác ngộ, không vì ghét; và vua biết ông nội sẽ chuộc. ## : Vì sao ông vẫn cho | Không vì ghét con | Yêu trí Toàn tri hơn hết | Không ai giữ các con làm tớ được | Biết ông nội sẽ chuộc
+mil6.3.2|Có phải Bồ-tát nào cũng khổ hạnh? Không, chỉ Gotama. Bốn điều khác nhau giữa các Phật. ## : Bốn điều khác nhau | Dòng tộc | Thời gian tu | Tuổi thọ | Thân lượng ## : Điều giống nhau | Giới, định, tuệ, giải thoát | Mười lực, bốn vô úy | Mọi đức của Phật
+mil6.3.3|Thiện mạnh hơn bất thiện: thiện như nước rộng tưới khắp, quả đến mau và lớn; ác thì hẹp, nặng nên trả chậm.
+mil6.3.4|Cho để hồi hướng người chết, ai nhận được? Chỉ hạng ngạ quỷ sống nhờ người cho; không được thì phước về người cho. Ác thì không chia được. ## : Ngạ quỷ nào nhận | Ăn đồ nôn = không | Đói khát = không | Lửa ái đốt = không | Sống nhờ người khác cho, và biết nhớ = có
+mil6.3.5|Mộng là gì, ai mộng? Tướng hiện vào tâm khi ngủ nửa chừng, như gương. ## : Sáu hạng người mộng | Do gió | Do mật | Do đàm | Do thần linh | Do điều quen nghĩ | Do điềm báo: chỉ loại này thật
+mil6.3.6|Chết đúng lúc và không đúng lúc, như trái chín rụng và trái non bị sâu, bị gậy. ## : Bảy cách chết khi còn thọ | Đói | Khát | Rắn cắn | Trúng độc | Lửa | Nước | Dao
+mil6.3.7|Tháp A-la-hán có phép lạ không? Có khi do một trong ba quyết ý. ## : Do ai mà hiện | A-la-hán khi còn sống nguyện | Chư thiên thương loài người | Người trí có tín quyết
+mil6.3.8|Ai tu đúng cũng chứng? Trừ thú, quỷ, tà kiến, kẻ phạm trọng tội, trẻ dưới bảy tuổi… Trẻ nhỏ chưa đủ sức để hiểu cái vô vi quá lớn.
+mil6.3.9|Niết-bàn thuần vui hay lẫn khổ? Thuần vui; khổ là phần đi tìm, không phải phần đã được, như vua đánh giặc rồi hưởng ngôi. ## vs Đi tìm và đã được | Đi tìm = chịu nóng, lạnh, thức khuya | Đã được = thuần an
+mil6.3.10|Niết-bàn hình dạng thế nào? Không gì sánh. Nhưng có thể nói đức của nó bằng ví dụ. ## : Ví dụ cho Niết-bàn | Sen = không dính | Nước = mát, hết khát | Thuốc = hết độc, hết bệnh | Biển = không xác chết, rộng | Cơm = nuôi sống | Hư không = không sinh, không già | Ngọc như ý | Đỉnh núi
+mil6.3.11|Người chứng Niết-bàn chứng cái đã sinh hay làm nó sinh? Không cái nào; Niết-bàn có đó, thấy bằng cách lìa nguy: như người ra khỏi lửa đến chỗ mát.
+mil6.3.12|Niết-bàn ở phương nào? Không ở đâu cất, như lửa không cất trong gỗ mà cọ thì có. Chỗ đứng để chứng là giới, dù ở trời, người, núi hay biển.
+mil6.4.1|Vua hỏi: làm sao biết có Phật? Suy ra: thấy thành phố khéo thì biết có kiến trúc sư; Phật dựng thành Pháp, có chợ hoa, chợ thuốc, chợ ngọc. ## : Thành phố Pháp | Tường = giới | Hào = hổ thẹn | Cổng = trí | Tháp canh = tấn | Người gác = niệm | Chợ hoa = các đề mục thiền | Chợ thuốc = ba mươi bảy phẩm trợ đạo | Chợ ngọc = giới, định, tuệ, giải thoát
+mil6.4.2|Cư sĩ cũng chứng quả, vậy mười ba hạnh đầu-đà để làm gì? Cư sĩ chứng được vì kiếp trước đã giữ đầu-đà. Kể hai mươi tám lợi ích và ai nên giữ. ## vs Ai giữ đầu-đà | Đúng = có tín, tinh cần, không giả, ít muốn | Sai = vì danh lợi, dối; chịu khổ hai lần
+mil7.1|Danh sách các ví dụ: muốn đắc A-la-hán thì học mỗi vật một vài tính. ## : Bảy phẩm ví dụ | Lừa, gà, rùa, khỉ | Bầu, sen, thuyền, biển | Đất, nước, lửa, gió, mặt trời | Mối, mèo, chuột, voi | Sư tử, cú, dơi, rắn | Nhện, rừng, cây, mưa | Chum, ruộng, thuốc, cung thủ
+mil7.2.1|Con lừa nằm đâu cũng được, không nằm nhiều: tỳ-khưu trải tấm da ở đâu cũng nằm được, không ngủ nhiều.
+mil7.2.2|Con gà trống có năm tính nên học. ## : Gà trống dạy | Về chuồng đúng giờ = vào chỗ vắng đúng giờ | Thức đúng giờ | Bới mãi mới ăn = quán rồi mới ăn | Có mắt mà đêm như mù = với cảnh ngoài thì như mù | Bị đuổi không bỏ nhà = không bỏ niệm
+mil7.2.3|Con sóc phồng đuôi đánh kẻ thù: phiền não tới thì phồng cây gậy niệm xứ mà đánh.
+mil7.2.4|Con beo cái chỉ thụ thai một lần: hãy tác ý đừng sinh lại lần nữa.
+mil7.2.5|Con beo đực rình trong bụi: ở nơi vắng thì mau được sức; và không ăn miếng rơi bên trái: không ăn đồ có được sai cách.
+mil7.2.6|Con rùa có năm tính nên học. ## : Rùa dạy | Sống trong nước = sống trong lòng thương | Thấy người thì lặn = phiền não tới thì lặn vào đề mục | Lên phơi nắng = sưởi tâm bằng chánh cần | Đào hang mà ở = ở chỗ vắng | Rụt chân đầu = rụt sáu căn
+mil7.2.7|Cây tre ngả theo gió: thuận theo Pháp Phật chín thể.
+mil7.2.8|Cây cung uốn đều từ đầu tới cuối: thuận với trưởng lão, trung niên, tân học đều nhau.
+mil7.2.9|Con quạ đi luôn dè chừng, và thấy đồ ăn thì gọi bầy: đi có niệm, và chia phần với bạn đồng tu.
+mil7.2.10|Con khỉ chọn cây to kín mà ở: ở với bạn đáng kính; và ngủ, đi, đứng trong rừng: vui trong rừng.
+mil7.3.1|Dây bầu bám cỏ, cây mà leo: tâm bám đề mục mà lớn lên.
+mil7.3.2|Hoa sen sinh trong nước không dính, vươn khỏi nước, chỉ gió nhẹ đã lay: không dính lợi danh, vươn khỏi đời, thấy sợ trong lỗi nhỏ. ## : Hoa sen dạy | Không dính nước = không dính lợi, danh, đồ chúng | Vươn khỏi mặt nước = vượt đời | Gió nhẹ đã động = lỗi nhỏ cũng tự chế
+mil7.3.3|Hạt giống ít mà gieo đúng thì được nhiều; ruộng sạch cỏ thì mọc mau: giới khéo giữ, tâm sạch gieo vào ruộng niệm xứ.
+mil7.3.4|Cây sālā mọc ngầm trăm khuỷu rồi mới ló: lặng lẽ tu ở chỗ vắng cho đủ bốn quả.
+mil7.3.5|Con thuyền ghép nhiều gỗ mà chở người qua: ghép nhiều pháp mà qua biển luân hồi; chịu sóng; đi trong biển lớn là Tứ đế.
+mil7.3.6|Cái neo giữ thuyền giữa sóng, chìm sâu mà không nổi: giữ tâm giữa sóng tầm, không nổi trên lợi danh.
+mil7.3.7|Cột buồm giữ dây, buồm: giữ niệm và tỉnh giác khi đi, đứng, ăn, nói.
+mil7.3.8|Hoa tiêu ngày đêm lái, biết hiểm, khóa bánh lái: giữ tâm, biết thiện ác, khóa ý bằng tự chế.
+mil7.3.9|Người làm trên tàu: "tàu chạy thì ta có lương, đừng lơi": giữ thân này mà quán để thoát sinh tử.
+mil7.3.10|Biển lớn có năm tính nên học. ## : Biển dạy | Không giữ xác chết = không ở với phiền não | Giữ ngọc mà không khoe = giấu đức của mình | Có loài lớn ở = sống với bạn đức cao | Không tràn bờ = không vượt giới vì mạng sống | Uống sông mãi không đầy = nghe học không chán
+mil7.4.1|Đất chịu hương hay dơ như nhau, có mùi riêng, không kẽ hở, nâng tất cả mà không mệt, không thương ghét. ## : Đất dạy | Rải hương, rải dơ vẫn thế = không động trước khen chê | Mùi riêng = hương giới | Liền, dày = giới không hở | Chở nặng không mệt = dạy người không mệt | Không ưa ghét
+mil7.4.2|Nước tự trong, mát, làm sạch, ai cũng cần, không làm hại: ngay thật, từ mát, ít muốn, không hại. ## : Nước dạy | Vốn trong = không dối trá | Vốn mát = nhẫn, thương | Rửa sạch = không để ai chê | Ai cũng mong = ít muốn, biết đủ | Không hại = không gây khổ cho ai
+mil7.4.3|Lửa đốt cỏ không thương, diệt lạnh, không thương ghét, trừ tối: đốt phiền não, sưởi bằng tinh tấn, soi bằng trí.
+mil7.4.4|Gió mang hương rừng, lay cây, đi trên không, không ở nhà: vui trong rừng đề mục, lay phiền não, tâm đi trên cao, không dính nhà.
+mil7.4.5|Núi không động, cứng, không mọc giống, là chỗ cao nhất, không ngẩng không cúi: vững trước khen chê, không cho phiền não mọc, cao bằng tuệ.
+mil7.4.6|Hư không không nắm được, có tiên, thần, chim đi lại, đáng sợ, vô biên, không dính: tâm như hư không. ## : Hư không dạy | Không ai nắm được = phiền não không bám | Chim, thần đi lại = tâm qua lại với vô thường, khổ, vô ngã | Làm người ta kinh = chán mọi hữu | Vô biên = giới, trí không lường | Không vướng = không dính nhà, lợi
+mil7.4.7|Trăng lớn dần, làm chủ các sao, đi trong đêm, lấy cung làm cờ, ai cũng mong: pháp thiện lớn dần, vui trong độc cư, lấy giới làm cờ, đến nhà nào cũng như trăng.
+mil7.4.8|Mặt trời làm khô nước, trừ tối, đi không nghỉ, có vòng hào quang, sưởi ấm người, sợ Rāhu, soi rõ tốt xấu: bảy tính nên học. ## : Mặt trời dạy | Làm khô = khô phiền não | Trừ tối | Đi luôn = tác ý luôn | Vòng sáng = vòng đề mục | Ấm người = giới sưởi đời | Sợ Rāhu = sợ lưới ác nghiệp | Soi rõ = bày thiện ác
+mil7.4.9|Sakka vui trọn, dẫn dắt chư thiên, không bất mãn: vui trọn trong viễn ly, giữ tâm hăng trong điều lành, không chán chỗ vắng.
+mil7.4.10|Vua chuyển luân thu phục dân bằng bốn cách, không để cướp nổi, ngày ngày đi khắp cõi xét, canh trong ngoài: giữ bốn chúng, ngăn ý ác, xét mình mỗi ngày, đặt niệm làm lính canh.
+mil7.5.1|Con mối che mái cho mình rồi mới đi kiếm ăn: che bằng giới và phòng hộ rồi mới đi khất thực.
+mil7.5.2|Con mèo vào hang nào cũng chỉ tìm chuột, và tìm gần thôi: chỉ tìm thân hành niệm, quán năm uẩn sinh diệt ngay đây.
+mil7.5.3|Con chuột chạy đó đây chỉ tìm mùi ăn: đi đâu cũng chỉ tìm tác ý đúng.
+mil7.5.4|Con bò cạp giơ đuôi làm khí giới: giơ trí tuệ làm khí giới.
+mil7.5.5|Con mangut xức thuốc rồi mới bắt rắn: thoa tâm từ rồi mới vào đời nhiều giận dữ.
+mil7.5.6|Chó rừng già gặp đồ ăn thì ăn, không gớm, không hỏi ngon dở: ăn chỉ để giữ thân, được gì vui nấy.
+mil7.5.7|Con nai ngày ở rừng, đêm ở chỗ trống, thấy tên thì né, thấy người thì chạy: né phiền não, tránh kẻ phá giới.
+mil7.5.8|Con bò không bỏ chuồng, gánh ách dù sướng khổ, ngửi nước mà uống, ai dắt cũng theo: không bỏ thân này, giữ phạm hạnh trọn đời, vui nhận lời dạy, nghe cả người cư sĩ.
+mil7.5.9|Con heo nóng thì xuống nước, bùn thì đào nằm: giận thì đến với từ, đặt thân vào tâm mà nằm trong đề mục.
+mil7.5.10|Con voi đạp vỡ đất, không ngoái, không ngủ chỗ cố định, xuống nước đùa, có niệm khi nhấc đặt chân: đập phiền não, nhìn thẳng, không dính chỗ, vui trong hồ niệm xứ, đi đứng tỉnh giác.
+mil7.6.1|Sư tử có bảy tính nên học. ## : Sư tử dạy | Trắng vàng sạch = tâm trong | Đi bốn chân = bốn như ý túc | Bờm đẹp = giới | Không cúi ai dù chết = không hạ mình vì đồ dùng | Ăn chỗ nào trúng chỗ ấy = khất thực tuần tự | Không ăn đồ cất | Không được ăn thì không lo
+mil7.6.2|Ngỗng đỏ không bỏ bạn, ăn rong mà đủ, không hại vật: không bỏ tác ý đúng, biết đủ, không hại ai.
+mil7.6.3|Chim peṇāhikā ghét chồng nên bỏ con, ngày đi rừng, chiều về bầy: ghét phiền não, ngày ở vắng, khi cần về nương Tăng.
+mil7.6.4|Bồ câu ở nhà người mà không chú ý đồ của họ: vào nhà người không nhìn nam nữ, đồ đạc, chỉ giữ tưởng sa-môn.
+mil7.6.5|Con cú thù quạ, đêm giết quạ; và ẩn kỹ: thù vô minh, ngồi một mình mà diệt nó; vui trong độc cư.
+mil7.6.6|Chim gõ kiến kêu báo người khác an hay nguy: giảng Pháp thì chỉ đọa xứ là đáng sợ, Niết-bàn là an.
+mil7.6.7|Con dơi vào nhà rồi ra ngay, không phá: khất thực xong thì đi; không làm phiền nhà người.
+mil7.6.8|Con đỉa bám đâu chặt đấy rồi hút: tâm bám đề mục cho chắc rồi uống vị giải thoát.
+mil7.6.9|Con rắn đi bằng bụng, tránh thuốc trừ rắn, thấy người thì lo: sống bằng tuệ, tránh ác, thấy ý xấu thì bất an.
+mil7.6.10|Con trăn nhiều ngày đói vẫn sống: ăn chưa no bốn năm miếng thì uống nước cho đủ.
+mil7.7.1|Nhện giăng lưới giữa đường, ruồi dính thì bắt: giăng lưới niệm nơi sáu cửa, phiền não dính thì diệt.
+mil7.7.2|Đứa bé bú mẹ bám điều lợi cho mình, đói thì khóc: bám mục đích mình, trong tụng, hỏi, gần thầy.
+mil7.7.3|Rùa đất sợ nước nên không xuống nước, sống lâu: thấy sợ trong phóng dật thì không rơi khỏi bốn quả.
+mil7.7.4|Khu rừng che người làm ác, vắng người, vắng ồn, yên, nơi bậc thánh ở: che lỗi người, trống phiền não, viễn ly, lặng, gần bậc thánh.
+mil7.7.5|Cây có hoa trái, cho bóng, không phân ai: hoa là giải thoát, trái là đời sa-môn; cho mọi người bóng mát tâm từ.
+mil7.7.6|Mưa làm bụi lắng, đất mát, hạt mọc, giữ cỏ cây, làm đầy ao: dập bụi phiền não, mát đời bằng từ, gieo tín, giữ giới, rưới Pháp. ## : Mưa dạy | Lắng bụi = phiền não | Dịu nóng = tâm từ | Cho hạt mọc = tín | Giữ rừng = nghề sa-môn | Đầy sông hồ = tuôn mưa Pháp
+mil7.7.7|Ngọc quý thuần sạch, không lẫn, để cạnh ngọc quý: nuôi mạng sạch, không lẫn với ác, sống cạnh bậc thánh.
+mil7.7.8|Thợ săn ít ngủ, chỉ nghĩ đến nai, biết giờ, thấy nai thì mừng: ít ngủ, tâm trên đề mục, biết giờ thiền, thấy tiến thì mừng.
+mil7.7.9|Người câu kéo cá bằng lưỡi, bỏ con mồi nhỏ: kéo quả sa-môn bằng trí, bỏ của đời nhỏ mọn.
+mil7.7.10|Thợ mộc theo sợi dây mực mà đẽo, bỏ giác lấy lõi: theo Pháp Phật mà đẽo phiền não; bỏ thường kiến, đoạn kiến, lấy lõi không.
+mil7.8.1|Chum đầy không kêu: đắc rồi, học rồi thì đừng khoe. Xem Snp 3.11. ## vs Chum nước | Vơi = kêu, như kẻ ngu | Đầy = im, như bậc trí
+mil7.8.2|Sắt đen ngậm nước không nhả: tâm giữ tác ý đúng; tín và hiểu vô thường đã có thì không mất.
+mil7.8.3|Cây lọng đi trên đầu, che đầu, chặn nắng gió mưa: đi trên phiền não, giữ tác ý đúng, chặn gió kiến chấp, lửa tham sân si.
+mil7.8.4|Ruộng có mương, có bờ, cho lúa: có bổn phận và tu tập, bờ giới và hổ thẹn, cho người cúng nhiều phước.
+mil7.8.5|Thuốc giải độc không để sâu ở, trừ mọi chất độc: không để phiền não ở, trừ độc tham, sân, si, mạn, kiến.
+mil7.8.6|Cơm nuôi mọi loài, thêm sức, ai cũng mong: làm chỗ đỡ cho đường tu, tăng phước, được đời mong.
+mil7.8.7|Cung thủ đứng vững hai chân, có vật uốn tên, tập trên đích, sáng chiều đều tập: đứng trên giới, uốn tâm bằng niệm xứ, nhắm thân này, tập sáng chiều. ## : Người bắn cung dạy | Hai chân vững = tấn và giới | Que uốn tên = niệm xứ uốn tâm | Đích = thân, quán vô thường, khổ, vô ngã | Sáng chiều tập = quán đề mục mỗi ngày
+mil8|Kết: hai trăm sáu mươi hai câu hỏi, chia sáu phần; đất rung, trời rải hoa. Vua Milinda quy y, xây tinh xá, trao ngôi cho con, xuất gia và đắc A-la-hán.

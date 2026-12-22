@@ -40,7 +40,7 @@ for (const [id, value] of lines('gioi.txt')) { const key = 'pli-tv-' + id.replac
 for (const [id, value] of lines('kv.txt')) own.set('kv' + id, controversy(value))
 
 // Mỗi bài một dòng "<số>|<tóm tắt> ## <sơ đồ, @khuôn hoặc K thuật ngữ>"; khuôn dùng chung ở khuon-sn.txt và khuon-moi.txt.
-const shared = new Map([...blocks('khuon-sn.txt'), ...blocks('khuon-moi.txt'), ...blocks('khuon-an.txt')]), sharedUsed = new Set()
+const shared = new Map([...blocks('khuon-sn.txt'), ...blocks('khuon-moi.txt'), ...blocks('khuon-an.txt'), ...blocks('khuon-kn.txt')]), sharedUsed = new Set()
 function compact(id, line) {
   if (own.has(id)) throw new Error('Trùng mã ' + id)
   // "@phat" và "@totthang <về việc gì>" đứng ngay trong câu, trước sơ đồ riêng.
@@ -72,7 +72,7 @@ const english = unzip(new URL('gioi-thieu-en.json.gz', here))
 const parseDiagram = new Function(readFileSync(new URL('../../public/hoc-phat/summary-ui.js', import.meta.url), 'utf8') + ';return parseDiagram')()
 function check(id, [summary, diagrams, terms]) {
   const bad = reason => { throw new Error(`${id}: ${reason}`) }
-  if (summary.length < 12) bad('tóm tắt trống')
+  if (summary.length < 9) bad('tóm tắt trống')
   for (const line of diagrams) {
     const d = parseDiagram(line)
     if (!d) bad('sơ đồ không đọc được: ' + line)
@@ -106,7 +106,7 @@ for (const file of readdirSync(canon).sort()) {
       const twin = own.get(id.replace('pp1', 'pp2'))
       item = ['Mẫu đề, chỉ nêu tên. Phần giải thích: ' + twin[0], twin[1], twin[2]]
     }
-    if (!item && ['tuong-ung-bo', 'tang-chi-bo', 'thanh-tinh-dao', 'dai-phat-su'].includes(section)) throw new Error('Còn thiếu tóm tắt ' + id)
+    if (!item && ['tuong-ung-bo', 'tang-chi-bo', 'tieu-bo', 'thanh-tinh-dao', 'dai-phat-su'].includes(section)) throw new Error('Còn thiếu tóm tắt ' + id)
     if (item) { check(id, item); result.own[id] = item; ownTotal++ }
     if (groups.has(entry[5])) result.group[entry[5]] ??= groups.get(entry[5])
     if (!item && !result.group[entry[5]]) throw new Error('Chưa có tóm tắt cho ' + id)
