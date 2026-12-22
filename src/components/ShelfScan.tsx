@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react'
-import { addBooks, updateBook, type StoreConfig } from '../data/githubStore'
+import { saveBatch, type StoreConfig } from '../data/githubStore'
 import { lookupIsbn } from '../data/lookup'
 import { ulid } from '../data/ulid'
 import { nameToString, type Book } from '../types/book'
@@ -124,9 +124,8 @@ export default function ShelfScan({
       return { ...b, holdings, updatedAt: now }
     })
     try {
-      if (added.length) await addBooks(cfg, added, `Thêm ${added.length} sách${loc ? ` (kệ ${loc})` : ''}`)
-      for (const b of updated) await updateBook(cfg, b)
-      onDone(added, updated, loc)
+      const what = [added.length && `thêm ${added.length} sách`, updated.length && `chuyển ${updated.length} cuốn`].filter(Boolean).join(', ')
+      onDone(added, await saveBatch(cfg, added, updated, `Quét kệ${loc ? ` ${loc}` : ''}: ${what}`), loc)
     } catch (e) {
       setError((e as Error).message)
       setBusy(false)

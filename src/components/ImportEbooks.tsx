@@ -189,8 +189,7 @@ export default function ImportEbooks({
       return { ...b, holdings: [...b.holdings, ...hs], updatedAt: now }
     })
     try {
-      await saveBatch(cfg, added, updated, `Nhập ${ready.length} sách điện tử`)
-      onDone(added, updated)
+      onDone(added, await saveBatch(cfg, added, updated, `Nhập ${ready.length} sách điện tử`))
     } catch (e) {
       setError((e as Error).message)
       setBusy(false)

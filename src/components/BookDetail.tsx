@@ -5,12 +5,16 @@ import { isEbookOnly } from '../data/format'
 import type { Excerpt } from '../types/excerpt'
 import { BookQuotes, type ExcerptActions } from './Quotes'
 import { driveViewUrl } from '../data/drive'
-import { deleteBook, type StoreConfig } from '../data/githubStore'
+import { deleteBook, updateBook, type StoreConfig } from '../data/githubStore'
 import { relatedBooks } from '../search/related'
 import { otherEditions } from '../search/editions'
-import { fmtVnd } from '../data/money'
+import { LANG_LABEL } from '../data/languages'
+import { fmtVnd, todayIso } from '../data/money'
 import { bindingLabel, nameToString, type Book, type EbookHolding, type Name } from '../types/book'
+import type { LibraryIndex } from '../search/searchIndex'
+import { unlinkEdition } from '../data/linkEditions'
 import Cover from './Cover'
+import LinkEditions from './LinkEditions'
 import AudioPanel from './AudioPanel'
 
 function Description({ text, onEdit }: { text?: string; onEdit: () => void }) {
@@ -61,10 +65,6 @@ const STATUS: Record<Book['status'], { label: string; cls: string }> = {
   wishlist: { label: 'Muốn mua', cls: 'gold' },
   lost: { label: 'Thất lạc', cls: 'bad' },
 }
-const LANG_LABEL: Record<string, string> = {
-  vi: 'Tiếng Việt', en: 'Tiếng Anh', fr: 'Tiếng Pháp', de: 'Tiếng Đức', ru: 'Tiếng Nga',
-  zh: 'Tiếng Trung', pi: 'Pāli', km: 'Tiếng Khmer', th: 'Tiếng Thái',
-}
 
 const fmtDate = (iso?: string) => {
   if (!iso) return undefined
@@ -98,6 +98,8 @@ export default function BookDetail({
   cfg,
   book,
   books,
+  index,
+  onUpdated,
   onBack,
   onEdit,
   onBought,
@@ -123,6 +125,9 @@ export default function BookDetail({
   cfg: StoreConfig
   book: Book
   books: Book[]
+  index: LibraryIndex
+  /** Các cuốn vừa được ghi lại từ trang này (nối hoặc tách ấn bản, trả sách) */
+  onUpdated: (changed: Book[]) => void
   onBack: () => void
   onEdit: () => void
   onBought?: () => void
@@ -144,6 +149,7 @@ export default function BookDetail({
   onRead: (h: EbookHolding) => void
 }) {
   const [confirming, setConfirming] = useState(false)
+  const [linking, setLinking] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const editions = useMemo(() => otherEditions(book, books), [book, books])
@@ -152,6 +158,24 @@ export default function BookDetail({
     return relatedBooks(book, books, 8, ed)
   }, [book, books, editions])
 
+  // Tách được khi cuốn này ở trong nhóm chỉ vì đã nối tay, không phải vì trùng nhan đề và tác giả.
+  const canUnlink = useMemo(
+    () => !!book.workKey && editions.some((e) => e.workKey === book.workKey) && !otherEditions(unlinkEdition(book), books).length,
+    [book, books, editions],
+  )
+  const quickSave = async (next: Book) => {
+    setBusy(true)
+    setError(null)
+    try {
+      onUpdated([await updateBook(cfg, next)])
+    } catch (e) {
+      setError((e as Error).message)
+    } finally {
+      setBusy(false)
+    }
+  }
+  const overdue = book.loan?.due && book.loan.due < todayIso()
+
   const prints = book.holdings.filter((h) => h.kind === 'print')
   const mainLoc = prints[0]?.kind === 'print' ? prints[0].location : undefined
   const st = STATUS[book.status]
@@ -159,7 +183,7 @@ export default function BookDetail({
     book.year && String(book.year),
     book.pages && `${book.pages} trang`,
     book.language && (LANG_LABEL[book.language] ?? book.language),
-    book.edition && `Tái bản lần ${book.edition}`,
+    book.edition && `In lần thứ ${book.edition}`,
   ].filter(Boolean) as string[]
 
   const rows: [string, React.ReactNode][] = [
@@ -322,6 +346,18 @@ export default function BookDetail({
             <div className="loan">
               Cho <b>{book.loan.to}</b> mượn từ {dmy(book.loan.date)}
               {book.loan.due ? `, hẹn trả ${dmy(book.loan.due)}` : ''}
+              {overdue && <b className="overdue"> · quá hạn</b>}{' '}
+              <button
+                type="button"
+                className="small-btn"
+                disabled={busy}
+                onClick={() => {
+                  const { loan: _, ...rest } = book
+                  void quickSave({ ...rest, status: 'owned', updatedAt: new Date().toISOString() })
+                }}
+              >
+                Đã trả
+              </button>
             </div>
           )}
         </div>
@@ -391,9 +427,22 @@ export default function BookDetail({
         </section>
       )}
 
-      {editions.length > 0 && (
-        <section>
+      <section>
+        <div className="section-head">
           <h3>Các bản khác của cuốn này</h3>
+          <span className="edition-tools">
+            {canUnlink && (
+              <button type="button" className="link" disabled={busy} onClick={() => void quickSave(unlinkEdition(book))} title="Cuốn này sẽ không còn hiện chung với các bản dưới đây">
+                Tách khỏi nhóm
+              </button>
+            )}
+            <button type="button" className="secondary small-btn" onClick={() => setLinking(true)}>
+              Nối với ấn bản khác
+            </button>
+          </span>
+        </div>
+        {!editions.length && <p className="muted">Chưa nối với ấn bản hay bản dịch nào khác.</p>}
+        {editions.length > 0 && (
           <ul className="editions">
             {editions.map((b) => {
               const bindings = [...new Set(b.holdings.flatMap((h) => (h.kind === 'print' && h.binding ? [bindingLabel(h.binding)!] : [])))]
@@ -407,7 +456,7 @@ export default function BookDetail({
                         {bindings.length ? bindings.join(', ') : b.holdings.some((h) => h.kind === 'print') ? 'Bản giấy' : ebook ? 'Sách điện tử' : 'Muốn mua'}
                       </span>
                       <span className="related-by">
-                        {[(b.translators ?? []).map(nameToString).join(', '), b.publisher, b.year, b.edition ? `tái bản lần ${b.edition}` : '', b.pages ? `${b.pages} trang` : '', b.isbn13 ? `ISBN ${b.isbn13}` : 'chưa có ISBN']
+                        {[(b.translators ?? []).map(nameToString).join(', '), b.publisher, b.year, b.edition ? `in lần thứ ${b.edition}` : '', b.pages ? `${b.pages} trang` : '', b.isbn13 ? `ISBN ${b.isbn13}` : 'chưa có ISBN']
                           .filter(Boolean)
                           .join(' · ')}
                       </span>
@@ -417,8 +466,8 @@ export default function BookDetail({
               )
             })}
           </ul>
-        </section>
-      )}
+        )}
+      </section>
 
       <section>
         <h3>Sách liên quan trong thư viện</h3>
@@ -449,6 +498,20 @@ export default function BookDetail({
           </p>
         )}
       </section>
+
+      {linking && (
+        <LinkEditions
+          cfg={cfg}
+          book={book}
+          books={books}
+          index={index}
+          onClose={() => setLinking(false)}
+          onSaved={(changed) => {
+            setLinking(false)
+            onUpdated(changed)
+          }}
+        />
+      )}
 
       <footer className="detail-foot">
         <span className="muted small">

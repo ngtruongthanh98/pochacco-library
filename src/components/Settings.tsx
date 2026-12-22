@@ -225,8 +225,8 @@ export function Settings({
     setDone(null)
     try {
       const now = new Date().toISOString()
-      const changed = simBooks.filter((b, i) => b !== books[i]).map((b) => ({ ...b, updatedAt: now }))
-      if (changed.length) await saveBatch(cfg, [], changed, `Phân loại: cập nhật ${changed.length} sách theo cấu trúc mới`)
+      let changed = simBooks.filter((b, i) => b !== books[i]).map((b) => ({ ...b, updatedAt: now }))
+      if (changed.length) changed = await saveBatch(cfg, [], changed, `Phân loại: cập nhật ${changed.length} sách theo cấu trúc mới`)
       const sha = await saveTaxonomy(cfg, draft, shaRef.current, 'Cập nhật cấu trúc phân loại sách')
       shaRef.current = sha
       onSaved(draft, changed, sha)

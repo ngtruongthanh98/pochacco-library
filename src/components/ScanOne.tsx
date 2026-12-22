@@ -2,13 +2,14 @@ import { useState } from 'react'
 import type { StoreConfig } from '../data/githubStore'
 import { lookupIsbn } from '../data/lookup'
 import type { Book } from '../types/book'
+import { isbn13Of } from '../search/isbn'
 import Cover from './Cover'
 import Scanner from './Scanner'
 
 const asset = (name: string) => `${import.meta.env.BASE_URL}assets/${name}`
 
-// Biểu mẫu luôn lưu isbn13 (ISBN-10 được đổi sang 13), nên chỉ cần so isbn13.
-export const findByIsbn = (books: Book[], isbn13: string) => books.find((b) => b.isbn13 === isbn13)
+// Bản ghi nhập hàng loạt có thể chỉ có ISBN-10, nên so theo ISBN đã đổi về 13 số.
+export const findByIsbn = (books: Book[], isbn13: string) => books.find((b) => isbn13Of(b) === isbn13)
 
 type Phase =
   | { kind: 'scan' }

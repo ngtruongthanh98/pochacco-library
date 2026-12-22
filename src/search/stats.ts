@@ -1,3 +1,4 @@
+import { LANG_LABEL } from '../data/languages'
 import { CATEGORY_GROUPS, categoryLabel } from '../data/categories'
 import { nameToString, type Book } from '../types/book'
 import { foldVi } from './normalizeVi'
@@ -7,10 +8,7 @@ import { personKey } from './people'
 
 export type Row = { key: string; label: string; count: number; pages?: number; extra?: string }
 
-export const LANG_LABEL: Record<string, string> = {
-  vi: 'Tiếng Việt', en: 'Tiếng Anh', fr: 'Tiếng Pháp', de: 'Tiếng Đức', ru: 'Tiếng Nga',
-  zh: 'Tiếng Trung', pi: 'Pāli', km: 'Tiếng Khmer', th: 'Tiếng Thái',
-}
+export { LANG_LABEL }
 export const STATUS_LABEL: Record<Book['status'], string> = {
   owned: 'Đang có', lent: 'Đang cho mượn', wishlist: 'Muốn mua', lost: 'Thất lạc',
 }

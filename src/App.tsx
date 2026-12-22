@@ -1,4 +1,4 @@
-import { createElement, lazy, Suspense, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent } from 'react'
+import { createElement, lazy, Suspense, useDeferredValue, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent } from 'react'
 import BookDetail from './components/BookDetail'
 import CatalogTable from './components/CatalogTable'
 import { MetadataFilters, SavedFilters } from './components/CatalogFilterPanel'
@@ -18,7 +18,7 @@ import ShelfPlan from './components/ShelfPlan'
 import BookForm from './components/BookForm'
 import { applyTaxonomy, DEFAULT_GROUPS, CATEGORY_GROUPS, categoryLabel, parseTaxonomy, type CategoryGroup } from './data/categories'
 import { buildAccountFile, isValidUsername, login, LoginError } from './auth/accounts'
-import { clearConfig, fetchCatalog, fetchTaxonomy, loadConfig, saveConfig, type StoreConfig } from './data/githubStore'
+import { clearConfig, forgetCatalog, fetchCatalog, fetchTaxonomy, loadConfig, saveConfig, type StoreConfig } from './data/githubStore'
 import { Settings } from './components/Settings'
 // Trò chơi: gói riêng ở repo pochacco-library-game, nhúng qua git submodule tại game/
 const GamesPage = lazy(() => import('../game/src/GamesPage'))
@@ -290,7 +290,12 @@ function BookRow({ b, cfg, onOpen, index = 0, selecting = false, picked = false,
       role="button"
       tabIndex={0}
       onClick={selecting ? onPick : onOpen}
-      onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (selecting ? onPick?.() : onOpen())}
+      onKeyDown={(e) => {
+        if (e.target !== e.currentTarget || (e.key !== 'Enter' && e.key !== ' ')) return
+        e.preventDefault() // phím cách không cuộn trang
+        if (selecting) onPick?.()
+        else onOpen()
+      }}
     >
       {(selecting || picked) && (
         <button
@@ -363,9 +368,11 @@ export default function App() {
   const [selecting, setSelecting] = useState(false)
   // Danh mục tài liệu theo bài viết (config/reflists.json)
   const [refLists, setRefLists] = useState<RefList[]>([])
-  const refSha = useRef<string | null>(null)
-  const refLoaded = useRef(false)
+  /** Bản danh mục tài liệu lần đọc hoặc ghi gần nhất, để gộp khi máy khác cũng vừa sửa. */
+  const refBase = useRef<{ sha: string | null; lists: RefList[] }>({ sha: null, lists: [] })
   const refTimer = useRef(0)
+  const refQueue = useRef(Promise.resolve())
+  const refPending = useRef<string | null>(null)
   const refListsRef = useRef(refLists)
   refListsRef.current = refLists
   const [refView, setRefView] = useState<string | null>(initial.refList)
@@ -387,7 +394,12 @@ export default function App() {
   const [queue, setQueue] = useState<{ ids: string[]; total: number } | null>(null)
   const [books, setBooks] = useState<Book[]>([])
   const [error, setError] = useState<string | null>(null)
+  const [offline, setOffline] = useState(false)
+  const [reload, setReload] = useState(0)
   const [loading, setLoading] = useState(false)
+  // Biểu mẫu sách đang có thay đổi chưa lưu: hỏi lại trước khi rời đi.
+  const formDirty = useRef(false)
+  const [leaving, setLeaving] = useState<{ go: () => void } | null>(null)
   const [q, setQ] = useState(initial.q)
   const [sort, setSort] = useState<SortKey | null>(initial.sort)
   const [fmt, setFmt] = useState<FormatFilter>(initial.fmt)
@@ -477,6 +489,7 @@ export default function App() {
 
   const doLogout = () => {
     clearConfig()
+    void forgetCatalog()
     replaceNext()
     setConfirmLogout(false)
     setCfg(null)
@@ -497,14 +510,45 @@ export default function App() {
     const next = fn(refListsRef.current)
     refListsRef.current = next
     setRefLists(next)
-    if (!cfg) return
+    refPending.current = message
     window.clearTimeout(refTimer.current)
-    refTimer.current = window.setTimeout(() => {
-      saveRefLists(cfg, refListsRef.current, refSha.current, message)
-        .then((sha) => (refSha.current = sha))
-        .catch((e: Error) => setNotice({ title: 'Chưa lưu được danh mục tài liệu', text: e.message }))
-    }, 1500)
+    refTimer.current = window.setTimeout(flushLists, 1500)
   }
+  /** Ghi ngay các thay đổi danh mục tài liệu đang chờ; các lần ghi nối đuôi nhau để không tự xung đột. */
+  const flushLists = () => {
+    window.clearTimeout(refTimer.current)
+    const message = refPending.current
+    if (!cfg || message === null) return
+    refPending.current = null
+    refQueue.current = refQueue.current.then(async () => {
+      const sent = refListsRef.current
+      try {
+        const saved = await saveRefLists(cfg, sent, refBase.current, message)
+        refBase.current = saved
+        // Có danh mục từ máy khác được gộp vào, và người dùng chưa sửa gì thêm trong lúc ghi.
+        if (saved.lists !== sent && refListsRef.current === sent) setRefLists(saved.lists)
+      } catch (e) {
+        refPending.current ??= message
+        setNotice({ title: 'Chưa lưu được danh mục tài liệu', text: (e as Error).message })
+      }
+    })
+  }
+  const flushRef = useRef(flushLists)
+  flushRef.current = flushLists
+  useEffect(() => {
+    // Đóng tab hoặc chuyển ứng dụng trong lúc còn chờ 1,5 giây: ghi luôn.
+    const onHide = () => document.visibilityState === 'hidden' && flushRef.current()
+    const onLeave = (e: BeforeUnloadEvent) => {
+      if (refPending.current !== null) flushRef.current()
+      if (formDirty.current) e.preventDefault()
+    }
+    document.addEventListener('visibilitychange', onHide)
+    window.addEventListener('beforeunload', onLeave)
+    return () => {
+      document.removeEventListener('visibilitychange', onHide)
+      window.removeEventListener('beforeunload', onLeave)
+    }
+  }, [])
   const now = () => new Date().toISOString()
   const patchList = (id: string, patch: Partial<Pick<RefList, 'books' | 'style' | 'numbered' | 'name'>>) =>
     changeLists((ls) => ls.map((l) => (l.id === id ? { ...l, ...patch, updatedAt: now() } : l)), `Danh mục tài liệu: ${refListsRef.current.find((l) => l.id === id)?.name ?? ''}`)
@@ -527,14 +571,23 @@ export default function App() {
     }
     if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
     const destination = event.target.closest<HTMLElement>('a[data-page]')?.dataset.page
+    if (!destination) return
+    if (goDestination(destination)) event.preventDefault()
+  }
+  /** Mở một mục trong thanh điều hướng; trả false nếu mục đó không thuộc ứng dụng. */
+  const goDestination = (destination: string) => {
+    if (formDirty.current) {
+      setLeaving({ go: () => goDestination(destination) })
+      return true
+    }
     if (destination === 'people') openPerson(null)
     else if (destination === 'series') openSeries(null)
     else if (destination === 'refs') openRefs(null)
     else if (destination === 'library' || destination === 'stats' || destination === 'quotes' ||
       destination === 'games' || destination === 'suggest' || destination === 'shelves' || destination === 'settings') {
       goTab(destination)
-    } else return
-    event.preventDefault()
+    } else return false
+    return true
   }
 
   const openSeries = (key: string | null) => {
@@ -602,12 +655,11 @@ export default function App() {
       .catch(() => undefined)
     loadRefLists(cfg)
       .then((r) => {
-        refSha.current = r.sha
+        refBase.current = r
         setRefLists(r.lists)
-        refLoaded.current = true
       })
       .catch(() => undefined)
-    Promise.all([fetchCatalog(cfg).then(setBooks), tax, ex, rc])
+    Promise.all([fetchCatalog(cfg, (src) => setOffline(src.offline)).then(setBooks), tax, ex, rc])
       .catch((e: Error) => setError(e.message))
       .finally(() => {
         // Đọc lại nhóm/danh mục từ địa chỉ web theo bộ phân loại vừa nạp (có thể là nhóm tùy biến).
@@ -619,7 +671,7 @@ export default function App() {
         setLoading(false)
       })
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cfg])
+  }, [cfg, reload])
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const index = useMemo(() => buildIndex(books), [books, taxVer])
@@ -664,29 +716,57 @@ export default function App() {
   useEffect(() => {
     const base = 'Pochacco Library'
     document.title = openBook ? `${openBook.title} · ${base}` : page === 'stats' ? `Thống kê · ${base}` : page === 'settings' ? `Cài đặt · ${base}` : page === 'quotes' ? `Trích dẫn · ${base}` : page === 'games' ? `Trò chơi · ${base}` : page === 'refs' ? `Tài liệu tham khảo · ${base}` : page === 'people' ? `${person ?? 'Tác giả'} · ${base}` : page === 'series' ? `Bộ sách · ${base}` : page === 'suggest' ? `Gợi ý bổ sung · ${base}` : page === 'shelves' ? `Xếp kệ · ${base}` : base
-  }, [openBook, page])
+  }, [openBook, page, person])
   const facets = useMemo(() => catalogFacets(books), [books])
-  const searching = q.trim().length > 0
-  const queryResults = searching ? index.search(q).map((r) => byId.get(r.id as string)!).filter(Boolean) : books
-  const matched = metadataCount ? queryResults.filter(catalogMatcher(catalogFilters)) : queryResults
-  const addedOk = addedMatcher(added)
-  const inAllCategories = added || fmt ? matched.filter((b) => addedOk(b) && matchFormat(b, fmt)) : matched
-  const inGroup = (b: Book, g: number) =>
-    g < 0 || (b.categories ?? []).some((c) => CATEGORY_GROUPS[g]?.items.some((i) => i.id === c))
-  const groupCount = (g: number) => inAllCategories.filter((b) => inGroup(b, g)).length
-  const catCount = (id: string) => inAllCategories.filter((b) => b.categories?.includes(id)).length
-  const inCats = matched.filter((b) => (cat ? b.categories?.includes(cat) : inGroup(b, group)))
-  const inAdded = added ? inCats.filter(addedOk) : inCats
+  // Gõ tìm kiếm: ô nhập phản hồi ngay, danh sách tính lại sau một nhịp.
+  const dq = useDeferredValue(q)
+  const searching = dq.trim().length > 0
+  const matched = useMemo(() => {
+    const hits = searching ? index.search(dq).map((r) => byId.get(r.id)).filter((b): b is Book => !!b) : books
+    return metadataCount ? hits.filter(catalogMatcher(catalogFilters)) : hits
+  }, [searching, dq, index, byId, books, metadataCount, catalogFilters])
+  const inAllCategories = useMemo(() => {
+    const ok = addedMatcher(added)
+    return added || fmt ? matched.filter((b) => ok(b) && matchFormat(b, fmt)) : matched
+  }, [matched, added, fmt])
+  // Đếm một lượt cho mọi nhóm và mục con, thay vì duyệt lại cả thư viện cho từng mục.
+  const counts = useMemo(() => {
+    const groupOf = new Map(CATEGORY_GROUPS.flatMap((g, i) => g.items.map((c) => [c.id, i] as const)))
+    const cats = new Map<string, number>()
+    const groups = new Map<number, number>()
+    for (const b of inAllCategories) {
+      const mine = new Set(b.categories ?? [])
+      const seen = new Set<number>()
+      for (const c of mine) {
+        cats.set(c, (cats.get(c) ?? 0) + 1)
+        const g = groupOf.get(c)
+        if (g !== undefined) seen.add(g)
+      }
+      for (const g of seen) groups.set(g, (groups.get(g) ?? 0) + 1)
+    }
+    return { cats, groups }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [inAllCategories, taxVer])
+  const groupCount = (g: number) => counts.groups.get(g) ?? 0
+  const catCount = (id: string) => counts.cats.get(id) ?? 0
+  const inCats = useMemo(() => {
+    if (cat) return matched.filter((b) => b.categories?.includes(cat))
+    if (group < 0) return matched
+    const ids = new Set(CATEGORY_GROUPS[group]?.items.map((i) => i.id))
+    return matched.filter((b) => b.categories?.some((c) => ids.has(c)))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [matched, cat, group, taxVer])
+  const inAdded = useMemo(() => (added ? inCats.filter(addedMatcher(added)) : inCats), [inCats, added])
   const addedCount = (f: string) => inCats.filter(addedMatcher(f)).length
   const fmtCount = (k: FormatFilter) => (k ? inAdded.filter((b) => matchFormat(b, k)).length : inAdded.length)
-  const filtered = fmt ? inAdded.filter((b) => matchFormat(b, fmt)) : inAdded
+  const filtered = useMemo(() => (fmt ? inAdded.filter((b) => matchFormat(b, fmt)) : inAdded), [inAdded, fmt])
   const filtering = searching || group >= 0 || advCount > 0
   // Đang tìm thì mặc định xếp theo độ phù hợp; không tìm thì theo lựa chọn đã nhớ.
   const sortKey: SortKey = sort ?? (searching ? 'phu-hop' : sortPref)
-  const sorted = sortBooks(filtered, sortKey === 'phu-hop' && !searching ? 'moi' : sortKey)
+  const sorted = useMemo(() => sortBooks(filtered, sortKey === 'phu-hop' && !searching ? 'moi' : sortKey), [filtered, sortKey, searching])
   const filterParams = new URLSearchParams()
   writeCatalogFilters(filterParams, catalogFilters)
-  const listKey = JSON.stringify([q, group, cat, fmt, added, sortKey, filterParams.toString()])
+  const listKey = JSON.stringify([dq, group, cat, fmt, added, sortKey, filterParams.toString()])
   // Lần đầu (key rỗng) chấp nhận số trang từ địa chỉ web; sau đó chỉ giữ khi bộ lọc không đổi.
   const wantedPg = pgState.key === '' || pgState.key === listKey ? pgState.pg : 1
   const pages = pageSize === 0 ? 1 : Math.max(1, Math.ceil(sorted.length / pageSize))
@@ -742,6 +822,7 @@ export default function App() {
             cfg={cfg}
             books={books}
             initial={byId.get(queue.ids[0])}
+            onDirty={(d) => (formDirty.current = d)}
             cancelLabel="Bỏ qua cuốn này"
             banner={
               <div className="queue-bar">
@@ -981,6 +1062,7 @@ export default function App() {
             books={books}
             initial={byId.get(openId)}
             markBought={buyMode}
+            onDirty={(d) => (formDirty.current = d)}
             banner={
               buyMode ? (
                 <div className="dup-banner">
@@ -1007,6 +1089,11 @@ export default function App() {
               excerptActions={excerptActions}
               onTopic={(t) => openTopic(t)}
               books={books}
+              index={index}
+              onUpdated={(changed) => {
+                const m = new Map(changed.map((b) => [b.id, b]))
+                setBooks((prev) => prev.map((b) => m.get(b.id) ?? b))
+              }}
               onDuplicate={() => {
                 const src = byId.get(openId)!
                 setPrefill(duplicateDraft(src))
@@ -1070,6 +1157,14 @@ export default function App() {
               }}
             />
           </>
+        ) : openId && !loading && !error && books.length > 0 ? (
+          <div className="card">
+            <h2>Không tìm thấy cuốn này</h2>
+            <p>Sách có thể đã bị xóa hoặc được gộp vào một bản ghi khác.</p>
+            <div className="actions">
+              <button onClick={() => { replaceNext(); setOpenId(null); setEditing(false) }}>Về danh sách</button>
+            </div>
+          </div>
         ) : scanMode === 'one' ? (
           <ScanOne
             cfg={cfg}
@@ -1129,6 +1224,7 @@ export default function App() {
             cfg={cfg}
             books={books}
             prefill={prefill ?? undefined}
+            onDirty={(d) => (formDirty.current = d)}
             banner={
               dupFrom && dupMode === 'edition' ? (
                 <div className="dup-banner">
@@ -1499,7 +1595,18 @@ export default function App() {
             )}
             {loading && <State img="anim-read" title="Pochacco đang lật danh mục..." />}
             {error && (
-              <State img="anim-sleepy" title="Chưa tải được danh mục" text={error} />
+              <>
+                <State img="anim-sleepy" title="Chưa tải được danh mục" text={error} />
+                <div className="actions retry-row">
+                  <button onClick={() => setReload((n) => n + 1)}>Thử lại</button>
+                </div>
+              </>
+            )}
+            {!loading && !error && offline && (
+              <p className="offline-note" role="status">
+                Không kết nối được GitHub nên đang xem bản lưu trên máy; chưa lưu thay đổi được.{' '}
+                <button className="link" onClick={() => setReload((n) => n + 1)}>Tải lại</button>
+              </p>
             )}
             {!loading && !error && books.length === 0 && (
               <div className="empty">
@@ -1677,6 +1784,21 @@ export default function App() {
           danger
           onConfirm={doLogout}
           onCancel={() => setConfirmLogout(false)}
+        />
+      )}
+      {leaving && (
+        <ConfirmDialog
+          title="Bỏ các thay đổi chưa lưu?"
+          text="Thông tin vừa nhập trong biểu mẫu sẽ mất nếu rời trang này."
+          confirmLabel="Bỏ thay đổi"
+          cancelLabel="Ở lại sửa tiếp"
+          danger
+          onConfirm={() => {
+            formDirty.current = false
+            setLeaving(null)
+            leaving.go()
+          }}
+          onCancel={() => setLeaving(null)}
         />
       )}
       {openBook && readingHolding && (

@@ -1,3 +1,4 @@
+import { LANG_LABEL } from '../data/languages'
 import { useMemo, useState } from 'react'
 import { FIELD_LABEL, parseBookText, type Parsed } from '../data/pasteParse'
 import { foldVi } from '../search/normalizeVi'
@@ -7,7 +8,6 @@ type Key = keyof Parsed
 export type PastePatch = Partial<Record<Key, string>>
 
 const ORDER: Key[] = ['title', 'authors', 'translators', 'editors', 'publisher', 'partner', 'place', 'year', 'pages', 'sizeCm', 'isbn', 'language', 'description']
-const LANG_LABEL: Record<string, string> = { vi: 'Tiếng Việt', en: 'Tiếng Anh', fr: 'Tiếng Pháp', zh: 'Tiếng Trung', ja: 'Tiếng Nhật', ko: 'Tiếng Hàn', de: 'Tiếng Đức', ru: 'Tiếng Nga' }
 
 /**
  * Tra trên các trang sách Việt Nam rồi dán phần "Thông tin chi tiết" vào đây: ứng dụng tách ra từng ô,

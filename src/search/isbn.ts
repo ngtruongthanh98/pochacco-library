@@ -1,3 +1,4 @@
+import type { Book } from '../types/book'
 import { normalizeIsbn } from './normalizeVi'
 
 const isValid13 = (s: string) =>
@@ -24,4 +25,11 @@ export const parseIsbn = (raw: string): IsbnResult => {
   if (s.length === 13) return isValid13(s) ? { ok: true, isbn13: s } : { ok: false, message: 'ISBN-13 sai số kiểm tra.' }
   if (s.length === 10) return isValid10(s) ? { ok: true, isbn13: to13(s), isbn10: s } : { ok: false, message: 'ISBN-10 sai số kiểm tra.' }
   return { ok: false, message: 'ISBN phải có 10 hoặc 13 chữ số.' }
+}
+
+/** ISBN-13 của một cuốn, đổi từ ISBN-10 nếu bản ghi chỉ có ISBN-10; không có hoặc sai thì trả undefined. */
+export const isbn13Of = (b: Pick<Book, 'isbn13' | 'isbn10'>): string | undefined => {
+  if (b.isbn13) return normalizeIsbn(b.isbn13)
+  const r = b.isbn10 ? parseIsbn(b.isbn10) : null
+  return r?.ok ? r.isbn13 : undefined
 }

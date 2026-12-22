@@ -1,6 +1,8 @@
 import { applyCategoryReview, parseCategoryReview } from './categoryReview'
 import { withPrintCopyIds } from './printCopies'
 import type { Book } from '../types/book'
+import { clearCatalogCache, readCachedShards, readLastListing, writeCachedShards, type ShardRef } from './catalogCache'
+import { mergeBook, sameBook } from './mergeBook'
 
 export type StoreConfig = {
   owner: string
@@ -33,6 +35,15 @@ export const saveConfig = (cfg: StoreConfig, remember = false) => {
     ;(remember ? localStorage : sessionStorage).setItem(SESSION_KEY, JSON.stringify(cfg))
   } catch {
     /* bộ nhớ trình duyệt bị chặn: phiên chỉ còn trong bộ nhớ tạm */
+  }
+}
+
+/** Người dùng đã chọn "Ghi nhớ trên thiết bị này": chỉ khi đó mới giữ bản sao danh mục trên máy. */
+const isRemembered = () => {
+  try {
+    return !!localStorage.getItem(SESSION_KEY)
+  } catch {
+    return false
   }
 }
 
@@ -106,29 +117,99 @@ const fetchCategoryReview = async (cfg: StoreConfig, ref: string) => {
 
 type DirEntry = { name: string; path: string; sha: string; type: string }
 
-/** Đọc toàn bộ các tệp catalog/books-*.json trong repo dữ liệu. */
-export const fetchCatalog = async (cfg: StoreConfig): Promise<Book[]> => {
-  const ref = cfg.branch ?? 'main'
-  const dir = await fetch(`${API}/repos/${cfg.owner}/${cfg.repo}/contents/catalog?ref=${ref}`, {
-    headers: headers(cfg),
-    cache: 'no-store',
-  })
-  if (!dir.ok) throw new Error(`Không đọc được thư mục catalog (HTTP ${dir.status})`)
-  const entries = ((await dir.json()) as DirEntry[]).filter(
-    (e) => e.type === 'file' && /^books-\d+\.json$/.test(e.name),
+/** Lỗi HTTP khi đọc dữ liệu, diễn giải cho người dùng biết phải làm gì. */
+const readError = (what: string, res: Response) => {
+  if (res.status === 401) return new Error('Token GitHub đã hết hạn hoặc bị thu hồi. Tạo token mới rồi tạo lại tài khoản.')
+  if ((res.status === 403 || res.status === 429) && res.headers.get('x-ratelimit-remaining') === '0') {
+    const at = new Date(Number(res.headers.get('x-ratelimit-reset')) * 1000)
+    return new Error(`Đã dùng hết lượt gọi GitHub trong giờ này. Thử lại sau ${at.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}.`)
+  }
+  return new Error(`Không đọc được ${what} (HTTP ${res.status})`)
+}
+
+const isShard = (e: DirEntry) => e.type === 'file' && /^books-\d+\.json$/.test(e.name)
+
+/** Chạy tối đa `limit` việc cùng lúc (GitHub từ chối khi có hơn 100 yêu cầu song song). */
+const pool = async <T, R>(items: T[], limit: number, fn: (x: T) => Promise<R>): Promise<R[]> => {
+  const out: R[] = []
+  let next = 0
+  await Promise.all(
+    Array.from({ length: Math.min(limit, items.length) }, async () => {
+      while (next < items.length) {
+        const i = next++
+        out[i] = await fn(items[i])
+      }
+    }),
   )
-  const [review, shards] = await Promise.all([
+  return out
+}
+
+// Những gì đã tải ở lần đọc gần nhất: bản gốc của từng cuốn (để phát hiện thay đổi từ nơi khác) và tệp đang chứa nó.
+let loadedReview: ReturnType<typeof parseCategoryReview> = new Map()
+const loadedRaw = new Map<string, Book>()
+const shardOf = new Map<string, string>()
+
+/** Bản ghi như ứng dụng hiển thị: áp bản rà soát chủ đề và gán mã cho từng bản giấy. */
+const toView = (raw: Book) => withPrintCopyIds(applyCategoryReview(raw, loadedReview.get(raw.id)))
+const remember = (path: string, books: Book[]) => {
+  for (const b of books) {
+    loadedRaw.set(b.id, b)
+    shardOf.set(b.id, path)
+  }
+}
+
+export type CatalogSource = { offline: boolean }
+
+/**
+ * Đọc toàn bộ các tệp catalog/books-*.json. Tệp nào không đổi kể từ lần trước (cùng sha) thì lấy từ bộ nhớ máy,
+ * nên thường chỉ phải tải vài tệp vừa sửa. Mất mạng thì dùng bản lưu gần nhất, báo qua `onSource`.
+ */
+export const fetchCatalog = async (cfg: StoreConfig, onSource?: (s: CatalogSource) => void): Promise<Book[]> => {
+  const ref = cfg.branch ?? 'main'
+  const scope = `${cfg.owner}/${cfg.repo}@${ref}`
+  const useCache = isRemembered()
+  let listing: ShardRef[]
+  let offline = false
+  try {
+    const dir = await fetch(`${API}/repos/${cfg.owner}/${cfg.repo}/contents/catalog?ref=${ref}`, { headers: headers(cfg), cache: 'no-store' })
+    if (!dir.ok) throw readError('thư mục catalog', dir)
+    listing = ((await dir.json()) as DirEntry[]).filter(isShard).map(({ path, sha }) => ({ path, sha }))
+  } catch (error) {
+    // fetch ném TypeError khi mất mạng; các lỗi khác (token, quyền) phải báo cho người dùng.
+    const last = error instanceof TypeError && useCache ? await readLastListing(scope) : null
+    if (!last) throw error instanceof TypeError ? new Error('Không kết nối được GitHub. Kiểm tra mạng rồi thử lại.') : error
+    listing = last
+    offline = true
+  }
+  const cached = useCache ? await readCachedShards(listing.map((x) => x.sha)) : new Map<string, Book[]>()
+  const missing = listing.filter((x) => !cached.has(x.sha))
+  if (offline && missing.length) throw new Error('Không kết nối được GitHub và bản lưu trên máy chưa đủ. Kiểm tra mạng rồi thử lại.')
+  const [review, fresh] = await Promise.all([
     fetchCategoryReview(cfg, ref),
-    Promise.all(entries.map(async (e) => {
-      const res = await fetch(
-        `${API}/repos/${cfg.owner}/${cfg.repo}/contents/${e.path}?ref=${ref}`,
-        { headers: headers(cfg, 'application/vnd.github.raw+json'), cache: 'no-store' },
-      )
-      if (!res.ok) throw new Error(`Không đọc được ${e.path} (HTTP ${res.status})`)
-      return (await res.json()) as Book[]
-    })),
+    pool(missing, 16, async ({ path, sha }) => {
+      // Đọc theo sha của tệp (blob) nên nội dung luôn khớp với danh sách vừa lấy, kể cả khi có người vừa đẩy bản mới.
+      const res = await fetch(`${API}/repos/${cfg.owner}/${cfg.repo}/git/blobs/${sha}`, { headers: headers(cfg, 'application/vnd.github.raw+json'), cache: 'no-store' })
+      if (!res.ok) throw readError(path, res)
+      return [sha, (await res.json()) as Book[]] as const
+    }),
   ])
-  return shards.flat().map((book) => withPrintCopyIds(applyCategoryReview(book, review.get(book.id))))
+  const freshMap = new Map(fresh)
+  if (useCache && !offline) void writeCachedShards(scope, listing, freshMap)
+  onSource?.({ offline })
+  loadedReview = review
+  loadedRaw.clear()
+  shardOf.clear()
+  return listing.flatMap(({ path, sha }) => {
+    const books = cached.get(sha) ?? freshMap.get(sha)!
+    remember(path, books)
+    return books.map(toView)
+  })
+}
+
+export const forgetCatalog = () => {
+  loadedRaw.clear()
+  shardOf.clear()
+  return clearCatalogCache()
 }
 
 // ---------- Ghi dữ liệu ----------
@@ -225,6 +306,7 @@ export const addBooks = async (cfg: StoreConfig, newBooks: Book[], message?: str
       const msg = message ?? (chunk.length === 1 ? `Thêm sách: ${chunk[0].title}` : `Thêm ${chunk.length} sách`)
       const res = await writeShard(cfg, path, ref, [...shard.books, ...chunk], shard.sha, msg)
       if (res.ok) {
+        remember(path, chunk)
         pending = pending.slice(chunk.length)
         continue
       }
@@ -255,42 +337,63 @@ const listShards = async (cfg: StoreConfig, ref: string) => {
     .sort()
 }
 
+/** Bản cần ghi cho một cuốn: nếu bản trong repo đã khác lúc mở trang thì gộp từng trường, tránh ghi đè. */
+const reconcile = (mine: Book, stored: Book): Book => {
+  const base = loadedRaw.get(mine.id)
+  return withPrintCopyIds(!base || sameBook(base, stored) ? mine : mergeBook(toView(base), mine, toView(stored)))
+}
+
 /**
- * Sửa hoặc xóa một bản ghi theo id: tìm tệp phân mảnh đang chứa nó, đọc kèm sha, ghi lại.
- * `change` trả về bản ghi mới, hoặc null để xóa.
+ * Sửa hoặc xóa một bản ghi theo id: mở đúng tệp phân mảnh đã biết đang chứa nó (không thấy mới dò các tệp khác),
+ * đọc kèm sha, ghi lại. `change` trả về bản ghi mới, hoặc null để xóa.
  */
 const modifyBook = async (
   cfg: StoreConfig,
   id: string,
-  change: (old: Book) => Book | null,
+  change: (stored: Book) => Book | null,
   message: string,
-): Promise<void> => {
+): Promise<Book | null> => {
   const ref = cfg.branch ?? 'main'
   for (let attempt = 0; attempt < 3; attempt++) {
-    let found = false
-    for (const path of await listShards(cfg, ref)) {
-      const shard = await readShard(cfg, path, ref)
-      const i = shard.books.findIndex((b) => b.id === id)
-      if (i < 0) continue
-      found = true
-      const next = change(shard.books[i])
-      const books = next
-        ? shard.books.map((b, k) => (k === i ? withPrintCopyIds(next) : b))
-        : shard.books.filter((_, k) => k !== i)
-      const res = await writeShard(cfg, path, ref, books, shard.sha, message)
-      if (res.ok) return
-      if (res.status === 409 || res.status === 422) break // tệp vừa đổi: đọc lại từ đầu
-      if (res.status === 403 || res.status === 404)
-        throw new Error('Token không có quyền ghi vào repo dữ liệu (cần Contents: Read and write).')
-      throw new Error(`Không lưu được (HTTP ${res.status})`)
+    const hint = shardOf.get(id)
+    let hit: (FileRead & { path: string }) | undefined
+    if (hint) {
+      const shard = await readShard(cfg, hint, ref)
+      if (shard.books.some((b) => b.id === id)) hit = { ...shard, path: hint }
     }
-    if (!found) throw new Error('Không tìm thấy sách này trong repo dữ liệu (có thể đã bị xóa ở nơi khác).')
+    if (!hit) {
+      for (const path of await listShards(cfg, ref)) {
+        if (path === hint) continue
+        const shard = await readShard(cfg, path, ref)
+        if (shard.books.some((b) => b.id === id)) {
+          hit = { ...shard, path }
+          break
+        }
+      }
+    }
+    if (!hit) throw new Error('Không tìm thấy sách này trong repo dữ liệu (có thể đã bị xóa ở nơi khác).')
+    const next = change(hit.books.find((b) => b.id === id)!)
+    const books = next ? hit.books.map((b) => (b.id === id ? next : b)) : hit.books.filter((b) => b.id !== id)
+    const res = await writeShard(cfg, hit.path, ref, books, hit.sha, message)
+    if (res.ok) {
+      if (next) remember(hit.path, [next])
+      else {
+        loadedRaw.delete(id)
+        shardOf.delete(id)
+      }
+      return next
+    }
+    if (res.status === 409 || res.status === 422) continue // tệp vừa đổi: đọc lại từ đầu
+    if (res.status === 403 || res.status === 404)
+      throw new Error('Token không có quyền ghi vào repo dữ liệu (cần Contents: Read and write).')
+    throw new Error(`Không lưu được (HTTP ${res.status})`)
   }
   throw new Error('Danh mục vừa bị thay đổi ở nơi khác. Tải lại trang rồi thử lại.')
 }
 
-export const updateBook = (cfg: StoreConfig, book: Book) =>
-  modifyBook(cfg, book.id, () => book, `Sửa sách: ${book.title}`)
+/** Lưu một cuốn đã sửa; trả về bản thật sự được ghi (có thể đã gộp thay đổi từ nơi khác). */
+export const updateBook = async (cfg: StoreConfig, book: Book): Promise<Book> =>
+  (await modifyBook(cfg, book.id, (stored) => reconcile(book, stored), `Sửa sách: ${book.title}`))!
 
 export const deleteBook = (cfg: StoreConfig, book: Book) =>
   modifyBook(cfg, book.id, () => null, `Xóa sách: ${book.title}`)
@@ -338,7 +441,8 @@ export const uploadCover = async (cfg: StoreConfig, bookId: string, blob: Blob, 
     body: JSON.stringify({ message: `Ảnh bìa: ${title}`, branch: ref, content: await blobToB64(blob), ...(sha ? { sha } : {}) }),
   })
   if (!res.ok) throw new Error(`Không tải được ảnh bìa lên (HTTP ${res.status})`)
-  coverCache.delete(`${cfg.owner}/${cfg.repo}/${path}`)
+  // Dùng ngay ảnh vừa chọn: tải lại từ GitHub có thể vẫn nhận ảnh cũ trong bộ nhớ đệm HTTP (60 giây).
+  coverCache.set(`${cfg.owner}/${cfg.repo}/${path}`, Promise.resolve(URL.createObjectURL(blob)))
   return `repo:${path}`
 }
 
@@ -358,21 +462,42 @@ export const prepareCover = async (file: File): Promise<Blob> => {
 /**
  * Ghi gộp: sửa các bản ghi đã có (theo id) và thêm bản ghi mới trong một lượt,
  * mỗi tệp phân mảnh thay đổi là một commit. Gặp xung đột thì đọc lại và thử lại.
+ * Trả về các bản sửa thật sự được ghi (có thể đã gộp thay đổi từ nơi khác).
  */
-export const saveBatch = async (cfg: StoreConfig, adds: Book[], updates: Book[], message: string): Promise<void> => {
+export const saveBatch = async (cfg: StoreConfig, adds: Book[], updates: Book[], message: string): Promise<Book[]> => {
   const ref = cfg.branch ?? 'main'
+  const mine = new Map(updates.map((b) => [b.id, b]))
+  const written = new Map<string, Book>()
   for (let attempt = 0; attempt < 3; attempt++) {
-    const paths = await listShards(cfg, ref)
-    if (!paths.length) paths.push(`catalog/${shardName(0)}`)
-    const shards = await Promise.all(paths.map(async (p) => ({ path: p, ...(await readShard(cfg, p, ref)) })))
-    const byId = new Map(updates.map((b) => [b.id, withPrintCopyIds(b)]))
-    const existing = new Set(shards.flatMap((s) => s.books.map((b) => b.id)))
-    const changed = new Map<string, Book[]>()
-    for (const s of shards) {
-      if (s.books.some((b) => byId.has(b.id))) changed.set(s.path, s.books.map((b) => byId.get(b.id) ?? b))
+    const all = await listShards(cfg, ref)
+    if (!all.length) all.push(`catalog/${shardName(0)}`)
+    const read = (paths: string[]) => pool(paths, 16, async (p) => ({ path: p, ...(await readShard(cfg, p, ref)) }))
+    // Chỉ đọc những tệp chứa sách cần sửa, và tệp cuối nếu có sách mới; thiếu cuốn nào mới dò hết các tệp còn lại.
+    const need = new Set(updates.filter((b) => !written.has(b.id)).map((b) => shardOf.get(b.id)).filter((p): p is string => !!p && all.includes(p)))
+    if (adds.length) need.add(all.at(-1)!)
+    let shards = await read([...need])
+    const found = () => new Set(shards.flatMap((s) => s.books.map((b) => b.id)))
+    if (updates.some((b) => !written.has(b.id) && !found().has(b.id))) {
+      shards = [...shards, ...(await read(all.filter((p) => !need.has(p))))]
+      const have = found()
+      const lost = updates.filter((b) => !written.has(b.id) && !have.has(b.id))
+      if (lost.length) throw new Error(`Không tìm thấy ${lost.length} sách trong repo dữ liệu (có thể đã bị xóa ở nơi khác), ví dụ «${lost[0].title}». Tải lại trang rồi thử lại.`)
     }
-    let pending = adds.filter((b) => !existing.has(b.id)).map(withPrintCopyIds)
-    let n = Number(paths.at(-1)!.slice(-8, -5))
+    const changed = new Map<string, Book[]>()
+    const merged = new Map<string, Book>()
+    for (const s of shards) {
+      if (!s.books.some((b) => mine.has(b.id) && !written.has(b.id))) continue
+      changed.set(s.path, s.books.map((b) => {
+        const m = mine.get(b.id)
+        if (!m || written.has(b.id)) return b
+        const next = reconcile(m, b)
+        merged.set(b.id, next)
+        return next
+      }))
+    }
+    const existing = found()
+    let pending = adds.filter((b) => !existing.has(b.id) && !written.has(b.id)).map(withPrintCopyIds)
+    let n = Number(all.at(-1)!.slice(-8, -5))
     while (pending.length) {
       const path = `catalog/${shardName(n)}`
       const base = changed.get(path) ?? shards.find((s) => s.path === path)?.books ?? []
@@ -382,13 +507,19 @@ export const saveBatch = async (cfg: StoreConfig, adds: Book[], updates: Book[],
         continue
       }
       changed.set(path, [...base, ...pending.slice(0, room)])
+      for (const b of pending.slice(0, room)) merged.set(b.id, b)
       pending = pending.slice(room)
     }
     let conflict = false
     for (const [path, books] of changed) {
       const sha = shards.find((s) => s.path === path)?.sha ?? null
       const res = await writeShard(cfg, path, ref, books, sha, message)
-      if (res.ok) continue
+      if (res.ok) {
+        const mineHere = books.filter((b) => merged.has(b.id))
+        remember(path, mineHere)
+        for (const b of mineHere) written.set(b.id, b)
+        continue
+      }
       if (res.status === 409 || res.status === 422) {
         conflict = true
         break
@@ -397,8 +528,8 @@ export const saveBatch = async (cfg: StoreConfig, adds: Book[], updates: Book[],
         throw new Error('Token không có quyền ghi vào repo dữ liệu (cần Contents: Read and write).')
       throw new Error(`Không lưu được (HTTP ${res.status})`)
     }
-    if (!conflict) return
-    // Một phần có thể đã ghi; lần thử sau đọc lại nên bản ghi đã có sẽ được bỏ qua hoặc ghi đè đúng.
+    if (!conflict) return updates.map((b) => written.get(b.id) ?? b)
+    // Một phần đã ghi xong (nằm trong `written`); lần thử sau chỉ làm phần còn lại.
   }
   throw new Error('Danh mục vừa bị thay đổi ở nơi khác. Tải lại trang rồi thử lại.')
 }

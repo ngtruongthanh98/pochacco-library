@@ -40,10 +40,10 @@ export function ConfirmDialog({
         <h3 id="dlg-title">{title}</h3>
         <p id="dlg-text">{text}</p>
         <div className="dialog-actions">
-          <button ref={cancelRef} className="secondary" onClick={onCancel}>
+          <button type="button" ref={cancelRef} className="secondary" onClick={onCancel}>
             {cancelLabel}
           </button>
-          <button className={danger ? 'danger' : undefined} onClick={onConfirm}>
+          <button type="button" className={danger ? 'danger' : undefined} onClick={onConfirm}>
             {confirmLabel}
           </button>
         </div>

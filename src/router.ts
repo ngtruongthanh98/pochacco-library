@@ -102,10 +102,19 @@ export function formatRoute(r: Route): string {
   return qs ? `#/?${qs}` : '#/'
 }
 
+/** Địa chỉ bị cắt cụt hoặc gõ tay sai ("%" lẻ) thì giữ nguyên chữ, không làm hỏng cả trang. */
+const safeDecode = (s: string) => {
+  try {
+    return decodeURIComponent(s)
+  } catch {
+    return s
+  }
+}
+
 export function parseRoute(hash: string): Route {
   const raw = hash.replace(/^#/, '') || '/'
   const [path, qs = ''] = raw.split('?')
-  const parts = path.split('/').filter(Boolean).map(decodeURIComponent)
+  const parts = path.split('/').filter(Boolean).map(safeDecode)
   const r: Route = { ...EMPTY_ROUTE }
   if (parts[0] === 'sach' && parts[1]) {
     r.openId = parts[1]
@@ -120,7 +129,7 @@ export function parseRoute(hash: string): Route {
   if (parts[0] === 'xep-ke') return { ...r, page: 'shelves' }
   if (parts[0] === 'bo-sach') return { ...r, page: 'series', series: parts[1] ?? null }
   if (parts[0] === 'tac-gia') return { ...r, page: 'people', person: parts[1] ?? null }
-  if (parts[0] === 'tai-lieu-tham-khao') return { ...r, page: 'refs', refList: parts[1] ? decodeURIComponent(parts[1]) : null }
+  if (parts[0] === 'tai-lieu-tham-khao') return { ...r, page: 'refs', refList: parts[1] ?? null }
   if (parts[0] === 'trich-dan') return { ...r, page: 'quotes', topic: new URLSearchParams(qs).get('chu-de') }
   if (parts[0] === 'them') return { ...r, adding: true }
   const scan = (Object.keys(SCAN_PATH) as ScanMode[]).find((k) => SCAN_PATH[k] === parts[0])

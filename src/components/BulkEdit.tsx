@@ -1,22 +1,12 @@
 import { useMemo, useState } from 'react'
+import { splitList } from '../data/bookDraft'
+import { LANGS } from '../data/languages'
 import { SHOP_DEFAULTS, todayIso } from '../data/money'
 import { CATEGORY_GROUPS, categoryLabel } from '../data/categories'
 import { saveBatch, type StoreConfig } from '../data/githubStore'
 import { placeIndex, pubKey, suggestPlace } from '../data/publisherPlace'
 import { BINDINGS, type Binding, type Book } from '../types/book'
 import { SuggestInput, useLibraryOptions } from './Suggest'
-
-const LANGS = [
-  ['vi', 'Tiếng Việt'],
-  ['en', 'Tiếng Anh'],
-  ['fr', 'Tiếng Pháp'],
-  ['de', 'Tiếng Đức'],
-  ['ru', 'Tiếng Nga'],
-  ['zh', 'Tiếng Trung'],
-  ['pi', 'Pāli'],
-  ['km', 'Tiếng Khmer'],
-  ['th', 'Tiếng Thái'],
-] as const
 
 type FieldKey = 'publisher' | 'place' | 'year' | 'language' | 'series' | 'location' | 'binding' | 'category' | 'subjects' | 'buyDate' | 'buyFrom'
 const LABEL: Record<FieldKey, string> = {
@@ -118,7 +108,7 @@ export default function BulkEdit({
       changed = true
     }
     if (on.subjects) {
-      const add = val.subjects.split(/[,;]/).map((s) => s.trim()).filter(Boolean)
+      const add = splitList(val.subjects)
       const cur = b.subjects ?? []
       const more = add.filter((s) => !cur.some((c) => c.toLocaleLowerCase('vi') === s.toLocaleLowerCase('vi')))
       if (more.length) {
@@ -148,8 +138,7 @@ export default function BulkEdit({
     setBusy(true)
     setError(null)
     try {
-      await saveBatch(cfg, [], updated, `Sửa hàng loạt ${updated.length} sách`)
-      onSaved(updated)
+      onSaved(await saveBatch(cfg, [], updated, `Sửa hàng loạt ${updated.length} sách`))
     } catch (e) {
       setError((e as Error).message)
       setBusy(false)

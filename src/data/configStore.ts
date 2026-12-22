@@ -13,6 +13,9 @@ export async function readConfigFile<T>(cfg: StoreConfig, name: string): Promise
   return { sha, data: await contentJson<T>(cfg, `config/${name}.json`, ref, res) }
 }
 
+/** Tệp cấu hình đã đổi ở nơi khác kể từ lần đọc gần nhất. */
+export class ConfigConflict extends Error {}
+
 export async function writeConfigFile(cfg: StoreConfig, name: string, data: unknown, sha: string | null, message: string): Promise<string> {
   const ref = cfg.branch ?? 'main'
   const res = await fetch(`${API}/repos/${cfg.owner}/${cfg.repo}/contents/config/${name}.json`, {
@@ -20,7 +23,7 @@ export async function writeConfigFile(cfg: StoreConfig, name: string, data: unkn
     headers: { ...headers(cfg), 'Content-Type': 'application/json' },
     body: JSON.stringify({ message, branch: ref, content: utf8ToB64(JSON.stringify(data, null, 2) + '\n'), ...(sha ? { sha } : {}) }),
   })
-  if (res.status === 409 || res.status === 422) throw new Error('Tệp cấu hình vừa được thay đổi ở nơi khác. Tải lại trang rồi thử lại.')
+  if (res.status === 409 || res.status === 422) throw new ConfigConflict('Tệp cấu hình vừa được thay đổi ở nơi khác. Tải lại trang rồi thử lại.')
   if (res.status === 403 || res.status === 404) throw new Error('Token không có quyền ghi vào repo dữ liệu.')
   if (!res.ok) throw new Error(`Không lưu được cấu hình (HTTP ${res.status})`)
   return ((await res.json()) as { content: { sha: string } }).content.sha

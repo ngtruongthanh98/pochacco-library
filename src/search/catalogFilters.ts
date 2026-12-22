@@ -1,4 +1,4 @@
-import { LANG_LABEL } from './stats'
+import { LANG_LABEL } from '../data/languages'
 import { foldVi } from './normalizeVi'
 import { personKey } from './people'
 import { nameToString, type Book } from '../types/book'
@@ -9,6 +9,7 @@ export const shelfLocations = (book: Book) =>
 export const languageLabel = (code: string) => LANG_LABEL[code] ?? code
 const normalized = (value: string) => foldVi(value.trim()).replace(/\s+/g, ' ')
 const names = (people: Book['authors']) => (people ?? []).map(nameToString)
+const STATUS_LABEL: Record<string, string> = { owned: 'Đang có', lent: 'Đang cho mượn', wishlist: 'Muốn mua', lost: 'Thất lạc' }
 const missingYear = 'chua-ghi'
 
 export const CATALOG_FILTERS = [
@@ -19,6 +20,7 @@ export const CATALOG_FILTERS = [
   { key: 'publisher', param: 'nxb', label: 'Nhà xuất bản', values: (b: Book) => b.publisher ? [b.publisher] : [] },
   { key: 'subject', param: 'chu-de', label: 'Chủ đề chi tiết', values: (b: Book) => b.subjects ?? [] },
   { key: 'series', param: 'tung-thu', label: 'Tùng thư', values: (b: Book) => b.series ? [b.series] : [] },
+  { key: 'status', param: 'trang-thai', label: 'Trạng thái', values: (b: Book) => [b.status], format: (s: string) => STATUS_LABEL[s] ?? s },
   { key: 'shelf', param: 'ke-sach', label: 'Vị trí kệ', values: shelfLocations },
 ] as const satisfies readonly {
   key: string; param: string; label: string; values: (book: Book) => string[]

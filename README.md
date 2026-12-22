@@ -24,12 +24,11 @@ Mỗi lần push lên nhánh `main`, workflow `.github/workflows/deploy.yml` bui
 ## Cấu trúc
 
 - `src/types/book.ts`: mô hình dữ liệu, khớp với `schema/book.schema.json` của repo dữ liệu
-- `src/search/`: chuẩn hóa tiếng Việt không dấu và chỉ mục MiniSearch
-- `src/data/githubStore.ts`: đọc danh mục từ repo dữ liệu qua GitHub REST API
-
-## Lộ trình
-
-Theo tài liệu "Kế hoạch và thiết kế hệ thống Thư viện sách cá nhân": giai đoạn 0 (khởi tạo) đã xong; tiếp theo là bộ nhớ IndexedDB, PWA offline, biểu mẫu thêm/sửa và commit dữ liệu.
+- `src/data/githubStore.ts`: đọc, ghi danh mục qua GitHub REST API. Ghi thì gộp từng trường với bản trong repo (`mergeBook.ts`), hai nơi cùng sửa một trường thì báo xung đột chứ không ghi đè
+- `src/data/catalogCache.ts`: bản sao danh mục trên máy (IndexedDB, khóa theo sha của tệp), chỉ dùng khi chọn "Ghi nhớ trên thiết bị này", xóa khi đăng xuất
+- `src/data/bookDraft.ts`: chuyển giữa bản ghi và biểu mẫu Thêm/Sửa sách; ô không sửa thì giữ nguyên giá trị gốc
+- `src/search/`: tìm kiếm (không dấu, ISBN, tên phiên âm), bộ lọc, thống kê
+- `src/tests/`: kiểm thử, chạy bằng `npm test`; `npm run build` tự chạy trước khi đóng gói nên lỗi thì không triển khai
 
 ## Hình ảnh
 

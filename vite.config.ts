@@ -2,7 +2,8 @@ import { createReadStream, readdirSync, statSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import react from '@vitejs/plugin-react'
-import { defineConfig, type Plugin } from 'vite'
+import { type Plugin } from 'vite'
+import { defineConfig } from 'vitest/config'
 
 const BASE = '/pochacco-library/'
 
@@ -42,4 +43,5 @@ const pdfjsAssets = (): Plugin => ({
 export default defineConfig({
   base: BASE,
   plugins: [react(), pdfjsAssets()],
+  test: { include: ['src/tests/**/*.test.ts'] },
 })
