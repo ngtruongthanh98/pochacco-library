@@ -37,25 +37,20 @@ function save() {
 }
 const nav = [
   {hash:'#/',label:'Hôm nay',icon:'home'},
-  {hash:'#/doc',label:'Đọc bài',icon:'book'},
-  {hash:'#/24-duyen',label:'24 duyên',icon:'leaf'},
-  {hash:'#/on-tap',label:'Ôn tập',icon:'mark'},
-  {hash:'#/tu-sach',label:'Tủ sách',icon:'book'},
-  {hash:'#/video',label:'Video',icon:'video'},
-  {hash:researchBase,label:'Nghiên cứu',icon:'layers'},
-  {hash:'#/de-tai',label:'Đề tài',icon:'file'},
+  {hash:researchBase,label:'Tam tạng',icon:'layers',parts:[['Các bộ',researchBase],['Lộ trình 30 bài','#/lo-trinh']]},
+  {hash:'#/on-tap',label:'Học và ôn',icon:'mark',parts:[['Ôn tập','#/on-tap'],['24 duyên','#/24-duyen'],['Bài đọc','#/doc']]},
+  {hash:'#/tu-sach',label:'Tủ sách',icon:'book',parts:[['Sách','#/tu-sach'],['Video','#/video']]},
+  {hash:'#/de-tai',label:'Đề tài',icon:'file',parts:[['Đề tài','#/de-tai'],['Ghi chép','#/ghi-chep'],['Thiền',researchBase+'?nhom=thien'],['Thư mục chú giải',commentaryBase]]},
 ];
-const paths = [
-  {title:'Pāli',desc:'Thuật ngữ và đọc hiểu',icon:'lang',course:'pali'},
-  {title:'Tiếng Anh Phật pháp',desc:'Đọc và nghe học thuật',icon:'book',course:'english'},
-  {title:'Tam tạng',desc:'Kinh · Luật · Luận',icon:'layers',href:researchBase+'?nhom=tam-tang'},
-  {title:'Thiền',desc:'Thiền chỉ và thiền quán',icon:'leaf',href:researchBase+'?nhom=thien'},
-];
+const pageTitles = {'#/':'Hôm nay','#/lo-trinh':'Lộ trình 30 bài','#/on-tap':'Ôn tập','#/24-duyen':'24 duyên','#/doc':'Bài đọc','#/tu-sach':'Tủ sách','#/video':'Video','#/de-tai':'Đề tài','#/ghi-chep':'Ghi chép',[researchBase]:'Tam tạng'};
+/** Thiền và thư mục chú giải dùng chung đường dẫn với Tam tạng nhưng nằm ở nhóm Đề tài. */
+const navPart = current => current.catalog ? commentaryBase :
+  (current.area?.group || current.group) === 'Thiền' ? researchBase+'?nhom=thien' : current.path;
 const courses = {
   pali:{title:'Thuật ngữ Pāli trong Bộ Vị Trí',meta:'Pāli · Đọc thuật ngữ',lead:'Đọc từng thành tố của một thuật ngữ, rồi đối chiếu với cách dịch trong ngữ cảnh của bài.',note:'Chọn thẻ hetu-paccaya để lưu cụm từ vào danh sách ôn.'},
   english:{title:'Đọc tiếng Anh Phật pháp',meta:'Tiếng Anh Phật pháp · Bài mẫu',lead:'Đối chiếu root condition và object condition với thuật ngữ Pāli, rồi thử tóm tắt hai cách gọi bằng một câu tiếng Anh.',note:'Dùng ngăn ghi chú để lưu câu tóm tắt của bạn.'},
   'tam-tang':{title:'Bộ Vị Trí và 24 duyên',meta:'Tam tạng · Luận tạng · Vi diệu pháp',lead:'Bộ Vị Trí (Paṭṭhāna) trình bày 24 loại duyên. Bài đọc mẫu tập trung vào hai thuật ngữ đầu để bạn thử cách đọc đối chiếu và lưu trích dẫn.',note:'Chọn một cách hiển thị bên dưới để xem thuật ngữ theo từng ngôn ngữ.'},
-  thien:{title:'Thiền chỉ và thiền quán',meta:'Thiền · Bài mẫu',lead:'Giao diện dành chỗ cho mục tiêu bài học, nguồn đọc và ghi chú thực hành theo hai lộ trình thiền chỉ và thiền quán.',note:'Mở ngăn ghi chú để ghi lại một câu hỏi muốn tra cứu thêm.'},
+  thien:{title:'Thiền chỉ và thiền quán',meta:'Thiền · Bài mẫu',lead:'Thiền chỉ làm tâm lắng và định. Thiền quán thấy các pháp sinh rồi diệt. Kinh nói hai pháp này đi cùng nhau, có người tu chỉ trước, có người tu quán trước.',note:'Đọc ba bài kinh dưới đây, rồi ghi lại một câu muốn hỏi thêm.',texts:[['mn118','MN 118 · Quán niệm hơi thở, thường bắt đầu từ chỉ'],['mn10','MN 10 · Bốn niệm xứ, nền của quán'],['an4.170','AN 4.170 · Bốn cách kết hợp chỉ và quán']]},
 };
 const terms = [
   {pali:'Hetu-paccaya',vi:'Nhân duyên',en:'Root condition'},
@@ -89,7 +84,7 @@ function route() {
   if (path === researchBase || path.startsWith(researchBase+'/')) {
     return {path:researchBase,...researchRoute(path,query)};
   }
-  const p = nav.some(n => n.hash === path) ? path : '#/';
+  const p = Object.hasOwn(pageTitles,path) ? path : '#/';
   const params = new URLSearchParams(query);
   if (p === '#/doc') return {path:p,id:params.get('bai') || params.get('lo-trinh')};
   if (p === '#/on-tap') return {path:p,mode:params.get('muc')||''};
@@ -109,19 +104,6 @@ function tabs(entries,current,action) {
 function art() {
   return '<img class="hero-art" src="manuscript.webp" alt="Minh họa bản lá buông trên nền vải màu vàng đất" width="600" height="445">';
 }
-function home() {
-  const last = studyResumeReading();
-  const done = Boolean(last && state.progress[last.id]);
-  const resume = last ? readingHref(last.id) : '#/doc';
-  const sampleVisible = !sampleReadingHidden('tam-tang');
-  return '<div class="page-head"><h1>Hôm nay</h1><p>Đọc tiếp một bài, nghe giảng hoặc quay lại đề tài đang viết.</p></div>'+
-    '<div class="intro-grid"><section class="hero"><div class="hero-copy">'+(sampleVisible?'<div class="kicker">LUẬN TẠNG · VI DIỆU PHÁP</div><h2>Bộ Vị Trí<br>và 24 duyên</h2><p>Đọc đối chiếu Pāli, tiếng Việt và tiếng Anh.</p>':'<h2>Bài đọc</h2>')+'<a class="btn light" href="'+resume+'">'+icon('book')+(last?(done?'Đọc lại bài':'Tiếp tục đọc'):'Xem bài đọc')+'</a></div>'+art()+'</section>'+
-    '<section class="card queue"><h2>Đang học</h2>'+(last?'<div class="meta">'+(done?'Đã hoàn thành bài gần nhất':'Đang đọc bài gần nhất')+'</div><div class="progress" role="progressbar" aria-label="Tiến độ bài gần nhất" aria-valuenow="'+Number(done)+'" aria-valuemax="1"><span style="width:'+(done?100:0)+'%"></span></div><a href="'+resume+'">'+icon('book')+'<span><strong>'+esc(last.title)+'</strong><small>'+ (done?'Đã học':'Bài đọc đang mở')+'</small></span></a>':'')+suttaResumeLink()+reviewHomeLink()+shelfHomeLink()+'</section></div>'+suttaFinder()+
-    '<section><div class="section-head"><h2>Lộ trình học</h2><img class="section-sticker" src="../assets/sticker-divider.webp" width="244" height="75" alt=""></div><div class="path-grid">'+paths.map(p=>'<a class="card path" href="'+(p.href || (sampleReadingHidden(p.course)?'#/doc':readingHref(p.course)))+'"><span class="icon-tile">'+icon(p.icon)+'</span><h3>'+p.title+'</h3><p>'+p.desc+'</p></a>').join('')+'</div></section>'+
-    '<section class="pt-home-link card"><div><h2>24 duyên trong Bộ Vị Trí</h2><p>24 bài học Pāḷi · tiếng Việt · sơ đồ trợ duyên · ví dụ · nguồn Tịnh Sự</p></div><a href="#/24-duyen" class="btn">Bắt đầu học →</a></section>'+ 
-    researchCardList()+
-    '<section><div class="section-head"><h2>Video và đề tài</h2></div><div class="lower-grid"><a class="card row-link" href="#/video"><span class="icon-tile">'+icon('video')+'</span><div><h3>Kho video</h3><p>Nghe kinh điển và thuyết pháp</p></div></a><a class="card row-link" href="#/de-tai"><span class="icon-tile">'+icon('file')+'</span><div><h3>Đề tài nghiên cứu</h3><p>Mở dàn ý, nguồn và bản thảo</p></div></a></div></section>';
-}
 function termBlocks() {
   return terms.map(t => {
     const options = {pali:['Pāli',t.pali],vi:['Tiếng Việt',t.vi],en:['English',t.en]};
@@ -137,15 +119,26 @@ function render({focus=false}={}) {
     state.lastReading = id;
     save();
   }
+  const part = navPart(current);
+  const group = nav.find(n => n.hash===part || n.parts?.some(([,hash])=>hash===part));
+  const reading = current.tab==='van-ban' && current.query.has('vb');
+  document.body.dataset.page = path==='#/' ? 'home' : reading ? 'reading' : 'inner';
   document.querySelector('#section-nav').innerHTML = nav.map(n =>
-    '<a class="nav-link tab" href="'+n.hash+'"'+(path===n.hash?' aria-current="page"':'')+'>'+icon(n.icon)+'<span>'+n.label+'</span></a>'
+    '<a class="nav-link tab" href="'+n.hash+'"'+(n===group?' aria-current="'+(n.hash===part?'page':'true')+'"':'')+'>'+icon(n.icon)+'<span>'+n.label+'</span></a>'
   ).join('');
-  document.title = (current.catalog ? 'Thư mục Theravāda' : section?.title || area?.title || nav.find(n=>n.hash===path).label)+' · Học Phật | Pochacco Library';
-  pageContent.innerHTML = path==='#/24-duyen'?renderPatthanaPage(id):path==='#/on-tap'?reviewPage(current.mode):path==='#/tu-sach'?shelfPage():path==='#/doc'?studyReadingPage(id):path==='#/video'?videoPage():path==='#/de-tai'?studyProjectPage(id,studyTab):current.catalog?commentaryPage(current):path===researchBase?workspaceResearch(current):home();
+  document.querySelector('#section-parts').innerHTML = reading ? '' : (group.parts||[]).map(([label,hash])=>
+    '<a href="'+hash+'"'+(hash===part?' aria-current="page"':'')+'>'+label+'</a>').join('');
+  document.title = (current.catalog ? 'Thư mục Theravāda' : section?.title || area?.title || pageTitles[path])+' · Học Phật | Pochacco Library';
+  pageContent.innerHTML = path==='#/24-duyen'?renderPatthanaPage(id):path==='#/on-tap'?reviewPage(current.mode):path==='#/tu-sach'?shelfPage():path==='#/doc'?studyReadingPage(id):path==='#/video'?videoPage():path==='#/de-tai'?studyProjectPage(id,studyTab):current.catalog?commentaryPage(current):path===researchBase?workspaceResearch(current):path==='#/lo-trinh'?guidePage():path==='#/ghi-chep'?notebookPage():homePage();
   fillLibrary();
+  if(path==='#/') fillNextText();
   if(path==='#/24-duyen'&&ptView.tab==='tinh-su') fillConditionPassage(ptLessons.find(l=>l.id===id)||ptLessons[0]);
   if(current.tab==='van-ban') renderCanonWorkspace(current);
-  if(focus){main.focus({preventScroll:true});if(current.tab==='van-ban')main.scrollIntoView();else window.scrollTo(0,0);}
+  if(focus){
+    main.focus({preventScroll:true});
+    if(!openScrollPlace()){window.scrollTo(0,0);if(current.tab==='van-ban')scrollKeep.wanted=main.offsetTop-64;}
+  }
+  restoreScrollPlace();
 }
 function modal(title,body) {
   document.querySelector('#dialog-content').innerHTML = '<div class="dialog-head"><h2 id="dialog-title">'+title+'</h2><button type="button" class="close" data-action="close" aria-label="Đóng">'+icon('close')+'</button></div>'+body;
@@ -218,6 +211,7 @@ document.addEventListener('click', event => {
     studyClick(action.slice(6),value,button);
     return;
   }
+  if(action==='canon-jump') document.querySelector('.canon-inline')?.scrollIntoView();
   if(action==='canon-retry') renderCanonWorkspace(route());
   if(action==='canon-reading') loadCanonReading(value);
   if(action==='canon-size') sizeCanonReader(Number(value));
@@ -256,7 +250,7 @@ document.addEventListener('change',event=>{
   studyChange(event.target);
 });
 document.addEventListener('submit',event=>{
-  if(event.target.id==='library-find'){event.preventDefault();const text=event.target.querySelector('input').value.trim();if(text.length>1)location.href=findHref(text);return;}
+  if(event.target.id==='library-find'){event.preventDefault();const text=event.target.querySelector('input').value.trim();if(text.length>1)location.href=findHref(text);else notify('Gõ từ cần tìm trong sách trước.');return;}
   if(event.target.id==='sutta-finder'){event.preventDefault();document.querySelector('#sutta-results a')?.click();return;}
   if(['commentary-filters','canon-filters'].includes(event.target.id)){event.preventDefault();return;}
   if(!dialog.contains(event.target)) return;
@@ -277,6 +271,7 @@ document.addEventListener('submit',event=>{
   dialog.close();
   render();
 });
+openScrollPlace();
 render();
 syncStart();
 loadLibrary();

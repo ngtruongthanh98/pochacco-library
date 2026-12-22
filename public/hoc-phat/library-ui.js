@@ -161,7 +161,7 @@ function fillLibrary() {
   const passage = document.querySelector('#pt-tinh-su');
   if (passage && !passage.querySelector('blockquote') && library.status==='ready') fillConditionPassage(ptLessons.find(l=>l.id===route().id) || ptLessons[0]);
   const shelf = document.querySelector('#library-shelf');
-  if (shelf) shelf.innerHTML = libraryShelfList();
+  if (shelf) { shelf.innerHTML = libraryShelfList(); restoreScrollPlace(); }
   const pick = document.querySelector('[data-library-pick]');
   if (pick && pick.options.length < 2) pick.innerHTML = libraryOptions();
 }
@@ -173,7 +173,7 @@ function libraryShelfList() {
     const text = book.match+' '+normalize(book.people.join(' ')+' '+book.publisher);
     return words.every(word=>text.includes(word));
   });
-  if (!books.length) return studyEmpty('Không có cuốn nào phù hợp.');
+  if (!books.length) return studyEmpty('Không có cuốn nào có tên này. Bấm “Tìm trong nội dung” để tìm trong lòng sách.');
   return '<p class="meta" role="status">'+books.length+' cuốn</p>'+libraryShelves.map(([key,title])=>{
     const row = books.filter(book=>libraryShelf(book)===key);
     return row.length?'<details class="panel library-row"'+(words.length||row.length<=12?' open':'')+'><summary><h2>'+title+'</h2><span class="meta">'+row.length+' cuốn</span></summary><div class="library-grid">'+row.map(libraryBook).join('')+'</div></details>':'';
@@ -181,8 +181,8 @@ function libraryShelfList() {
 }
 function shelfPage() {
   return '<div class="page-head"><h1>Tủ sách Theravāda</h1><p>Sách mục Phật giáo Nguyên thủy trong thư viện của bạn, xếp theo tạng và theo việc học.</p></div>'+
-    '<form id="library-find" class="card sutta-finder" role="search"><label for="library-text">Tìm trong nội dung sách Theravāda</label><div class="library-find-row"><input id="library-text" type="search" enterkeyhint="search" placeholder="Ví dụ: cận y duyên, tâm từ, hữu phần"><button class="btn" type="submit">Tìm</button></div></form>'+
-    '<div class="filters"><input type="search" id="library-search" aria-label="Lọc sách" placeholder="Lọc theo nhan đề, tác giả, dịch giả…" value="'+esc(libraryQuery)+'"></div><div id="library-shelf" class="stack">'+libraryShelfList()+'</div>';
+    '<form id="library-find" class="card sutta-finder" role="search"><label for="library-search">Tìm sách</label><div class="library-find-row"><input id="library-search" type="search" enterkeyhint="search" placeholder="Tên sách, tác giả, hoặc cụm từ" value="'+esc(libraryQuery)+'"><button class="btn" type="submit">Tìm trong nội dung</button></div>'+
+    '<p class="meta">Danh sách lọc theo tên khi bạn gõ. Bấm nút để tìm chính cụm từ ấy trong lòng sách.</p></form><div id="library-shelf" class="stack">'+libraryShelfList()+'</div>';
 }
 
 // ---------- Chọn nguồn từ thư viện khi thêm nguồn cho đề tài ----------

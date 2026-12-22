@@ -68,7 +68,7 @@ function commentaryPage({query}) {
   ).join('');
   const currentArea=areaById(query.get('mang'));
   const currentSection=currentArea && chapterById(currentArea,query.get('muc'));
-  return '<div class="page-head"><a class="text-button" href="'+researchBase+'">Các mảng nghiên cứu</a><h1>Thư mục Theravāda</h1>'+
+  return '<div class="page-head"><h1>Thư mục chú giải</h1>'+
     '<p>Tra chú giải, phụ chú giải, bản đối dịch và ấn bản đối chiếu theo từng mảng.</p></div>'+
     '<section class="panel commentary-filters"><form id="commentary-filters" role="search"><label class="commentary-search">Tìm tài liệu'+
     '<input name="q" type="search" value="'+esc(query.get('q')||'')+'" placeholder="Ví dụ Paṭṭhāna, Atthasālinī, Nissaya"></label>'+
@@ -87,7 +87,7 @@ function updateCommentaryFilters(formElement) {
   }
   if (prior.query.get('muc') && query.get('mang')===prior.query.get('mang')) query.set('muc',prior.query.get('muc'));
   else document.querySelector('.commentary-initial-scope')?.remove();
-  history.replaceState(null,'',commentaryBase+(query.size?'?'+query:''));
+  history.replaceState(history.state,'',commentaryBase+(query.size?'?'+query:''));
   document.querySelector('#commentary-count').textContent=matchingCommentaries(query).length+' nguồn';
   document.querySelector('#commentary-results').innerHTML=commentaryResults(query);
 }

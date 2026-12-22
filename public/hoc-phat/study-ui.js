@@ -59,7 +59,7 @@ function studyReadingPage(id) {
   const item = readingById(id);
   if (!item) {
     const last = studyResumeReading();
-    return studyHeader('Đọc bài',studyButton('Thêm bài đọc','edit-reading',null,'primary'))+
+    return studyHeader('Bài đọc',studyButton('Thêm bài đọc','edit-reading',null,'primary'))+
       (last && !studyView.hiddenReadings ? '<p class="study-resume"><a class="btn secondary" href="'+readingHref(last.id)+'">Đọc tiếp</a> <span>'+esc(last.title)+'</span></p>' : '')+
       (state.hiddenSampleReadings.length ? '<div class="tabs" aria-label="Hiển thị bài đọc">'+
         tabs([{id:'visible',label:'Đang hiện'},{id:'hidden',label:'Đã ẩn ('+state.hiddenSampleReadings.length+')'}],
@@ -71,12 +71,12 @@ function studyReadingPage(id) {
   }
   const notes = state.notes.filter(note => note.course === id);
   const glossary = item.builtIn && item.course !== 'thien';
-  return '<div class="page-head"><a class="text-button" href="#/doc">← Danh sách bài đọc</a>'+
+  return '<div class="page-head"><a class="text-button" href="#/doc">← Bài đọc</a>'+
     '<p class="meta">'+esc(item.meta || studyCourses[item.course])+'</p><div class="head-split"><h1>'+esc(item.title)+'</h1>'+
     studyReadingMenu(item)+'</div>'+
     (item.lead?'<p>'+esc(item.lead)+'</p>':'')+'</div>'+
     '<div class="reader-grid"><article class="panel"><div class="article-section">'+
-    (item.builtIn ? '<h2>'+(glossary?'Thuật ngữ đối chiếu':'Ghi chú thực hành')+'</h2><p class="meta">'+esc(item.note)+'</p>' :
+    (item.builtIn ? '<h2>'+(glossary?'Thuật ngữ đối chiếu':'Ghi chú thực hành')+'</h2><p class="meta">'+esc(item.note)+'</p>'+(item.texts?'<div class="stack">'+item.texts.map(([text,label])=>'<a class="source-item" href="'+esc(textHref(text))+'">'+esc(label)+'</a>').join('')+'</div>':'') :
       '<h2>Nội dung</h2>'+ (item.text?'<p class="reading-copy study-text" lang="vi">'+esc(item.text)+'</p>':'')+
       studySource(item.url,'Mở nguồn bài đọc'))+
     (glossary ? '<div class="reader-tabs" aria-label="Ngôn ngữ">'+tabs(readerTabs,view.reader,'reader-tab')+

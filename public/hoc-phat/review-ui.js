@@ -165,22 +165,7 @@ function reviewKey(event) {
   reviewClick(action);
 }
 
-// ---------- Trang Hôm nay ----------
-
-const shelfHomeLink = () => '<a href="#/tu-sach">'+icon('book')+'<span><strong>Tủ sách Theravāda</strong><small>Sách trong thư viện, theo tạng</small></span></a>';
-function reviewHomeLink() {
-  const due = reviewDue(reviewCards(),state.schedule).length;
-  return '<a href="#/on-tap'+(due?'?muc=on':'')+'">'+icon('mark')+'<span><strong>'+(due?'Ôn '+due+' thẻ':'Ôn tập')+'</strong><small>'+
-    (due?'Đến hạn hôm nay':reviewCards().length?'Hôm nay đã ôn xong':'Lưu thuật ngữ và ôn theo lịch')+'</small></span></a>';
-}
 const suttaHref = item => canonHref(areaById(item.area),chapterById(areaById(item.area),item.section),'',item.id);
-function suttaResumeLink() {
-  const last = state.lastSutta;
-  if (!last || !areaById(last.area) || !chapterById(areaById(last.area),last.section)) return '';
-  const done = state.suttas[last.id]?.done;
-  return '<a href="'+esc(suttaHref(last))+'">'+icon('book')+'<span><strong>'+esc(last.code)+' · '+esc(last.title)+'</strong><small>'+
-    (done?'Đã đọc, mở lại hoặc sang bài kế':'Đang đọc'+(last.page>1?', phần '+last.page:''))+'</small></span></a>';
-}
 
 // ---------- Đọc kinh: nhớ chỗ, đánh dấu, tìm nhanh ----------
 
@@ -205,27 +190,36 @@ function toggleSuttaDone(id) {
   button.setAttribute('aria-pressed',String(Boolean(state.suttas[id].done)));
 }
 
-const suttaFinder = () => '<form id="sutta-finder" class="card sutta-finder" role="search"><label for="sutta-search">Mở nhanh một bài trong Tam tạng, Thanh Tịnh Đạo, Đại Phật Sử</label>'+
-  '<input id="sutta-search" type="search" autocomplete="off" enterkeyhint="go" placeholder="Mã hoặc tên: MN 10, SN 22.59, niệm xứ, Paṭṭhāna"><div id="sutta-results" class="stack" aria-live="polite"></div></form>';
+const suttaFinder = () => '<form id="sutta-finder" class="card sutta-finder" role="search"><label for="sutta-search">Tìm một bài</label>'+
+  '<input id="sutta-search" type="search" autocomplete="off" enterkeyhint="go" placeholder="MN 10, Bát Chánh Đạo, hạt cải…"><div id="sutta-results" class="stack" aria-live="polite"></div></form>';
 let suttaRequest = 0;
+const settledValue = item => item.status === 'fulfilled' ? item.value : undefined;
 async function searchSuttas(text) {
   const mine = ++suttaRequest;
   const target = document.querySelector('#sutta-results');
   if (!target) return;
   if (text.trim().length < 2) { target.innerHTML = ''; return; }
-  const places = researchAreas.filter(area=>textGroups.includes(area.group)).flatMap(area=>area.chapters.map(section=>({area,section})));
+  await new Promise(done=>setTimeout(done,120));
+  const current = () => mine === suttaRequest && target.isConnected;
+  if (!current()) return;
+  const places = canonSections();
   if (!canonIndex.size) target.innerHTML = '<p class="meta">Đang tải mục lục…</p>';
   const lists = await Promise.allSettled(places.map(({section})=>loadCanonIndex(section.id)));
-  if (mine !== suttaRequest || !target.isConnected) return;
-  const query = new URLSearchParams({q:text});
-  const found = lists.flatMap((list,index)=>list.status==='fulfilled'?canonFilter(list.value,query).map(entry=>({...places[index],entry})):[]);
-  const wanted = normalize(text).replace(/\s+/g,'');
-  const exact = ({entry}) => [entry[entryAt.id],entry[entryAt.code]].some(code=>normalize(code).replace(/\s+/g,'')===wanted);
-  found.sort((a,b)=>Number(exact(b))-Number(exact(a)));
-  const failed = lists.some(list=>list.status==='rejected');
-  target.innerHTML = (found.slice(0,8).map(({area,section,entry})=>'<a class="source-item canon-entry" href="'+esc(canonHref(area,section,'',entry[entryAt.id]))+'"><span class="status canon-code">'+
-    esc(entry[entryAt.code])+'</span><span><strong>'+esc(canonName(entry))+'</strong><small>'+esc([section.title,...canonAlternateNames(entry).slice(0,1)].join(' · '))+'</small></span>'+
-    (state.suttas[entry[entryAt.id]]?.done?'<span class="canon-done" aria-label="Đã đọc">✓</span>':'')+'</a>').join('') || '<p class="empty">Không tìm thấy bài phù hợp.</p>')+
+  if (!current()) return;
+  // Hiện ngay bài khớp tên, rồi bổ sung bài khớp lời tóm tắt khi tải xong.
+  if (places.some(({section})=>!summaryIndex.has(section.id))) showSuttas(target,text,places,lists,[],true);
+  const summaries = await Promise.all(places.map(({section})=>loadSummaries(section.id)));
+  if (current()) showSuttas(target,text,places,lists,summaries,false);
+}
+function showSuttas(target,text,places,lists,summaries,waiting) {
+  const found = lists.flatMap((list,index)=>settledValue(list)?canonRanked(settledValue(list),text,summaries[index]).map(([score,entry])=>({...places[index],score,entry,gist:summaries[index]?.own[entry[entryAt.id]]?.[0]})):[]);
+  found.sort((a,b)=>b.score-a.score);
+  const missing = lists.some(list=>list.status === 'rejected') || summaries.includes(summaryNothing);
+  target.innerHTML = found.slice(0,8).map(({area,section,entry,gist})=>'<a class="source-item canon-entry" href="'+esc(canonHref(area,section,'',entry[entryAt.id]))+'"><span class="status canon-code">'+
+    esc(entry[entryAt.code])+'</span><span><strong>'+esc(canonName(entry))+'</strong><small>'+esc([section.title,...canonAlternateNames(entry).slice(0,1)].join(' · '))+'</small>'+
+    (gist?'<small class="canon-gist">'+esc(gist)+'</small>':'')+'</span>'+
+    (state.suttas[entry[entryAt.id]]?.done?'<span class="canon-done" aria-label="Đã đọc">✓</span>':'')+'</a>').join('')+
     (found.length>8?'<p class="meta">Còn '+(found.length-8).toLocaleString('vi-VN')+' bài nữa, gõ thêm để thu hẹp.</p>':'')+
-    (failed?'<p class="meta">Một phần mục lục chưa tải được nên kết quả có thể thiếu.</p>':'');
+    (waiting?'<p class="meta">Đang tìm thêm trong phần tóm tắt…</p>':found.length?'':'<p class="empty">Không có bài nào khớp. Thử từ khác, hoặc <a class="text-button" href="'+esc(findHref(text.trim()))+'">tìm trong sách của bạn</a>.</p>')+
+    (missing?'<p class="meta">Một phần dữ liệu chưa tải được nên kết quả có thể thiếu.</p>':'');
 }

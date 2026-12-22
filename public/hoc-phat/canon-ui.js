@@ -58,28 +58,31 @@ function canonCodeContains(wanted,code) {
 }
 const arraysMatch=(a,b)=>a.length===b.length && a.every((value,index)=>value===b[index]);
 
-const canonSummaryText = new WeakMap();
-// Tìm được cả theo lời tóm tắt, ví dụ "mũi tên" ra SN 36.6.
-function canonSummaryWords(summaries,id) {
-  if (!summaries?.own[id]) return '';
-  let texts = canonSummaryText.get(summaries);
-  if (!texts) canonSummaryText.set(summaries,texts = new Map());
-  if (!texts.has(id)) texts.set(id,normalize(summaries.own[id][0]));
-  return texts.get(id);
+const canonSearchText = new WeakMap();
+// Chuẩn hóa một lần cho mỗi bài, vì ô tìm chạy lại sau từng chữ gõ.
+function canonTextOf(key,value) {
+  let text = canonSearchText.get(key);
+  if (!text) { const plain = plainText(value()); canonSearchText.set(key,text = {plain,fold:foldText(plain)}); }
+  return text;
+}
+/** Trả về [điểm, bài], điểm cao trước. Tìm được cả theo lời tóm tắt và tên quen gọi. */
+function canonRanked(data,text,summaries) {
+  const code = canonCodeParts(text);
+  if (code) {
+    const byCode = data.entries.filter(entry=>canonCodeContains(code,entry[entryAt.code]) || canonCodeContains(code,entry[entryAt.id]));
+    if (byCode.length || /^\p{L}+[\s\d]/u.test(text.trim()) && !/\p{L}\s+\p{L}/u.test(text)) return byCode.map(entry=>[200,entry]);
+  }
+  const search = parseSearch(text);
+  return data.entries.map(entry=>{
+    const own = summaries?.own[entry[entryAt.id]];
+    return [rankText(search,entry[entryAt.id],canonTextOf(entry,()=>entry.slice(1,5).join(' ')),own && canonTextOf(own,()=>own[0])),entry];
+  }).filter(([score])=>score > 0).sort((a,b)=>b[0]-a[0]);
 }
 function canonFilter(data,query,summaries) {
-  const group=query.get('nhom-vb');
-  const search=query.get('q')||'';
-  const code=canonCodeParts(search);
-  const words=normalize(search).split(/\s+/).filter(Boolean);
-  return data.entries.filter(entry=>{
-    if(group && group!==entry[entryAt.group]) return false;
-    if(code) return canonCodeContains(code,entry[entryAt.code]) || canonCodeContains(code,entry[entryAt.id]);
-    const label = normalize(entry.slice(0,5).join(' '));
-    if (words.every(word=>label.includes(word))) return true;
-    const phrase = words.join(' ');
-    return phrase.length > 3 && canonSummaryWords(summaries,entry[entryAt.id]).includes(phrase);
-  });
+  const group = query.get('nhom-vb');
+  const text = (query.get('q')||'').trim();
+  const entries = text ? canonRanked(data,text,summaries).map(([,entry])=>entry) : data.entries;
+  return group ? entries.filter(entry=>entry[entryAt.group] === group) : entries;
 }
 function canonResultPane(data,area,section,query,summaries) {
   const matches=canonFilter(data,query,summaries);
@@ -117,7 +120,7 @@ function canonList(data,area,section,query,summaries) {
     (groupOptions.length>1?'<label>Nhóm văn bản<select name="nhom-vb"><option value="">Mọi nhóm</option>'+
       groupOptions.map(([key,label])=>'<option value="'+esc(key)+'"'+(key===groupValue?' selected':'')+'>'+esc(label)+'</option>').join('')+'</select></label>':'')+
     '</form><div id="canon-overview">'+canonOverview(data,section,query,summaries)+'</div><div id="canon-list-results">'+canonResultPane(data,area,section,query,summaries)+'</div>'+
-    (section.id==='vi-tri'?'<div class="buttons"><a class="btn secondary" href="#/doc">Bài đọc mẫu về 24 duyên</a><a class="btn secondary" href="#/de-tai">Đề tài Trưởng lão Tịnh Sự</a></div>':'')+
+    (section.id==='vi-tri'?'<div class="buttons"><a class="btn secondary" href="#/24-duyen">Học 24 duyên</a><a class="btn secondary" href="#/de-tai">Đề tài Trưởng lão Tịnh Sự</a></div>':'')+
     (area.id==='luan-su'?'<p class="meta">'+(section.id==='thanh-tinh-dao'?'Tiểu mục theo ấn bản Pāli Chaṭṭha Saṅgāyana của Vipassana Research Institute. Số § là số đoạn của ấn bản ấy, khác số trong bản dịch của Ñāṇamoli.':'Số mục là tập, chương rồi tiểu mục, theo mục lục bản dịch Việt.')+'</p></div>':
     '<p class="meta">Mục lục theo <a href="https://suttacentral.net" target="_blank" rel="noopener noreferrer">SuttaCentral</a>. Mã theo dải được giữ nguyên khi ấn bản gộp nhiều bài hoặc điều học trong một mục.</p></div>');
 }
@@ -130,7 +133,6 @@ function canonDetail(data,area,section,query,id,summaries) {
   if (index<0) return '<div class="stack"><p class="empty">Không tìm thấy mã trong mục này.</p><div><a class="btn secondary" href="'+esc(canonHref(area,section,query))+'">Về danh sách văn bản</a></div></div>';
   const entry=data.entries[index];
   const [,code,pali,vietnamese,english,group,subgroup,editions]=entry;
-  const lookup=canonHref(area,section,query);
   const groupLabel=[data.groups[group],data.sections[subgroup]].filter(Boolean).join(' · ');
   const range=/\d\s*[–-]\s*\d/.test(code) || /\d-\d/.test(id);
   const editionRows=editions.map(([lang,authorId,author])=>'<li>'+
@@ -141,9 +143,9 @@ function canonDetail(data,area,section,query,id,summaries) {
   const vietnameseEdition=canonVietnameseEdition(editions);
   const abhi=area.id==='vi-dieu-phap' && abhidhammaEdition(section.id,id,'vi');
   const inlineRead=canonReaderMarkup(root,aligned,id,vietnameseEdition,abhi,entry[entryAt.place]);
-  return '<article class="stack canon-detail"><div><a class="text-button" href="'+esc(lookup)+'">Danh sách '+esc(section.title)+'</a></div>'+
-    '<div><span class="status canon-code">'+esc(code)+'</span><h2>'+esc(canonName(entry))+'</h2><p class="meta">'+esc(groupLabel)+'</p></div>'+
-    summaryPanel(summaries,entry,data.groups[group]?.startsWith('Nhóm mã')||!data.groups[group]?section.title:data.groups[group])+inlineRead+suttaDoneButton(id)+
+  return '<article class="stack canon-detail"><div class="canon-title"><div><span class="status canon-code">'+esc(code)+'</span><h1>'+esc(canonName(entry))+'</h1><p class="meta">'+esc(groupLabel)+'</p></div>'+
+    '<button type="button" class="btn secondary" data-action="canon-jump">Đến chánh văn ↓</button></div>'+
+    summaryPanel(summaries,entry,data.groups[group]?.startsWith('Nhóm mã')||!data.groups[group]?section.title:data.groups[group])+inlineRead+suttaDoneButton(id)+guideNeighbor(id)+
     '<details class="canon-edition-details"><summary>Thông tin văn bản và các bản dịch</summary><dl class="canon-fields">'+
     (vietnamese?'<div><dt>Tiếng Việt</dt><dd>'+esc(vietnamese)+'</dd></div>':'')+
     (pali?'<div><dt>Pāli</dt><dd>'+esc(pali)+'</dd></div>':'')+
@@ -167,7 +169,12 @@ async function renderCanonWorkspace(current) {
     target.innerHTML=id?canonDetail(data,current.area,current.section,current.query,id,summaries):
       canonList(data,current.area,current.section,current.query,summaries);
     fillLibrary();
-    if (id) loadCanonReading();
+    if (id) {
+      const entry=data.entries.find(item=>item[entryAt.id]===id);
+      if (entry) document.title=entry[entryAt.code]+' · '+canonName(entry)+' · Học Phật | Pochacco Library';
+      loadCanonReading();
+    }
+    restoreScrollPlace();
   } catch {
     if (target.isConnected) target.innerHTML='<p class="empty">Tạm thời chưa tải được danh sách văn bản.</p><button type="button" class="btn secondary" data-action="canon-retry">Thử lại</button>';
   }
@@ -180,7 +187,7 @@ function updateCanonFilters(formElement) {
   for (const [name,value] of new FormData(formElement)) {
     if(value.trim()) params.set(name,value.trim());
   }
-  history.replaceState(null,'',canonHref(current.area,current.section,params));
+  history.replaceState(history.state,'',canonHref(current.area,current.section,params));
   const summaries=document.querySelector('#canon-workspace').canonSummaries;
   document.querySelector('#canon-overview').innerHTML=canonOverview(data,current.section,params,summaries);
   document.querySelector('#canon-list-results').innerHTML=canonResultPane(data,current.area,current.section,params,summaries);
@@ -302,6 +309,7 @@ function renderCanonReaderPage(target, page, moveToText=false) {
   target.replaceChildren(sheet);
   target.setAttribute('aria-busy','false');
   rememberSutta(mode,activePage);
+  if(!moveToText)restoreScrollPlace();
   if(moveToText) {
     target.closest('section').scrollIntoView({block:'start'});
     target.tabIndex=-1;
