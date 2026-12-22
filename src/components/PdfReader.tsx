@@ -1,28 +1,15 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { getDocument, GlobalWorkerOptions, TextLayer, type PDFDocumentProxy, type RenderTask } from 'pdfjs-dist'
-import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
+import { TextLayer, type PDFDocumentProxy, type RenderTask } from 'pdfjs-dist'
 import './pdf-textlayer.css'
 import { driveErrorText } from '../data/configStore'
-
-GlobalWorkerOptions.workerSrc = workerUrl
-
-// Tài nguyên PDF.js chép sẵn khi build (xem vite.config.ts). Thiếu wasmUrl thì ảnh JPEG 2000/JBIG2
-// trong sách scan không giải mã được và trang hiện trắng.
-const PDFJS = `${import.meta.env.BASE_URL}pdfjs/`
-const PDFJS_OPTS = {
-  wasmUrl: `${PDFJS}wasm/`,
-  cMapUrl: `${PDFJS}cmaps/`,
-  cMapPacked: true,
-  standardFontDataUrl: `${PDFJS}standard_fonts/`,
-  iccUrl: `${PDFJS}iccs/`,
-}
+import { openPdf } from '../data/pdfjs'
+import { lastPageKey } from '../data/lastPage'
 
 const MB = 1024 * 1024
 const GAP = 14
 const PAD = 12
 const CSS_PER_PT = 96 / 72
 const fmtMB = (n: number) => `${(n / MB).toLocaleString('vi-VN', { maximumFractionDigits: 1 })} MB`
-const lastPageKey = (id: string) => `pochacco-library:last-page:${id}`
 const FIT_KEY = 'pochacco-library:pdf-fit'
 
 type Fit = 'width' | 'page'
@@ -177,7 +164,8 @@ export default function PdfReader({
     if (Math.abs(dy) < 12) return
     lastTop.current = top
     if (!window.matchMedia('(max-width: 900px), (pointer: coarse)').matches) return
-    if (top < 40) setChromeHidden(false)
+    // Nhảy tới một trang (mở lại trang đọc dở, nhập số trang) không phải là đang đọc tiếp, nên để thanh công cụ hiện.
+    if (top < 40 || Math.abs(dy) > el.clientHeight * 1.5) setChromeHidden(false)
     else if (dy > 0) setChromeHidden(true)
     else if (dy < -40) setChromeHidden(false)
   }, [])
@@ -195,7 +183,7 @@ export default function PdfReader({
   const [attempt, setAttempt] = useState(0)
   useEffect(() => {
     let cancelled = false
-    const t: { task: ReturnType<typeof getDocument> | null } = { task: null }
+    const t: { task: ReturnType<typeof openPdf> | null } = { task: null }
     ;(async () => {
       const open = async (bust: boolean) => {
         const u = bust ? `${url}${url.includes('?') ? '&' : '?'}nocache=${Date.now()}` : url
@@ -206,7 +194,7 @@ export default function PdfReader({
         if (!/%PDF-/.test(String.fromCharCode(...head.slice(0, 1024))))
           throw Object.assign(new Error('Google Drive không trả về nội dung PDF (có thể tệp vượt hạn mức tải hoặc cần xác nhận quét virus).'), { drive: true })
         if (cancelled) return null
-        const task = getDocument({ url: u, httpHeaders: headers, rangeChunkSize: MB, disableAutoFetch: true, disableStream: true, ...PDFJS_OPTS })
+        const task = openPdf(u, headers)
         t.task = task
         task.onProgress = (pr: { loaded: number; total: number }) => !cancelled && setProgress(pr)
         return task.promise

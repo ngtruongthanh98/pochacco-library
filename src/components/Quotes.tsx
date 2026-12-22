@@ -20,7 +20,7 @@ const copy = async (text: string) => {
   }
 }
 
-function CopyBtn({ text, label = 'Sao chép' }: { text: string; label?: string }) {
+export function CopyBtn({ text, label = 'Sao chép' }: { text: string; label?: string }) {
   const [ok, setOk] = useState<boolean | null>(null)
   return (
     <button
@@ -372,6 +372,7 @@ export function QuotesPage({
   onTopic,
   actions,
   onOpenBook,
+  onFindInBooks,
 }: {
   excerpts: Excerpt[]
   books: Map<string, Book>
@@ -379,6 +380,7 @@ export function QuotesPage({
   onTopic: (t: string | null) => void
   actions: ExcerptActions
   onOpenBook: (b: Book) => void
+  onFindInBooks: () => void
 }) {
   const [q, setQ] = useState('')
   const [group, setGroup] = useState<'book' | 'none'>('book')
@@ -424,7 +426,11 @@ export function QuotesPage({
       <h2>Trích dẫn</h2>
       <p className="muted">
         {excerpts.length.toLocaleString('vi-VN')} trích dẫn từ {new Set(excerpts.map((e) => e.bookId)).size.toLocaleString('vi-VN')} cuốn sách, {topics.length} chủ đề. Thêm trích dẫn ở trang
-        chi tiết của từng cuốn.
+        chi tiết của từng cuốn, hoặc{' '}
+        <button type="button" className="link" onClick={onFindInBooks}>
+          tìm câu cần trích trong nội dung sách
+        </button>
+        .
       </p>
       {excerpts.length === 0 ? (
         <div className="state">

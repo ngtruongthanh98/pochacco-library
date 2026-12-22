@@ -1178,3 +1178,28 @@ picture { display: contents; }
 .refs-find b { color: var(--red-dark); }
 .refs-find:hover { background: #fbe9e4; }
 @media (max-width: 700px) { .topic-bar { padding-right: 72px; } .topic-bar select { flex-basis: 100%; } }
+
+/* Tìm trong nội dung sách */
+.text-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 12px; }
+.text-form-row { display: flex; gap: 10px; align-items: end; }
+.text-scope { flex: 1 1 auto; min-width: 0; display: grid; gap: 4px; }
+.text-scope select { width: 100%; min-width: 0; text-overflow: ellipsis; }
+.text-page progress { width: 100%; height: 8px; accent-color: var(--red); }
+.text-results { margin-top: 14px; }
+.text-group { margin-top: 18px; padding-top: 14px; border-top: 1.5px solid var(--line); }
+.text-group h3 { margin: 0; }
+.text-group h3 .linkish { text-align: left; font: inherit; }
+.text-group > p { margin: 2px 0 0; }
+.text-hits { list-style: none; margin: 10px 0 6px; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.text-hit { padding: 10px 14px; border-radius: 12px; background: var(--paper); border: 1.5px solid var(--line); }
+.text-hit-page { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+.text-hit-page .linkish { font-weight: 700; }
+.text-snippet { margin: 4px 0 0; font-family: Georgia, 'Times New Roman', serif; line-height: 1.6; overflow-wrap: anywhere; }
+.text-snippet mark { background: #fbdc9b; color: var(--ink); padding: 0 2px; border-radius: 3px; }
+.text-add { margin-top: 22px; padding-top: 14px; border-top: 1.5px solid var(--line); }
+.text-add summary { cursor: pointer; font-weight: 650; }
+.text-add-list, .text-log { list-style: none; padding: 0; margin: 10px 0 0; }
+.text-add-list li { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.text-add-list li span { min-width: 0; overflow-wrap: anywhere; }
+.text-add > .small-btn { margin-top: 10px; }
+.text-link { margin: 8px 0 0 6px; }

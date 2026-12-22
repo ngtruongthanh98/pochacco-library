@@ -39,7 +39,7 @@ export const saveConfig = (cfg: StoreConfig, remember = false) => {
 }
 
 /** Người dùng đã chọn "Ghi nhớ trên thiết bị này": chỉ khi đó mới giữ bản sao danh mục trên máy. */
-const isRemembered = () => {
+export const isRemembered = () => {
   try {
     return !!localStorage.getItem(SESSION_KEY)
   } catch {
@@ -118,7 +118,7 @@ const fetchCategoryReview = async (cfg: StoreConfig, ref: string) => {
 type DirEntry = { name: string; path: string; sha: string; type: string }
 
 /** Lỗi HTTP khi đọc dữ liệu, diễn giải cho người dùng biết phải làm gì. */
-const readError = (what: string, res: Response) => {
+export const readError = (what: string, res: Response) => {
   if (res.status === 401) return new Error('Token GitHub đã hết hạn hoặc bị thu hồi. Tạo token mới rồi tạo lại tài khoản.')
   if ((res.status === 403 || res.status === 429) && res.headers.get('x-ratelimit-remaining') === '0') {
     const at = new Date(Number(res.headers.get('x-ratelimit-reset')) * 1000)

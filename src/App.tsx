@@ -18,10 +18,12 @@ import ShelfPlan from './components/ShelfPlan'
 import BookForm from './components/BookForm'
 import { applyTaxonomy, DEFAULT_GROUPS, CATEGORY_GROUPS, categoryLabel, parseTaxonomy, type CategoryGroup } from './data/categories'
 import { buildAccountFile, isValidUsername, login, LoginError } from './auth/accounts'
+import { forgetTexts } from './data/textStore'
 import { clearConfig, forgetCatalog, fetchCatalog, fetchTaxonomy, loadConfig, saveConfig, type StoreConfig } from './data/githubStore'
 import { Settings } from './components/Settings'
 // Trò chơi: gói riêng ở repo pochacco-library-game, nhúng qua git submodule tại game/
 const TopicFinder = lazy(() => import('./components/TopicFinder'))
+const TextSearch = lazy(() => import('./components/TextSearch'))
 const GamesPage = lazy(() => import('../game/src/GamesPage'))
 import { ReaderSettings } from './components/ReaderSettings'
 import { readConfigFile, type ReaderConfig } from './data/configStore'
@@ -353,6 +355,7 @@ export default function App() {
   const [page, setPage] = useState<Route['page']>(initial.page)
   const [person, setPerson] = useState<string | null>(initial.person)
   const [series, setSeries] = useState<string | null>(initial.series)
+  const [textScope, setTextScope] = useState<string | null>(initial.textScope)
   // Các cuốn đã chọn để tạo danh mục tài liệu tham khảo (giữ qua các lần mở trang)
   const [picked, setPickedState] = useState<string[]>(() => {
     try {
@@ -443,7 +446,7 @@ export default function App() {
   const [taxSha, setTaxSha] = useState<string | null>(null)
 
   // --- Đồng bộ trang đang xem với địa chỉ web (nút Quay lại, chia sẻ link) ---
-  const route: Route = { page, openId, editing, reading, scanMode, adding, q, group, cat, sort, fmt, filters: catalogFilters, table, topic, added, pg: pgState.pg, refList: page === 'refs' ? refView : null, person: page === 'people' ? person : null, series: page === 'series' ? series : null }
+  const route: Route = { page, openId, editing, reading, scanMode, adding, q, group, cat, sort, fmt, filters: catalogFilters, table, topic, added, pg: pgState.pg, refList: page === 'refs' ? refView : null, person: page === 'people' ? person : null, series: page === 'series' ? series : null, textScope: page === 'texts' ? textScope : null }
   const routeHash = formatRoute(route)
   const navMode = useRef<'push' | 'replace'>('replace')
   const lastRoute = useRef(route)
@@ -480,6 +483,7 @@ export default function App() {
       setRefView(r.refList)
       setPerson(r.person)
       setSeries(r.series)
+      setTextScope(r.textScope)
       setPgState({ pg: r.pg, key: '' })
       setQueue(null)
       const y = savedScroll() ?? 0
@@ -492,6 +496,7 @@ export default function App() {
   const doLogout = () => {
     clearConfig()
     void forgetCatalog()
+    void forgetTexts()
     replaceNext()
     setConfirmLogout(false)
     setCfg(null)
@@ -603,6 +608,17 @@ export default function App() {
   const openSeries = (key: string | null) => {
     setSeries(key)
     goTab('series')
+  }
+
+  /** Mở trang Tìm trong sách; từ một cuốn thì chỉ tìm trong cuốn đó. */
+  const openTexts = async (scope: string | null, text?: string) => {
+    if (text && cfg) (await import('./components/TextSearch')).prepareTextSearch(cfg, text)
+    setTextScope(scope)
+    setPage('texts')
+    setOpenId(null)
+    setEditing(false)
+    setReading(null)
+    window.scrollTo(0, 0)
   }
 
   const openPerson = (name: string | null) => {
@@ -725,7 +741,7 @@ export default function App() {
 
   useEffect(() => {
     const base = 'Pochacco Library'
-    document.title = openBook ? `${openBook.title} · ${base}` : page === 'stats' ? `Thống kê · ${base}` : page === 'settings' ? `Cài đặt · ${base}` : page === 'quotes' ? `Trích dẫn · ${base}` : page === 'games' ? `Trò chơi · ${base}` : page === 'refs' ? `Tài liệu tham khảo · ${base}` : page === 'people' ? `${person ?? 'Tác giả'} · ${base}` : page === 'series' ? `Bộ sách · ${base}` : page === 'suggest' ? `Gợi ý bổ sung · ${base}` : page === 'shelves' ? `Xếp kệ · ${base}` : base
+    document.title = openBook ? `${openBook.title} · ${base}` : page === 'stats' ? `Thống kê · ${base}` : page === 'settings' ? `Cài đặt · ${base}` : page === 'quotes' ? `Trích dẫn · ${base}` : page === 'games' ? `Trò chơi · ${base}` : page === 'refs' ? `Tài liệu tham khảo · ${base}` : page === 'people' ? `${person ?? 'Tác giả'} · ${base}` : page === 'series' ? `Bộ sách · ${base}` : page === 'suggest' ? `Gợi ý bổ sung · ${base}` : page === 'shelves' ? `Xếp kệ · ${base}` : page === 'texts' ? `Tìm trong sách · ${base}` : base
   }, [openBook, page, person])
   const facets = useMemo(() => catalogFacets(books), [books])
   // Gõ tìm kiếm: ô nhập phản hồi ngay, danh sách tính lại sau một nhịp.
@@ -885,6 +901,33 @@ export default function App() {
               }}
             />
           )
+        ) : page === 'texts' && !openId && !adding ? (
+          loading ? (
+            <State img="anim-read" title="Pochacco đang xem tủ sách..." />
+          ) : (
+            <Suspense fallback={<State img="anim-read" title="Pochacco đang giở sách..." />}>
+              <TextSearch
+                cfg={cfg}
+                books={books}
+                scope={textScope}
+                onScope={setTextScope}
+                driveApiKey={readerCfg.driveApiKey}
+                allTopics={allTopics}
+                excerptActions={excerptActions}
+                onOpenBook={(b) => {
+                  setPage('library')
+                  setOpenId(b.id)
+                  window.scrollTo(0, 0)
+                }}
+                onRead={(b, i) => {
+                  setPage('library')
+                  setOpenId(b.id)
+                  setReading(i)
+                }}
+                onSettings={() => goTab('settings')}
+              />
+            </Suspense>
+          )
         ) : page === 'shelves' && !openId && !adding ? (
           loading ? (
             <State img="anim-read" title="Pochacco đang xem tủ sách..." />
@@ -1013,6 +1056,7 @@ export default function App() {
               books={byId}
               topic={topic}
               onTopic={setTopic}
+              onFindInBooks={() => void openTexts(null)}
               actions={excerptActions}
               onOpenBook={(b) => {
                 setPage('library')
@@ -1123,6 +1167,7 @@ export default function App() {
               allTopics={allTopics}
               excerptActions={excerptActions}
               onTopic={(t) => openTopic(t)}
+              onSearchText={() => void openTexts(`sach:${openId}`)}
               books={books}
               index={index}
               onUpdated={(changed) => {
@@ -1422,6 +1467,11 @@ export default function App() {
                 </button>
               )}
             </div>
+            {books.length > 0 && (
+              <button type="button" className="link text-link" onClick={() => void openTexts(null, q.trim())}>
+                {q.trim() ? `Tìm “${q.trim()}” trong nội dung sách` : 'Tìm trong nội dung sách'}
+              </button>
+            )}
             {books.length > 0 && (
               <div className="adv">
                 <div className="adv-row">

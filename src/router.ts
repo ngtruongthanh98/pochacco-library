@@ -8,6 +8,7 @@ import { isAddedFilter } from './search/added'
 //   #/sach/<id>                 chi tiết sách
 //   #/sach/<id>/sua             sửa sách
 //   #/sach/<id>/doc/<i>         đọc bản điện tử thứ i
+//   #/tim-trong-sach            tìm một cụm từ trong nội dung sách; ?trong=… phạm vi
 //   #/xep-ke                    gợi ý xếp sách lên kệ
 //   #/them  #/quet  #/quet-ke  #/nhap-ebook
 import { CATEGORY_GROUPS } from './data/categories'
@@ -18,7 +19,7 @@ import { CATALOG_FILTERS, readCatalogFilters, writeCatalogFilters, type CatalogF
 export type ScanMode = 'one' | 'shelf' | 'ebooks'
 
 export type Route = {
-  page: 'library' | 'stats' | 'settings' | 'quotes' | 'games' | 'refs' | 'people' | 'suggest' | 'shelves' | 'series'
+  page: 'library' | 'stats' | 'settings' | 'quotes' | 'games' | 'refs' | 'people' | 'suggest' | 'shelves' | 'series' | 'texts'
   openId: string | null
   editing: boolean
   reading: number | null
@@ -43,6 +44,8 @@ export type Route = {
   /** Trang tác giả, nhân vật: null là danh sách chung */
   person: string | null
   series: string | null
+  /** Trang Tìm trong sách: null là mọi cuốn, 'bo:<mã bộ>' hoặc 'sach:<id>' */
+  textScope: string | null
 }
 
 export const EMPTY_ROUTE: Route = {
@@ -65,6 +68,7 @@ export const EMPTY_ROUTE: Route = {
   refList: null,
   person: null,
   series: null,
+  textScope: null,
 }
 
 const groupSlug = (i: number) => CATEGORY_GROUPS[i].id
@@ -84,6 +88,7 @@ export function formatRoute(r: Route): string {
   if (r.page === 'suggest') return '#/goi-y'
   if (r.page === 'shelves') return '#/xep-ke'
   if (r.page === 'series') return r.series ? `#/bo-sach/${encodeURIComponent(r.series)}` : '#/bo-sach'
+  if (r.page === 'texts') return r.textScope ? `#/tim-trong-sach?${new URLSearchParams({ trong: r.textScope })}` : '#/tim-trong-sach'
   if (r.page === 'people') return r.person ? `#/tac-gia/${encodeURIComponent(r.person)}` : '#/tac-gia'
   if (r.page === 'refs') return r.refList ? `#/tai-lieu-tham-khao/${encodeURIComponent(r.refList)}` : '#/tai-lieu-tham-khao'
   if (r.page === 'quotes') return r.topic ? `#/trich-dan?${new URLSearchParams({ 'chu-de': r.topic })}` : '#/trich-dan'
@@ -128,6 +133,7 @@ export function parseRoute(hash: string): Route {
   if (parts[0] === 'goi-y') return { ...r, page: 'suggest' }
   if (parts[0] === 'xep-ke') return { ...r, page: 'shelves' }
   if (parts[0] === 'bo-sach') return { ...r, page: 'series', series: parts[1] ?? null }
+  if (parts[0] === 'tim-trong-sach') return { ...r, page: 'texts', textScope: new URLSearchParams(qs).get('trong') }
   if (parts[0] === 'tac-gia') return { ...r, page: 'people', person: parts[1] ?? null }
   if (parts[0] === 'tai-lieu-tham-khao') return { ...r, page: 'refs', refList: parts[1] ?? null }
   if (parts[0] === 'trich-dan') return { ...r, page: 'quotes', topic: new URLSearchParams(qs).get('chu-de') }

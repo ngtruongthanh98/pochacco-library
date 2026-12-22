@@ -119,6 +119,7 @@ export default function BookDetail({
   onPerson,
   onCategory,
   onRead,
+  onSearchText,
   driveApiKey,
 }: {
   driveApiKey?: string
@@ -147,6 +148,7 @@ export default function BookDetail({
   onPerson: (name: string) => void
   onCategory: (id: string) => void
   onRead: (h: EbookHolding) => void
+  onSearchText: () => void
 }) {
   const [confirming, setConfirming] = useState(false)
   const [linking, setLinking] = useState(false)
@@ -415,6 +417,11 @@ export default function BookDetail({
                       <button className="open-drive" onClick={() => onRead(h)}>
                         Đọc ngay
                       </button>
+                      {h.format === 'pdf' && (
+                        <button className="open-drive" onClick={onSearchText}>
+                          Tìm trong sách
+                        </button>
+                      )}
                       <a className="drive-link" href={driveViewUrl(h.fileId, h.resourceKey)} target="_blank" rel="noopener noreferrer">
                         Mở trên Drive
                       </a>
