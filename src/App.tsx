@@ -837,14 +837,14 @@ export default function App() {
             onCancel={() => {
               const rest = queue.ids.slice(1)
               setQueue(rest.length ? { ...queue, ids: rest } : null)
-              if (!rest.length) setNotice({ title: 'Đã xem hết danh sách', text: `${queue.total} sách mới; cuốn nào bỏ qua có thể bổ sung sau ở trang Thống kê, mục Cần bổ sung.` })
+              if (!rest.length) setNotice({ title: 'Đã xem hết danh sách', text: `${queue.total} cuốn; cuốn nào bỏ qua có thể bổ sung sau ở trang Thống kê, mục Cần bổ sung.` })
               window.scrollTo(0, 0)
             }}
             onSaved={(b) => {
               setBooks((prev) => prev.map((x) => (x.id === b.id ? b : x)))
               const rest = queue.ids.slice(1)
               setQueue(rest.length ? { ...queue, ids: rest } : null)
-              if (!rest.length) setNotice({ title: 'Đã bổ sung xong', text: `${queue.total} sách mới đã được xem qua.` })
+              if (!rest.length) setNotice({ title: 'Đã bổ sung xong', text: `${queue.total} cuốn đã được xem qua.` })
               window.scrollTo(0, 0)
             }}
           />
@@ -1621,6 +1621,21 @@ export default function App() {
                   <button type="button" aria-pressed={!table} onClick={() => setTable(false)}>Danh sách</button>
                   <button type="button" aria-pressed={table} onClick={() => setTable(true)}>Bảng</button>
                 </div>
+                {catalogFilters.cover === 'thieu' && sorted.length > 0 && (
+                  <button
+                    type="button"
+                    className="small-btn"
+                    title="Mở biểu mẫu từng cuốn trong danh sách này; lưu hoặc bỏ qua là sang cuốn kế tiếp"
+                    onClick={() => {
+                      setSaved(null)
+                      setNotice(null)
+                      setQueue({ ids: sorted.map((b) => b.id), total: sorted.length })
+                      window.scrollTo(0, 0)
+                    }}
+                  >
+                    Thêm bìa lần lượt ({sorted.length.toLocaleString('vi-VN')} cuốn)
+                  </button>
+                )}
               </div>
             )}
             {!loading && !error && books.length > 0 && filtering && sorted.length === 0 && (

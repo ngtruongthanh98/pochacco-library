@@ -21,6 +21,7 @@ export const CATALOG_FILTERS = [
   { key: 'subject', param: 'chu-de', label: 'Chủ đề chi tiết', values: (b: Book) => b.subjects ?? [] },
   { key: 'series', param: 'tung-thu', label: 'Tùng thư', values: (b: Book) => b.series ? [b.series] : [] },
   { key: 'status', param: 'trang-thai', label: 'Trạng thái', values: (b: Book) => [b.status], format: (s: string) => STATUS_LABEL[s] ?? s },
+  { key: 'cover', param: 'anh-bia', label: 'Ảnh bìa', values: (b: Book) => [b.cover ? 'co' : 'thieu'], format: (s: string) => (s === 'thieu' ? 'Chưa có ảnh bìa' : 'Đã có ảnh bìa') },
   { key: 'shelf', param: 'ke-sach', label: 'Vị trí kệ', values: shelfLocations },
 ] as const satisfies readonly {
   key: string; param: string; label: string; values: (book: Book) => string[]
