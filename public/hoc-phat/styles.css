@@ -385,3 +385,5 @@ main{padding:18px 14px 55px}.intro-grid,.reader-grid,.research-grid{grid-templat
 #library-shelf{margin-top:16px}
 @media(max-width:760px){.section-head,.library-box .head-split{align-items:center}}
 @media(max-width:600px){.canon-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.canon-cards a{min-width:0;overflow-wrap:anywhere}
+@media(max-width:359px){#section-nav a{font-size:.6875rem;letter-spacing:-.03em;padding-inline:0}}
