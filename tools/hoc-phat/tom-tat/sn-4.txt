@@ -1,0 +1,310 @@
+35.1|Sáu căn vô thường, nên khổ, nên vô ngã; thấy như vậy thì nhàm chán, giải thoát. ## @xu @tamtuong
+35.2|Sáu căn là khổ, nên vô ngã. ## @tamtuong
+35.3|Sáu căn là vô ngã: không phải của ta, là ta, là ngã của ta. ## @tamtuong
+35.4|Sáu trần vô thường, nên khổ, nên vô ngã. ## @xu @tamtuong
+35.5|Sáu trần là khổ, nên vô ngã. ## @tamtuong
+35.6|Sáu trần là vô ngã. ## @tamtuong
+35.7|Sáu căn quá khứ, vị lai vô thường, huống nữa hiện tại. ## @bathoi
+35.8|Sáu căn quá khứ, vị lai là khổ, huống nữa hiện tại. ## @bathoi
+35.9|Sáu căn quá khứ, vị lai là vô ngã, huống nữa hiện tại. ## @bathoi
+35.10|Sáu trần quá khứ, vị lai vô thường, huống nữa hiện tại. ## @bathoi
+35.11|Sáu trần quá khứ, vị lai là khổ, huống nữa hiện tại. ## @bathoi
+35.12|Sáu trần quá khứ, vị lai là vô ngã, huống nữa hiện tại. ## @bathoi
+35.13|Ngài chỉ tự xưng giác ngộ khi biết như thật vị ngọt, nguy hiểm, xuất ly của sáu căn. ## @bamat
+35.14|Như SN 35.13, với sáu trần. ## @bamat
+35.15|Ngài đi tìm vị ngọt, nguy hiểm, xuất ly của sáu căn và đã thấy trọn. ## @bamat
+35.16|Như SN 35.15, với sáu trần. ## @bamat
+35.17|Không vị ngọt thì không ai tham sáu căn; không nguy hiểm thì không ai chán; không xuất ly thì không ai thoát. ## @bamat
+35.18|Như SN 35.17, với sáu trần. ## @bamat
+35.19|Hoan hỷ với sáu căn là hoan hỷ với khổ, chưa thoát khổ.
+35.20|Hoan hỷ với sáu trần là hoan hỷ với khổ, chưa thoát khổ.
+35.21|Sáu căn sinh khởi là khổ, bệnh, già chết sinh khởi; chúng diệt là khổ diệt. ## @sinhkhoi
+35.22|Sáu trần sinh khởi là khổ sinh khởi; diệt là khổ diệt. ## @sinhkhoi
+35.24|Pháp bỏ "tất cả": mắt, sắc, nhãn thức, nhãn xúc và thọ do đó sinh đều phải bỏ. ## @namkhau
+35.25|Bỏ "tất cả" bằng cách thắng tri và biết khắp mắt, sắc, thức, xúc, thọ. ## @namkhau
+35.26|Chưa thắng tri, biết khắp, ly tham, từ bỏ "tất cả" thì chưa thể hết khổ. ## @bietkhap @namkhau
+35.27|Như SN 35.26, xét mắt, sắc, nhãn thức và pháp do nhãn thức nhận biết. ## @bietkhap
+35.29|"Tất cả" đang bị đè nặng: bị sinh, già, chết, sầu, bi đè. Thấy vậy thì nhàm chán, giải thoát. ## @namkhau
+35.30|Con đường nhổ mọi vọng tưởng: không vọng tưởng "là mắt", "trong mắt", "từ mắt", "mắt là của ta"; rồi không chấp gì ở đời. ## : Bốn lối vọng tưởng cần nhổ | "Ta là cái ấy" | "Ta ở trong cái ấy" | "Ta từ cái ấy" | "Cái ấy là của ta"
+35.31|Như SN 35.30, thêm: vọng tưởng thế nào thì thực tế lại khác thế ấy, vì mọi thứ đổi khác. ## : Bốn lối vọng tưởng cần nhổ | "Ta là cái ấy" | "Ta ở trong cái ấy" | "Ta từ cái ấy" | "Cái ấy là của ta"
+35.32|Con đường nhổ vọng tưởng: hỏi từng pháp nơi sáu cửa là thường hay vô thường, khổ hay lạc, có đáng xem là ta. ## @hoiba
+35.33-42|"Tất cả" có tính bị sinh, già, bệnh, chết, sầu, ô nhiễm, tận diệt, hoại diệt, sinh khởi, đoạn diệt. ## @namkhau
+35.43-51|"Tất cả" vô thường, khổ, vô ngã; phải thắng tri, phải biết khắp, phải bỏ, phải chứng, bị áp bức… ## @namkhau
+35.52|"Tất cả" đang bị hoạn nạn; thấy vậy thì nhàm chán, giải thoát. ## @namkhau
+35.53|Biết và thấy sáu cửa vô thường thì vô minh được bỏ, minh sinh. ## @bobang
+35.54|Thấy sáu cửa vô thường thì kiết sử được bỏ. ## @bobang
+35.55|Thấy sáu cửa vô ngã thì kiết sử bị nhổ gốc. ## @bobang
+35.56|Thấy sáu cửa vô thường thì lậu hoặc được bỏ. ## @bobang
+35.57|Thấy sáu cửa vô ngã thì lậu hoặc bị nhổ gốc. ## @bobang
+35.58|Thấy sáu cửa vô thường thì tùy miên được bỏ. ## @bobang
+35.59|Thấy sáu cửa vô ngã thì tùy miên bị nhổ gốc. ## @bobang
+35.60|Để biết khắp mọi chấp thủ: thấy căn trần sinh thức, xúc, thọ; nhàm chán tất cả thì giải thoát và biết "chấp thủ đã được biết khắp". ## @cantran
+35.61|Để chấm dứt mọi chấp thủ: thấy căn trần sinh thức, xúc, thọ rồi nhàm chán, giải thoát. ## @cantran
+35.62|Để chấm dứt mọi chấp thủ: hỏi sáu cửa thường hay vô thường. ## @hoiba
+35.63|Migajāla hỏi thế nào là sống một mình. Còn hoan hỷ với sắc, tiếng… thì có "bạn" là ái; hết hoan hỷ thì dù ở giữa làng vẫn là sống một mình. ## vs Sống một mình và có bạn | Có bạn = còn ái, dù ở rừng sâu | Một mình = hết ái, dù ở giữa đông người
+35.64|Migajāla xin lời dạy tóm tắt: hỷ tập khởi thì khổ tập khởi; hỷ diệt thì khổ diệt. Vị ấy tu một mình, chứng quả. ## > Hỷ và khổ | Hoan hỷ với sắc, tiếng… > Hỷ tập khởi > Khổ tập khởi > Thôi hoan hỷ: hỷ diệt, khổ diệt
+35.65|Samiddhi hỏi Ma vương là gì. Đâu có mắt, sắc, nhãn thức và pháp do nó nhận biết thì đó có Ma vương hay cái gọi là Ma vương. ## @xu
+35.66|Như SN 35.65, hỏi về chúng sinh. ## @xu
+35.67|Như SN 35.65, hỏi về khổ. ## @xu
+35.68|Như SN 35.65, hỏi về thế giới. ## @xu
+35.69|Rắn độc rơi trúng Upasena; Tôn giả nhờ khiêng thân ra ngoài mà sắc mặt không đổi, vì đã nhổ "ta là mắt, mắt là của ta" từ lâu.
+35.70|Upavāṇa hỏi thế nào là Pháp thiết thực hiện tại. Thấy sắc mà biết trong mình có tham hay không có tham, đó là Pháp tự thấy, không chờ thời. ## > Pháp tự thấy ngay | Mắt thấy sắc > Có tham: biết "có tham trong tôi" > Không tham: biết "không có" > Tự thấy, không chờ thời, đến để thấy
+35.71|Không biết như thật sáu xúc xứ thì còn xa Pháp Luật. Vị tỳ-khưu thưa mình chưa biết; Đức Phật hỏi mắt có phải của ta không. ## @nammat
+35.72|Như SN 35.71, kết: xúc xứ được bỏ như vậy thì không tái sinh nữa. ## @nammat
+35.73|Như SN 35.71, hỏi theo ba câu thường, khổ, ngã. ## @hoiba
+35.74|Đức Phật thăm vị tỳ-khưu mới bệnh nặng, hỏi có hối hận gì không. Vị ấy hiểu Pháp để ly tham và khởi pháp nhãn khi nghe về sáu căn vô thường. ## @hoiba
+35.75|Như SN 35.74; vị ấy hiểu Pháp để không chấp thủ mà nhập Niết-bàn, nghe xong tâm giải thoát. ## @hoiba
+35.76|Rādha xin lời dạy: cái gì vô thường thì bỏ ham muốn với nó, tức sáu cửa. ## @boducxu
+35.77|Như SN 35.76: cái gì khổ thì bỏ ham muốn với nó. ## @boducxu
+35.78|Như SN 35.76: cái gì vô ngã thì bỏ ham muốn với nó. ## @boducxu
+35.79|Có một pháp bỏ đi thì vô minh hết, minh sinh: chính là vô minh. Bỏ bằng cách thấy sáu cửa vô thường. ## @bobang
+35.80|Như SN 35.79: nghe "không pháp nào đáng chấp trước" rồi thắng tri, biết khắp, thấy mọi tướng khác đi. ## > Từ nghe đến thấy khác | Nghe: không pháp nào đáng chấp trước > Thắng tri mọi pháp > Biết khắp mọi pháp > Thấy mọi tướng khác đi > Minh sinh
+35.81|Người ngoài hỏi tu để làm gì: để biết khắp khổ. Khổ là mắt, sắc, thức, xúc, thọ. ## @namkhau
+35.82|Vì sao gọi là "thế giới"? Vì nó tan rã: mắt, sắc, thức, xúc, thọ đều tan rã. ## @namkhau
+35.83|Phagguna hỏi có con mắt nào để chỉ ra chư Phật quá khứ đã nhập Niết-bàn không. Không có mắt, tai… nào như thế.
+35.84|Ānanda hỏi "thế giới" là gì. Cái gì có tính hoại diệt gọi là thế giới trong Luật bậc Thánh: sáu cửa. ## @namkhau
+35.86|Ānanda xin lời dạy tóm tắt để độc cư: sáu cửa thường hay vô thường? ## @hoiba
+35.87|Tôn giả Channa bệnh nặng, đau đớn; Sāriputta và Mahācunda đến thăm, khuyên hãy sống và nhắc lời dạy về không nương tựa. Cùng nội dung MN 144, là bài khó, nên đọc cùng chú giải. ## > Lời dạy về không nương tựa | Có nương tựa: có dao động > Không nương tựa: không dao động > Khinh an > Không đến đi, sinh diệt > Hết khổ
+35.89|Bāhiya xin lời dạy tóm tắt để độc cư: sáu cửa thường hay vô thường? Vị ấy tu và chứng quả. ## @hoiba
+35.90|Dao động (ái) là bệnh, ung nhọt, mũi tên. Muốn không dao động thì đừng vọng tưởng về mắt, sắc… là ta, trong ta, của ta. ## : Bốn lối vọng tưởng cần nhổ | "Ta là cái ấy" | "Ta ở trong cái ấy" | "Ta từ cái ấy" | "Cái ấy là của ta"
+35.91|Như SN 35.90, mở rộng đến uẩn, giới, xứ: không vọng tưởng gì cả. ## : Bốn lối vọng tưởng cần nhổ | "Ta là cái ấy" | "Ta ở trong cái ấy" | "Ta từ cái ấy" | "Cái ấy là của ta"
+35.92|"Hai" là gì? Là mắt và sắc, tai và tiếng, mũi và hương, lưỡi và vị, thân và xúc, ý và pháp. ## @xu
+35.93|Thức sinh do hai: căn và trần. Cả hai vô thường nên thức vô thường, xúc, thọ, tưởng, tư cũng vô thường. ## > Do hai mà có | Căn vô thường và trần vô thường > Thức vô thường > Xúc vô thường > Thọ, tưởng, tư vô thường
+35.94|Sáu xúc xứ không điều phục, không phòng hộ thì đem khổ; khéo điều phục thì đem lạc. Có kệ dạy không để ưa ghét dẫn đi. ## vs Sáu cửa | Không phòng hộ = đem khổ | Khéo phòng hộ = đem lạc
+35.96|Pháp thoái đọa: thấy sắc mà ác tầm khởi, vị ấy dung chứa. Không thoái đọa: vị ấy từ bỏ. Sáu xứ đã thắng: ác tầm không khởi. ## : Ba mức | Thoái đọa = ác tầm khởi mà dung chứa | Không thoái đọa = ác tầm khởi mà từ bỏ | Đã thắng sáu xứ = ác tầm không khởi
+35.97|Không phòng hộ căn thì tâm nhiễm, không hân hoan, không hỷ, không định, sống phóng dật; phòng hộ thì ngược lại. ## > Từ phòng hộ đến không phóng dật | Phòng hộ căn > Tâm không nhiễm > Hân hoan > Hỷ > Khinh an > Lạc > Định > Pháp hiện rõ
+35.98|Không phòng hộ là hoan hỷ, đón mừng, dính vào sắc, tiếng…; phòng hộ là không như vậy. ## vs Phòng hộ hay không | Không phòng hộ = hoan hỷ, dính vào: thiện pháp giảm | Phòng hộ = không hoan hỷ, không dính: thiện pháp không giảm
+35.99|Hãy tu định; người định biết như thật mắt, sắc, thức, xúc, thọ vô thường. ## > Định giúp thấy gì | Định > Biết như thật > Mắt, sắc, thức, xúc, thọ vô thường
+35.100|Hãy chuyên tâm viễn ly; người viễn ly biết như thật sáu cửa vô thường. ## > Độc cư giúp thấy gì | Viễn ly > Biết như thật > Mắt, sắc, thức, xúc, thọ vô thường
+35.101|Cái không phải của các ông thì bỏ đi: mắt, sắc, thức, xúc, thọ, như cỏ củi trong rừng Jeta. ## @khongcua
+35.102|Như SN 35.101, không có ví dụ. ## @khongcua
+35.103|Uddaka Rāmaputta tự xưng bậc minh triết, thắng tất cả, nhổ gốc ung nhọt mà chưa phải. Bậc thật: biết sáu xúc xứ, giải thoát, bỏ thân này và gốc ái. ## : Ai xứng ba danh ấy | Bậc minh triết = biết như thật sáu xúc xứ | Bậc thắng tất cả = giải thoát, không chấp thủ | Người nhổ gốc ung nhọt = thân này là ung nhọt, ái là gốc, đã nhổ
+35.104|Như Lai được gọi là người an ổn khỏi ách vì đã bỏ sắc, tiếng… đáng ưa và dạy nỗ lực để bỏ chúng.
+35.105|Có mắt, chấp mắt thì trong lòng khởi lạc khổ; mắt vô thường, không chấp thì không khởi. ## > Do chấp mà có lạc khổ | Có căn > Chấp vào căn > Lạc khổ khởi > Thấy căn vô thường > Không chấp: không khởi
+35.106|Khổ tập khởi: căn trần thức, xúc, thọ, ái. Khổ diệt: ái diệt không dư. ## @cantran
+35.107|Thế giới tập khởi: căn trần… ái, thủ, hữu, sinh, già chết. Thế giới diệt: ái diệt. ## @cantran
+35.108|Vì chấp cái gì mà nghĩ "tôi hơn, tôi bằng, tôi kém"? Vì chấp sáu căn; chúng vô thường. ## : Ba lối so sánh | Tôi hơn | Tôi bằng | Tôi kém
+35.109|Sáu căn là pháp dễ bị kiết sử; dục tham với chúng là kiết sử. ## vs Đừng lẫn hai thứ | Pháp bị trói = sáu căn | Dây trói = dục tham
+35.110|Sáu căn là pháp dễ bị chấp thủ; dục tham với chúng là thủ. ## vs Đừng lẫn hai thứ | Pháp bị chấp = sáu căn | Sự chấp thủ = dục tham
+35.111|Chưa thắng tri, biết khắp, ly tham với sáu căn thì chưa thể hết khổ. ## @bietkhap
+35.112|Như SN 35.111, với sáu trần. ## @bietkhap
+35.113|Đức Phật ngồi một mình tự nói về căn trần sinh khổ, một tỳ-khưu nghe lỏm được Ngài bảo học thuộc. Giống SN 12.45. ## @cantran
+35.114|Hoan hỷ với sắc, tiếng… là đi vào chỗ ở của Ma vương, bị bẫy Ma vương buộc cổ; không hoan hỷ thì thoát. ## @matroi
+35.115|Như SN 35.114, nói bị trói hay thoát khỏi thế giới của sắc, tiếng… ## @matroi
+35.116|Không thể đi đến tận cùng thế giới, mà không đến đó thì không hết khổ. Ānanda giải: thế giới là cái khiến ta tưởng có thế giới, tức sáu căn. ## > Tận cùng thế giới là đâu | Không đi bộ tới được > Thế giới trong Luật bậc Thánh: sáu căn, nhờ đó tưởng có thế giới > Tận cùng: khi sáu xứ diệt
+35.117|Khi còn là Bồ-tát, Ngài nghĩ tâm hay chạy về năm dục đã qua nên phải giữ niệm. Rồi: hãy biết xứ ấy, nơi mắt diệt, sắc tưởng ly tham. Ānanda giải là sáu xứ diệt.
+35.118|Sakka hỏi vì sao người này chứng Niết-bàn ngay đời này, người kia không. Còn hoan hỷ, dính sắc, tiếng… thì có chấp thủ, không chứng; không dính thì chứng. ## @nibbanahientai
+35.119|Pañcasikha hỏi câu như SN 35.118. ## @nibbanahientai
+35.120|Bạn đồng tu hoàn tục; Sāriputta: không phòng hộ căn, không tiết độ ăn, không tỉnh thức thì khó giữ trọn đời. ## @bagiu
+35.121|Biết Rāhula đã chín, Đức Phật dẫn vào rừng Andha hỏi về sáu cửa; Rāhula chứng A-la-hán. Cùng MN 147. ## @hoiba
+35.122|Sáu trần là pháp dễ bị kiết sử; dục tham với chúng là kiết sử. ## vs Đừng lẫn hai thứ | Pháp bị trói = sáu trần | Dây trói = dục tham
+35.123|Sáu trần là pháp dễ bị chấp thủ; dục tham với chúng là thủ. ## vs Đừng lẫn hai thứ | Pháp bị chấp = sáu trần | Sự chấp thủ = dục tham
+35.124|Gia chủ Ugga ở Vesālī hỏi câu như SN 35.118. ## @nibbanahientai
+35.125|Gia chủ Ugga ở Hatthigāma hỏi câu như SN 35.118. ## @nibbanahientai
+35.126|Gia chủ Upāli ở Nāḷandā hỏi câu như SN 35.118. ## @nibbanahientai
+35.127|Vua Udena hỏi sao các tỳ-khưu trẻ giữ được phạm hạnh. Piṇḍola: xem phụ nữ như mẹ, chị, con; quán 32 thể trược; phòng hộ các căn. Vua phục nhất điều thứ ba. ## : Ba cách giữ tâm | Xem như mẹ, chị em, con gái | Quán thân bất tịnh | Phòng hộ sáu căn
+35.128|Gia chủ Soṇa hỏi câu như SN 35.118. ## @nibbanahientai
+35.129|Gia chủ Ghosita hỏi giới sai khác là gì. Ānanda: do nhãn giới, sắc đáng ưa và nhãn thức mà có xúc, sinh lạc thọ; cũng vậy với khổ và trung tính. ## @gioi
+35.130|Hāliddikāni hỏi do giới sai khác có xúc sai khác thế nào. Mahākaccāna: thấy sắc, biết "đáng ưa", có nhãn thức, do xúc ấy có lạc thọ. ## @gioi
+35.131|Gia chủ Nakulapitā hỏi câu như SN 35.118. ## @nibbanahientai
+35.132|Học trò của Lohicca chê sa-môn. Mahākaccāna nói kệ: Bà-la-môn xưa giữ giới, hộ căn; nay chỉ tụng. Rồi giảng thế nào là cửa hộ trì. ## vs Cửa các căn | Không hộ trì = ưa cái đáng ưa, ghét cái đáng ghét; niệm không trú; tâm hẹp | Hộ trì = không ưa, không ghét; niệm trú; tâm vô lượng
+35.133|Nữ Bà-la-môn Verahaccāni ngồi cao, trùm đầu mời Udāyī nói Pháp, Tôn giả bảo còn lúc khác. Lần thứ ba bà cung kính, Tôn giả nói: có mắt thì có lạc khổ do xúc; không có mắt thì không. ## > Lạc khổ do đâu | Có căn > Có xúc > Có lạc khổ > Không căn, không xúc: không có lạc khổ
+35.134|Không phải ai cũng còn việc phải làm với sáu xúc xứ: A-la-hán đã xong; bậc hữu học thì còn, vì sắc đáng ưa có thể chiếm tâm. ## vs Còn hay hết việc | A-la-hán = đã làm xong, không thể phóng dật | Hữu học = còn phải làm với sáu cửa
+35.135|Có địa ngục tên Sáu xúc xứ, thấy gì cũng khó ưa; có cõi trời Sáu xúc xứ, thấy gì cũng đáng ưa. Các ông được cơ hội sống phạm hạnh. ## vs Hai nơi mang tên sáu xúc xứ | Địa ngục = chỉ gặp cái khó ưa | Cõi trời = chỉ gặp cái đáng ưa; người đời có cả hai nên dễ tu
+35.136|Trời và người ưa sắc, tiếng…, khi chúng đổi thì khổ; Như Lai biết tập khởi, đoạn diệt nên không khổ. Đời gọi là lạc, bậc Thánh gọi là khổ. ## vs Hai cái nhìn ngược nhau | Đời = sắc, tiếng đáng ưa là lạc; hết thì khổ | Bậc Thánh = sự diệt của tự thân (sakkāya) là lạc
+35.137|Như SN 35.136, không có kệ.
+35.138|Sáu căn không phải của các ông, hãy bỏ, như cỏ củi trong rừng Jeta. ## @khongcua
+35.139|Sáu trần không phải của các ông, hãy bỏ. ## @khongcua
+35.140|Sáu căn vô thường, nhân duyên của chúng cũng vô thường. ## @nhanvo
+35.141|Sáu căn khổ, nhân duyên của chúng cũng khổ. ## @nhanvo
+35.142|Sáu căn vô ngã, nhân duyên của chúng cũng vô ngã. ## @nhanvo
+35.143|Sáu trần vô thường, nhân duyên của chúng cũng vô thường. ## @nhanvo
+35.144|Sáu trần khổ, nhân duyên của chúng cũng khổ. ## @nhanvo
+35.145|Sáu trần vô ngã, nhân duyên của chúng cũng vô ngã. ## @nhanvo
+35.146|Nghiệp cũ, nghiệp mới, nghiệp diệt và con đường đến nghiệp diệt. ## : Bốn điều về nghiệp | Nghiệp cũ = sáu căn, do tư tạo từ trước | Nghiệp mới = việc đang làm bằng thân, lời, ý | Nghiệp diệt = chạm đến giải thoát | Con đường = Bát chánh đạo
+35.147|Con đường thích hợp cho Niết-bàn: thấy sáu cửa vô thường. ## @namkhau
+35.148|Như SN 35.147: thấy sáu cửa là khổ. ## @namkhau
+35.149|Như SN 35.147: thấy sáu cửa là vô ngã. ## @namkhau
+35.150|Như SN 35.147: hỏi thường hay vô thường, khổ hay lạc, ngã hay không. ## @hoiba
+35.151|Phạm hạnh sống không có "học trò", không có "thầy". Học trò là ác pháp ở bên trong, thầy là ác pháp sai khiến mình. ## vs Chơi chữ của kinh | Có học trò, có thầy = ác pháp trú trong lòng, sai khiến ta: khổ | Không học trò, không thầy = không có chúng: an lạc
+35.152|Ai hỏi sống phạm hạnh để làm gì thì đáp: để biết khắp khổ. Khổ là sáu cửa. ## @namkhau
+35.153|Có cách nào tự biết mình chứng quả mà không dựa vào tin, ưa thích, truyền thống, suy luận? Có: thấy sắc, biết trong mình có tham sân si hay không. ## > Tự biết mình | Mắt thấy sắc > Trong tôi có tham, sân, si không? > Biết đúng như có, như không > Thấy bằng tuệ, không nhờ tin hay suy luận
+35.154|Người đủ căn là người quán sinh diệt nơi sáu căn, nhàm chán, giải thoát.
+35.155|Vị thuyết Pháp đúng nghĩa dạy để nhàm chán, ly tham, đoạn diệt sáu căn; và người thực hành, người chứng cũng xét như vậy. ## : Ba mức | Vị thuyết Pháp = dạy để nhàm chán, ly tham, diệt | Vị thực hành đúng Pháp = tu để nhàm chán, ly tham, diệt | Vị đạt Niết-bàn hiện tại = đã giải thoát, không chấp thủ
+35.156|Thấy sáu căn vô thường là chánh kiến; hỷ tận, tham tận, tâm giải thoát. ## @hytan
+35.157|Như SN 35.156, với sáu trần. ## @hytan
+35.158|Như lý tác ý sáu căn vô thường; hỷ tận, tham tận, tâm giải thoát. ## @hytan
+35.159|Như SN 35.158, với sáu trần. ## @hytan
+35.160|Hãy tu định; người định thì sáu cửa hiện ra như thật là vô thường. ## > Định giúp thấy gì | Định > Pháp hiện như thật > Mắt, sắc, thức, xúc, thọ vô thường
+35.161|Hãy chuyên tâm viễn ly; sáu cửa hiện ra như thật là vô thường. ## > Độc cư giúp thấy gì | Viễn ly > Pháp hiện như thật > Mắt, sắc, thức, xúc, thọ vô thường
+35.162|Mahākoṭṭhita xin lời dạy: cái gì vô thường thì bỏ ham muốn, tức sáu cửa. ## @boducxu
+35.163|Như SN 35.162: cái gì khổ. ## @boducxu
+35.164|Như SN 35.162: cái gì vô ngã. ## @boducxu
+35.165|Thấy sáu cửa vô thường thì tà kiến được bỏ. ## @bobang
+35.166|Thấy sáu cửa là khổ thì thân kiến được bỏ. ## @bobang
+35.167|Thấy sáu cửa vô ngã thì ngã kiến được bỏ. ## @bobang
+35.168|Sáu căn vô thường: bỏ ham muốn với chúng. ## @boducxu
+35.169|Sáu căn vô thường: bỏ tham với chúng. ## @boducxu
+35.170|Sáu căn vô thường: bỏ dục tham với chúng. ## @boducxu
+35.171-173|Sáu căn là khổ: bỏ ham muốn, tham, dục tham. ## @boducxu
+35.174-176|Sáu căn vô ngã: bỏ ham muốn, tham, dục tham. ## @boducxu
+35.177-179|Sáu trần vô thường: bỏ ham muốn, tham, dục tham. ## @boducxu
+35.180-182|Sáu trần là khổ: bỏ ham muốn, tham, dục tham. ## @boducxu
+35.183-185|Sáu trần vô ngã: bỏ ham muốn, tham, dục tham. ## @boducxu
+35.186|Sáu căn trong quá khứ vô thường; thấy vậy thì nhàm chán, giải thoát. ## @tamtuong
+35.187|Sáu căn trong vị lai vô thường. ## @tamtuong
+35.188|Sáu căn trong hiện tại vô thường. ## @tamtuong
+35.189-191|Sáu căn trong ba thời là khổ. ## @tamtuong
+35.192-194|Sáu căn trong ba thời là vô ngã. ## @tamtuong
+35.195-197|Sáu trần trong ba thời vô thường. ## @tamtuong
+35.198-200|Sáu trần trong ba thời là khổ. ## @tamtuong
+35.201-203|Sáu trần trong ba thời là vô ngã. ## @tamtuong
+35.204|Sáu căn quá khứ vô thường, cái vô thường là khổ, cái khổ là vô ngã. ## @tamtuong
+35.205|Như SN 35.204, với vị lai. ## @tamtuong
+35.206|Như SN 35.204, với hiện tại. ## @tamtuong
+35.207-209|Sáu căn ba thời là khổ, cái khổ là vô ngã. ## @tamtuong
+35.210-212|Sáu căn ba thời vô ngã, phải thấy "không phải của ta" bằng chánh trí. ## @tamtuong
+35.213-215|Sáu trần ba thời vô thường, nên khổ, nên vô ngã. ## @tamtuong
+35.216-218|Sáu trần ba thời là khổ, nên vô ngã. ## @tamtuong
+35.219-221|Sáu trần ba thời vô ngã, phải thấy "không phải của ta" bằng chánh trí. ## @tamtuong
+35.222|Sáu căn vô thường; thấy vậy thì biết "sinh đã tận, việc cần làm đã làm". ## @tamtuong
+35.223|Sáu căn là khổ; thấy vậy thì giải thoát. ## @tamtuong
+35.224|Sáu căn vô ngã; thấy vậy thì giải thoát. ## @tamtuong
+35.225|Sáu trần vô thường; thấy vậy thì giải thoát. ## @tamtuong
+35.226|Sáu trần là khổ; thấy vậy thì giải thoát. ## @tamtuong
+35.227|Sáu trần vô ngã; thấy vậy thì giải thoát. ## @tamtuong
+35.228|Trong Luật bậc Thánh, biển là con mắt, sóng là sắc. Ai chịu được sức sóng ấy thì vượt biển, đứng trên bờ. ## : Biển trong Luật bậc Thánh | Biển = sáu căn | Dòng nước = sáu trần | Sang bờ = chịu được sức sắc, tiếng… mà không bị cuốn
+35.229|Biển là sắc, tiếng… đáng ưa; trời và người phần lớn chìm trong đó, rối như tổ kén. Ai bỏ tham sân si thì vượt biển có cá dữ, sóng lớn.
+35.230|Người câu thả lưỡi câu có mồi xuống nước sâu. Sáu lưỡi câu ở đời là sắc, tiếng, hương, vị, xúc, pháp đáng ưa. ## > Sáu lưỡi câu | Mồi: sắc, tiếng… đáng ưa > Hoan hỷ, nuốt vào > Mắc câu Ma vương > Tùy ý nó
+35.231|Cây có nhựa, chặt chỗ nào nhựa chảy chỗ ấy. Còn tham sân si thì sắc nhỏ cũng chiếm được tâm; hết thì sắc lớn cũng không. ## vs Cây có nhựa, cây khô | Cây có nhựa = còn tham, sân, si: vật nhỏ cũng làm tâm chảy theo | Cây khô = đã hết: vật lớn cũng không lay
+35.232|Mắt trói sắc hay sắc trói mắt? Không cái nào; dục tham trói, như dây ách buộc bò đen với bò trắng. Đức Phật có mắt thấy sắc nhưng không có dục tham. ## @haibo
+35.233|Kāmabhū hỏi Ānanda câu như SN 35.232. ## @haibo
+35.234|Udāyī hỏi thức có vô ngã không. Ānanda: thức sinh do căn và trần; duyên hết thì thức hết. Tìm lõi trong đó như tìm lõi trong cây chuối. ## > Thức vô ngã | Do căn và trần có thức > Căn, trần diệt > Thức còn không? Không > Tìm lõi như bóc cây chuối
+35.235|Thà để thanh sắt nung đỏ đâm vào căn còn hơn bám vào tướng của sắc, vì chết lúc ấy thì đọa. Hãy quán sáu cửa vô thường. ## @hoiba
+35.236|Có tay mới có cầm và đặt; có chân mới có đi tới đi lui; có mắt, có xúc thì trong lòng mới có lạc khổ. ## : Có cái này mới có cái kia | Có tay = có cầm, có đặt | Có chân = có tới, có lui | Có bụng = có đói khát | Có căn, có xúc = có lạc, có khổ
+35.237|Như SN 35.236, nói về sự có mặt của tay chân, căn và xúc. ## : Có cái này mới có cái kia | Có tay = có cầm, có đặt | Có chân = có tới, có lui | Có bụng = có đói khát | Có căn, có xúc = có lạc, có khổ
+35.238|Một người trốn bốn rắn độc, năm kẻ thù, kẻ giết người thứ sáu, vào làng trống, gặp cướp, ra tới bờ nước lớn, kết bè tự chèo sang bờ. ## : Giải ví dụ | Bốn rắn độc = bốn đại | Năm kẻ thù = năm thủ uẩn | Kẻ giết thứ sáu = hỷ tham | Làng trống = sáu nội xứ | Bọn cướp = sáu ngoại xứ | Nước lớn = bốn bộc lưu | Bờ này = tự thân (sakkāya) | Bờ kia = Niết-bàn | Bè = Bát chánh đạo | Tay chân chèo = tinh tấn
+35.239|Có ba pháp thì sống nhiều hỷ lạc, sẵn đà đến lậu tận: phòng hộ căn, tiết độ ăn, tỉnh thức. Như người đánh xe giỏi. ## @bagiu
+35.240|Con rùa rút bốn chân và đầu vào mai, chó rừng chờ mãi rồi chán bỏ đi. Ma vương cũng rình ở sáu cửa. ## > Rùa và chó rừng | Chó rừng (Ma vương) rình > Rùa rút vào mai: phòng hộ sáu căn > Nó không có dịp > Bỏ đi
+35.242|Như SN 35.241 về khúc gỗ trôi sông, dạy cho Kimbila; "mục nát" ở đây là phạm tội nặng không thể phục hồi. ## : Tám chỗ mắc cạn | Hai bờ = sáu nội xứ; sáu ngoại xứ | Chìm giữa dòng = hỷ tham | Mắc bãi = ngã mạn | Bị người vớt = giao du thân cận với cư sĩ | Bị phi nhân nhặt = tu để cầu sinh thiên | Cuốn vào nước xoáy = năm dục | Mục nát = phạm tội nặng
+35.243|Đêm khuya ở hội trường Kapilavatthu, Moggallāna giảng về "tràn đầy dục" và "không tràn đầy". Nhà bằng cỏ khô thì lửa đốt được; nhà trét đất dày thì không. ## vs Hai ngôi nhà | Nhà cỏ khô = ưa cái đáng ưa, ghét cái đáng ghét: Ma vương thắng | Nhà trét đất dày = không ưa ghét, niệm vững: thắng Ma vương
+35.244|Thấy dục như hố than hừng, đi giữa đời như đi trong bụi gai. Có lúc thất niệm, ác tầm khởi, nhưng liền bỏ, như giọt nước trên chảo nóng. Tâm nghiêng về viễn ly thì khó ai kéo lại. ## : Các ví dụ | Hố than hừng = các dục | Bụi gai = sắc, tiếng đáng ưa: đi phải giữ niệm | Giọt nước trên chảo nóng = ác tầm khởi rồi tan ngay | Sông Hằng xuôi về đông = tâm đã nghiêng về viễn ly
+35.245|Nhiều vị trả lời khác nhau về cách kiến được thanh tịnh; ai cũng đúng như người tả cây kiṁsuka ở các mùa khác nhau. Rồi ví dụ thành sáu cửa có người giữ cổng. ## : Thành ở biên giới | Thành = thân này | Sáu cửa = sáu căn | Người giữ cổng = niệm | Đôi sứ giả = chỉ và quán | Chủ thành = thức | Ngã tư giữa thành = bốn đại | Lời đúng như thật = Niết-bàn | Con đường = Bát chánh đạo
+35.247|Sáu con vật buộc chung, con nào cũng kéo về chỗ quen của nó. Buộc chúng vào cột vững, tức niệm thân, thì mệt rồi nằm yên. ## : Sáu con vật, sáu căn | Rắn = muốn vào gò mối | Cá sấu = muốn xuống nước | Chim = muốn bay lên | Chó = muốn vào làng | Chó rừng = muốn ra nghĩa địa | Khỉ = muốn vào rừng | Cột vững = niệm thân
+35.248|Bó lúa bị sáu đòn đập, thêm đòn thứ bảy là mong tái sinh. Dây trói của Ma vương còn tế hơn dây trói Vepacitti: nghĩ "tôi là" là bị trói. ## : Dây trói vi tế | Vọng tưởng, dao động, hý luận, kiêu mạn = "tôi là"; "tôi là cái này"; "tôi sẽ là"; "tôi sẽ không là" | Hãy = sống với tâm không vọng tưởng
+36.1|Ba thọ: lạc, khổ, trung tính. Người định, tỉnh giác, chánh niệm biết thọ, tập khởi, đoạn diệt và con đường. ## @batho
+36.2|Thọ nào, trong hay ngoài, cũng là khổ, hư dối, tan rã; thấy vậy thì ly tham. ## @batho
+36.3|Lạc thọ thì bỏ tham tùy miên, khổ thọ bỏ sân tùy miên, thọ trung tính bỏ vô minh tùy miên. ## : Ba thọ, ba tùy miên phải bỏ | Lạc thọ = tham tùy miên | Khổ thọ = sân tùy miên | Không khổ không lạc = vô minh tùy miên
+36.4|Người đời nói có vực thẳm dưới biển; vực thẳm thật là khổ thọ về thân. Kẻ than khóc thì không chạm được đáy; bậc Thánh đứng được. ## vs Trước vực thẳm khổ thọ | Phàm phu = sầu than, đấm ngực; không tới đáy | Thánh đệ tử = không sầu than; đứng vững
+36.5|Lạc thọ xem là khổ, khổ thọ xem là mũi tên, thọ trung tính xem là vô thường. ## : Xem ba thọ | Lạc thọ = là khổ | Khổ thọ = là mũi tên | Không khổ không lạc = là vô thường
+36.7|Ở nhà bệnh, Đức Phật dạy: hãy chờ thời với chánh niệm tỉnh giác. Thọ khởi do duyên thân này; thân vô thường nên thọ vô thường. Như đèn hết dầu thì tắt. ## > Khi bệnh | Chánh niệm tỉnh giác > Thọ do duyên thân này > Thân vô thường > Thọ sao thường được? > Bỏ tham, sân, vô minh > Như đèn hết dầu, thọ nguội lạnh
+36.8|Như SN 36.7, xét thọ do duyên xúc. ## > Khi bệnh | Chánh niệm tỉnh giác > Thọ do duyên xúc > Xúc vô thường > Thọ sao thường được? > Bỏ tham, sân, vô minh
+36.9|Ba thọ vô thường, hữu vi, do duyên sinh, có tính tận, hoại, ly, diệt. ## @batho
+36.10|Ba thọ sinh từ xúc, gốc ở xúc; xúc tương ứng diệt thì thọ ấy diệt, như hai que gỗ cọ sinh lửa. ## > Hai que gỗ | Xúc đáng cảm lạc > Lạc thọ sinh > Xúc ấy diệt > Lạc thọ diệt
+36.11|Có ba thọ mà sao nói thọ nào cũng là khổ? Nói vậy là theo tính vô thường của các hành. Rồi các hành lắng dần qua từng bậc thiền. ## > Các hành lắng dần | Sơ thiền: lời nói lắng > Nhị thiền: tầm tứ lắng > Tam thiền: hỷ lắng > Tứ thiền: hơi thở lắng > Vô sắc: các tưởng thấp lắng > Diệt định: tưởng và thọ lắng > Lậu tận: tham, sân, si lắng
+36.12|Các thọ khởi trong thân như gió thổi giữa trời: từ đông, tây, nam, bắc, có bụi, không bụi, lạnh, nóng. Có kệ. ## @batho
+36.13|Như SN 36.12, không có kệ. ## @batho
+36.14|Thân như nhà khách, người bốn phương đến ở: các thọ đến rồi đi, có vật chất và không vật chất. ## > Nhà khách | Khách bốn phương đến > Ở lại > Rồi đi > Lạc, khổ, trung tính, vật chất hay không, cũng vậy
+36.15|Ānanda hỏi về thọ, tập khởi, đoạn diệt, vị ngọt, nguy hiểm, xuất ly. Đáp: do xúc mà có; rồi các hành diệt và lắng dần theo thiền. ## @nammattho
+36.16|Như SN 36.15, Đức Phật hỏi rồi tự đáp. ## @nammattho
+36.17|Như SN 36.15, nhiều tỳ-khưu hỏi. ## @nammattho
+36.18|Như SN 36.15, Đức Phật hỏi nhiều tỳ-khưu rồi đáp. ## @nammattho
+36.19|Pañcakaṅga nói Phật dạy hai thọ, Udāyī nói ba. Đức Phật: Ta dạy nhiều cách; rồi nêu các lạc cao dần. Cùng MN 59. ## @laccao
+36.20|Như SN 36.19, dạy cho các tỳ-khưu. ## @laccao
+36.21|Sīvaka hỏi có phải mọi cảm thọ đều do nghiệp xưa. Đức Phật: có thọ do mật, đàm, gió, thời tiết, sơ suất, bạo hành…; nói tất cả do nghiệp xưa là quá lời. ## : Tám nguyên do của cảm thọ | Trong thân = mật; đàm; gió; cả ba hợp lại | Bên ngoài = đổi thời tiết; sinh hoạt không cẩn thận; bị hành hung | Nghiệp = quả của nghiệp, chỉ là một trong tám
+36.22|Các cách kể thọ: hai, ba, năm, sáu, mười tám, ba mươi sáu, một trăm lẻ tám. ## > Từ 2 đến 108 thọ | 2: thân và tâm > 3: lạc, khổ, trung tính > 5: lạc, khổ, hỷ, ưu, xả > 6: theo sáu căn > 18: hỷ, ưu, xả × 6 trần > 36: tại gia và xuất ly > 108: × ba thời
+36.23|Một vị hỏi thọ là gì, tập khởi, đoạn diệt, con đường, vị ngọt, nguy hiểm, xuất ly. Đáp ngắn từng câu. ## @nammattho
+36.24|Trước khi giác ngộ, Bồ-tát hỏi thọ là gì và suy xét các mặt ấy. ## @nammattho
+36.25|Khi thấy "đây là thọ, đây là tập khởi…", nhãn, trí, tuệ, minh, quang khởi nơi Ngài. ## @nammattho
+36.26|Nhiều tỳ-khưu hỏi như SN 36.23. ## @nammattho
+36.27|Sa-môn không biết như thật tập khởi, đoạn diệt, vị ngọt, nguy hiểm, xuất ly của ba thọ thì chưa đúng nghĩa. ## @nammattho
+36.28|Như SN 36.27, nêu mặt ngược lại: biết thì đúng nghĩa sa-môn. ## @nammattho
+36.29|Sa-môn không biết thọ theo bốn mặt thì chưa đúng nghĩa. ## @nammattho
+36.30|Có ba thọ: lạc, khổ, không khổ không lạc. ## @batho
+36.31|Hỷ, lạc, xả, giải thoát mỗi thứ có ba loại: thuộc vật chất, không vật chất, và hơn cả không vật chất. ## : Ba bậc của hỷ (lạc, xả cũng vậy) | Thuộc vật chất = do năm dục | Không vật chất = do thiền | Hơn cả không vật chất = khi quán tâm đã thoát tham, sân, si
+37.1|Người nữ có năm điều thì khó ưa hoặc dễ ưa với đàn ông: sắc, của, giới, siêng, con cái. Kinh ghi theo nếp nghĩ thời ấy. ## : Năm điều | Sắc đẹp | Tài sản | Giới hạnh | Siêng năng | Con cái
+37.2|Như SN 37.1, nói về người nam với người nữ. ## : Năm điều | Sắc đẹp | Tài sản | Giới hạnh | Siêng năng | Con cái
+37.3|Năm khổ riêng của phụ nữ mà đàn ông không có. ## : Năm khổ riêng | Còn trẻ đã về nhà chồng, xa người thân | Kinh nguyệt | Mang thai | Sinh nở | Hầu hạ chồng
+37.4|Ba pháp khiến người nữ sinh khổ cảnh: sáng bị keo kiệt, trưa bị ghen, chiều bị dục chi phối tâm. ## : Ba pháp cần tránh | Buổi sáng = keo kiệt | Buổi trưa = ganh ghét | Buổi chiều = dục tham
+37.5|Năm pháp đưa đến khổ cảnh: bất tín, vô tàm, vô úy, giận dữ, kém tuệ. ## @namphap
+37.6|Như SN 37.5, thay giận dữ bằng hiềm hận. ## @namphap
+37.7|Như SN 37.5, thay bằng ganh tị. ## @namphap
+37.8|Như SN 37.5, thay bằng keo kiệt. ## @namphap
+37.9|Như SN 37.5, thay bằng ngoại tình. ## @namphap
+37.10|Như SN 37.5, thay bằng ác giới. ## @namphap
+37.11|Như SN 37.5, thay bằng ít học. ## @namphap
+37.12|Như SN 37.5, thay bằng biếng nhác. ## @namphap
+37.13|Như SN 37.5, thay bằng thất niệm. ## @namphap
+37.14|Phạm năm giới đưa đến khổ cảnh. ## @ngugioi
+37.15|Năm pháp đưa đến cõi lành: tín, tàm, úy, không giận, có tuệ. ## @namphaplanh
+37.16|Như SN 37.15, thay bằng không hiềm hận. ## @namphaplanh
+37.17|Như SN 37.15, thay bằng không ganh tị. ## @namphaplanh
+37.18|Như SN 37.15, thay bằng không keo kiệt. ## @namphaplanh
+37.19|Như SN 37.15, thay bằng không ngoại tình. ## @namphaplanh
+37.20|Như SN 37.15, thay bằng có giới. ## @namphaplanh
+37.21|Như SN 37.15, thay bằng nghe nhiều. ## @namphaplanh
+37.22|Như SN 37.15, thay bằng tinh tấn. ## @namphaplanh
+37.23|Như SN 37.15, thay bằng chánh niệm. ## @namphaplanh
+37.24|Giữ năm giới đưa đến cõi lành. ## @ngugioi
+37.25|Năm sức mạnh của người nữ khiến sống tự tin trong gia đình. ## @namsuc
+37.26|Có năm sức mạnh ấy thì được chồng nghe theo. ## @namsuc
+37.27|Có năm sức mạnh ấy thì làm chủ được chồng. ## @namsuc
+37.28|Kinh ghi nếp xã hội thời ấy: người đàn ông có một sức mạnh là quyền hành thì các sức sắc đẹp, của, thân thuộc, con không chống được.
+37.29|Thiếu sức nào thì chưa trọn về mặt ấy; đủ cả năm mới trọn. ## @namsuc
+37.30|Có sắc, của, thân thuộc, con mà thiếu giới thì bị nhà chồng đuổi; có giới mà thiếu các sức kia thì vẫn được giữ. ## vs Sức nào quan trọng nhất | Thiếu giới = có bốn sức kia cũng bị đuổi | Có giới = thiếu bốn sức kia vẫn được giữ
+37.31|Sinh cõi lành không vì sắc, của, thân thuộc, con mà vì giới. ## @namsuc
+37.32|Năm điều khó được với người nữ chưa làm phước, dễ được với người đã làm phước. ## : Năm điều mong ước | Sinh nhà tử tế | Về làm dâu nhà tử tế | Không phải chung chồng | Có con | Sống có uy với chồng
+37.33|Năm pháp khiến người nữ sống tự tin: giữ trọn năm giới. ## @ngugioi
+37.34|Năm sự tăng trưởng của nữ thánh đệ tử: tín, giới, đa văn, thí, tuệ; nhờ vậy nắm được điều cốt lõi của đời này. ## : Năm tăng trưởng | Tín | Giới | Đa văn | Thí | Tuệ
+38.1|Niết-bàn là gì? Là đoạn tận tham, sân, si. ## @jambu
+38.2|A-la-hán (quả) là gì? Là đoạn tận tham, sân, si. ## @jambu
+38.3|Ai nói đúng Pháp, tu đúng, là bậc Thiện thệ? Người dạy bỏ, tu bỏ, đã bỏ tham, sân, si. ## : Ba hạng với tham, sân, si | Nói đúng Pháp = dạy bỏ | Tu đúng = đang tu để bỏ | Bậc Thiện thệ = đã bỏ
+38.4|Sống phạm hạnh theo Phật để làm gì? Để biết khắp khổ. ## @jambu
+38.5|Khi nào gọi là đạt an ổn? Khi biết như thật tập khởi, đoạn diệt, vị ngọt, nguy hiểm, xuất ly của sáu xúc xứ. ## @nammat
+38.6|Khi nào gọi là đạt an ổn tối thượng? Khi biết như trên và giải thoát, không chấp thủ. ## @nammat
+38.7|Thọ là gì? Ba thọ; con đường biết khắp chúng là Bát chánh đạo. ## @jambu
+38.8|Lậu là gì? Dục lậu, hữu lậu, vô minh lậu. ## @jambu
+38.9|Vô minh là gì? Không biết khổ, tập, diệt, đạo. ## @jambu
+38.10|Ái là gì? Dục ái, hữu ái, phi hữu ái. ## @jambu
+38.11|Bộc lưu là gì? Dục, hữu, kiến, vô minh. ## @jambu
+38.12|Thủ là gì? Dục thủ, kiến thủ, giới cấm thủ, ngã luận thủ. ## @jambu
+38.13|Hữu là gì? Dục hữu, sắc hữu, vô sắc hữu. ## @jambu
+38.14|Khổ là gì? Khổ khổ, hành khổ, hoại khổ. ## @jambu
+38.15|Tự thân (sakkāya) là gì? Là năm thủ uẩn. ## @jambu
+38.16|Khó làm trong giáo pháp này là gì? Xuất gia; xuất gia rồi thì khó vui; vui rồi thì khó thực hành đúng Pháp. Thực hành đúng thì chẳng bao lâu thành A-la-hán. ## > Ba cái khó | Xuất gia > Vui trong đời xuất gia > Thực hành pháp đúng theo pháp > Không bao lâu: A-la-hán
+39.1-15|Du sĩ Sāmaṇḍaka hỏi Sāriputta cùng các câu như SN 38.1 đến 38.15. ## @jambu
+39.16|Sāmaṇḍaka hỏi điều gì khó làm, đáp như SN 38.16. ## > Ba cái khó | Xuất gia > Vui trong đời xuất gia > Thực hành pháp đúng theo pháp > Không bao lâu: A-la-hán
+40.1|Moggallāna vào sơ thiền mà tưởng về dục còn quấy. Đức Phật hiện ra: chớ phóng dật với sơ thiền, hãy trụ tâm, chuyên nhất, định tâm trong đó. ## @mogg
+40.2|Như SN 40.1, vào nhị thiền mà tầm còn quấy. ## @mogg
+40.3|Như SN 40.1, vào tam thiền mà hỷ còn quấy. ## @mogg
+40.4|Như SN 40.1, vào tứ thiền mà lạc còn quấy. ## @mogg
+40.5|Như SN 40.1, vào không vô biên xứ mà sắc tưởng còn quấy. ## @mogg
+40.6|Như SN 40.1, vào thức vô biên xứ mà không vô biên còn quấy. ## @mogg
+40.7|Như SN 40.1, vào vô sở hữu xứ mà thức vô biên còn quấy. ## @mogg
+40.8|Như SN 40.1, vào phi tưởng phi phi tưởng xứ mà vô sở hữu còn quấy. ## @mogg
+40.9|Như SN 40.1, vào vô tướng tâm định mà thức còn chạy theo tướng. ## @mogg
+40.10|Moggallāna lên cõi Ba mươi ba; Sakka tán thành: quy y Tam bảo, tin bất động, giữ giới được bậc Thánh ưa thì sinh thiên, hơn chư thiên khác mười mặt. ## : Mười mặt hơn | Đời sống = tuổi thọ; dung sắc; an lạc; danh tiếng; quyền thế | Năm trần = sắc; tiếng; hương; vị; xúc
+40.11|Cùng cuộc nói chuyện như SN 40.10 với các thiên tử Candana, Suyāma, Santusita, Sunimmita, Vasavatti.
+41.1|Các trưởng lão bàn "kiết sử" và "pháp dễ bị kiết sử" là một hay hai; gia chủ Citta giải: hai nghĩa khác nhau, như hai con bò và sợi dây ách. ## @haibo
+41.2|Citta hỏi giới sai khác là gì, trưởng lão im lặng; vị trẻ nhất Isidatta đáp: mười tám giới. ## : Mười tám giới | Căn = mắt; tai; mũi; lưỡi; thân; ý | Trần = sắc; tiếng; hương; vị; xúc; pháp | Thức = sáu thức
+41.3|Citta hỏi các tà kiến do đâu mà có. Isidatta: do thân kiến, xem uẩn là ngã. Citta nhận ra vị ấy là người bạn chưa gặp; bị giữ lại cúng dường, Isidatta lặng lẽ ra đi. ## @kien20
+41.4|Trời nóng, tỳ-khưu Mahaka hóa gió mát, mưa nhẹ. Citta xin xem thần thông rồi mời ở lại cúng dường; Mahaka bỏ đi, không trở lại.
+41.5|Kāmabhū đố câu kệ cỗ xe một nan; Citta giải. ## : Giải câu kệ cỗ xe | Bộ phận không lỗi = giới | Mui trắng = giải thoát | Một nan hoa = niệm | Lăn đi = tới và lui | Cỗ xe = thân này | Không phiền não, cắt dòng, không trói = A-la-hán đã hết tham, sân, si
+41.6|Citta hỏi về ba hành và diệt thọ tưởng định: hành nào diệt trước, chết khác nhập định thế nào, ra định chạm xúc gì. So MN 43, 44. ## : Ba hành | Thân hành = hơi thở | Khẩu hành = tầm và tứ | Tâm hành = tưởng và thọ ## > Vào và ra diệt định | Vào: khẩu hành, thân hành, tâm hành lần lượt diệt > Ra: tâm hành, thân hành, khẩu hành lần lượt sinh > Chạm xúc không, vô tướng, vô nguyện
+41.7|Vô lượng, vô sở hữu, không, vô tướng tâm giải thoát khác nghĩa hay chỉ khác chữ? Citta: có cách nói khác nghĩa, có cách nói đồng nghĩa, vì đỉnh cao đều là bất động giải thoát. ## : Bốn tâm giải thoát | Vô lượng = bốn phạm trú | Vô sở hữu = "không có gì" | Không = trống ngã và ngã sở | Vô tướng = không tác ý mọi tướng ## > Chỗ gặp nhau | Tham, sân, si tạo giới hạn, chướng ngại, tướng > A-la-hán đã bỏ > Bất động giải thoát, cao nhất trong cả bốn
+41.8|Nigaṇṭha Nātaputta hỏi có tin định không tầm không tứ không. Citta: tôi không đến đó bằng tin, vì tôi tự vào được các thiền. Trí hơn tin. ## vs Tin và tự biết | Nigaṇṭha = không thể dừng tầm tứ, như chặn gió bằng lưới | Citta = tự mình vào được bốn thiền, nên không cần tin ai
+41.9|Bạn cũ Kassapa lõa thể ba mươi năm không được gì ngoài đầu trọc, mình trần. Citta, cư sĩ ba mươi năm, vào được bốn thiền và là bậc Bất lai. Kassapa xin xuất gia, đắc A-la-hán.
+41.10|Citta sắp mất, chư thiên khuyên nguyện làm vua Chuyển luân. Ông: cái ấy cũng vô thường; rồi khuyên thân quyến tin bất động nơi Tam bảo và bố thí chung.
+42.1|Trưởng thôn hung dữ hỏi vì sao có người bị gọi là hung dữ, có người hiền. Vì chưa bỏ hay đã bỏ tham sân si nên bị người khác chọc giận hay không. ## vs Hung dữ hay hiền | Hung dữ = chưa bỏ tham, sân, si; bị chọc là nổi | Hiền = đã bỏ; không bị chọc nổi
+42.2|Trưởng đoàn kịch Tālapuṭa hỏi diễn viên có sinh vào cõi trời Cười không. Đức Phật từ chối ba lần rồi đáp: làm người khác thêm tham sân si thì sinh địa ngục Cười. Ông khóc, xuất gia, đắc A-la-hán.
+42.3|Chiến sĩ hỏi chết trận có sinh thiên không. Đức Phật từ chối ba lần rồi đáp: tâm mong kẻ kia chết đã hạ thấp mình, chết sinh địa ngục; tin sinh thiên là tà kiến.
+42.4|Như SN 42.3, người cưỡi voi trận hỏi.
+42.5|Như SN 42.3, kỵ binh hỏi.
+42.6|Bà-la-môn phương Tây có thể cầu cho người chết lên trời không? Ném tảng đá xuống hồ rồi cầu nó nổi; đập vỡ hũ dầu dưới nước rồi cầu dầu chìm: không được. ## vs Cầu nguyện có đổi được nghiệp? | Tảng đá ném xuống hồ = người làm ác: cầu mấy cũng chìm | Hũ dầu vỡ dưới nước = người làm lành: cầu chìm dầu vẫn nổi
+42.7|Đức Phật thương mọi người sao dạy người này kỹ, người kia không? Người nông dân gieo ruộng tốt trước, ruộng vừa sau, ruộng xấu sau cùng. ## : Ba thửa ruộng | Ruộng tốt = tỳ-khưu, tỳ-khưu-ni | Ruộng vừa = cư sĩ nam, nữ | Ruộng xấu = người theo giáo phái khác; mong họ hiểu dù một câu
+42.8|Nigaṇṭha dạy: thường làm gì thì bị dẫn đi theo đó. Đức Phật chỉ chỗ sai, rồi dạy: nhận ra lỗi, bỏ lỗi, tu bốn phạm trú; nghiệp hạn hẹp không còn lại trong tâm vô lượng, như người thổi tù và vang khắp bốn phương. ## > Vượt nghiệp cũ | Thấy mình đã làm ác, không đúng > Từ nay bỏ hẳn > Tu từ, bi, hỷ, xả vô lượng > Nghiệp nhỏ hẹp không trụ lại đó
+42.9|Bị hỏi bẫy: thương gia đình sao đem đông Tăng đi khất thực lúc đói kém? Đáp: Ta không thấy nhà nào suy vì cho cơm. Có tám nguyên do khiến gia đình suy sụp. ## : Tám nguyên do gia đình suy | Vua lấy | Trộm cướp | Lửa cháy | Nước cuốn | Của chôn mất chỗ | Làm ăn thất bại | Con phá của | Vô thường
+42.10|Triều thần nói sa-môn Thích tử được nhận vàng bạc; Maṇicūḷaka phản đối. Đức Phật: đúng, ai được nhận vàng bạc thì cũng được hưởng năm dục. Cần cỏ thì tìm cỏ, không cách nào cho phép tìm vàng bạc.
+42.11|Bhadraka hỏi khổ tập khởi. Đức Phật: người trong làng ông thương bị hại thì ông khổ, người ông không thương thì không. Gốc của khổ là ham muốn. ## > Khổ từ đâu | Có thương, có ham muốn > Người ấy bị hại, mất > Sầu khổ > Quá khứ, vị lai cũng vậy: ham muốn là gốc của khổ
+42.12|Rāsiya hỏi Phật có chê mọi khổ hạnh không. Ngài dạy trung đạo, phân các hạng người hưởng dục theo cách kiếm của và dùng của, ba hạng khổ hạnh, và ba pháp không bị mòn. ## : Người hưởng dục đáng khen nhất | Kiếm của = đúng pháp, không bạo lực | Dùng của = nuôi mình; chia sẻ; làm phước | Tâm = không say đắm; thấy nguy; biết lối ra
+42.13|Có người nói sa-môn Gotama biết huyễn thuật. Đức Phật: biết huyễn thuật không phải là kẻ huyễn thuật, như biết bọn lính xấu không phải là kẻ xấu. Rồi Ngài chỉ cách ra khỏi nghi ngờ trước các thuyết trái nhau bằng tâm vô lượng. ## > Khi các thuyết trái nhau | Dù thuyết nào đúng > Tôi không hại ai > Giữ mười thiện nghiệp, tâm từ vô lượng > Được cả hai phần > Hân hoan, hỷ, khinh an, định: hết nghi

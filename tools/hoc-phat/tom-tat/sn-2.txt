@@ -1,0 +1,241 @@
+12.1|Nêu trọn mười hai chi duyên khởi theo chiều sinh và chiều diệt của toàn khối khổ. ## @duyen @haichieu
+12.3|Đường sai là chiều sinh khổ, bắt đầu từ vô minh; đường đúng là chiều diệt khổ, khi vô minh ly tham và diệt. ## vs Hai con đường | Tà đạo = do vô minh có hành… có khổ | Chánh đạo = do vô minh diệt, hành diệt… khổ diệt
+12.4|Đức Phật Vipassī khi còn là Bồ-tát tự hỏi: già chết do đâu mà có? Ngài lần ngược từng chi đến vô minh và khởi nhãn, trí, tuệ. ## @lannguoc
+12.5|Đức Phật Sikhī lần ngược duyên khởi từ già chết đến vô minh mà giác ngộ, giống SN 12.4. ## @lannguoc
+12.6|Đức Phật Vessabhū lần ngược duyên khởi mà giác ngộ, giống SN 12.4. ## @lannguoc
+12.7|Đức Phật Kakusandha lần ngược duyên khởi mà giác ngộ, giống SN 12.4. ## @lannguoc
+12.8|Đức Phật Koṇāgamana lần ngược duyên khởi mà giác ngộ, giống SN 12.4. ## @lannguoc
+12.9|Đức Phật Kassapa lần ngược duyên khởi mà giác ngộ, giống SN 12.4. ## @lannguoc
+12.10|Đức Phật Gotama kể chính mình, khi còn là Bồ-tát, đã lần ngược duyên khởi mà giác ngộ. ## @lannguoc
+12.11|Bốn thức ăn nuôi chúng sinh đều có gốc là ái; từ ái lần về thọ, xúc, sáu xứ… đến vô minh. ## @thucan
+12.12|Phagguna hỏi ai ăn thức thực, ai xúc, ai cảm thọ. Đức Phật: câu hỏi sai; phải hỏi do duyên gì mà có xúc, có thọ. ## vs Sửa câu hỏi | Hỏi sai = ai xúc? ai cảm thọ? ai ái? | Hỏi đúng = do duyên gì có xúc? có thọ? có ái?
+12.13|Sa-môn không biết già chết và mỗi chi theo bốn mặt (nó, tập khởi, đoạn diệt, con đường) thì chưa đúng nghĩa sa-môn. ## @bonmatchi
+12.14|Như SN 12.13, nói rõ thêm: không biết các pháp này, tập khởi, đoạn diệt và con đường diệt của chúng thì chưa đạt mục đích đời sa-môn. ## @bonmatchi
+12.16|Khi nào gọi là vị thuyết Pháp? Khi dạy để nhàm chán, ly tham, đoạn diệt từng chi. Khi nào là người sống đúng Pháp? Khi thực hành như vậy. ## : Ba mức theo từng chi | Vị thuyết Pháp = dạy để nhàm chán, ly tham, diệt | Vị thực hành đúng Pháp = tu để nhàm chán, ly tham, diệt | Vị đạt Niết-bàn hiện tại = đã giải thoát, không chấp thủ
+12.17|Kassapa lõa thể hỏi khổ do mình làm, người khác làm, cả hai hay ngẫu nhiên. Đức Phật bác cả bốn rồi dạy trung đạo bằng duyên khởi. Kassapa xuất gia, đắc A-la-hán. ## @botuong
+12.18|Timbaruka hỏi lạc khổ do ai làm. Đức Phật bác bốn cách nói: đồng nhất người cảm thọ với cảm thọ là lệch, tách rời cũng lệch; Ngài dạy duyên khởi. ## @botuong
+12.19|Người ngu và người trí đều có thân này do vô minh, ái. Khác nhau: người ngu chưa bỏ vô minh, ái nên lại có thân mới; người trí bỏ rồi nên không còn. ## vs Cùng có thân, khác ở đâu | Người ngu = chưa bỏ vô minh, ái; thân hoại lại vào thân khác | Người trí = đã bỏ; thân hoại không vào thân khác
+12.20|Phân biệt duyên khởi (nguyên lý, có Phật hay không vẫn vậy) và pháp duyên sinh (mười hai chi, vô thường, hữu vi). Người thấy rõ thì không hỏi "quá khứ ta là ai". ## vs Hai khái niệm | Duyên khởi = nguyên lý do cái này có cái kia; luôn đúng | Pháp duyên sinh = từng chi: vô thường, hữu vi, phải diệt
+12.21|Đức Phật có mười lực, bốn vô sở úy, rống tiếng sư tử: đây là sắc, tập khởi, đoạn diệt của sắc…; và nguyên lý: cái này có nên cái kia có. ## @haichieu @uan
+12.22|Như SN 12.21, thêm lời khích lệ: Pháp đã khéo giảng, đáng để tinh tấn dù chỉ còn da gân xương; không thể lấy cái thấp mà đạt cái cao.
+12.24|Ngoại đạo hỏi khổ do ai làm. Tôn giả Sāriputta đáp: Đức Phật dạy khổ do duyên sinh, do duyên xúc. Ai chủ trương thuyết nào cũng không ra ngoài xúc. ## > Khổ do đâu | Không phải tự làm, người làm, ngẫu nhiên > Do duyên > Duyên gần là xúc > Không có xúc thì không có cảm thọ
+12.25|Bhūmija hỏi như trên về lạc khổ. Đáp: do duyên xúc; thân, lời, ý hành có chủ ý cũng làm duyên cho lạc khổ, gốc ở vô minh. ## > Lạc khổ do duyên | Vô minh > Hành: thân, lời, ý có chủ ý > Xúc > Lạc và khổ
+12.26|Upavāṇa hỏi khổ do ai làm. Đức Phật: khổ do duyên sinh, duyên ấy là xúc.
+12.27|Định nghĩa từng chi duyên khởi, kèm tập khởi, đoạn diệt và con đường (Bát chánh đạo). Người biết các duyên như vậy là bậc hữu học đã đứng gần cửa bất tử. ## @bonmatchi @duyen
+12.28|Tỳ-khưu biết từng chi, tập khởi, đoạn diệt, con đường thì là người đủ chánh kiến, đứng ngay cửa bất tử. ## @bonmatchi
+12.29|Sa-môn biết khắp từng chi theo bốn mặt thì xứng đáng danh sa-môn và đạt mục đích. ## @bonmatchi
+12.30|Sa-môn biết từng chi theo bốn mặt thì có thể vượt qua chúng; không biết thì không thể. ## @bonmatchi
+12.31|Đức Phật hỏi nghĩa câu kệ gửi Ajita: ai đã thấu Pháp, ai còn học. Sāriputta: thấy "cái này đã thành", do thức ăn sinh, thức ăn diệt thì nó diệt. ## vs Học và đã xong | Bậc hữu học = thấy, đang tu để nhàm chán, ly tham, diệt | Bậc đã xong = nhờ nhàm chán, ly tham, diệt mà giải thoát, không chấp thủ
+12.32|Kaḷāra báo với Phật rằng Sāriputta tự nhận đã chứng quả. Được hỏi, Sāriputta giải bằng duyên khởi: nhân của sinh đã tận thì biết sinh đã tận.
+12.33|Bốn mươi bốn trí: mười một chi (từ già chết đến hành), mỗi chi biết bốn mặt. Phân biệt trí thấy pháp hiện tại và trí suy ra quá khứ, vị lai. ## : 44 trí | 11 chi = già chết; sinh; hữu; thủ; ái; thọ; xúc; sáu xứ; danh sắc; thức; hành | × 4 mặt = pháp ấy; tập khởi; đoạn diệt; con đường
+12.34|Bảy mươi bảy trí: mười một duyên, mỗi duyên biết bảy cách, ở hiện tại, quá khứ, vị lai và biết cả trí ấy cũng phải diệt. ## : 77 trí, mỗi duyên biết bảy cách | Ba thời, hai câu = do sinh có già chết; không có sinh thì không có già chết (hiện tại, quá khứ, vị lai) | Cách thứ bảy = trí về pháp trú ấy cũng phải hoại diệt
+12.35|Có vị hỏi già chết là gì, già chết của ai. Đức Phật: hỏi vậy là rơi vào "mạng là thân" hay "mạng khác thân"; hãy nói do duyên sinh có già chết. ## vs Tránh hai kiến | Hai cực đoan = mạng sống là thân; mạng sống khác thân | Trung đạo = do duyên này có cái kia
+12.36|Cùng nội dung SN 12.35, do Đức Phật tự dạy. ## vs Tránh hai kiến | Hai cực đoan = mạng sống là thân; mạng sống khác thân | Trung đạo = do duyên này có cái kia
+12.37|Thân này không phải của ông, cũng không phải của người khác; nó là nghiệp cũ, do tư tạo, để cảm thọ. Hãy tác ý duyên khởi. ## > Nhìn thân này | Không của mình, không của ai > Là nghiệp cũ do tư tạo > Tác ý duyên khởi > Cái này diệt thì cái kia diệt
+12.38|Điều ta tư niệm, dự tính, hay còn ngủ ngầm làm chỗ dựa cho thức; thức có chỗ trú thì có tái sinh. Hết cả ba thì không. ## > Thức tìm chỗ trú | Tư niệm, dự tính, tùy miên > Thức có chỗ dựa > Thức tăng trưởng > Tái sinh > Già chết
+12.39|Như SN 12.38, nói thức có chỗ trú thì danh sắc nhập vào, rồi nối đến sáu xứ, xúc… già chết. ## > Thức tìm chỗ trú | Tư niệm, dự tính, tùy miên > Thức trú > Danh sắc nhập > Sáu xứ > … > Già chết
+12.40|Như SN 12.38, nói thức có chỗ trú thì có thiên về (ái), có đến đi, có sinh diệt. ## > Thức tìm chỗ trú | Tư niệm, dự tính, tùy miên > Thức trú > Thiên về > Đến và đi > Chết và sinh > Già chết
+12.41|Thánh đệ tử lắng năm sợ hãi do phá năm giới, đủ bốn dự lưu phần, thấy rõ thánh lý duyên khởi thì tự biết mình đã hết khổ cảnh. ## @tutuyenbo
+12.42|Cùng nội dung SN 12.41, Đức Phật dạy cho các tỳ-khưu. ## @tutuyenbo
+12.43|Khổ sinh: do căn và trần có thức, ba thứ gặp nhau là xúc, rồi thọ, ái. Khổ diệt: ái ấy ly tham, diệt không dư. ## @cantran
+12.44|Thế giới sinh và diệt ngay nơi sáu căn: căn trần thức, xúc, thọ, ái… sinh già chết; ái diệt thì tất cả diệt. ## @cantran
+12.45|Đức Phật ngồi một mình tự nói lại lời dạy căn trần sinh khổ; có tỳ-khưu nghe lỏm, Ngài bảo hãy học thuộc. ## @cantran
+12.46|Người làm và người chịu quả là một hay khác? Là một thì rơi vào thường, là khác thì rơi vào đoạn. Ngài dạy trung đạo duyên khởi. ## vs Hai cực đoan | Người làm là người chịu = thường kiến | Người làm khác người chịu = đoạn kiến; trung đạo là duyên khởi
+12.47|Jāṇussoṇi hỏi tất cả có hay tất cả không có. Đó là hai cực đoan; Ngài dạy duyên khởi ở giữa. So SN 12.15. ## vs Hai cực và con đường giữa | Hai cực = "tất cả có"; "tất cả không có" | Con đường giữa = do vô minh có hành…; vô minh diệt, hành diệt…
+12.48|Nhà thế luận hỏi: tất cả có, không có, là một, hay là nhiều? Đức Phật bác cả bốn, dạy duyên khởi. ## vs Bốn thuyết và trung đạo | Bốn thế luận = tất cả có; không có; là một; là nhiều | Trung đạo = duyên khởi
+12.49|Thánh đệ tử nghe nhiều không nghi "do cái gì có cái gì"; vị ấy tự biết, không nhờ người khác, rằng cái này có thì cái kia có. ## @haichieu
+12.50|Như SN 12.49, đủ cả chuỗi mười hai chi từ vô minh. ## @haichieu @duyen
+12.51|Muốn dứt khổ trọn vẹn thì suy xét già chết từ đâu, lần tới vô minh. Còn vô minh thì tạo hành phước, phi phước hay bất động; hết vô minh thì không tạo gì nữa. ## > Suy xét đến tận gốc | Già chết từ đâu? > … > Hành từ đâu? Vô minh > Minh sinh, vô minh hết > Không tạo hành nào > Không chấp, tự chứng Niết-bàn
+12.52|Nhìn vị ngọt nơi pháp để chấp thì ái tăng, như chất thêm củi vào đống lửa lớn. Nhìn nguy hiểm thì ái diệt, như lửa hết củi. ## @lua
+12.53|Nhìn vị ngọt nơi pháp gây kiết sử thì ái tăng, như đèn được châm thêm dầu, khêu tim. ## @lua
+12.54|Như SN 12.53, nêu ví dụ ngọn đèn trước. ## @lua
+12.55|Nhìn vị ngọt thì ái tăng như cây lớn được rễ hút nhựa nuôi; nhìn nguy hiểm thì như cây bị chặt, nhổ rễ, đốt thành tro. ## @cay
+12.56|Như SN 12.55, nêu ví dụ cây lớn trước. ## @cay
+12.57|Ái như cây non được vun gốc, tưới nước thì lớn; nhìn nguy hiểm thì như cây non bị đào bứng. ## @cay
+12.58|Nhìn vị ngọt nơi pháp gây kiết sử thì danh sắc nhập vào; nhìn nguy hiểm thì không. Ví dụ cây lớn. ## @cay
+12.59|Nhìn vị ngọt thì thức nhập vào; nhìn nguy hiểm thì không. Ví dụ cây lớn. ## @cay
+12.60|Ānanda thấy duyên khởi dễ hiểu; Đức Phật bảo đừng nói vậy, vì không hiểu nó mà chúng sinh rối như tổ kén. Rồi ví dụ cây lớn. ## @cay
+12.62|Như SN 12.61, thay ví dụ khỉ bằng hai que gỗ cọ nhau sinh lửa: do xúc lạc có lạc thọ, xúc hết thì thọ hết. ## > Hai que gỗ | Xúc đáng cảm lạc > Lạc thọ sinh > Xúc ấy diệt > Lạc thọ diệt > Nhàm chán, giải thoát
+12.64|Có tham với bốn thức ăn thì thức có chỗ trú và lớn, rồi tái sinh; như họa sĩ vẽ hình lên tường. Hết tham thì như tia nắng không có chỗ rơi. ## > Tham với thức ăn | Tham, hỷ, ái với bốn thức ăn > Thức trú, tăng trưởng > Danh sắc nhập > Tái sinh, già chết ## @thucan
+12.66|Cách xét bên trong: khổ do sinh y, sinh y do ái, ái nằm nơi điều đáng yêu ở đời (sáu xứ). Xem chúng là an toàn thì ái tăng, như uống nước ngon có độc. ## > Xét bên trong | Khổ > Do sinh y > Do ái > Ái đậu nơi vật đáng yêu > Thấy chúng là vô thường, nguy hiểm > Ái bỏ, khổ dứt
+12.67|Hai bó lau dựa nhau mà đứng: thức dựa danh sắc, danh sắc dựa thức. Rút một bó thì bó kia đổ. ## > Hai bó lau | Danh sắc do thức > Thức do danh sắc > Rút một bên > Bên kia đổ > Cả khối khổ diệt
+12.68|Musīla tự biết hữu diệt là Niết-bàn. Nārada cũng thấy như vậy nhưng chưa phải A-la-hán, như người khát thấy nước dưới giếng mà chưa chạm tới. ## vs Thấy và chạm | Thấy nước dưới giếng = thấy rõ bằng tuệ (hữu học) | Uống được nước = lậu hoặc tận (A-la-hán)
+12.69|Biển dâng thì sông lớn, sông nhỏ, hồ dâng theo; vô minh dâng thì hành, thức… già chết dâng theo. Biển rút thì tất cả rút. ## vs Nước dâng, nước rút | Vô minh dâng = hành; thức; … già chết đều dâng | Vô minh rút = tất cả đều rút
+12.70|Susīma vào Tăng để học lén. Thấy các vị A-la-hán không có thần thông, hỏi thì được đáp: chúng tôi giải thoát bằng tuệ. Trước có trí về pháp trú, sau có trí về Niết-bàn. Susīma nhận lỗi. ## > Trí trước, trí sau | Trí pháp trú: thấy vô thường, duyên khởi > Trí về Niết-bàn > Giải thoát bằng tuệ, không cần thần thông
+12.71|Không biết già chết, tập khởi, đoạn diệt, con đường thì chưa đúng nghĩa sa-môn. ## @bonmatchi
+12.72-81|Như SN 12.71, áp dụng lần lượt cho sinh, hữu, thủ, ái, thọ, xúc, sáu xứ, danh sắc, thức, hành. ## @bonmatchi
+12.82|Ai chưa biết như thật già chết thì phải tìm bậc Đạo sư để được trí như thật. ## @bonmatchi
+12.83-92|Như SN 12.82, áp dụng cho các chi còn lại: chưa biết thì phải tìm bậc Đạo sư. ## @bonmatchi
+12.93-213|Nhóm bài lặp: ai chưa biết từng chi thì phải học tập, tu tập, có ước muốn, nỗ lực, không thoái, nhiệt tâm, tinh tấn, kiên trì, chánh niệm, tỉnh giác, không phóng dật. ## @bonmatchi ## : Mười một việc phải làm | Khởi đầu = học tập; tu tập; ước muốn; nỗ lực | Duy trì = không thoái; nhiệt tâm; tinh tấn; kiên trì | Giữ gìn = chánh niệm; tỉnh giác; không phóng dật
+13.1|Bụi trên móng tay so với quả đất: phần khổ còn lại của bậc thấy đạo ít như vậy. ## @conlai
+13.2|Vài giọt nước đầu ngọn cỏ so với hồ nước rộng sâu năm mươi do-tuần. ## @conlai
+13.3|Vài giọt nước so với chỗ năm con sông lớn gặp nhau. ## @conlai
+13.4|Như SN 13.3 nhưng đảo lại: nước chỗ hợp lưu đã cạn, chỉ còn vài giọt. ## @conlai
+13.5|Bảy viên đất nhỏ bằng hột táo so với quả đất. ## @conlai
+13.6|Như SN 13.5 nhưng đảo lại: quả đất đã tiêu, chỉ còn bảy viên. ## @conlai
+13.7|Vài giọt nước so với biển lớn. ## @conlai
+13.8|Biển đã cạn, chỉ còn vài giọt. ## @conlai
+13.9|Bảy hòn sỏi bằng hạt cải so với núi Hy-mã. ## @conlai
+13.10|Núi Hy-mã đã tiêu, chỉ còn bảy hòn sỏi. ## @conlai
+13.11|Bảy hòn sỏi bằng hạt đậu so với núi Sineru; thêm lời: sở đắc của ngoại đạo cũng không bằng một phần nhỏ. ## @conlai
+14.1|Mười tám giới là sự sai khác của giới: sáu căn, sáu trần, sáu thức. ## : Mười tám giới | Căn = mắt; tai; mũi; lưỡi; thân; ý | Trần = sắc; tiếng; hương; vị; xúc; pháp | Thức = nhãn; nhĩ; tỷ; thiệt; thân; ý thức
+14.2|Do giới sai khác mà xúc sai khác. ## @gioi
+14.3|Do giới sai khác mà xúc sai khác, không phải do xúc sai khác mà giới sai khác. ## @gioi
+14.4|Do giới có xúc, do xúc có thọ sai khác. ## @gioi
+14.5|Chiều chỉ đi từ giới đến xúc đến thọ, không ngược lại. ## @gioi
+14.6|Sự sai khác của giới bên ngoài: sắc, tiếng, hương, vị, xúc, pháp. ## : Sáu giới bên ngoài | Sắc | Tiếng | Hương | Vị | Xúc | Pháp
+14.7|Do sắc… có tưởng, tư duy, ham muốn, nhiệt não, tìm cầu sai khác. ## @timcau
+14.8|Chuỗi từ giới đến tìm cầu chỉ đi một chiều, không ngược lại. ## @timcau
+14.9|Thêm xúc, thọ và lợi đắc vào chuỗi từ giới đến tìm cầu. ## @timcau
+14.10|Chuỗi ấy không đi ngược từ lợi đắc về giới. ## @timcau
+14.11|Bảy giới được nhận ra nhờ cái đối lập: ánh sáng nhờ bóng tối, đẹp nhờ xấu, không vô biên nhờ sắc… ## : Bảy giới, nhờ đâu mà biết | Ánh sáng = nhờ bóng tối | Tịnh (đẹp) = nhờ bất tịnh | Không vô biên = nhờ sắc | Thức vô biên = nhờ không vô biên | Vô sở hữu = nhờ thức vô biên | Phi tưởng phi phi tưởng = nhờ vô sở hữu | Diệt thọ tưởng = nhờ diệt
+14.12|Dục, sân, hại tầm đều có nhân: từ giới sinh tưởng, tư duy, ham muốn, nhiệt não, tìm cầu, rồi tà hạnh. Không dập ngay thì như bó đuốc rơi vào cỏ khô. ## > Ý nghĩ xấu có nhân | Dục giới (sân, hại) > Tưởng > Tư duy > Ham muốn > Nhiệt não > Tìm cầu > Làm ác
+14.13|Do giới mà có tưởng, kiến, tầm. Giới thấp thì tưởng, kiến, tư, người, lời đều thấp; vô minh là giới lớn. ## vs Giới nào sinh ra nấy | Thấp = tưởng; kiến; tư duy; lời dạy; nơi sinh đều thấp | Cao = tất cả đều cao
+14.14|Chúng sinh hợp nhau theo giới tính: người hướng thấp với người hướng thấp, người hướng lành với người hướng lành. ## @hop
+14.15|Các nhóm đi kinh hành quanh mỗi đại đệ tử đều giống vị ấy: đại tuệ, thần thông, đầu-đà, thiên nhãn…; quanh Devadatta là người ác dục. ## : Ai đi với ai | Sāriputta = người đại tuệ | Moggallāna = người có thần thông | Kassapa = người giữ đầu-đà | Anuruddha = người có thiên nhãn | Puṇṇa = người giảng Pháp | Upāli = người giữ Luật | Ānanda = người đa văn | Devadatta = người ác dục
+14.16|Phân hợp với phân, sữa hợp với sữa. Rừng tham sinh vì gần nhau, dứt vì xa nhau; như người bám khúc gỗ nhỏ thì chìm giữa biển, hãy tránh kẻ lười. ## @hop
+14.17|Bảy cặp: bất tín với bất tín, vô tàm, vô úy, ít nghe, lười, thất niệm, kém tuệ; và ngược lại. ## @hop
+14.18|Các nhóm ba bắt đầu bằng bất tín: bất tín, vô tàm, kém tuệ hợp nhau; người có tín, có tàm, có tuệ hợp nhau. ## @hop
+14.19|Các nhóm ba bắt đầu bằng vô tàm. ## @hop
+14.20|Các nhóm ba bắt đầu bằng vô úy. ## @hop
+14.21|Các nhóm ba bắt đầu bằng ít nghe. ## @hop
+14.22|Nhóm ba bắt đầu bằng biếng nhác, thất niệm, kém tuệ. ## @hop
+14.23|Bất tín, vô tàm, vô úy, không định, kém tuệ hợp nhau; và ngược lại. ## @hop
+14.24|Bất tín, vô tàm, vô úy, ác giới, kém tuệ hợp nhau; và ngược lại. ## @hop
+14.25|Người phạm năm giới hợp với người phạm năm giới; người giữ hợp với người giữ. ## @hop @ngugioi
+14.26|Hợp nhau theo bảy nghiệp đạo của thân và lời. ## @hop
+14.27|Hợp nhau theo mười nghiệp đạo của thân, lời, ý. ## @hop @nghiep
+14.28|Người tà kiến… tà định hợp nhau; người chánh kiến… chánh định hợp nhau. ## @hop @dao
+14.29|Như SN 14.28, thêm tà trí, tà giải thoát và chánh trí, chánh giải thoát. ## @hop
+14.30|Bốn giới: đất, nước, lửa, gió. ## : Bốn đại | Đất = cứng | Nước = kết dính | Lửa = nóng lạnh | Gió = chuyển động
+14.31|Trước khi giác ngộ, Đức Phật xét vị ngọt, nguy hiểm, xuất ly của bốn đại. ## @bamat
+14.32|Ngài đi tìm vị ngọt, nguy hiểm, xuất ly của bốn đại và đã thấy trọn. ## @bamat
+14.33|Không có vị ngọt thì chúng sinh không tham bốn đại; không có nguy hiểm thì không nhàm chán; không có xuất ly thì không thoát. ## @bamat
+14.34|Nếu bốn đại chỉ toàn khổ thì không ai dính; nếu chỉ toàn lạc thì không ai nhàm chán. ## vs Vì sao dính, vì sao chán | Có lạc = chúng sinh tham đắm | Có khổ = chúng sinh nhàm chán
+14.35|Ai hoan hỷ với bốn đại là hoan hỷ với khổ, chưa thoát khổ.
+14.36|Bốn đại sinh khởi là khổ, bệnh, già chết sinh khởi; chúng diệt là khổ diệt.
+14.37|Không biết như thật vị ngọt, nguy hiểm, xuất ly của bốn đại thì chưa đúng nghĩa sa-môn. ## @bamat
+14.38|Như trên, thêm tập khởi và đoạn diệt của bốn đại. ## @nammat
+14.39|Không biết bốn đại, tập khởi, đoạn diệt, con đường thì chưa đúng nghĩa sa-môn. ## @bonmat
+15.1|Chặt hết cỏ cây xứ Diêm-phù làm que đếm mẹ, bà ngoại… vẫn không hết. Luân hồi không thấy điểm đầu. ## @luanhoi
+15.2|Vo quả đất thành viên nhỏ để đếm cha, ông nội… đất hết mà chưa đếm xong. ## @luanhoi
+15.4|Sữa mẹ đã uống trong luân hồi nhiều hơn nước bốn biển. ## @luanhoi
+15.5|Kiếp dài bao lâu? Núi đá một do-tuần, trăm năm lau một lần bằng vải Kāsi, núi mòn mà kiếp chưa hết. ## > Một kiếp dài bao lâu | Núi đá một do-tuần > Trăm năm lau vải mịn một lần > Núi mòn hết > Kiếp vẫn chưa hết
+15.6|Thành một do-tuần đầy hạt cải, trăm năm lấy một hạt, hết hạt mà kiếp chưa hết. ## > Một kiếp dài bao lâu | Thành đầy hạt cải > Trăm năm lấy một hạt > Hết hạt > Kiếp vẫn chưa hết
+15.7|Bốn đệ tử sống trăm năm, mỗi ngày nhớ một trăm ngàn kiếp, vẫn chưa nhớ hết số kiếp đã qua. ## @luanhoi
+15.8|Số kiếp đã qua nhiều hơn cát sông Hằng. ## @luanhoi
+15.9|Khúc gậy ném lên, khi rơi đầu này, khi rơi đầu kia; chúng sinh khi đến đời này, khi sang đời khác. ## @luanhoi
+15.10|Xương một người qua một kiếp, gom lại cao bằng núi Vepulla. ## @luanhoi
+15.11|Thấy người khốn khổ, hãy nghĩ: ta cũng từng như vậy. ## vs Cùng một ý nghĩ | Thấy người khổ = ta cũng từng khổ như thế | Thấy người vui = ta cũng từng vui như thế
+15.12|Thấy người sung sướng, hãy nghĩ: ta cũng từng như vậy. ## vs Cùng một ý nghĩ | Thấy người khổ = ta cũng từng khổ như thế | Thấy người vui = ta cũng từng vui như thế
+15.13|Máu đã đổ khi bị chặt đầu trong luân hồi nhiều hơn nước bốn biển. Ba mươi vị ở Pāvā nghe xong giải thoát. ## @luanhoi
+15.14|Khó tìm ai chưa từng là mẹ ta trong luân hồi. ## @luanhoi
+15.15|Khó tìm ai chưa từng là cha ta. ## @luanhoi
+15.16|Khó tìm ai chưa từng là anh em trai của ta. ## @luanhoi
+15.17|Khó tìm ai chưa từng là chị em gái của ta. ## @luanhoi
+15.18|Khó tìm ai chưa từng là con trai ta. ## @luanhoi
+15.19|Khó tìm ai chưa từng là con gái ta. ## @luanhoi
+15.20|Núi Vepulla từng mang nhiều tên, dân ở đó từng sống rất lâu; tên, người, chư Phật thời ấy đều đã qua. Các hành vô thường. ## > Núi Vepulla qua các đời | Tên cũ, dân cũ, tuổi thọ dài > Tên khác, tuổi thọ giảm > Nay tuổi thọ khoảng trăm năm > Tất cả qua đi: hãy nhàm chán
+16.1|Kassapa biết đủ với y, vật thực, chỗ ở, thuốc nào cũng được, khen sự biết đủ, không tìm cầu sai cách. ## : Biết đủ với | Y | Vật thực | Chỗ ở | Thuốc men
+16.2|Không nhiệt tâm, không biết sợ lỗi thì không giác ngộ được. Kassapa giải: nghĩ đến ác pháp sinh hay chưa sinh mà khởi nhiệt tâm, sợ hại. ## vs Nhiệt tâm và biết sợ | Nhiệt tâm = gắng để ác chưa sinh không sinh, đã sinh thì bỏ | Biết sợ = nghĩ nếu ác sinh, thiện mất thì có hại
+16.3|Đến gia đình như vầng trăng: thu thân, thu tâm, luôn như khách mới, không dính, vui khi người được lợi. Giảng Pháp vì thương, không mong người tin mình. ## vs Giảng Pháp với ý nào | Không trong sạch = mong người nghe tin và cúng mình | Trong sạch = vì Pháp khéo giảng, vì thương người nghe
+16.4|Người đến nhà cư sĩ mà mong "họ phải cho ta, cho nhiều, cho ngon" thì buồn khi không được; Kassapa không như vậy.
+16.5|Đức Phật khuyên Kassapa già rồi, bỏ y phấn tảo nặng. Kassapa xin giữ vì hai lẽ: hiện tại lạc trú và thương đời sau noi gương. ## : Vì sao vẫn giữ đầu-đà | Hiện tại lạc trú của mình | Thương người đời sau, để họ noi theo
+16.6|Kassapa ngại dạy vì tỳ-khưu khó nói: học trò của Ānanda và Anuruddha thi nhau xem ai nói nhiều, hay, lâu hơn. Đức Phật gọi đến quở.
+16.7|Người không có tín, tàm, úy, tinh tấn, tuệ với thiện pháp thì chỉ suy giảm như trăng khuyết; có thì như trăng tròn dần. ## vs Trăng khuyết, trăng tròn | Trăng khuyết = bất tín; vô tàm; vô úy; lười; kém tuệ | Trăng tròn dần = tín; tàm; úy; tinh tấn; tuệ
+16.8|Xưa người giữ hạnh rừng, khất thực, y phấn tảo được trọng; nay người được trọng là người nổi tiếng, nhiều lợi lộc. Đó là tai hại của phạm hạnh. ## vs Ai được trọng | Ngày trước = người ở rừng, khất thực, ít muốn, tinh tấn | Ngày nay = người nổi tiếng, được nhiều y, thực, chỗ ở
+16.9|Đức Phật nói Kassapa cũng vào ra được mọi tầng thiền và sáu thắng trí ở mức Ngài muốn, giống như Ngài. ## @chintang
+16.10|Ānanda mời Kassapa dạy ni chúng. Ni Thullatissā chê Kassapa bán kim cho thợ làm kim. Kassapa nhắc: chính Phật nêu ai trước Tăng là người chứng các thiền ngang Ngài?
+16.11|Ba mươi học trò trẻ của Ānanda hoàn tục; Kassapa quở "chú bé này". Bị ni Thullanandā chê, Kassapa kể lần đầu gặp Phật, nhận ba lời dạy và đổi y với Ngài. ## : Ba lời dạy đầu tiên | Giữ tàm úy với mọi bậc trưởng, trung, hạ | Chú tâm lắng nghe Pháp nào là thiện | Không rời thân hành niệm đi với hỷ
+16.12|Sāriputta hỏi Như Lai sau khi chết còn hay mất. Kassapa: Đức Phật không trả lời vì không đưa đến Niết-bàn; điều Ngài trả lời là Tứ đế. ## @tude
+16.13|Vì sao xưa ít giới mà nhiều người chứng, nay nhiều giới mà ít người chứng? Vì pháp giống Chánh pháp xuất hiện; Chánh pháp mất không do đất nước gió lửa mà do người. ## : Năm điều giữ Chánh pháp lâu bền | Bốn chúng kính trọng = Phật; Pháp; Tăng; học giới; định ## vs Chánh pháp mất vì đâu | Không do = đất; nước; lửa; gió | Do = người ngu xuất hiện ngay trong giáo pháp, bày pháp tương tự
+17.1|Lợi lộc, cung kính, danh vọng đáng sợ, cay đắng, thô ác, cản trở đạt an ổn. ## @danhloi
+17.2|Như lưỡi câu có mồi: cá nuốt vào thì tùy người câu. Mồi là danh lợi, người câu là Ma vương. ## > Lưỡi câu | Mồi: danh lợi > Cá thấy mồi nuốt vào > Mắc câu > Tùy ý người câu (Ma vương)
+17.3|Rùa bị cắm lao có dây, bơi về nhà liền bị đuổi: ngươi không còn thuộc về chúng ta. Lao là danh lợi, dây là hỷ tham. ## > Con rùa trúng lao | Lao: danh lợi > Dây: hỷ tham > Kéo đi: rơi vào tay Ma vương
+17.4|Dê lông dài vào bụi gai thì mắc chỗ này vướng chỗ kia; người bị danh lợi chi phối đi khất thực cũng vậy.
+17.5|Bọ hung ăn no phân, trước mặt còn đống phân lớn, khinh các con khác. Người được nhiều lợi khinh bạn hiền cũng thế. ## vs Bọ hung và người tu | Bọ hung = no phân, khinh con khác | Người đắm danh lợi = no bụng, được mời ngày mai, khinh bạn giữ giới
+17.6|Danh lợi đến với bậc còn học mà chưa đạt thì như sét đánh.
+17.7|Danh lợi như mũi tên tẩm độc bắn trúng người hữu học.
+17.8|Chó rừng bị ghẻ, ở đâu cũng không yên; người bị danh lợi chi phối cũng vậy.
+17.9|Chim bay lên cao gặp gió lốc bị quật tơi tả; người bị danh lợi chi phối, căn không phòng hộ cũng vậy.
+17.10|Thấy người vì được cung kính, hay vì không được, hay cả hai mà chết đọa. Người không lay động trước cả hai mới là bậc trí. ## : Ba cách bị trói | Vì được cung kính | Vì không được cung kính | Vì cả hai
+17.11|Người không nói dối vì cả bát vàng đầy bạc vụn, về sau vẫn cố ý nói dối vì danh lợi. ## @doidanh
+17.12|Như SN 17.11, với bát bạc đầy vàng vụn. ## @doidanh
+17.13-20|Như SN 17.11, lần lượt với thỏi vàng, trăm thỏi, đất đầy vàng, vì sinh mạng, vì người đẹp nhất nước…: vẫn sa vì danh lợi. ## @doidanh
+17.21|Một người nữ ở riêng còn không giữ nổi tâm vị ấy như danh lợi.
+17.22|Người đẹp nhất nước ở riêng còn không giữ nổi tâm vị ấy như danh lợi.
+17.23|Người mẹ hiền nên mong con trai: ở nhà thì như Citta, Hatthaka; đi tu thì như Sāriputta, Moggallāna, và đừng để danh lợi đến khi còn chưa đạt. ## : Gương mẫu cho con trai | Tại gia = Citta; Hatthaka | Xuất gia = Sāriputta; Moggallāna
+17.24|Người mẹ hiền nên mong con gái: ở nhà thì như Khujjuttarā, mẹ của Nanda ở Veḷukaṇḍa; đi tu thì như Khemā, Uppalavaṇṇā. ## : Gương mẫu cho con gái | Tại gia = Khujjuttarā; mẹ của Nanda | Xuất gia = Khemā; Uppalavaṇṇā
+17.25|Sa-môn không biết vị ngọt, nguy hiểm, xuất ly của danh lợi thì chưa đúng nghĩa sa-môn. ## @bamat
+17.26|Như SN 17.25, thêm tập khởi và đoạn diệt của danh lợi. ## @nammat
+17.27|Như SN 17.25, xét danh lợi theo bốn mặt: nó, tập khởi, đoạn diệt, con đường. ## @bonmat
+17.28|Danh lợi cắt da ngoài, da trong, thịt, gân, xương, đến tủy. ## > Cắt sâu dần | Da ngoài > Da trong > Thịt > Gân > Xương > Tủy
+17.29|Như người khỏe lấy dây lông ngựa siết, cọ vào chân: đứt da, thịt, gân, xương, tủy. ## > Cắt sâu dần | Da ngoài > Da trong > Thịt > Gân > Xương > Tủy
+17.30|Với cả A-la-hán, danh lợi vẫn là chướng ngại: không cho tâm giải thoát bất động, mà cho hiện tại lạc trú của vị ấy.
+17.31|Bị danh lợi chi phối, Devadatta chia rẽ Tăng. ## @devadatta
+17.32|Bị danh lợi chi phối, thiện căn của Devadatta bị cắt đứt. ## @devadatta
+17.33|Bị danh lợi chi phối, thiện pháp của Devadatta bị cắt đứt. ## @devadatta
+17.34|Bị danh lợi chi phối, bạch pháp của Devadatta bị cắt đứt. ## @devadatta
+17.35|Danh lợi khởi lên hại Devadatta như trái chuối làm chết cây chuối, thai làm chết con la. ## @devadatta
+17.36|Hoàng tử Ajātasattu sáng chiều đem 500 xe đến hầu Devadatta. Đức Phật: đừng ham; đó như thêm mật vào mũi chó dữ, nó càng dữ. ## @devadatta
+17.37|Người không nói dối dù vì mẹ, về sau vẫn cố ý nói dối vì danh lợi. ## @doidanh
+17.38-43|Như SN 17.37, lần lượt vì cha, anh em, chị em, con trai, con gái, vợ. ## @doidanh
+18.1|Đức Phật hỏi Rāhula: mắt, tai, mũi, lưỡi, thân, ý thường hay vô thường? ## @hoiba
+18.2|Hỏi Rāhula về sắc, tiếng, hương, vị, xúc, pháp. ## @hoiba
+18.3|Hỏi Rāhula về sáu thức. ## @hoiba
+18.4|Hỏi Rāhula về sáu xúc. ## @hoiba
+18.5|Hỏi Rāhula về thọ sinh từ sáu xúc. ## @hoiba
+18.6|Hỏi Rāhula về sáu tưởng. ## @hoiba
+18.7|Hỏi Rāhula về sáu tư. ## @hoiba
+18.8|Hỏi Rāhula về sáu ái. ## @hoiba
+18.9|Hỏi Rāhula về sáu giới: đất, nước, lửa, gió, hư không, thức. ## @hoiba
+18.10|Hỏi Rāhula về năm uẩn. ## @hoiba @uan
+18.11|Như SN 18.1, về sáu căn, Đức Phật chủ động dạy. ## @hoiba
+18.12-20|Như SN 18.2 đến 18.10, Đức Phật chủ động dạy về trần, thức, xúc, thọ, tưởng, tư, ái, giới, uẩn. ## @hoiba
+18.21|Biết và thấy thế nào để không còn ngã kiến, ngã sở kiến, mạn tùy miên? Thấy mọi uẩn, xa gần, trong ngoài, "không phải của ta". ## @matuy
+18.22|Như SN 18.21, hỏi cách để tâm vượt hẳn các tùy miên ấy, tịch tịnh, khéo giải thoát. ## @matuy
+19.1|Bộ xương bay giữa trời bị kền kền, quạ rượt mổ: xưa là người đồ tể giết bò ở Rājagaha. ## @ngaquy
+19.2|Miếng thịt bay giữa trời: xưa là đồ tể giết bò. ## @ngaquy
+19.3|Cục thịt bay giữa trời: xưa là người bắt chim. ## @ngaquy
+19.4|Người bị lột da: xưa là đồ tể giết cừu. ## @ngaquy
+19.5|Người lông là gươm: xưa là đồ tể giết heo. ## @ngaquy
+19.6|Người lông là giáo: xưa là thợ săn nai. ## @ngaquy
+19.7|Người lông là tên: xưa là kẻ tra tấn. ## @ngaquy
+19.8|Người lông là kim: xưa là người đánh xe, luyện thú. ## @ngaquy
+19.9|Người lông là kim đâm từ đầu đến chân: xưa là kẻ mách lẻo, chỉ điểm. ## @ngaquy
+19.10|Người mang bướu lớn như cái ghè: xưa là trưởng thôn ăn hối lộ. ## @ngaquy
+19.11|Người chìm ngập đầu trong hố phân: xưa là kẻ ngoại tình. ## @ngaquy
+19.12|Người ngồi hố phân ăn phân bằng hai tay: xưa là Bà-la-môn ác, mời Tăng ăn rồi đựng phân đầy máng. ## @ngaquy
+19.13|Người nữ bị lột da: xưa là người vợ ngoại tình. ## @ngaquy
+19.14|Người nữ hôi hám: xưa là thầy bói lừa người. ## @ngaquy
+19.15|Người nữ bị thiêu nám: xưa là hoàng hậu Kaliṅga, vì ghen mà đổ than hừng lên người vợ khác của vua. ## @ngaquy
+19.16|Thân không đầu, mắt miệng ở ngực: xưa là đao phủ tên Hārika. ## @ngaquy
+19.17|Tỳ-khưu y bát bốc cháy: xưa là tỳ-khưu ác thời Phật Kassapa. ## @ngaquy
+19.18|Tỳ-khưu-ni y bát bốc cháy: xưa là ni ác thời Phật Kassapa. ## @ngaquy
+19.19|Học ni y bát bốc cháy: xưa là học ni ác thời Phật Kassapa. ## @ngaquy
+19.20|Sa-di y bát bốc cháy: xưa là sa-di ác thời Phật Kassapa. ## @ngaquy
+19.21|Sa-di-ni y bát bốc cháy: xưa là sa-di-ni ác thời Phật Kassapa. ## @ngaquy
+20.1|Mọi rui kèo đều tụ về nóc; mọi pháp bất thiện đều gốc ở vô minh. ## > Nóc nhà | Các rui kèo > Tụ về nóc > Nóc đổ thì đổ hết: vô minh hết thì bất thiện hết
+20.2|Bụi trên móng tay so với quả đất: người tái sinh làm người ít như vậy. Hãy sống không phóng dật.
+20.3|Nhà nhiều nữ ít nam dễ bị cướp hại; người không tu tâm từ dễ bị phi nhân quấy. Tu tâm từ thì khó bị hại.
+20.4|Bố thí trăm nồi cơm sáng, trưa, chiều không bằng tu tâm từ chừng một lần vắt sữa bò. ## vs Cái nào quả lớn hơn | Bố thí = ba lần trăm nồi cơm mỗi ngày | Tâm từ = chừng một lần vắt sữa bò: quả lớn hơn
+20.5|Không ai bẻ cong được mũi giáo bén bằng tay không; phi nhân cũng không quật ngã được tâm đã tu từ.
+20.6|Nhanh hơn người bắt được bốn mũi tên bắn cùng lúc là mặt trời, trăng; nhanh hơn nữa là thọ hành tàn diệt. ## > Cái gì nhanh nhất | Người bắt bốn mũi tên > Mặt trời, mặt trăng > Chư thiên chạy trước mặt trời > Thọ hành tàn diệt: nhanh nhất
+20.7|Trống Ānaka nứt đâu đóng chốt đó, sau chỉ còn chốt. Kinh sâu của Phật rồi cũng bị thay bằng văn chương bóng bẩy nếu không ai chịu nghe, học. ## > Trống Ānaka | Trống nứt > Đóng chốt vá > Vá mãi > Gỗ trống mất, chỉ còn chốt: kinh sâu bị thay bằng thơ văn
+20.8|Dân Licchavi gối đầu bằng khúc gỗ, tinh tấn nên vua Ajātasattu không có dịp. Tỳ-khưu sống như vậy thì Ma vương không có dịp.
+20.9|Tỳ-khưu trẻ bắt chước trưởng lão thân cận cư sĩ mà mê danh lợi, như voi con bắt chước voi lớn ăn củ sen không rửa bùn mà bệnh chết. ## vs Voi lớn, voi con | Voi lớn = rửa củ sen kỹ rồi ăn: trưởng lão nhận vật cúng mà không dính | Voi con = ăn cả bùn mà chết: người mới bắt chước, đắm vào
+20.10|Mèo nuốt vội con chuột bị nó cắn ruột; tỳ-khưu vào làng không phòng hộ căn, thấy người nữ mà khởi dục cũng khổ như vậy.
+20.11|Con chó rừng già tru lúc rạng đông bị ghẻ, nhưng muốn đi đâu thì đi; có kẻ tự xưng đệ tử Phật còn không được đời như nó.
+20.12|Con chó rừng già còn biết ơn; có kẻ tự xưng đệ tử Phật không biết ơn. Hãy tập biết ơn, đền ơn dù nhỏ.
+21.1|Sự im lặng cao quý là nhị thiền: tầm tứ lắng. Tôn giả Moggallāna được Phật nhắc đừng phóng dật với nó. ## > Im lặng cao quý | Tầm và tứ lắng > Nội tĩnh, nhất tâm > Hỷ lạc do định: nhị thiền
+21.2|Tôn giả Sāriputta: không gì ở đời đổi thay mà làm tôi sầu, kể cả bậc Thầy; tôi chỉ nghĩ mong bậc Thầy ở lâu vì số đông.
+21.3|Moggallāna nói chuyện với Phật từ xa bằng thiên nhãn, thiên nhĩ, về tinh tấn. Sāriputta ví mình với Moggallāna như hòn đất với Hy-mã; Moggallāna ví lại như hạt muối với hũ muối. ## > Thế nào là tinh cần | "Dù chỉ còn da, gân, xương" > "Dù máu thịt khô" > Chưa đạt thì chưa dừng
+21.4|Vị tỳ-khưu trẻ không phụ việc, bị phàn nàn. Hỏi ra vị ấy đã chứng bốn thiền, A-la-hán: không phải người lười mà đạt Niết-bàn.
+21.5|Sujāta đẹp cả hai mặt: hình dáng, và lậu hoặc đã tận.
+21.6|Lakuṇḍaka Bhaddiya xấu, lùn nhưng nhiều thần lực, đã giác ngộ. Lớn nhỏ không ở thân, có Pháp và chân thật mới là lớn. ## vs Đừng nhìn vóc dáng | Bề ngoài = xấu; lùn; bị khinh | Bên trong = giác ngộ; nhiều thần lực
+21.7|Visākha con bà Pañcāli giảng Pháp rõ ràng, trọn nghĩa; Đức Phật khen: hãy giơ cao ngọn cờ Pháp của ẩn sĩ.
+21.8|Nanda mặc y ủi đẹp, kẻ mắt, bát bóng. Đức Phật khuyên nên ở rừng, khất thực, y phấn tảo; về sau Nanda sống như vậy.
+21.9|Tissa khóc vì bị các vị khác chê, vì chính mình hay nói người mà không chịu người nói. Đức Phật khuyên bỏ giận, bỏ mạn, bỏ gièm pha.
+21.10|Vị trưởng lão khen sống một mình, đi về một mình. Đức Phật dạy cách sống một mình trọn vẹn hơn: bỏ quá khứ, không mong vị lai, dẹp dục tham hiện tại. ## vs Sống một mình | Theo thân = đi, đứng, ăn, ngồi một mình | Trọn vẹn = quá khứ đã bỏ; vị lai không mong; hiện tại hết dục tham
+21.11|Mahākappina da trắng, gầy, mũi cao, nhiều thần lực, đã giác ngộ. Mặt trời sáng ban ngày, trăng sáng ban đêm, Phật sáng cả ngày đêm.
+21.12|Hai vị bạn, học trò của Mahākappina, nhiều thần lực, đã giác ngộ, nhờ tương ưng với diệu pháp từ lâu.

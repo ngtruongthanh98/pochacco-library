@@ -37,6 +37,27 @@ for (const [id, extra] of blocks('so-do-them.txt')) {
 }
 for (const [id, value] of lines('gioi.txt')) { const key = 'pli-tv-' + id.replace('-', '-vb-'); own.set(key, rule(key, value)) }
 for (const [id, value] of lines('kv.txt')) own.set('kv' + id, controversy(value))
+
+// Tương Ưng Bộ: mỗi bài một dòng "<số>|<tóm tắt> ## <sơ đồ hoặc @khuôn>"; khuôn dùng chung nằm ở khuon-sn.txt.
+const shared = blocks('khuon-sn.txt'), sharedUsed = new Set()
+for (const name of ['sn-1.txt', 'sn-2.txt', 'sn-3.txt', 'sn-4.txt', 'sn-5.txt']) for (const line of text(name).trim().split('\n')) {
+  const bar = line.indexOf('|'), id = 'sn' + line.slice(0, bar)
+  if (own.has(id)) throw new Error('Trùng mã ' + id)
+  const [summary, ...parts] = line.slice(bar + 1).split(' ## ')
+  const diagrams = [], terms = new Map()
+  for (const part of parts) {
+    if (part[0] !== '@') { if (/^>[^|]*\|.*\|/.test(part)) throw new Error(`${id}: dòng chảy thừa dấu |`); diagrams.push(part); continue }
+    for (const word of part.trim().split(/\s+/)) {
+      const item = shared.get(word.slice(1))
+      if (word[0] !== '@' || !item) throw new Error(`${id}: khuôn lạ ${word}`)
+      sharedUsed.add(word.slice(1))
+      diagrams.push(...item[1])
+      for (const pair of item[2]) terms.set(pair[0], pair)
+    }
+  }
+  own.set(id, [summary.trim(), diagrams, [...terms.values()]])
+}
+for (const key of shared.keys()) if (!sharedUsed.has(key)) throw new Error('Khuôn không dùng: ' + key)
 const groups = blocks('nhom.txt')
 const english = unzip(new URL('gioi-thieu-en.json.gz', here))
 
@@ -78,6 +99,7 @@ for (const file of readdirSync(canon).sort()) {
       const twin = own.get(id.replace('pp1', 'pp2'))
       item = ['Mẫu đề, chỉ nêu tên. Phần giải thích: ' + twin[0], twin[1], twin[2]]
     }
+    if (section === 'tuong-ung-bo' && !item) throw new Error('Tương Ưng còn thiếu ' + id)
     if (item) { check(id, item); result.own[id] = item; ownTotal++ }
     if (groups.has(entry[5])) result.group[entry[5]] ??= groups.get(entry[5])
     if (!item && !result.group[entry[5]]) throw new Error('Chưa có tóm tắt cho ' + id)

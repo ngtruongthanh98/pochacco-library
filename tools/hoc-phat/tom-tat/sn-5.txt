@@ -1,0 +1,628 @@
+43.1|Vô vi là đoạn tận tham, sân, si; con đường đến vô vi là thân hành niệm. "Đây là gốc cây, đây là chỗ trống, hãy thiền, đừng để sau hối tiếc." ## @vovi
+43.2|Con đường đến vô vi: chỉ và quán. ## @vovi
+43.3|Con đường đến vô vi: định có tầm có tứ, định không tầm chỉ có tứ, định không tầm không tứ. ## @vovi
+43.4|Con đường đến vô vi: định không, định vô tướng, định vô nguyện. ## @vovi
+43.5|Con đường đến vô vi: bốn niệm xứ. ## @niemxu
+43.6|Con đường đến vô vi: bốn chánh cần. ## @chanhcan
+43.7|Con đường đến vô vi: bốn thần túc. ## @thantuc
+43.8|Con đường đến vô vi: năm căn. ## @namcan
+43.9|Con đường đến vô vi: năm lực. ## @namcan
+43.10|Con đường đến vô vi: bảy giác chi. ## @giacchi
+43.11|Con đường đến vô vi: Bát chánh đạo. ## @dao
+43.12|Gom lại toàn bộ con đường đến vô vi: chỉ, quán, các loại định, và đủ 37 phẩm trợ đạo, kể từng pháp một. ## : 37 phẩm trợ đạo | Bốn niệm xứ | Bốn chánh cần | Bốn thần túc | Năm căn | Năm lực | Bảy giác chi | Bát chánh đạo
+43.13|Như phần vô vi, gọi Niết-bàn là "không nghiêng". ## @vovi
+43.14-43|Như phần vô vi, với ba mươi tên gọi khác của Niết-bàn. ## : Vài tên gọi của Niết-bàn | Vô lậu | Chân lý | Bờ kia | Vi tế | Khó thấy | Không già | Bền vững | Không hý luận | Tịch tịnh | Bất tử | Vi diệu | An ổn | Ái tận | Hy hữu | Hòn đảo | Nơi nương tựa
+43.44|Gọi Niết-bàn là "đích đến"; con đường đến đích là thân hành niệm và các pháp kể trên. ## @vovi
+44.1|Vua Pasenadi hỏi ni Khemā: Như Lai sau khi chết còn không? Khemā: ai đếm được cát sông Hằng, đong được nước biển? Như Lai đã bỏ uẩn làm chỗ để nêu danh, sâu thẳm như biển. ## > Vì sao không đáp được | Người ta nêu Như Lai qua uẩn > Uẩn ấy đã bỏ, như cây tala chặt ngọn > Như Lai sâu thẳm như biển > "Còn, mất" không áp dụng
+44.2|Anurādha bị hỏi về Như Lai sau khi chết; cùng nội dung SN 22.86. ## vs Điều được và không được nói | Không chỉ ra được = Như Lai còn, mất, vừa còn vừa mất, không còn không mất | Được nói lên = khổ; sự diệt khổ
+44.3|Koṭṭhita hỏi Sāriputta vì sao Phật không đáp. Vì nói "Như Lai còn hay mất sau khi chết" là nói vướng vào sắc, thọ, tưởng, hành, thức. ## @khongdap
+44.4|Như SN 44.3: chỉ người không biết, không thấy uẩn theo bốn mặt mới nghĩ như vậy. ## @khongdap
+44.5|Như SN 44.3: chỉ người còn tham, còn khát với uẩn mới nghĩ như vậy. ## @khongdap
+44.6|Như SN 44.3, đổi vai: chỉ người ưa uẩn, hữu, thủ, ái mới nghĩ như vậy. ## @khongdap
+44.7|Vacchagotta hỏi mười câu siêu hình. Moggallāna: người ngoài đáp vì xem sáu căn là "của ta, là ta"; Phật không xem như vậy nên không đáp. ## @khongdap
+44.8|Vacchagotta hỏi Đức Phật như trên. Ngài: người ngoài đáp vì xem uẩn là ngã. ## @khongdap
+44.9|Vì sao Phật nói đệ tử thường sinh về đâu, còn bậc cao nhất thì không? Lửa cháy nhờ nhiên liệu; tái sinh cũng cần nhiên liệu là ái. ## > Lửa và nhiên liệu | Lửa cháy nhờ có nhiên liệu > Lửa bay nhờ gió > Chúng sinh bỏ thân, chưa sinh thân mới: nhờ ái > Hết ái: không tái sinh
+44.10|Vacchagotta hỏi có ngã không, rồi không có ngã chăng. Đức Phật im lặng cả hai lần. Đáp "có" thì theo thường kiến, đáp "không" thì ông càng rối, tưởng ngã xưa có nay mất. ## vs Vì sao im lặng | Nếu đáp "có ngã" = hợp thuyết thường; trái với "mọi pháp vô ngã" | Nếu đáp "không có ngã" = hợp thuyết đoạn; người đang rối càng rối
+44.11|Sabhiya Kaccāna, mới tu ba năm, đáp: nhân duyên để nêu "có sắc, không sắc, có tưởng…" đã diệt hết thì lấy gì mà nêu Như Lai? ## @khongdap
+45.1|Vô minh đi trước các ác pháp, kéo theo vô tàm vô úy, tà kiến… tà định. Minh đi trước thiện pháp, kéo theo tàm úy, chánh kiến… chánh định. ## vs Cái gì đi trước | Vô minh = vô tàm, vô úy; tà kiến; … tà định | Minh = tàm, úy; chánh kiến; … chánh định
+45.3|Sāriputta: bạn lành là toàn bộ phạm hạnh. Đức Phật khen: lành thay. ## > Vì sao bạn lành là tất cả | Có bạn lành > Tu Bát chánh đạo > Y viễn ly, ly tham, đoạn diệt > Thoát sinh già chết ## @dao
+45.4|Thấy Jāṇussoṇi đi xe toàn trắng, người ta gọi là cỗ xe Phạm thiên. Đức Phật: cỗ xe tối thượng chính là Bát chánh đạo. ## : Cỗ xe Pháp | Buộc vào càng = tín; tuệ | Gọng xe = tàm | Dây buộc = ý | Người đánh xe = niệm | Trang bị = giới | Trục = thiền | Bánh = tinh tấn | Giữ thăng bằng = xả; định | Vũ khí = không sân; không hại; viễn ly | Áo giáp = kham nhẫn
+45.5|Người ngoài hỏi tu để làm gì thì đáp: để biết khắp khổ; con đường là Bát chánh đạo. ## @dao
+45.6|Phạm hạnh là gì? Bát chánh đạo. Đích của phạm hạnh? Đoạn tận tham, sân, si. ## @dao
+45.7|Nhiếp phục tham, sân, si là tên gọi Niết-bàn giới; đoạn tận chúng là bất tử; con đường đến bất tử là Bát chánh đạo. ## @dao
+45.9|Râu lúa đặt lệch thì không đâm được tay; kiến đặt lệch thì không đâm thủng vô minh. Đặt đúng thì đâm thủng. ## vs Râu lúa | Đặt lệch = tà kiến: không phá được vô minh | Đặt đúng = chánh kiến: phá vô minh, sinh minh, chứng Niết-bàn
+45.10|Du sĩ Nandiya hỏi pháp nào đưa đến Niết-bàn. Tám pháp: Bát chánh đạo. ## @dao
+45.11|Sau nửa tháng độc cư, Đức Phật nói về cảm thọ do duyên tà kiến, chánh kiến…, do duyên dục, tầm, tưởng khi lắng hay chưa lắng. ## @thodao
+45.12|Như SN 45.11, sau ba tháng độc cư, thêm cảm thọ do duyên khi các chi ấy đã lắng. ## @thodao
+45.13|Thế nào là hữu học? Người đủ chánh kiến của hữu học… chánh định của hữu học. ## @dao
+45.14|Bát chánh đạo chưa sinh chỉ sinh khi có Như Lai xuất hiện. ## @dao
+45.15|Bát chánh đạo chưa sinh chỉ sinh trong Luật của bậc Thiện thệ. ## @dao
+45.16|Tám pháp thanh tịnh, không cấu uế chỉ sinh khi có Như Lai xuất hiện. ## @dao
+45.17|Tám pháp thanh tịnh ấy chỉ sinh trong Luật của bậc Thiện thệ. ## @dao
+45.18|Bhadda hỏi phi phạm hạnh là gì. Ānanda: là tám tà đạo. ## @haidao
+45.19|Bhadda hỏi phạm hạnh là gì và đích của nó. Bát chánh đạo; đoạn tận tham, sân, si. ## @dao
+45.20|Phạm hạnh, người sống phạm hạnh, đích của phạm hạnh: Bát chánh đạo; người đủ tám chi; đoạn tận tham sân si. ## @dao
+45.21|Tà tánh là tám tà đạo, chánh tánh là Bát chánh đạo. ## @haidao
+45.22|Pháp bất thiện là tám tà đạo, pháp thiện là Bát chánh đạo. ## @haidao
+45.23|Tà đạo lộ là tám tà đạo, chánh đạo lộ là Bát chánh đạo. ## @haidao
+45.24|Dù tại gia hay xuất gia, ai theo tà đạo lộ thì không đạt thiện pháp; ai theo chánh đạo lộ thì đạt. ## @haidao
+45.25|Bất chánh nhân có tám tà đạo, chân nhân có Bát chánh đạo. ## @haidao
+45.26|Kém hơn bất chánh nhân là thêm tà trí, tà giải thoát; hơn cả chân nhân là thêm chánh trí, chánh giải thoát. ## : Bốn hạng | Bất chánh nhân = tám tà | Tệ hơn = thêm tà trí; tà giải thoát | Chân nhân = tám chánh | Tốt hơn = thêm chánh trí; chánh giải thoát
+45.27|Cái ghè không có đồ kê thì dễ đổ; tâm không có đồ kê là Bát chánh đạo cũng dễ lăn. ## @dao
+45.28|Chánh định cao quý là nhất tâm có bảy chi kia làm chỗ dựa và trợ duyên. ## > Bảy chi đỡ chánh định | Chánh kiến > Chánh tư duy > Chánh ngữ > Chánh nghiệp > Chánh mạng > Chánh tinh tấn > Chánh niệm > Chánh định
+45.29|Muốn biết khắp ba thọ thì tu Bát chánh đạo. ## @dao
+45.30|Uttiya hỏi năm dục phải bỏ bằng gì. Bằng Bát chánh đạo. ## @dao
+45.31|Tà hạnh là tám tà đạo, chánh hạnh là Bát chánh đạo. ## @haidao
+45.32|Người tà hạnh và người chánh hạnh, xét theo tám chi. ## @haidao
+45.33|Bỏ lỡ Bát chánh đạo là bỏ lỡ con đường đến hết khổ; bắt đầu nó là bắt đầu con đường ấy. ## @dao
+45.34|Bát chánh đạo đưa từ bờ này sang bờ kia. Kệ: ít người qua bờ kia, số đông chạy quanh bờ này (so Dhp 85–89). ## vs Hai bờ | Bờ này = số đông chạy tới chạy lui | Bờ kia = ít người, nhờ Bát chánh đạo
+45.35|Đời sa-môn là Bát chánh đạo; bốn quả sa-môn là Dự lưu, Nhất lai, Bất lai, A-la-hán. ## @bonqua
+45.36|Đời sa-môn là Bát chánh đạo; mục đích là đoạn tận tham, sân, si. ## @dao
+45.37|Như SN 45.35, gọi là đời Bà-la-môn (phạm chí hạnh). ## @bonqua
+45.38|Như SN 45.36, gọi là đời Bà-la-môn. ## @dao
+45.39|Như SN 45.35, gọi là phạm hạnh. ## @bonqua
+45.40|Như SN 45.36, gọi là phạm hạnh. ## @dao
+45.41|Người ngoài hỏi tu để làm gì, đáp: để ly tham; con đường là Bát chánh đạo. ## @dao
+45.42-47|Như SN 45.41: để bỏ kiết sử, nhổ tùy miên, biết khắp hành trình, đoạn lậu, chứng minh và giải thoát, đạt tri kiến. ## @dao
+45.48|Như SN 45.41: để nhập Niết-bàn không chấp thủ. ## @dao
+45.49|Rạng đông báo mặt trời mọc; bạn lành báo Bát chánh đạo sẽ sinh. ## @rangdong
+45.50-54|Rạng đông của Bát chánh đạo còn là: đủ giới, đủ ước muốn, đủ tự tu, đủ chánh kiến, đủ không phóng dật. ## @rangdong
+45.55|Rạng đông của Bát chánh đạo là như lý tác ý. ## @rangdong
+45.56|Như SN 45.49, tu tám chi với đích là nhiếp phục tham, sân, si. ## @rangdong
+45.57-61|Như SN 45.50–54, với đích nhiếp phục tham, sân, si. ## @rangdong
+45.62|Như SN 45.55, với đích nhiếp phục tham, sân, si. ## @rangdong
+45.63|Một pháp giúp nhiều cho Bát chánh đạo sinh khởi: bạn lành. ## @rangdong
+45.64-68|Một pháp giúp nhiều: giới, ước muốn, tự tu, chánh kiến, không phóng dật. ## @rangdong
+45.69|Một pháp giúp nhiều: như lý tác ý. ## @rangdong
+45.70|Như SN 45.63, với đích nhiếp phục tham, sân, si. ## @rangdong
+45.71-75|Như SN 45.64–68, với đích nhiếp phục tham, sân, si. ## @rangdong
+45.76|Như SN 45.69, với đích nhiếp phục tham, sân, si. ## @rangdong
+45.77|Không thấy pháp nào làm Bát chánh đạo sinh và viên mãn bằng bạn lành. ## @rangdong
+45.78-82|Không pháp nào bằng giới, ước muốn, tự tu, chánh kiến, không phóng dật. ## @rangdong
+45.83|Không pháp nào bằng như lý tác ý. ## @rangdong
+45.84|Như SN 45.77, với đích nhiếp phục tham, sân, si. ## @rangdong
+45.85-89|Như SN 45.78–82, với đích nhiếp phục tham, sân, si. ## @rangdong
+45.90|Như SN 45.83, với đích nhiếp phục tham, sân, si. ## @rangdong
+45.91|Sông Hằng xuôi về đông; người tu Bát chánh đạo xuôi về Niết-bàn. ## @song
+45.92-95|Như SN 45.91, với các sông Yamunā, Aciravatī, Sarabhū, Mahī. ## @song
+45.96|Như SN 45.91, với cả năm sông lớn. ## @song
+45.97|Sông Hằng xuôi ra biển; người tu Bát chánh đạo xuôi về Niết-bàn. ## @song
+45.98-102|Như SN 45.97, với các sông còn lại. ## @song
+45.103|Như SN 45.91, tu tám chi với đích nhiếp phục tham, sân, si. ## @song
+45.104-108|Như SN 45.92–96, với đích nhiếp phục tham, sân, si. ## @song
+45.109|Như SN 45.97, với đích nhiếp phục tham, sân, si. ## @song
+45.110-114|Như SN 45.98–102, với đích nhiếp phục tham, sân, si. ## @song
+45.115|Như SN 45.91, tu tám chi lấy bất tử làm đích. ## @song
+45.116-120|Như SN 45.92–96, lấy bất tử làm đích. ## @song
+45.121|Như SN 45.97, lấy bất tử làm đích. ## @song
+45.122-126|Như SN 45.98–102, lấy bất tử làm đích. ## @song
+45.127|Như SN 45.91, tu tám chi nghiêng về Niết-bàn. ## @song
+45.128-132|Như SN 45.92–96, nghiêng về Niết-bàn. ## @song
+45.133|Như SN 45.97, nghiêng về Niết-bàn. ## @song
+45.134-138|Như SN 45.98–102, nghiêng về Niết-bàn. ## @song
+45.139|Trong mọi loài, Như Lai là tối thượng; trong mọi thiện pháp, không phóng dật là gốc và tối thượng. ## @khongphongdat
+45.140|Dấu chân voi bao mọi dấu chân; không phóng dật bao mọi thiện pháp. ## @khongphongdat
+45.141-145|Như nóc nhà, gốc hương kāḷānusārī, lõi chiên-đàn đỏ, hoa lài, vua Chuyển luân: không phóng dật là đứng đầu. ## @khongphongdat
+45.146-148|Như trăng giữa sao, mặt trời mùa thu, vải Kāsi: không phóng dật là đứng đầu. ## @khongphongdat
+45.149|Việc nặng nào cũng làm trên đất; tu Bát chánh đạo cũng phải đứng trên giới. ## > Đứng trên giới | Giới: mặt đất > Bát chánh đạo > Y viễn ly, ly tham, đoạn diệt > Hướng đến buông bỏ
+45.150|Hạt giống nào cũng nhờ đất mà lớn; nhờ giới mà tu Bát chánh đạo lớn lên. ## > Đứng trên giới | Giới: mặt đất > Hạt giống Bát chánh đạo > Lớn lên trong các pháp
+45.151|Rồng nương Hy-mã mà lớn, rồi xuống hồ, ra sông, ra biển; tỳ-khưu nương giới tu Bát chánh đạo mà lớn trong các pháp. ## > Rồng lớn dần | Núi Hy-mã: giới > Hồ nhỏ > Hồ lớn > Sông > Biển: lớn mạnh trong các pháp
+45.152|Cây nghiêng về đông, chặt gốc thì ngã về đông; người tu Bát chánh đạo nghiêng về Niết-bàn. ## @song
+45.153|Ghè úp thì đổ hết nước, không giữ lại; người tu Bát chánh đạo đổ hết ác pháp. ## > Ghè úp | Úp ghè > Nước chảy ra hết > Không giữ lại: ác pháp bị bỏ
+45.154|Râu lúa đặt đúng thì đâm thủng da; chánh kiến đặt đúng thì phá vô minh. ## vs Râu lúa | Đặt lệch = không phá được vô minh | Đặt đúng = phá vô minh, sinh minh, chứng Niết-bàn
+45.155|Giữa trời gió nhiều hướng cùng thổi; người tu Bát chánh đạo thì cả 37 phẩm cùng viên mãn. ## : Cùng viên mãn | Bốn niệm xứ | Bốn chánh cần | Bốn thần túc | Năm căn | Năm lực | Bảy giác chi
+45.156|Cuối mùa nóng, trận mưa lớn trái mùa làm bụi lắng ngay; Bát chánh đạo làm ác pháp lắng ngay.
+45.157|Gió lớn thổi tan đám mây lớn giữa chừng; Bát chánh đạo làm ác pháp tan ngay.
+45.158|Thuyền buộc bằng dây, sáu tháng dầm nước, rồi lên cạn gặp nắng gió, mưa xuống thì dây mục đứt; kiết sử cũng mục như vậy. ## > Dây thuyền mục | Dầm nước > Phơi nắng gió > Gặp mưa > Mục, đứt: kiết sử yếu dần rồi hết
+45.159|Nhà khách có người bốn phương đến ở. Người tu Bát chánh đạo: pháp phải biết khắp thì biết khắp, phải bỏ thì bỏ, phải chứng thì chứng, phải tu thì tu. ## : Bốn việc, bốn nhóm pháp | Biết khắp = năm thủ uẩn | Bỏ = vô minh; hữu ái | Chứng = minh; giải thoát | Tu = chỉ; quán
+45.160|Đông người đem cuốc thúng định bẻ sông Hằng chảy về tây: vô ích. Cũng vậy, khó kéo người tu Bát chánh đạo về đời thế tục. ## @song
+45.161|Tu Bát chánh đạo để thắng tri, biết khắp, đoạn tận, từ bỏ ba tìm cầu: dục, hữu, phạm hạnh. ## @dao
+45.162|Để thắng tri… từ bỏ ba mạn: tôi hơn, bằng, kém. ## : Ba mạn | Tôi hơn | Tôi bằng | Tôi kém
+45.163|Để từ bỏ ba lậu: dục, hữu, vô minh. ## : Ba lậu | Dục lậu | Hữu lậu | Vô minh lậu
+45.164|Để từ bỏ ba hữu: dục, sắc, vô sắc. ## : Ba hữu | Dục hữu | Sắc hữu | Vô sắc hữu
+45.165|Để từ bỏ ba khổ: khổ khổ, hành khổ, hoại khổ. ## : Ba khổ tánh | Khổ khổ = khổ thọ | Hành khổ = mọi hành đều bị sinh diệt bức bách | Hoại khổ = lạc rồi cũng đổi
+45.166|Để từ bỏ ba hoang vu: tham, sân, si. ## : Ba hoang vu | Tham | Sân | Si
+45.167|Để từ bỏ ba cấu uế: tham, sân, si. ## : Ba cấu uế | Tham | Sân | Si
+45.168|Để từ bỏ ba khổ não: tham, sân, si. ## : Ba khổ não | Tham | Sân | Si
+45.169|Để biết khắp ba thọ: lạc, khổ, trung tính. ## @batho
+45.170|Để từ bỏ ba ái: dục ái, hữu ái, phi hữu ái. Có bản chép thêm một bài cùng ý với chữ tasinā (khát). ## : Ba ái | Dục ái | Hữu ái | Phi hữu ái
+45.171|Để từ bỏ bốn bộc lưu: dục, hữu, kiến, vô minh. ## : Bốn bộc lưu | Dục | Hữu | Kiến | Vô minh
+45.172|Để từ bỏ bốn ách: dục, hữu, kiến, vô minh. ## : Bốn ách | Dục | Hữu | Kiến | Vô minh
+45.173|Để từ bỏ bốn thủ: dục thủ, kiến thủ, giới cấm thủ, ngã luận thủ. ## : Bốn thủ | Dục thủ | Kiến thủ | Giới cấm thủ | Ngã luận thủ
+45.174|Để từ bỏ bốn thân phược: tham, sân, giới cấm thủ, chấp "chỉ đây là thật". ## : Bốn thân phược | Tham | Sân | Giới cấm thủ | Chấp "chỉ đây là thật"
+45.175|Để từ bỏ bảy tùy miên. ## : Bảy tùy miên | Dục tham | Sân | Kiến | Nghi | Mạn | Hữu tham | Vô minh
+45.176|Để từ bỏ năm dục: sắc, tiếng, hương, vị, xúc đáng ưa. ## : Năm dục | Sắc | Tiếng | Hương | Vị | Xúc
+45.177|Để từ bỏ năm triền cái. ## : Năm triền cái | Tham dục | Sân | Hôn trầm thụy miên | Trạo cử hối quá | Nghi
+45.178|Để biết khắp năm thủ uẩn. ## @uan
+45.179|Để từ bỏ năm hạ phần kiết sử. ## : Năm hạ phần kiết sử | Thân kiến | Nghi | Giới cấm thủ | Dục tham | Sân
+45.180|Để từ bỏ năm thượng phần kiết sử. ## : Năm thượng phần kiết sử | Sắc tham | Vô sắc tham | Mạn | Trạo cử | Vô minh
+46.1|Rồng lớn nhờ Hy-mã rồi ra sông biển; tỳ-khưu nương giới tu bảy giác chi mà lớn trong các pháp. ## > Rồng lớn dần | Núi Hy-mã: giới > Hồ > Sông > Biển: bảy giác chi viên mãn ## @giacchi
+46.2|Thân sống nhờ thức ăn; triền cái và giác chi cũng có thức ăn của chúng. ## @thucantrencai
+46.4|Sāriputta trú giác chi nào vào sáng, trưa, chiều tùy ý, như vua chọn áo trong tủ đầy áo màu. ## @giacchi
+46.5|Gọi là giác chi vì đưa đến giác ngộ. ## @giacchi
+46.6|Du sĩ Kuṇḍaliya hỏi Phật sống vì lợi ích gì. Vì quả minh và giải thoát; chuỗi pháp nối nhau đưa đến đó. ## > Chuỗi pháp | Phòng hộ căn > Ba thiện hạnh > Bốn niệm xứ > Bảy giác chi > Minh và giải thoát
+46.7|Rui kèo đều nghiêng về nóc; người tu bảy giác chi nghiêng về Niết-bàn. ## @giacchi
+46.8|Upavāṇa: tự biết giác chi đã khéo khởi: tâm tôi khéo giải thoát, hôn trầm đã nhổ, trạo hối đã dẹp, tinh tấn đã phát, tôi chú tâm, không uể oải. ## @giacchi
+46.9|Bảy giác chi chưa sinh chỉ sinh khi có Như Lai xuất hiện. ## @giacchi
+46.10|Bảy giác chi chưa sinh chỉ sinh trong Luật của bậc Thiện thệ. ## @giacchi
+46.11|Mọi loài đi đứng nằm ngồi đều dựa trên đất; tu bảy giác chi phải dựa trên giới. ## @giacchi
+46.12|Rạng đông báo mặt trời; bạn lành báo bảy giác chi. ## @rangdonggc
+46.13|Rạng đông của bảy giác chi là như lý tác ý. ## @rangdonggc
+46.14|Mahākassapa bệnh nặng, Đức Phật nói bảy giác chi; Tôn giả hoan hỷ, khỏi bệnh. Được tụng làm kinh hộ trì. ## @giacchi
+46.15|Mahāmoggallāna bệnh nặng, Đức Phật nói bảy giác chi; Tôn giả khỏi bệnh. Được tụng làm kinh hộ trì. ## @giacchi
+46.16|Đức Phật bệnh nặng, bảo Mahācunda tụng bảy giác chi; Ngài khỏi bệnh. Được tụng làm kinh hộ trì. ## @giacchi
+46.17|Bảy giác chi đưa từ bờ này sang bờ kia. ## @giacchi
+46.18|Bỏ lỡ bảy giác chi là bỏ lỡ con đường hết khổ. ## @giacchi
+46.19|Bảy giác chi cao quý, đưa ra khỏi, đưa người thực hành đến hết khổ. ## @giacchi
+46.20|Bảy giác chi đưa đến nhàm chán, ly tham, diệt, an tịnh, thắng trí, giác ngộ, Niết-bàn. ## @giacchi
+46.21|Gọi là giác chi vì đưa đến giác ngộ. ## @giacchi
+46.22|Nêu bảy giác chi. ## @giacchi
+46.23|Tác ý nhiều đến pháp làm chỗ cho dục tham thì tham tăng; đến pháp làm chỗ cho giác chi thì giác chi tăng. ## @thucantrencai
+46.24|Không như lý tác ý thì năm triền cái tăng; như lý tác ý thì bảy giác chi tăng. ## @haitacy
+46.25|Bảy pháp không suy giảm là bảy giác chi. ## @giacchi
+46.26|Udāyī hỏi con đường đến ái tận. Tu bảy giác chi, ái hết; ái hết thì nghiệp hết; nghiệp hết thì khổ hết. ## > Đường đến khổ tận | Bảy giác chi > Ái tận > Nghiệp tận > Khổ tận
+46.27|Con đường đến ái diệt là bảy giác chi. ## @giacchi
+46.28|Con đường thuộc phần thể nhập: tu bảy giác chi thì phá vỡ khối tham, sân, si chưa từng bị phá. ## @giacchi
+46.29|Không pháp nào bỏ được các pháp gây kiết sử bằng bảy giác chi; pháp gây kiết sử là sáu căn. ## @giacchi
+46.30|Udāyī kể: lúc tại gia tôi mến Phật, rồi xuất gia, quán sinh diệt của năm thủ uẩn mà thấy Pháp, nay tu bảy giác chi đến đích. ## > Đường tu của Udāyī | Mến Phật > Xuất gia > Quán uẩn sinh diệt > Thấy đạo > Tu bảy giác chi
+46.31|Mọi thiện pháp gốc ở không phóng dật; người không phóng dật tu được bảy giác chi. ## @giacchi
+46.32|Mọi thiện pháp gốc ở như lý tác ý; người như vậy tu được bảy giác chi. ## @giacchi
+46.33|Vàng lẫn sắt, đồng, thiếc, chì, bạc thì không mềm, không sáng; tâm lẫn năm triền cái cũng vậy. ## vs Năm tạp chất | Của vàng = sắt; đồng; thiếc; chì; bạc | Của tâm = tham dục; sân; hôn trầm; trạo hối; nghi
+46.34|Bảy giác chi không che, không làm ô nhiễm tâm; tu thì đưa đến quả minh và giải thoát. ## @giacchi
+46.35|Không như lý tác ý thì triền cái sinh và tăng; như lý tác ý thì giác chi sinh và viên mãn. ## @haitacy
+46.36|Bảy giác chi đưa đến tăng trưởng, không suy giảm. ## @giacchi
+46.37|Năm triền cái che tâm, làm yếu tuệ; bảy giác chi không che, đưa đến minh và giải thoát. ## @caivachi
+46.38|Lúc chăm chú, để cả tâm nghe Pháp thì năm triền cái không có mặt, bảy giác chi viên mãn. ## @caivachi
+46.39|Cây lớn mọc từ hạt nhỏ bao trùm làm cây khác gãy đổ; năm triền cái cũng trùm lên tâm, làm yếu tuệ. ## @caivachi
+46.40|Năm triền cái làm mù, làm tối, diệt tuệ; bảy giác chi làm có mắt, có trí. ## @caivachi
+46.41|Ai bỏ được ba mạn (hơn, bằng, kém) ở quá khứ, vị lai, hiện tại đều nhờ bảy giác chi. ## @giacchi
+46.42|Vua Chuyển luân xuất hiện thì có bảy báu; Như Lai xuất hiện thì có bảy giác chi. ## vs Bảy báu | Vua Chuyển luân = bánh xe; voi; ngựa; ngọc; nữ; gia chủ; tướng quân | Như Lai = niệm; trạch pháp; tinh tấn; hỷ; khinh an; định; xả
+46.43|Con đường đập tan quân Ma vương là bảy giác chi. ## @giacchi
+46.44|Gọi là ngu, như con dê, vì không tu bảy giác chi. ## @giacchi
+46.45|Gọi là có trí, không như dê, vì tu bảy giác chi. ## @giacchi
+46.46|Gọi là nghèo vì không tu bảy giác chi. ## @giacchi
+46.47|Gọi là không nghèo vì tu bảy giác chi. ## @giacchi
+46.48|Rạng đông của bảy giác chi là bạn lành. ## @rangdonggc
+46.49|Yếu tố bên trong giúp bảy giác chi nhiều nhất: như lý tác ý. ## @rangdonggc
+46.50|Yếu tố bên ngoài giúp bảy giác chi nhiều nhất: bạn lành. ## @rangdonggc
+46.51|Kể đủ cái gì nuôi, cái gì không nuôi từng triền cái và từng giác chi. ## : Bỏ đói năm triền cái | Tham dục = tác ý tướng bất tịnh | Sân = tác ý từ tâm giải thoát | Hôn trầm = khởi đầu, nỗ lực, vươn lên | Trạo hối = tác ý tâm an tịnh | Nghi = tác ý rõ thiện và bất thiện ## @giacchi
+46.52|Ngoại đạo cũng nói bỏ triền cái, tu giác chi; khác gì Phật dạy? Ngài chỉ cách phân năm triền cái thành mười và bảy giác chi thành mười bốn. ## : Năm triền cái thành mười | Tham dục = trong; ngoài | Sân = trong; ngoài | Hôn trầm thụy miên = hôn trầm; thụy miên | Trạo hối = trạo cử; hối quá | Nghi = trong; ngoài ## : Bảy giác chi thành mười bốn | Niệm, trạch pháp, xả = trong; ngoài | Tinh tấn, khinh an = thân; tâm | Hỷ = có tầm tứ; không tầm tứ | Định = có tầm tứ; không tầm tứ
+46.54|Ngoại đạo cũng dạy từ, bi, hỷ, xả; khác gì? Đức Phật chỉ cách tu bốn phạm trú đi cùng bảy giác chi và mức cao nhất của mỗi tâm. ## : Mức cao nhất khi chưa giải thoát hơn | Từ = tịnh giải thoát (cái đẹp) | Bi = không vô biên xứ | Hỷ = thức vô biên xứ | Xả = vô sở hữu xứ
+46.55|Saṅgārava hỏi sao có khi thuộc lâu mà không nhớ, có khi không ôn mà nhớ. Vì có hay không có triền cái, như soi mặt trong bát nước. ## : Bát nước không soi được mặt | Tham dục = nước pha màu | Sân = nước sôi sùng sục | Hôn trầm = nước phủ rong rêu | Trạo hối = nước gió thổi gợn sóng | Nghi = nước đục bùn, đặt trong tối
+46.56|Hoàng tử Abhaya kể Pūraṇa Kassapa nói không có nhân cho vô tri và tri. Đức Phật: có, nhân của vô tri là năm triền cái, nhân của tri kiến là bảy giác chi. ## @caivachi
+46.57|Tưởng bộ xương tu cùng bảy giác chi thì quả lớn: A-la-hán hoặc Bất lai, an ổn lớn, xúc động lớn, lạc trú lớn. ## @degiacchi
+46.58|Tưởng tử thi bị trùng ăn, tu cùng bảy giác chi thì quả lớn. ## @degiacchi
+46.59|Tưởng tử thi bầm xanh, tu cùng bảy giác chi. ## @degiacchi
+46.60|Tưởng tử thi nứt nẻ, tu cùng bảy giác chi. ## @degiacchi
+46.61|Tưởng tử thi trương phồng, tu cùng bảy giác chi. ## @degiacchi
+46.62|Tâm từ tu cùng bảy giác chi thì quả lớn. ## @degiacchi
+46.63|Tâm bi tu cùng bảy giác chi. ## @degiacchi
+46.64|Tâm hỷ tu cùng bảy giác chi. ## @degiacchi
+46.65|Tâm xả tu cùng bảy giác chi. ## @degiacchi
+46.66|Niệm hơi thở tu cùng bảy giác chi. ## @degiacchi
+46.67|Tưởng bất tịnh tu cùng bảy giác chi. ## @degiacchi
+46.68|Tưởng về cái chết tu cùng bảy giác chi. ## @degiacchi
+46.69|Tưởng ghê tởm trong thức ăn tu cùng bảy giác chi. ## @degiacchi
+46.70|Tưởng không ưa thích mọi thế gian tu cùng bảy giác chi. ## @degiacchi
+46.71|Tưởng vô thường tu cùng bảy giác chi. ## @degiacchi
+46.72|Tưởng khổ trong vô thường tu cùng bảy giác chi. ## @degiacchi
+46.73|Tưởng vô ngã trong khổ tu cùng bảy giác chi. ## @degiacchi
+46.74|Tưởng từ bỏ tu cùng bảy giác chi. ## @degiacchi
+46.75|Tưởng ly tham tu cùng bảy giác chi. ## @degiacchi
+46.76|Tưởng đoạn diệt tu cùng bảy giác chi. ## @degiacchi
+46.77-88|Sông Hằng và các sông xuôi về đông, ra biển; người tu bảy giác chi xuôi về Niết-bàn. ## @song
+46.89-98|Loạt ví dụ về không phóng dật, áp dụng cho bảy giác chi. ## @khongphongdat
+46.99-110|Loạt ví dụ việc nặng, hạt giống, rồng, cây, ghè…, áp dụng cho bảy giác chi. ## @viecnang
+46.111-120|Tu bảy giác chi để biết khắp, từ bỏ ba tìm cầu, ba mạn, ba lậu, ba hữu, ba khổ… ## @timcauloat
+46.121-129|Tu bảy giác chi để từ bỏ bốn bộc lưu, bốn ách, bốn thủ, tùy miên, triền cái… ## @bocluuloat
+46.130|Tu bảy giác chi để từ bỏ năm thượng phần kiết sử. ## : Năm thượng phần kiết sử | Sắc tham | Vô sắc tham | Mạn | Trạo cử | Vô minh
+46.131-142|Loạt ví dụ dòng sông, với đích nhiếp phục tham, sân, si. ## @song
+46.143-152|Loạt ví dụ không phóng dật, với đích nhiếp phục tham, sân, si. ## @khongphongdat
+46.153-164|Loạt ví dụ việc nặng, với đích nhiếp phục tham, sân, si. ## @viecnang
+46.165-174|Loạt bài tìm cầu, với đích nhiếp phục tham, sân, si. ## @timcauloat
+46.175-184|Loạt bài bộc lưu, với đích nhiếp phục tham, sân, si. ## @bocluuloat
+47.1|Ở vườn Ambapālī: con đường trực tiếp để thanh tịnh, vượt sầu, hết khổ, chứng Niết-bàn là bốn niệm xứ. ## @niemxu
+47.2|Hãy sống chánh niệm và tỉnh giác. Chánh niệm là bốn niệm xứ; tỉnh giác là biết rõ khi đi, đứng, ăn, nói, im lặng. ## vs Niệm và tỉnh giác | Chánh niệm = bốn niệm xứ | Tỉnh giác = biết rõ khi đi tới, đi lui, co, duỗi, ăn, nói, im lặng
+47.3|Một vị xin lời dạy, bị nhắc nhiều người chỉ hỏi cho có. Vị ấy tha thiết; Đức Phật: hãy làm sạch gốc là giới và chánh kiến, rồi tu bốn niệm xứ theo ba cách. ## > Bắt đầu từ gốc | Giới thanh tịnh > Chánh kiến ngay thẳng > Bốn niệm xứ: trong, ngoài, cả trong ngoài > Thiện pháp chỉ tăng, không giảm
+47.4|Người mới tu quán để biết, bậc hữu học quán để biết khắp, A-la-hán quán mà không còn ràng buộc. ## : Cùng bốn niệm xứ, ba mức | Người mới = để biết như thật | Hữu học = để biết khắp | A-la-hán = quán, không bị ràng buộc
+47.5|Đống bất thiện là năm triền cái, đống thiện là bốn niệm xứ. ## vs Hai đống | Bất thiện = năm triền cái | Thiện = bốn niệm xứ
+47.7|Con khỉ ngu chạm bẫy nhựa: dính tay, gỡ bằng tay kia, chân, rồi miệng, dính năm chỗ. Đừng ra khỏi hành xứ của cha ông là bốn niệm xứ. ## > Khỉ mắc nhựa | Ra khỏi vùng quen > Tay chạm nhựa (năm dục) > Lấy tay kia, chân, miệng gỡ > Dính năm chỗ > Tùy ý thợ săn (Ma vương)
+47.8|Đầu bếp khéo để ý vua thích món nào; tỳ-khưu khéo để ý tâm mình: quán mà tâm định, cấu uế được bỏ thì nắm lấy tướng ấy. ## vs Hai đầu bếp | Vụng = không để ý vua thích gì: tu mà không nhận ra tướng của tâm | Khéo = để ý: tâm định, được chánh niệm tỉnh giác
+47.9|Ở Beluva, Phật bệnh nặng rồi khỏe. Ānanda mong Ngài dặn Tăng. Ngài: Pháp Ta dạy không giấu gì; hãy tự làm hòn đảo cho mình bằng bốn niệm xứ. Cũng trong DN 16. ## @niemxu
+47.10|Các ni tu niệm xứ tiến bộ. Đức Phật: khi thân nóng, tâm trì trệ thì hướng tâm đến một tướng đáng tin cho hỷ, định sinh, rồi rút lại; đó là tu có hướng và không hướng. ## > Khi tâm trì trệ | Tâm nóng nảy, chậm chạp > Hướng đến tướng đáng tin (như ân đức Phật) > Hân hoan, hỷ, khinh an, định > Rút lại, không tầm tứ > "Trong lòng chánh niệm, an lạc"
+47.11|Bậc đại nhân là gì? Là người tâm giải thoát nhờ bốn niệm xứ; chưa giải thoát thì chưa gọi là đại nhân. ## @niemxu
+47.12|Sāriputta tin không ai hơn Phật; suy theo Pháp như người giữ thành biết chỉ có một cổng. Cùng DN 28, DN 16. ## > Suy luận theo Pháp | Chư Phật ba đời > Bỏ năm triền cái > An trú bốn niệm xứ > Tu bảy giác chi > Vô thượng giác ngộ
+47.14|Sau khi Sāriputta và Moggallāna mất, Đức Phật nói hội chúng như trống vắng, mà Như Lai không sầu; như cây lớn gãy cành lớn. Hãy tự làm hòn đảo cho mình. ## @niemxu
+47.15|Bāhiya xin lời dạy: làm sạch gốc là giới và chánh kiến, rồi tu bốn niệm xứ; vị ấy chứng quả. ## @goc
+47.16|Uttiya xin lời dạy như SN 47.15, sẽ đến bên kia vùng của thần chết. ## @goc
+47.17|Bốn niệm xứ cao quý, đưa ra khỏi, đưa người thực hành đến hết khổ. ## @niemxu
+47.18|Mới giác ngộ, Đức Phật nghĩ bốn niệm xứ là con đường trực tiếp; Phạm thiên Sahampati hiện ra tán thành bằng kệ. ## @niemxu
+47.21|Bhadda hỏi Phật dạy các giới lành để làm gì. Ānanda: để tu bốn niệm xứ. ## @niemxu
+47.22|Chánh pháp bền lâu sau khi Phật mất hay không là do bốn niệm xứ có được tu tập hay không. ## @niemxu
+47.23|Chánh pháp suy giảm là do bốn niệm xứ không được tu tập. ## @niemxu
+47.24|Nêu bốn niệm xứ. ## @niemxu
+47.25|Một Bà-la-môn hỏi câu như SN 47.22; Đức Phật đáp giống vậy. ## @niemxu
+47.26|Hữu học là người tu bốn niệm xứ được một phần. ## @niemxu
+47.27|Vô học là người tu bốn niệm xứ trọn vẹn. ## @niemxu
+47.28|Anuruddha nhờ tu bốn niệm xứ mà biết ngàn thế giới. ## @niemxu
+47.29|Gia chủ Sirivaḍḍha bệnh, Ānanda khuyên tu niệm xứ. Ông đã có, và đã bỏ năm hạ phần kiết sử: bậc Bất lai. ## @niemxu
+47.30|Gia chủ Mānadinna bệnh nặng, như SN 47.29, cũng là bậc Bất lai. ## @niemxu
+47.31|Về từng niệm xứ, Đức Phật khởi nhãn, trí, tuệ với pháp trước chưa từng nghe: đây là, phải tu, đã tu. ## @niemxu
+47.32|Bốn niệm xứ đưa đến nhàm chán, ly tham, diệt, an tịnh, Niết-bàn. ## @niemxu
+47.33|Bỏ lỡ bốn niệm xứ là bỏ lỡ con đường hết khổ. ## @niemxu
+47.34|Bốn niệm xứ đưa từ bờ này sang bờ kia. ## @niemxu
+47.35|Chánh niệm là bốn niệm xứ; tỉnh giác là biết thọ, tưởng, tầm khi sinh, trụ, diệt. ## vs Niệm và tỉnh giác | Chánh niệm = bốn niệm xứ | Tỉnh giác = biết thọ, tưởng, tầm sinh, trụ, diệt
+47.36|Tu bốn niệm xứ thì được một trong hai quả: A-la-hán hoặc Bất lai. ## @niemxu
+47.37|Quán thân, thọ, tâm, pháp thì ham muốn với chúng được bỏ; bỏ rồi thì chứng bất tử. ## @niemxu
+47.38|Quán thân, thọ, tâm, pháp thì chúng được biết khắp; biết khắp rồi thì chứng bất tử. ## @niemxu
+47.39|Tu tập bốn niệm xứ là gì: quán thân nơi thân, thọ nơi thọ, tâm nơi tâm, pháp nơi pháp. ## @niemxu
+47.40|Niệm xứ là gì, tu niệm xứ là gì (quán tính sinh, tính diệt trong đó), con đường đến tu niệm xứ là gì (Bát chánh đạo). ## : Ba khái niệm | Niệm xứ = quán thân, thọ, tâm, pháp | Tu niệm xứ = quán tính sinh, tính diệt nơi chúng | Con đường = Bát chánh đạo
+47.41|Hãy trú tâm vững trong bốn niệm xứ, đừng để mất bất tử. ## @niemxu
+47.42|Tập khởi và đoạn diệt của bốn niệm xứ. ## : Do đâu có và hết | Thân = thức ăn | Thọ = xúc | Tâm = danh sắc | Pháp = tác ý
+47.43|Đức Phật kể lại lúc mới giác ngộ và lời Phạm thiên tán thành, như SN 47.18. ## @niemxu
+47.44|Hãy sống chánh niệm, tức tu bốn niệm xứ. ## @niemxu
+47.45|Đống thiện trọn vẹn là bốn niệm xứ. ## @niemxu
+47.46|Bắt đầu từ gốc: giữ giới bổn, sợ cả lỗi nhỏ, rồi tu bốn niệm xứ. ## @goc
+47.47|Bắt đầu từ gốc: bỏ ác hạnh thân, lời, ý, rồi tu bốn niệm xứ. ## @goc
+47.48|Ai mình thương và chịu nghe thì hãy khuyên họ tu bốn niệm xứ. ## @niemxu
+47.49|Tu bốn niệm xứ để biết khắp ba thọ. ## @batho
+47.50|Tu bốn niệm xứ để biết khắp và bỏ ba lậu. ## : Ba lậu | Dục lậu | Hữu lậu | Vô minh lậu
+47.51-62|Các sông xuôi về đông, ra biển; người tu bốn niệm xứ xuôi về Niết-bàn. ## @song
+47.63-72|Loạt ví dụ về không phóng dật, áp dụng cho bốn niệm xứ. ## @khongphongdat
+47.73-84|Loạt ví dụ việc nặng, hạt giống, rồng…, áp dụng cho bốn niệm xứ. ## @viecnang
+47.85-94|Tu bốn niệm xứ để từ bỏ ba tìm cầu, ba mạn, ba lậu… ## @timcauloat
+47.95-104|Tu bốn niệm xứ để từ bỏ bộc lưu, ách, thủ… đến năm thượng phần kiết sử. ## @bocluuloat
+48.1|Nêu năm căn: tín, tấn, niệm, định, tuệ. ## @namcan
+48.2|Biết vị ngọt, nguy hiểm, xuất ly của năm căn là bậc Dự lưu. ## @bamat
+48.3|Biết thêm tập khởi, đoạn diệt là bậc Dự lưu. ## @nammat
+48.4|Biết như SN 48.2 rồi giải thoát, không chấp thủ là A-la-hán. ## @bamat
+48.5|Biết như SN 48.3 rồi giải thoát là A-la-hán. ## @nammat
+48.6|Sa-môn không biết vị ngọt, nguy hiểm, xuất ly của năm căn thì chưa đúng nghĩa. ## @bamat
+48.7|Sa-môn không biết từng căn theo bốn mặt thì chưa đúng nghĩa. ## @bonmat
+48.8|Mỗi căn thấy rõ nhất ở đâu. ## @namcan
+48.9|Định nghĩa ngắn năm căn. ## @namcan
+48.11|Năm căn có được bằng cách nào: tinh tấn nhờ bốn chánh cần, niệm nhờ bốn niệm xứ… ## @namcan
+48.12|Năm căn viên mãn là A-la-hán; yếu dần là Bất lai, Nhất lai, Dự lưu, tùy pháp hành, tùy tín hành. ## @muccan
+48.13|Như SN 48.12: do căn khác nhau nên quả khác nhau, do quả khác nhau nên người khác nhau. ## @muccan
+48.14|Như SN 48.12: làm trọn thì được trọn, làm một phần thì được một phần; năm căn không uổng phí. ## @muccan
+48.15|Như SN 48.12, kể thêm năm hạng Bất lai. ## @muccan
+48.16|Như SN 48.15, thêm ý căn khác nhau thì người khác nhau. ## @muccan
+48.17|Như SN 48.15, thêm ý năm căn không uổng phí. ## @muccan
+48.18|Căn viên mãn là A-la-hán; yếu dần là đang chứng A-la-hán, Bất lai, đang chứng Bất lai…; hoàn toàn không có là phàm phu. ## @muccan
+48.19|Thế nào là người đủ căn? Tu năm căn đưa đến an tịnh, giác ngộ. ## @namcan
+48.20|Nhờ tu năm căn mà lậu tận, tâm giải thoát ngay hiện tại. ## @namcan
+48.21|Đức Phật chỉ xưng giác ngộ khi biết như thật tập khởi, đoạn diệt, vị ngọt, nguy hiểm, xuất ly của năm căn. ## @nammat
+48.22|Ba căn: nữ căn, nam căn, mạng căn. ## : Ba căn | Nữ căn | Nam căn | Mạng căn
+48.23|Ba căn trên đường chứng ngộ. ## > Ba căn siêu thế | Vị tri đương tri: tôi sẽ biết điều chưa biết > Dĩ tri: đang biết > Cụ tri: đã biết trọn
+48.24|Năm căn viên mãn là A-la-hán; yếu dần đến các hạng Bất lai, Nhất lai, ba hạng Dự lưu, tùy pháp hành, tùy tín hành. ## @muccan
+48.25|Nêu sáu căn: mắt, tai, mũi, lưỡi, thân, ý. ## @xu
+48.26|Biết năm mặt của sáu căn là bậc Dự lưu. ## @nammat
+48.27|Biết như trên rồi giải thoát là A-la-hán. ## @nammat
+48.28|Đức Phật chỉ xưng giác ngộ khi biết năm mặt của sáu căn. ## @nammat
+48.29|Sa-môn không biết năm mặt của sáu căn thì chưa đúng nghĩa. ## @nammat
+48.30|Sa-môn không biết sáu căn theo bốn mặt thì chưa đúng nghĩa. ## @bonmat
+48.31|Nêu năm căn thọ: lạc, khổ, hỷ, ưu, xả. ## @cantho
+48.32|Biết năm mặt của năm căn thọ là bậc Dự lưu. ## @nammat
+48.33|Biết như trên rồi giải thoát là A-la-hán. ## @nammat
+48.34|Sa-môn không biết năm mặt của năm căn thọ thì chưa đúng nghĩa. ## @nammat
+48.35|Sa-môn không biết năm căn thọ theo bốn mặt thì chưa đúng nghĩa. ## @bonmat
+48.36|Định nghĩa năm căn thọ: lạc và khổ thuộc thân, hỷ và ưu thuộc tâm, xả là không dễ chịu cũng không khó chịu. ## @cantho
+48.37|Như SN 48.36, thêm cách gom vào ba thọ. ## @cantho
+48.38|Như SN 48.37, kết: năm thành ba, ba thành năm tùy cách nói. ## @cantho
+48.39|Mỗi căn thọ do xúc tương ứng mà sinh, như hai que gỗ cọ nhau có lửa; rời nhau thì lửa tắt. ## > Hai que gỗ | Xúc tương ứng > Căn thọ sinh > Biết rõ nó > Xúc diệt > Căn thọ diệt
+48.40|Mỗi căn thọ diệt không dư ở bậc thiền nào. ## : Diệt không dư ở đâu | Khổ = sơ thiền | Ưu = nhị thiền | Lạc = tam thiền | Hỷ = tứ thiền | Xả = diệt thọ tưởng định
+48.41|Ānanda xoa bóp thấy da Phật nhăn, lưng khom. Ngài: có tuổi trẻ thì có già, có khỏe thì có bệnh, có sống thì có chết. Kệ chê tuổi già. ## : Lẽ thường của đời | Đang trẻ = có già trong đó | Đang khỏe = có bệnh trong đó | Đang sống = có chết trong đó
+48.42|Uṇṇābha hỏi năm căn khác cảnh giới thì nương về đâu. ## > Nương về đâu | Năm căn > Ý > Niệm > Giải thoát > Niết-bàn > Hỏi quá nữa thì không có
+48.43|Năm căn và năm lực là một hay khác? Như dòng sông có cù lao giữa: nhìn hai đầu là một dòng, nhìn hai bên cù lao là hai dòng. ## vs Căn và lực | Là một = cái gì là tín căn, cái ấy là tín lực | Là hai = nhìn theo hai mặt; như sông có cù lao giữa dòng
+48.44|Đức Phật hỏi Sāriputta có tin năm căn đưa đến bất tử không. Tôn giả: con không đi theo lòng tin, vì con đã tự biết, tự chạm. ## vs Tin và tự biết | Chưa biết, chưa thấy = phải tin người khác | Đã biết, đã chạm bằng tuệ = hết nghi, không cần tin ai
+48.45|Tu một căn mà tuyên bố chứng quả: tuệ căn; có tuệ thì bốn căn kia vững. ## @tuetruoc
+48.46|Tu hai căn: thánh tuệ và thánh giải thoát (tuệ và định). ## : Hai căn | Thánh tuệ = tuệ căn | Thánh giải thoát = định căn
+48.47|Tu bốn căn: tấn, niệm, định, tuệ. ## @namcan
+48.48|Tu năm căn: tín, tấn, niệm, định, tuệ. ## @namcan
+48.49|Piṇḍola Bhāradvāja tu ba căn niệm, định, tuệ mà chứng quả: thấy sự tận cùng của sinh, già, chết. ## : Ba căn | Niệm | Định | Tuệ
+48.50|Thánh đệ tử tin Như Lai trọn vẹn có còn nghi không? Không. Có tín thì sẽ tinh tấn, tinh tấn thì có niệm, rồi định, rồi tuệ. ## > Năm căn nối nhau | Tín > Tinh tấn > Niệm > Định > Tuệ > Tự chạm điều trước chỉ nghe
+48.51|Sư tử đứng đầu loài thú; tuệ căn đứng đầu các pháp giác chi phần. ## @tuetruoc
+48.52|Khi thánh trí chưa sinh, bốn căn kia chưa vững; sinh rồi thì vững, như nóc nhà dựng lên thì rui kèo mới yên. ## @tuetruoc
+48.53|Hữu học biết mình là hữu học, vô học biết mình là vô học bằng cách nào? Theo Tứ đế và năm căn: hữu học thấy rõ bằng tuệ, vô học chạm trọn đích. ## vs Tự biết mình | Hữu học = biết Tứ đế; thấy đích của năm căn bằng tuệ mà chưa chạm trọn | Vô học = đã chạm và thấy trọn; biết sáu căn sẽ diệt không dư
+48.54|Dấu chân voi bao mọi dấu chân; tuệ căn đứng đầu các pháp giác chi phần. ## @tuetruoc
+48.55|Chiên-đàn đỏ đứng đầu các lõi thơm; tuệ căn đứng đầu. ## @tuetruoc
+48.56|Đứng trên một pháp là không phóng dật thì năm căn được tu tập. ## @namcan
+48.57|Mới giác ngộ, Đức Phật nghĩ năm căn đưa đến bất tử; Phạm thiên Sahampati tán thành, vì chính ông xưa tu như vậy. ## @namcan
+48.58|Trong hang Lợn rừng, Đức Phật hỏi vì lợi ích gì mà A-la-hán hết lòng cung kính Như Lai. Sāriputta: vì sự an ổn tối thượng thoát mọi trói buộc. ## @namcan
+48.59|Năm căn chưa sinh chỉ sinh khi có Như Lai xuất hiện. ## @namcan
+48.60|Năm căn chưa sinh chỉ sinh trong Luật của bậc Thiện thệ. ## @namcan
+48.61|Tu năm căn đưa đến bỏ kiết sử. ## @namcan
+48.62|Tu năm căn đưa đến nhổ tùy miên. ## @namcan
+48.63|Tu năm căn đưa đến biết khắp hành trình (của luân hồi). ## @namcan
+48.64|Tu năm căn đưa đến lậu tận; kể lại bốn lợi ích trên. ## @namcan
+48.65|Tu năm căn được một trong hai quả: A-la-hán hoặc Bất lai. ## @namcan
+48.66|Tu năm căn được bảy quả: A-la-hán ngay hiện tại, lúc sắp chết, và năm hạng Bất lai. ## @bayqua
+48.67|Cây mận hồng đào đứng đầu cõi Diêm-phù; tuệ căn đứng đầu. ## @tuetruoc
+48.68|Cây san hô (Pāricchattaka) đứng đầu cõi trời Ba mươi ba; tuệ căn đứng đầu. ## @tuetruoc
+48.69|Cây Cittapāṭali đứng đầu cõi A-tu-la; tuệ căn đứng đầu. ## @tuetruoc
+48.70|Cây bông gòn đỏ đứng đầu loài kim sí điểu; tuệ căn đứng đầu. ## @tuetruoc
+48.71-82|Các sông xuôi về đông, ra biển; người tu năm căn xuôi về Niết-bàn. ## @song
+48.83-92|Loạt ví dụ về không phóng dật, áp dụng cho năm căn. ## @khongphongdat
+48.93-104|Loạt ví dụ việc nặng, hạt giống, rồng…, áp dụng cho năm căn. ## @viecnang
+48.105-114|Tu năm căn để từ bỏ ba tìm cầu, ba mạn, ba lậu… ## @timcauloat
+48.115-124|Tu năm căn để từ bỏ bộc lưu, ách, thủ… đến năm thượng phần kiết sử. ## @bocluuloat
+48.125-136|Loạt ví dụ dòng sông, với đích nhiếp phục tham, sân, si. ## @song
+48.137-146|Loạt ví dụ không phóng dật, với đích nhiếp phục tham, sân, si. ## @khongphongdat
+48.147-158|Loạt ví dụ việc nặng, với đích nhiếp phục tham, sân, si. ## @viecnang
+48.159-168|Loạt bài tìm cầu, với đích nhiếp phục tham, sân, si. ## @timcauloat
+48.169-178|Loạt bài bộc lưu, với đích nhiếp phục tham, sân, si. ## @bocluuloat
+49.1-12|Nêu bốn chánh cần; như các sông xuôi về đông, người tu chánh cần xuôi về Niết-bàn. ## @chanhcan @song
+49.13-22|Loạt ví dụ về không phóng dật, áp dụng cho bốn chánh cần. ## @khongphongdat
+49.23-34|Loạt ví dụ việc nặng, áp dụng cho bốn chánh cần, đứng trên giới. ## @viecnang
+49.35-44|Tu bốn chánh cần để từ bỏ ba tìm cầu, ba mạn, ba lậu… ## @timcauloat
+49.45-54|Tu bốn chánh cần để từ bỏ bộc lưu, ách, thủ… đến năm thượng phần kiết sử. ## @bocluuloat
+50.1-12|Nêu năm lực; như các sông xuôi về đông, người tu năm lực xuôi về Niết-bàn. ## @namcan @song
+50.13-22|Loạt ví dụ về không phóng dật, áp dụng cho năm lực. ## @khongphongdat
+50.23-34|Loạt ví dụ việc nặng, áp dụng cho năm lực. ## @viecnang
+50.35-44|Tu năm lực để từ bỏ ba tìm cầu, ba mạn, ba lậu… ## @timcauloat
+50.45-54|Tu năm lực để từ bỏ bộc lưu, ách, thủ… ## @bocluuloat
+50.55-66|Loạt ví dụ dòng sông, với đích nhiếp phục tham, sân, si. ## @song
+50.67-76|Loạt ví dụ không phóng dật, với đích nhiếp phục tham, sân, si. ## @khongphongdat
+50.77-88|Loạt ví dụ việc nặng, với đích nhiếp phục tham, sân, si. ## @viecnang
+50.89-98|Loạt bài tìm cầu, với đích nhiếp phục tham, sân, si. ## @timcauloat
+50.99-108|Loạt bài bộc lưu, với đích nhiếp phục tham, sân, si. ## @bocluuloat
+51.1|Bốn thần túc đưa từ bờ này sang bờ kia. ## @thantuc
+51.2|Bỏ lỡ bốn thần túc là bỏ lỡ con đường hết khổ. ## @thantuc
+51.3|Bốn thần túc cao quý, đưa ra khỏi, đến hết khổ. ## @thantuc
+51.4|Bốn thần túc đưa đến nhàm chán, ly tham, an tịnh, Niết-bàn. ## @thantuc
+51.5|Ai làm được một phần thần thông đều nhờ tu bốn thần túc. ## @thantuc
+51.6|Ai làm được trọn vẹn thần thông đều nhờ tu trọn bốn thần túc. ## @thantuc
+51.7|Tỳ-khưu nào lậu tận đều nhờ tu bốn thần túc. ## @thantuc
+51.8|Nhờ tu bốn thần túc mà Như Lai được gọi là bậc Chánh giác. ## @thantuc
+51.9|Về từng thần túc, Đức Phật khởi nhãn, trí, tuệ: đây là, phải tu, đã tu. ## @thantuc
+51.10|Ở điện Cāpāla, Đức Phật gợi ý có thể sống trọn thọ kiếp, Ānanda không hiểu để thỉnh; Ma vương nhắc, Ngài xả thọ hành. Cũng trong DN 16. ## > Ở điện Cāpāla | Phật gợi ý ba lần > Ānanda không nhận ra > Ma vương nhắc > Ngài hẹn ba tháng > Xả thọ hành, đất rung
+51.11|Bồ-tát xét cách tu thần túc: ý muốn không quá chùng, không quá căng, không co vào trong, không tản ra ngoài; trước như sau, dưới như trên, ngày như đêm. ## @cantucvua
+51.12|Bốn thần túc tu đúng như SN 51.11 thì quả lớn, lợi ích lớn. ## @cantucvua
+51.13|Định nhờ ý muốn, tinh tấn, tâm hay thẩm sát, cộng với nỗ lực trong bốn chánh cần, gọi là thần túc. ## @thantuc
+51.14|Nhóm tỳ-khưu xao động nói chuyện vô ích. Theo lời Phật, Moggallāna dùng ngón chân làm lâu đài Lộc mẫu rung chuyển để họ tỉnh. ## @thantuc
+51.16|Sa-môn nào quá khứ, vị lai, hiện tại có đại thần lực đều nhờ tu bốn thần túc. ## @thantuc
+51.17|Như SN 51.16, kể rõ các thần thông: hiện nhiều thân, đi qua vách, trên nước, giữa trời. ## @thantuc
+51.18|Nhờ tu bốn thần túc mà tỳ-khưu lậu tận ngay hiện tại. ## @thantuc
+51.19|Phân biệt thần thông, nền tảng của thần thông, sự tu tập nó và con đường. ## @thanthong4
+51.20|Phân tích từng chữ: thế nào là chùng (đi với lười), căng (đi với trạo), co vào trong (hôn trầm), tản ra ngoài (năm dục). ## @cantucvua
+51.21|Con đường tu thần túc, và quả: đủ sáu thắng trí. ## @cantucvua
+51.22|Ānanda hỏi Phật có lên Phạm thiên bằng thân ý sinh, thân tứ đại không. Có. Khi thân đặt trong tâm, tâm đặt trong thân, thân nhẹ như viên sắt nung cả ngày. ## > Viên sắt nung | Thân hòa với tâm, tâm hòa với thân > Khởi tưởng nhẹ, tưởng lạc > Thân nhẹ, mềm, sáng > Bay lên không khó
+51.23|Nhờ tu bốn thần túc mà tỳ-khưu lậu tận. ## @thantuc
+51.24|Nêu bốn thần túc. ## @thantuc
+51.25|Tu bốn thần túc được một trong hai quả: A-la-hán hoặc Bất lai. ## @thantuc
+51.26|Tu bốn thần túc được bảy quả. ## @bayqua
+51.27|Ānanda hỏi thần thông, nền tảng, sự tu tập, con đường là gì. ## @thanthong4
+51.28|Đức Phật hỏi rồi tự đáp cho Ānanda như SN 51.27. ## @thanthong4
+51.29|Nhiều tỳ-khưu hỏi như SN 51.27. ## @thanthong4
+51.30|Đức Phật hỏi rồi tự đáp cho nhiều tỳ-khưu như SN 51.27. ## @thanthong4
+51.31|Moggallāna có đại thần lực nhờ tu bốn thần túc. ## @cantucvua
+51.32|Như Lai có đại thần lực nhờ tu bốn thần túc. ## @cantucvua
+51.33-44|Các sông xuôi về đông, ra biển; người tu bốn thần túc xuôi về Niết-bàn. ## @song
+51.45-54|Loạt ví dụ về không phóng dật, áp dụng cho bốn thần túc. ## @khongphongdat
+51.55-66|Loạt ví dụ việc nặng, áp dụng cho bốn thần túc. ## @viecnang
+51.67-76|Tu bốn thần túc để từ bỏ ba tìm cầu, ba mạn, ba lậu… ## @timcauloat
+51.77-86|Tu bốn thần túc để từ bỏ bộc lưu, ách, thủ… ## @bocluuloat
+52.1|Anuruddha nghĩ: bỏ lỡ niệm xứ là bỏ lỡ con đường hết khổ. Trước Moggallāna, ngài giảng quán tính sinh diệt trong và ngoài, và làm chủ tưởng ghê tởm. ## : Làm chủ tưởng | Trong cái không ghê tởm = thấy ghê tởm nếu muốn | Trong cái ghê tởm = thấy không ghê tởm nếu muốn | Tránh cả hai = trú xả, chánh niệm, tỉnh giác
+52.2|Như SN 52.1, giảng gọn theo bốn niệm xứ. ## @niemxu
+52.3|Trên bờ Sutanu, hỏi nhờ tu gì mà có đại thắng trí: nhờ bốn niệm xứ, biết pháp thấp, trung, cao. ## @niemxu
+52.4|Ở rừng Gai, hỏi hữu học nên tu gì: bốn niệm xứ. ## @niemxu
+52.5|Hỏi bậc vô học nên trú vào gì: bốn niệm xứ. ## @niemxu
+52.6|Hỏi nhờ tu gì mà có đại thắng trí: nhờ bốn niệm xứ mà biết ngàn thế giới. ## @niemxu
+52.7|Bốn niệm xứ tu tập nhiều thì đưa đến ái tận. ## @niemxu
+52.8|Không ai bẻ sông Hằng chảy ngược được; cũng vậy, vua hay người thân không mời được người tu niệm xứ hoàn tục. ## @song
+52.9|Sāriputta hỏi sao sắc mặt trong sáng: tôi thường an trú tâm trong bốn niệm xứ; A-la-hán cũng vậy. ## @niemxu
+52.10|Anuruddha bệnh nặng mà khổ thọ không chiếm tâm, vì tâm an trú vững trong bốn niệm xứ. ## @niemxu
+52.11|Nhờ bốn niệm xứ mà nhớ được ngàn kiếp. ## @niemxu
+52.12|Nhờ bốn niệm xứ mà có các thần thông: hiện nhiều thân, đi qua vách… ## @anuthang
+52.13|Nhờ bốn niệm xứ mà có thiên nhĩ. ## @anuthang
+52.14|Nhờ bốn niệm xứ mà biết tâm người khác. ## @anuthang
+52.15|Nhờ bốn niệm xứ mà biết điều có thể và không thể. ## @anuthang
+52.16|Nhờ bốn niệm xứ mà biết quả của nghiệp quá khứ, vị lai, hiện tại. ## @anuthang
+52.17|Nhờ bốn niệm xứ mà biết con đường nào đưa đến đâu. ## @anuthang
+52.18|Nhờ bốn niệm xứ mà biết thế giới có nhiều giới khác nhau. ## @anuthang
+52.19|Nhờ bốn niệm xứ mà biết khuynh hướng khác nhau của chúng sinh. ## @anuthang
+52.20|Nhờ bốn niệm xứ mà biết căn cơ cao thấp của người. ## @anuthang
+52.21|Nhờ bốn niệm xứ mà biết ô nhiễm, thanh tịnh, xuất khởi của thiền và định. ## @anuthang
+52.22|Nhờ bốn niệm xứ mà nhớ nhiều đời trước. ## @anuthang
+52.23|Nhờ bốn niệm xứ mà có thiên nhãn, thấy chúng sinh sinh diệt theo nghiệp. ## @anuthang
+52.24|Nhờ bốn niệm xứ mà lậu tận, tâm giải thoát, tuệ giải thoát. ## @anuthang
+53.1-12|Nêu bốn thiền; như sông Hằng xuôi về đông, người tu bốn thiền xuôi về Niết-bàn. ## @thien @song
+53.13-22|Loạt ví dụ về không phóng dật, áp dụng cho bốn thiền. ## @khongphongdat
+53.23-34|Loạt ví dụ việc nặng, áp dụng cho bốn thiền. ## @viecnang
+53.35-44|Tu bốn thiền để từ bỏ ba tìm cầu, ba mạn, ba lậu… ## @timcauloat
+53.45-54|Tu bốn thiền để từ bỏ bộc lưu, ách, thủ… ## @bocluuloat
+54.1|Một pháp có quả lớn là niệm hơi thở; nêu đủ mười sáu bước. ## @hoitho
+54.2|Tu niệm hơi thở cùng bảy giác chi thì quả lớn. ## @hoitho @giacchi
+54.3|Nêu niệm hơi thở mười sáu bước, quả lớn, lợi ích lớn. ## @hoitho
+54.4|Tu niệm hơi thở được một trong hai quả: A-la-hán hoặc Bất lai. ## @hoitho
+54.5|Tu niệm hơi thở được bảy quả. ## @bayqua @hoitho
+54.6|Ariṭṭha kể cách mình niệm hơi thở: bỏ dục đã qua và chưa đến, hết sân, chánh niệm thở ra vào. Đức Phật: có như vậy, nhưng để trọn vẹn thì phải mười sáu bước. ## @hoitho
+54.7|Mahākappina ngồi thân không lay, tâm không động; đó là nhờ tu định niệm hơi thở. ## @hoitho
+54.8|Trước khi giác ngộ, Đức Phật thường trú niệm hơi thở, thân mắt không mệt. Ai muốn được các tầng thiền, muốn lậu tận thì hãy tác ý niệm hơi thở. Khi chết, thọ nguội như đèn hết dầu. ## @hoitho
+54.10|Kimbila im lặng khi được hỏi về niệm hơi thở. Đức Phật giảng cách nó làm trọn bốn niệm xứ, như xe bốn phía chạy đến phá đống đất giữa ngã tư. ## : Mười sáu bước và bốn niệm xứ | Bước 1 đến 4 = quán thân | Bước 5 đến 8 = quán thọ | Bước 9 đến 12 = quán tâm | Bước 13 đến 16 = quán pháp
+54.11|Sau ba tháng độc cư ở Icchānaṅgala, Đức Phật bảo ai hỏi thì đáp: Thế Tôn phần lớn trú niệm hơi thở; đó là thánh trú, phạm trú, Như Lai trú. ## @hoitho
+54.12|Lomasavaṅgīsa giải cho Mahānāma: cái trú của hữu học và của Như Lai khác nhau: hữu học đang bỏ triền cái, A-la-hán đã bỏ. ## vs Hai cái trú | Hữu học = tu để bỏ năm triền cái; đưa đến lậu tận | Như Lai, A-la-hán = triền cái đã bỏ; tu để hiện tại lạc trú, chánh niệm
+54.13|Ānanda hỏi một pháp làm trọn bốn, bốn làm trọn bảy, bảy làm trọn hai. ## @motbonbayhai
+54.14|Đức Phật hỏi rồi tự đáp cho Ānanda như SN 54.13. ## @motbonbayhai
+54.15|Nhiều tỳ-khưu hỏi như SN 54.13. ## @motbonbayhai
+54.16|Đức Phật hỏi rồi tự đáp cho nhiều tỳ-khưu như SN 54.13. ## @motbonbayhai
+54.17|Niệm hơi thở đưa đến bỏ kiết sử. ## @hoitho
+54.18|Niệm hơi thở đưa đến nhổ tùy miên. ## @hoitho
+54.19|Niệm hơi thở đưa đến biết khắp hành trình (của luân hồi). ## @hoitho
+54.20|Niệm hơi thở đưa đến lậu tận. ## @hoitho
+55.1|Vua Chuyển luân dù sinh thiên, chưa có bốn pháp thì vẫn chưa thoát khổ cảnh; thánh đệ tử ăn cơm xin, mặc vải vá mà đủ bốn pháp thì thoát. Được bốn châu không bằng một phần mười sáu được bốn pháp. ## @duluu
+55.2|Đủ bốn pháp là bậc Dự lưu, không còn đọa, chắc chắn giác ngộ. ## @duluu
+55.3|Cư sĩ Dīghāvu bệnh nặng, có đủ bốn dự lưu phần; Đức Phật dạy thêm sáu pháp dự phần vào minh. Ông mất, là bậc Bất lai. ## : Sáu pháp dự phần vào minh | Quán vô thường nơi mọi hành | Tưởng khổ trong vô thường | Tưởng vô ngã trong khổ | Tưởng từ bỏ | Tưởng ly tham | Tưởng đoạn diệt
+55.4|Ānanda hỏi Sāriputta do đủ mấy pháp mà được Phật nói là Dự lưu: bốn pháp. ## @duluu
+55.6|Hai quan Isidatta và Purāṇa kể vui khi Phật đến gần, buồn khi Ngài đi xa. Đời sống tại gia chật hẹp, xuất gia thoáng rộng. Hai ông đủ bốn pháp, chia của không tiếc với người có giới. ## : Bốn pháp của hai ông | Tin bất động nơi Phật | Nơi Pháp | Nơi Tăng | Ở nhà mà lòng không keo kiệt
+55.8|Ở nhà gạch, Ānanda hỏi nơi sinh của nhiều người đã mất. Đức Phật đáp rồi cho "gương Pháp" để tự biết: đủ bốn dự lưu phần. ## > Gương Pháp | Ai cũng phải chết, hỏi từng người thì phiền > Soi mình bằng bốn dự lưu phần > Tự biết: ta không còn đọa, là bậc Dự lưu
+55.9|Như SN 55.8, hỏi về ni Asokā, cư sĩ Asoka, Asokā. ## @duluu
+55.10|Như SN 55.8, hỏi về cư sĩ Kakkaṭa và nhiều người ở Ñātika: hơn 50 vị Bất lai, hơn 90 vị Nhất lai, hơn 500 vị Dự lưu. ## @duluu
+55.11|Dạy một ngàn tỳ-khưu-ni về bốn dự lưu phần. ## @duluu
+55.12|Bà-la-môn dạy "lối đi lên": sáng dậy đi về đông, té đâu nằm đó, chết lên trời. Đường đi lên thật là bốn dự lưu phần. ## vs Hai lối đi lên | Bà-la-môn = nghi thức vô ích | Đức Phật = bốn dự lưu phần, đưa đến Niết-bàn
+55.13|Sāriputta hỏi: bỏ bao nhiêu pháp, đủ bao nhiêu pháp thì là Dự lưu? Bỏ bốn, đủ bốn. ## vs Bỏ bốn, đủ bốn | Bỏ = bất tín với Phật; với Pháp; với Tăng; ác giới | Đủ = tin bất động nơi Phật; Pháp; Tăng; giới bậc Thánh ưa
+55.14|Đủ bốn pháp thì vượt mọi sợ hãi về ác thú. ## @duluu
+55.15|Đủ bốn pháp thì vượt mọi sợ hãi về ác thú, đọa xứ. ## @duluu
+55.16|Ai mình thương và chịu nghe thì khuyên họ an trú bốn dự lưu phần. ## @duluu
+55.17|Như SN 55.16, thêm: bốn đại có thể đổi khác, chứ người đủ bốn pháp không thể đổi mà đọa. ## @duluu
+55.18|Moggallāna lên cõi Ba mươi ba: lành thay có tin bất động; nhờ vậy có người sinh thiên. ## @duluu
+55.19|Như SN 55.18: nhờ vậy có người đã sinh thiên. ## @duluu
+55.20|Đức Phật lên cõi Ba mươi ba nói về bốn pháp: nhờ vậy có người là Dự lưu. ## @duluu
+55.21|Mahānāma sợ chết lúc thất niệm sẽ sinh về đâu. Đừng sợ: tâm đã huân tập tín, giới, đa văn, thí, tuệ lâu ngày thì đi lên, như hũ bơ vỡ dưới nước, bơ nổi. ## vs Hũ bơ vỡ dưới nước | Mảnh hũ = thân: chìm, bị chim thú ăn | Bơ, dầu = tâm huân tập tín, giới, đa văn, thí, tuệ: nổi lên
+55.22|Như SN 55.21: người đủ bốn pháp thì nghiêng về Niết-bàn, như cây nghiêng về đông chặt gốc sẽ ngã về đông. ## @duluu
+55.23|Godhā nói Dự lưu có ba pháp, Mahānāma nói bốn; đến hỏi Phật, Mahānāma bày tỏ: dù cả thế gian một bên, con theo Thế Tôn. ## @duluu
+55.25|Như SN 55.24 về Sarakāni; thêm ví dụ ruộng: hạt hỏng gieo ruộng xấu và hạt tốt gieo ruộng tốt. ## vs Hai thửa ruộng | Ruộng xấu, hạt hỏng = pháp vụng giảng, đệ tử thực hành theo: không kết quả | Ruộng tốt, hạt tốt = Pháp khéo giảng, thực hành theo: kết quả
+55.26|Anāthapiṇḍika bệnh đau dữ dội; Sāriputta nhắc: ông không có bất tín, ác giới, tà kiến… mà có tín, giới, chánh kiến… chánh giải thoát. Cơn đau dịu ngay. ## : Mười điều ông đang có | Bốn dự lưu phần gốc = tin Phật; tin Pháp; tin Tăng; giới bậc Thánh ưa | Tám chánh đạo | Thêm = chánh trí; chánh giải thoát
+55.27|Ānanda nhắc Anāthapiṇḍika về bốn pháp: người đủ thì không run sợ trước cái chết. Ông có đủ; Ānanda khen ông đã tuyên bố quả Dự lưu. ## @duluu
+55.28|Thánh đệ tử lắng năm sợ hãi, đủ bốn dự lưu phần, thấy rõ duyên khởi. Cùng SN 12.41. ## @tutuyenbo
+55.29|Như SN 55.28, dạy cho các tỳ-khưu. ## @tutuyenbo
+55.30|Nandaka, đại thần Licchavi, được dạy bốn pháp. Người hầu nhắc giờ tắm; ông: thôi tắm bên ngoài, ta vừa tắm bên trong là tin nơi Thế Tôn. ## @duluu
+55.31|Bốn dòng phước, dòng thiện: tin Phật, tin Pháp, tin Tăng, giới bậc Thánh ưa. ## @dongphuoc
+55.32|Như SN 55.31, thứ tư là bố thí. ## @dongphuoc
+55.33|Như SN 55.31, thứ tư là tuệ thấy sinh diệt. ## @dongphuoc
+55.34|Bốn dấu chân chư thiên để thanh lọc chúng sinh: bốn dự lưu phần. ## @duluu
+55.35|Như SN 55.34, thêm: chư thiên quý nhất là không não hại; ta không hại ai, yếu hay mạnh. ## @duluu
+55.36|Chư thiên vui khi nói về người đủ bốn pháp: chúng ta cũng nhờ bốn pháp ấy mà sinh đến đây. ## @duluu
+55.37|Mahānāma hỏi thế nào là cư sĩ đủ giới, tín, thí, tuệ. ## : Thế nào là cư sĩ | Là cư sĩ = quy y Tam bảo | Đủ giới = giữ năm giới | Đủ tín = tin sự giác ngộ của Như Lai | Đủ thí = ở nhà mà lòng không keo kiệt | Đủ tuệ = thấy sinh diệt
+55.38|Mưa trên đỉnh núi chảy đầy khe, đầy hồ, đầy sông, ra biển; tin bất động và giới cũng chảy đến bờ kia, đến lậu tận. ## > Nước chảy đến biển | Mưa đỉnh núi > Khe > Hồ > Sông > Biển: lậu tận
+55.39|Bà Kāḷigodhā xác nhận đủ bốn pháp, thứ tư là ở nhà mà rộng lòng; Phật khen bà tuyên bố quả Dự lưu. ## @duluu
+55.40|Dự lưu cũng có người sống phóng dật: bằng lòng với bốn pháp, không gắng thêm. Người không phóng dật thì gắng độc cư, định. ## vs Hai cách sống của bậc Dự lưu | Phóng dật = bằng lòng, không gắng thêm: không hân hoan, không định | Không phóng dật = ngày viễn ly, đêm độc cư: hân hoan, hỷ, định, pháp hiện rõ
+55.41|Bốn dòng phước không thể đo, như nước biển không đếm được bao nhiêu đấu. ## @dongphuoc
+55.42|Như SN 55.41, thứ tư là bố thí. ## @dongphuoc
+55.43|Như SN 55.41, thứ tư là tuệ. ## @dongphuoc
+55.44|Đủ bốn pháp gọi là giàu có, nhiều của. ## @duluu
+55.45|Như SN 55.44, thêm: có danh vọng lớn. ## @duluu
+55.46|Đủ bốn pháp là bậc Dự lưu, không đọa, chắc chắn giác ngộ. ## @duluu
+55.47|Như SN 55.46, dạy cho Nandiya người Sakya. ## @duluu
+55.48|Như SN 55.46, dạy cho Bhaddiya người Sakya. ## @duluu
+55.49|Như SN 55.46, dạy cho Mahānāma người Sakya. ## @duluu
+55.50|Bốn dự lưu phần, hiểu là việc phải làm để đến Dự lưu. ## @duluu4
+55.51|Đủ bốn pháp là bậc Dự lưu; có kệ: ai tin Như Lai không lay động, giữ giới lành, tin Tăng, thấy thẳng thì không nghèo, đời không uổng. ## @duluu
+55.52|Vị an cư ở Sāvatthī kể cho người Sakya điều nghe từ Phật: A-la-hán ít hơn Bất lai, Bất lai ít hơn Nhất lai, Nhất lai ít hơn Dự lưu. ## > Càng cao càng ít | Dự lưu: nhiều nhất > Nhất lai > Bất lai > A-la-hán: ít nhất
+55.53|Dhammadinna cùng 500 cư sĩ xin lời dạy. Đức Phật khuyên học kinh sâu về không; họ nói còn bận vợ con, xin pháp cao hơn hợp với mình: bốn dự lưu phần. Họ đều có đủ. ## @duluu
+55.54|Mahānāma hỏi cư sĩ có trí nên khuyên cư sĩ bệnh thế nào. An ủi bằng bốn pháp, rồi giúp buông lần: cha mẹ, vợ con, năm dục, các cõi trời, Phạm thiên, đến tự thân (sakkāya) diệt. ## > Giúp người bệnh buông dần | An ủi bằng bốn dự lưu phần > Buông cha mẹ, vợ con > Buông năm dục cõi người > Hướng lên từng cõi trời > Phạm thiên giới > Hướng đến tự thân (sakkāya) diệt: giải thoát như A-la-hán
+55.55|Bốn pháp tu tập đưa đến quả Dự lưu. ## @duluu4
+55.56|Bốn pháp ấy đưa đến quả Nhất lai. ## @duluu4
+55.57|Bốn pháp ấy đưa đến quả Bất lai. ## @duluu4
+55.58|Bốn pháp ấy đưa đến quả A-la-hán. ## @duluu4
+55.59|Bốn pháp ấy đưa đến đạt được tuệ. ## @duluu4
+55.60|Bốn pháp ấy đưa đến tuệ tăng trưởng. ## @duluu4
+55.61|Bốn pháp ấy đưa đến tuệ rộng lớn. ## @duluu4
+55.62|Bốn pháp ấy đưa đến đại tuệ. ## @duluu4
+55.63|Bốn pháp ấy đưa đến quảng tuệ. ## @duluu4
+55.64|Bốn pháp ấy đưa đến tuệ dồi dào. ## @duluu4
+55.65|Bốn pháp ấy đưa đến thâm tuệ. ## @duluu4
+55.66|Bốn pháp ấy đưa đến tuệ không ai sánh. ## @duluu4
+55.67|Bốn pháp ấy đưa đến tuệ bao la. ## @duluu4
+55.68|Bốn pháp ấy đưa đến nhiều tuệ. ## @duluu4
+55.69|Bốn pháp ấy đưa đến tuệ mau. ## @duluu4
+55.70|Bốn pháp ấy đưa đến tuệ nhẹ nhàng. ## @duluu4
+55.71|Bốn pháp ấy đưa đến tuệ hoan hỷ. ## @duluu4
+55.72|Bốn pháp ấy đưa đến tuệ nhanh chóng. ## @duluu4
+55.73|Bốn pháp ấy đưa đến tuệ sắc bén. ## @duluu4
+55.74|Bốn pháp ấy đưa đến tuệ thể nhập. ## @duluu4
+56.1|Hãy tu định; người định thì biết như thật Tứ đế. ## @tude
+56.2|Hãy chuyên tâm viễn ly; người viễn ly thì biết như thật Tứ đế. ## @tude
+56.3|Người thiện gia xuất gia đúng nghĩa, ở mọi thời, đều để hiện quán Tứ đế. ## @tude
+56.4|Người thiện gia xuất gia và đã hiện quán, ở mọi thời, đều là hiện quán Tứ đế. ## @tude
+56.5|Sa-môn nào giác ngộ như thật, ở mọi thời, đều là giác ngộ Tứ đế. ## @tude
+56.6|Sa-môn nào tuyên bố đã giác ngộ, ở mọi thời, đều là tuyên bố về Tứ đế. ## @tude
+56.7|Đừng nghĩ dục, sân, hại; hãy nghĩ: đây là khổ, tập, diệt, đạo. ## vs Nghĩ gì | Đừng nghĩ = dục; sân; hại: không đưa đến Niết-bàn | Hãy nghĩ = khổ; tập; diệt; đạo
+56.8|Đừng suy nghĩ thế giới thường hay vô thường…; hãy suy nghĩ Tứ đế. ## vs Suy nghĩ gì | Đừng = thế giới thường, vô thường; mạng và thân; Như Lai sau khi chết | Hãy = khổ; tập; diệt; đạo
+56.9|Đừng cãi "ông không hiểu, tôi hiểu"; hãy nói về Tứ đế. ## vs Nói gì | Đừng = "ông không hiểu, tôi hiểu"; "ông bị bác rồi" | Hãy = khổ; tập; diệt; đạo
+56.10|Đừng bàn chuyện vua chúa, trộm cướp, ăn mặc, tin đồn; hãy nói về Tứ đế. ## vs Nói gì | Đừng = vua chúa; trộm cướp; ăn mặc; họ hàng; chuyện ngoài đường | Hãy = khổ; tập; diệt; đạo
+56.12|Chư Như Lai đều khởi nhãn, trí, tuệ về Tứ đế qua ba lần xét, mười hai mặt. ## > Ba lần xét mỗi đế | Đây là… > Phải làm gì > Đã làm xong > 4 đế × 3 = 12 mặt ## @tude
+56.13|Khổ đế là năm thủ uẩn; tập là ái; diệt; đạo. ## @tude @uan
+56.14|Khổ đế là sáu nội xứ; tập là ái; diệt; đạo. ## @tude @xu
+56.15|Một vị thưa mình nhớ Tứ đế theo thứ tự khổ, tập, diệt, đạo; Đức Phật khen, bảo hãy nhớ như vậy. ## @tude
+56.16|Như SN 56.15, vị ấy nói: không ai có thể bác khổ đế này mà lập khổ đế khác. ## @tude
+56.17|Vô minh là không biết khổ, tập, diệt, đạo. ## @tude
+56.18|Minh là biết khổ, tập, diệt, đạo. ## @tude
+56.19|Mỗi thánh đế Ngài nêu có vô lượng chữ, vô lượng cách diễn giải. ## @tude
+56.20|Bốn điều chân thật, không sai, không khác: đây là khổ, tập, diệt, đạo. ## @tude
+56.21|Vì không giác ngộ Tứ đế mà Ta và các ông trôi lăn lâu dài. Nay đã thấy, dây dẫn đến tái sinh đã cắt. Cũng trong DN 16. ## @tude
+56.22|Sa-môn không biết Tứ đế thì chưa đúng nghĩa; biết thì đúng nghĩa. Có kệ. ## @tude
+56.23|Vì giác ngộ như thật Tứ đế mà Như Lai được gọi là bậc Chánh giác. ## @tude
+56.24|Bậc Chánh giác nào ở quá khứ, vị lai, hiện tại cũng giác ngộ Tứ đế. ## @tude
+56.25|Lậu tận là cho người biết và thấy Tứ đế. ## @tude
+56.26|Ai mình thương và chịu nghe thì hãy khuyên họ hiện quán Tứ đế. ## @tude
+56.27|Bốn thánh đế chân thật, không sai khác nên gọi là thánh đế. ## @tude
+56.28|Như Lai là bậc Thánh trong thế gian, nên các đế ấy gọi là thánh đế. ## @tude
+56.29|Khổ phải biết khắp, tập phải bỏ, diệt phải chứng, đạo phải tu. ## @tude
+56.30|Gavampati nghe từ Phật: ai thấy khổ thì cũng thấy tập, diệt, đạo; thấy một là thấy cả bốn. ## @tude
+56.32|Không thể lấy lá keo làm giỏ đựng nước; cũng không thể hết khổ mà chưa hiện quán Tứ đế. Lá sen thì đựng được. ## vs Giỏ đựng nước | Lá keo, lá thông = chưa thấy Tứ đế mà nói sẽ hết khổ: không thể | Lá sen, lá palāsa = thấy Tứ đế rồi hết khổ: có thể
+56.33|Khúc gậy ném lên, rơi đầu này hay đầu kia; chưa thấy Tứ đế thì đến đời này, sang đời khác. ## @tude
+56.34|Áo cháy, đầu cháy thì lo dập. Nhưng để hiện quán Tứ đế còn phải gấp hơn. ## > Việc gấp hơn đầu đang cháy | Áo cháy, đầu cháy: phải dập > Chưa thấy Tứ đế: gấp hơn > Ước muốn, nỗ lực, không lùi, chánh niệm
+56.35|Nếu bảo ai chịu trăm giáo mỗi sáng, trưa, chiều suốt trăm năm để được thấy Tứ đế thì cũng đáng; mà thật ra thấy Tứ đế đi cùng với hỷ lạc.
+56.36|Chặt hết cỏ cây Diêm-phù làm cọc xâu các loài trong biển vẫn không hết. Rộng lớn là khổ cảnh; người có chánh kiến thoát được. ## @tude
+56.37|Rạng đông báo mặt trời; chánh kiến báo sẽ thấy Tứ đế. ## > Rạng đông | Chánh kiến > Thấy như thật khổ, tập, diệt, đạo
+56.38|Chưa có mặt trời, trăng thì không có ánh sáng, ngày đêm; Như Lai chưa ra đời thì không có sự nêu bày Tứ đế. ## @tude
+56.39|Bông gòn nhẹ bị gió thổi đâu bay đó: người chưa thấy Tứ đế trông mặt người khác. Trụ đá cắm sâu không động: người đã thấy. ## vs Trước gió | Bông gòn = chưa thấy Tứ đế: ngó xem ai là người biết | Trụ sắt, trụ đá = đã thấy: không cần ngó mặt ai
+56.40|Trụ đá mười sáu khuỷu, chôn tám khuỷu, gió bốn phương không lay; người thấy Tứ đế không ai tranh luận mà lay được. ## vs Trước người đến tranh luận | Chưa thấy = lung lay | Đã thấy Tứ đế = như trụ đá cắm sâu, bốn phương gió không động
+56.41|Người ngồi bờ hồ nghĩ về thế giới, thấy đạo quân chui vào cọng sen, tưởng mình điên; đó là A-tu-la thua trận. Đừng nghĩ về thế giới, hãy nghĩ Tứ đế. ## vs Suy nghĩ gì | Đừng = thế giới từ đâu, thường hay vô thường | Hãy = khổ; tập; diệt; đạo
+56.42|Thấy vực sâu đáng sợ. Có vực còn sâu hơn: không biết Tứ đế, ưa các hành đưa đến sinh già chết rồi rơi vào đó. ## > Vực sâu hơn vực núi | Không biết Tứ đế > Ưa các hành đưa đến sinh già chết > Tạo các hành ấy > Rơi vào vực sinh, già, chết
+56.43|Có địa ngục Đại nhiệt não. Có nhiệt não còn lớn hơn: không biết Tứ đế, tạo hành rồi bị sinh già chết thiêu đốt. ## > Nóng hơn địa ngục | Không biết Tứ đế > Ưa và tạo các hành > Bị sinh, già, chết, sầu, bi thiêu đốt
+56.44|Không thể dựng tầng trên khi chưa dựng tầng dưới; không thể hết khổ khi chưa hiện quán Tứ đế. ## > Xây từ tầng dưới | Thấy khổ > Thấy tập > Thấy diệt > Thấy đạo > Mới hết khổ được
+56.45|Các thanh niên Licchavi bắn tên xuyên lỗ khóa từ xa không trật. Khó hơn: chẻ sợi tóc làm bảy rồi bắn trúng; khó hơn nữa: thể nhập Tứ đế. ## > Cái gì khó hơn | Bắn xuyên lỗ khóa > Bắn trúng đầu sợi tóc chẻ bảy > Thể nhập Tứ đế
+56.46|Có khoảng tối giữa các thế giới, trăng sao không chiếu tới. Có bóng tối lớn hơn: không biết Tứ đế rồi rơi vào sinh già chết. ## > Tối hơn bóng tối | Không biết Tứ đế > Ưa và tạo các hành > Rơi vào bóng tối sinh, già, chết
+56.49|Bảy hòn sỏi so với núi Sineru: khổ còn lại của người đã thấy Tứ đế ít như vậy. ## @conlai
+56.50|Núi Sineru đã tiêu, chỉ còn bảy hòn sỏi. ## @conlai
+56.51|Bụi trên móng tay so với quả đất. ## @conlai
+56.52|Vài giọt nước đầu ngọn cỏ so với hồ lớn năm mươi do-tuần. ## @conlai
+56.53|Vài giọt nước so với chỗ các sông lớn gặp nhau. ## @conlai
+56.54|Nước hợp lưu đã cạn, chỉ còn vài giọt. ## @conlai
+56.55|Bảy viên đất nhỏ so với quả đất. ## @conlai
+56.56|Quả đất đã tiêu, chỉ còn bảy viên. ## @conlai
+56.57|Vài giọt nước so với biển lớn. ## @conlai
+56.58|Biển đã cạn, chỉ còn vài giọt. ## @conlai
+56.59|Bảy hòn sỏi so với núi Hy-mã. ## @conlai
+56.60|Núi Hy-mã đã tiêu, chỉ còn bảy hòn sỏi. ## @conlai
+56.61|Bụi trên móng tay so với quả đất: người tái sinh làm người thì ít, sinh ngoài loài người thì nhiều, vì không thấy Tứ đế. ## @it
+56.62|Người sinh ở vùng trung tâm thì ít, ở biên địa thì nhiều. ## @it
+56.63|Người có tuệ nhãn thì ít, người vô minh, mê mờ thì nhiều. ## @it
+56.64|Người bỏ rượu và chất say thì ít, không bỏ thì nhiều. ## @it
+56.65|Chúng sinh sinh trên đất thì ít, sinh dưới nước thì nhiều. ## @it
+56.66|Người kính mẹ thì ít, không kính thì nhiều. ## @it
+56.67|Người kính cha thì ít, không kính thì nhiều. ## @it
+56.68|Người kính sa-môn thì ít, không kính thì nhiều. ## @it
+56.69|Người kính Bà-la-môn thì ít, không kính thì nhiều. ## @it
+56.70|Người kính bậc lớn tuổi trong nhà thì ít, không kính thì nhiều. ## @it
+56.71|Người bỏ sát sinh thì ít, không bỏ thì nhiều. ## @it
+56.72|Người bỏ trộm cắp thì ít, không bỏ thì nhiều. ## @it
+56.73|Người bỏ tà hạnh thì ít, không bỏ thì nhiều. ## @it
+56.74|Người bỏ nói dối thì ít, không bỏ thì nhiều. ## @it
+56.75|Người bỏ nói hai lưỡi thì ít, không bỏ thì nhiều. ## @it
+56.76|Người bỏ nói thô ác thì ít, không bỏ thì nhiều. ## @it
+56.77|Người bỏ nói phù phiếm thì ít, không bỏ thì nhiều. ## @it
+56.78|Người không phá hại cây cỏ, hạt giống thì ít, không như vậy thì nhiều. ## @it
+56.79|Người bỏ ăn phi thời thì ít, không bỏ thì nhiều. ## @it
+56.80|Người bỏ hoa, hương, trang sức thì ít, không bỏ thì nhiều. ## @it
+56.81|Người bỏ xem múa hát thì ít, không bỏ thì nhiều. ## @it
+56.82|Người bỏ giường cao rộng thì ít, không bỏ thì nhiều. ## @it
+56.83|Người không nhận vàng bạc thì ít, nhận thì nhiều. ## @it
+56.84|Người không nhận lúa sống thì ít, nhận thì nhiều. ## @it
+56.85|Người không nhận thịt sống thì ít, nhận thì nhiều. ## @it
+56.86|Người không nhận đàn bà, con gái thì ít, nhận thì nhiều. ## @it
+56.87|Người không nhận tôi tớ thì ít, nhận thì nhiều. ## @it
+56.88|Người không nhận dê, cừu thì ít, nhận thì nhiều. ## @it
+56.89|Người không nhận gà, heo thì ít, nhận thì nhiều. ## @it
+56.90|Người không nhận voi, bò, ngựa thì ít, nhận thì nhiều. ## @it
+56.91|Người không nhận ruộng đất thì ít, nhận thì nhiều. ## @it
+56.92|Người bỏ mua bán thì ít, không bỏ thì nhiều. ## @it
+56.93|Người bỏ việc môi giới, đưa tin thì ít, không bỏ thì nhiều. ## @it
+56.94|Người bỏ cân gian, đong lận thì ít, không bỏ thì nhiều. ## @it
+56.95|Người bỏ hối lộ, lừa gạt thì ít, không bỏ thì nhiều. ## @it
+56.96-101|Người bỏ chém giết, trói buộc, cướp bóc, bạo hành thì ít, không bỏ thì nhiều. ## @it
+56.102|Người chết rồi sinh lại làm người thì ít, sinh vào địa ngục thì nhiều. ## @it
+56.103|Người chết rồi sinh lại làm người thì ít, sinh vào loài súc sinh thì nhiều. ## @it
+56.104|Người chết rồi sinh lại làm người thì ít, sinh vào cõi ngạ quỷ thì nhiều. ## @it
+56.105-107|Người chết rồi sinh thiên thì ít, sinh vào ba khổ cảnh thì nhiều. ## @it
+56.108-110|Chư thiên chết rồi sinh lại cõi trời thì ít, sinh vào ba khổ cảnh thì nhiều. ## @it
+56.111-113|Chư thiên chết rồi sinh làm người thì ít, sinh vào ba khổ cảnh thì nhiều. ## @it
+56.114-116|Từ địa ngục sinh làm người thì ít, sinh lại ba khổ cảnh thì nhiều. ## @it
+56.117-119|Từ địa ngục sinh thiên thì ít, sinh lại ba khổ cảnh thì nhiều. ## @it
+56.120-122|Từ súc sinh sinh làm người thì ít, sinh lại ba khổ cảnh thì nhiều. ## @it
+56.123-125|Từ súc sinh sinh thiên thì ít, sinh lại ba khổ cảnh thì nhiều. ## @it
+56.126-128|Từ ngạ quỷ sinh làm người thì ít, sinh lại ba khổ cảnh thì nhiều. ## @it
+56.129-130|Từ ngạ quỷ sinh thiên thì ít, sinh vào địa ngục, súc sinh thì nhiều. ## @it
+56.131|Từ ngạ quỷ sinh thiên thì ít, sinh lại làm ngạ quỷ thì nhiều. Vì sao? Vì không thấy Tứ đế; vậy hãy gắng hiểu: đây là khổ, tập, diệt, đạo. ## @it

@@ -4,7 +4,7 @@
 const summaryIndex = new Map();
 const summaryNothing = {own:{},group:{},en:{}};
 function loadSummaries(sectionId) {
-  if (!summaryIndex.has(sectionId)) summaryIndex.set(sectionId,fetch('tom-tat/'+encodeURIComponent(sectionId)+'.json.gz?v=1')
+  if (!summaryIndex.has(sectionId)) summaryIndex.set(sectionId,fetch('tom-tat/'+encodeURIComponent(sectionId)+'.json.gz?v=2')
     .then(async response=>{
       if (!response.ok) throw new Error('Không tải được tóm tắt');
       const bytes = new Uint8Array(await response.arrayBuffer());
