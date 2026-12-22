@@ -91,7 +91,7 @@
 22.102|Tưởng vô thường tu tập nhiều thì dứt dục tham, sắc tham, hữu tham, vô minh, ngã mạn, như cày mùa thu cắt hết rễ, như trăng át mọi sao. ## > Tưởng vô thường phá gì | Dục tham > Sắc tham > Hữu tham > Vô minh > Ngã mạn "tôi là"
 22.103|Bốn phần: thân (năm thủ uẩn), thân tập khởi (ái), thân đoạn diệt, con đường (Bát chánh đạo). ## @tudeuan
 22.104|Khổ là năm thủ uẩn; tập là ái; diệt; đạo là Bát chánh đạo. ## @tudeuan
-22.105|Thân kiến (sakkāya) là năm thủ uẩn; tập khởi là ái; đoạn diệt; con đường. ## @tudeuan
+22.105|Tự thân (sakkāya) là năm thủ uẩn; tập khởi là ái; đoạn diệt; con đường. ## @tudeuan
 22.106|Cái phải biết khắp là uẩn, sự biết khắp là hết tham sân si, người đã biết khắp là A-la-hán. ## : Biết khắp | Cái phải biết khắp = năm uẩn | Sự biết khắp = đoạn tận tham; sân; si | Người đã biết khắp = A-la-hán
 22.107|Sa-môn không biết vị ngọt, nguy hiểm, xuất ly của năm thủ uẩn thì chưa đúng nghĩa sa-môn. ## @bamat
 22.108|Như SN 22.107, thêm tập khởi, đoạn diệt. ## @nammat
