@@ -61,7 +61,7 @@ const wordPattern = (w: string, exact: boolean): string => {
 }
 
 const WORDS = /[\p{L}\p{N}]+/gu
-export const queryWords = (q: string) => q.normalize('NFC').toLowerCase().match(WORDS) ?? []
+export const queryWords = (q: string) => q.normalize('NFC').replace(/[Ðð]/g, 'đ').toLowerCase().match(WORDS) ?? []
 
 /** Gõ có dấu thì tìm đúng dấu; gõ không dấu thì tìm mọi cách bỏ dấu. Giữa hai chữ chấp nhận dấu câu, xuống dòng, sang trang và số chú thích. */
 export function compileQuery(q: string): RegExp | null {

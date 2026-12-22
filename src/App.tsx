@@ -356,6 +356,7 @@ export default function App() {
   const [person, setPerson] = useState<string | null>(initial.person)
   const [series, setSeries] = useState<string | null>(initial.series)
   const [textScope, setTextScope] = useState<string | null>(initial.textScope)
+  const [textQuery, setTextQuery] = useState(initial.textQuery ?? '')
   // Các cuốn đã chọn để tạo danh mục tài liệu tham khảo (giữ qua các lần mở trang)
   const [picked, setPickedState] = useState<string[]>(() => {
     try {
@@ -484,6 +485,7 @@ export default function App() {
       setPerson(r.person)
       setSeries(r.series)
       setTextScope(r.textScope)
+      setTextQuery(r.textQuery ?? '')
       setPgState({ pg: r.pg, key: '' })
       setQueue(null)
       const y = savedScroll() ?? 0
@@ -910,6 +912,8 @@ export default function App() {
                 cfg={cfg}
                 books={books}
                 scope={textScope}
+                startQuery={textQuery}
+                onStarted={() => setTextQuery('')}
                 onScope={setTextScope}
                 driveApiKey={readerCfg.driveApiKey}
                 allTopics={allTopics}

@@ -145,5 +145,5 @@ export async function extractPdfText(doc: PDFDocumentProxy, onProgress?: (done: 
   const all = raw.map((r) => r.lines.join('\n')).join('\n')
   if ((all.match(/\p{L}\?\p{L}/gu)?.length ?? 0) > all.length / 500) throw new NoTextError('Lớp chữ của tệp này bị hỏng (mất dấu, mất chữ), không tìm được.')
   const numbered = numberPages(raw)
-  return { v: 1, pages: numbered.map((p, i) => [raw[i].pdf, p.printed]), text: respace(repairLostU(numbered.map((p) => p.lines.join('\n')).join(PAGE_BREAK))) }
+  return { v: 1, pages: numbered.map((p, i) => [raw[i].pdf, p.printed]), text: respace(repairLostU(numbered.map((p) => p.lines.join('\n')).join(PAGE_BREAK)).replace(/Ð/g, 'Đ').replace(/ð/g, 'đ')) }
 }

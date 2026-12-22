@@ -76,14 +76,14 @@ function canonResultPane(data,area,section,query) {
   const rawPage=Number.parseInt(query.get('trang')||'1',10);
   const page=Math.max(1,Math.min(lastPage,Number.isFinite(rawPage)?rawPage:1));
   const start=(page-1)*canonPageSize;
-  const summary='<p class="meta canon-result-summary" role="status">'+matches.length.toLocaleString('vi-VN')+' '+canonUnit(area)+'</p>';
+  const summary='<p class="meta canon-result-summary" role="status">'+matches.length.toLocaleString('vi-VN')+' '+canonUnit(area)+(group=>group?' · đã đọc '+group.toLocaleString('vi-VN'):'')(matches.filter(entry=>state.suttas[entry[entryAt.id]]?.done).length)+'</p>';
   const links=matches.slice(start,start+canonPageSize).map(entry=>{
     const code=entry[entryAt.code];
     return '<a class="source-item canon-entry" href="'+esc(canonHref(area,section,query,entry[entryAt.id]))+
       '"><span class="status canon-code">'+esc(code)+'</span><span><strong>'+
       esc(canonName(entry)===code?'Văn bản '+code:canonName(entry))+'</strong>'+
       canonAlternateNames(entry).slice(0,1).map(name=>'<small>'+esc(name)+'</small>').join('')+
-      '</span></a>';
+      '</span>'+(state.suttas[entry[entryAt.id]]?.done?'<span class="canon-done" aria-label="Đã đọc" title="Đã đọc">✓</span>':'')+'</a>';
   }).join('');
   if (!matches.length) return summary+'<p class="empty">Không tìm thấy văn bản với từ khóa hoặc nhóm đã chọn.</p>';
   const pageLink=(next,label)=>{
@@ -128,7 +128,7 @@ function canonDetail(data,area,section,query,id) {
   const inlineRead=canonReaderMarkup(root,aligned,id,vietnameseEdition,abhi);
   return '<article class="stack canon-detail"><div><a class="text-button" href="'+esc(lookup)+'">Danh sách '+esc(section.title)+'</a></div>'+
     '<div><span class="status canon-code">'+esc(code)+'</span><h2>'+esc(canonName(entry))+'</h2><p class="meta">'+esc(groupLabel)+'</p></div>'+
-    inlineRead+
+    inlineRead+suttaDoneButton(id)+
     '<details class="canon-edition-details"><summary>Thông tin văn bản và các bản dịch</summary><dl class="canon-fields">'+
     (vietnamese?'<div><dt>Tiếng Việt</dt><dd>'+esc(vietnamese)+'</dd></div>':'')+
     (pali?'<div><dt>Pāli</dt><dd>'+esc(pali)+'</dd></div>':'')+
@@ -137,6 +137,7 @@ function canonDetail(data,area,section,query,id) {
     (range?'<p class="meta">Ấn bản nguồn xếp các số trong dải này vào cùng một văn bản.</p>':'')+
     '<ul class="canon-editions">'+editionRows+'</ul>'+
     '<a class="text-button" href="'+scOrigin+'/'+encodeURIComponent(id)+'" target="_blank" rel="noopener noreferrer">Xem mục này trên SuttaCentral</a></details>'+
+    libraryBox(libraryRules[section.id]?section.id:area.id,'Bản in và sách liên quan trong thư viện')+
     '<nav class="buttons canon-neighbors" aria-label="Các văn bản liền kề">'+neighbor(data.entries[index-1],'Mục trước')+neighbor(data.entries[index+1],'Mục sau')+'</nav></article>';
 }
 async function renderCanonWorkspace(current) {
@@ -149,6 +150,7 @@ async function renderCanonWorkspace(current) {
     const id=current.query.get('vb');
     target.innerHTML=id?canonDetail(data,current.area,current.section,current.query,id):
       canonList(data,current.area,current.section,current.query);
+    fillLibrary();
     if (id) loadCanonReading();
   } catch {
     if (target.isConnected) target.innerHTML='<p class="empty">Tạm thời chưa tải được danh sách văn bản.</p><button type="button" class="btn secondary" data-action="canon-retry">Thử lại</button>';
@@ -172,7 +174,13 @@ const canonAlignedAuthors = new Set(['sujato','brahmali']);
 const canonReaderCache = new Map();
 const canonMaxResponseBytes = 16*1024*1024;
 const canonMaxSegments = 35000;
-let canonReadingSize = 1;
+let canonReadingSize = loadCanonSize();
+function loadCanonSize() {
+  try {
+    const size = Number(localStorage.getItem('pochacco-library:hoc-phat:size') ?? 1);
+    return Number.isInteger(size) && size >= 0 && size <= 3 ? size : 1;
+  } catch { return 1; }
+}
 let canonReadingRequest;
 
 const canonVietnameseEdition = editions =>
@@ -190,6 +198,7 @@ function canonReaderMarkup(root,aligned,id,vietnameseEdition,abhi) {
     (aligned?'<button class="btn secondary" type="button" data-action="canon-reading" data-value="parallel" aria-pressed="false">Pāli–Anh</button>':'')+
     '<button class="btn secondary canon-font" type="button" data-action="canon-size" data-value="-1" aria-label="Giảm cỡ chữ"'+(canonReadingSize===0?' disabled':'')+'>A−</button>'+
     '<button class="btn secondary canon-font" type="button" data-action="canon-size" data-value="1" aria-label="Tăng cỡ chữ"'+(canonReadingSize===3?' disabled':'')+'>A+</button>'+
+    '<button class="btn secondary canon-font" type="button" data-action="study-word-selection" title="Bôi đen một từ rồi bấm để thêm vào phần Ôn tập">Thêm từ</button>'+
     '</div></div><div id="canon-body" aria-busy="true"><p class="meta" role="status">Đang tải chánh văn…</p></div></section>';
 }
 
@@ -213,6 +222,7 @@ function sizeCanonReader(change) {
   if (!reader) return;
   canonReadingSize=Math.max(0,Math.min(3,canonReadingSize+change));
   reader.dataset.size=String(canonReadingSize);
+  try { localStorage.setItem('pochacco-library:hoc-phat:size',String(canonReadingSize)); } catch {}
   for(const button of reader.querySelectorAll('[data-action="canon-size"]')) {
     button.disabled=button.dataset.value==='-1'?canonReadingSize===0:canonReadingSize===3;
   }
@@ -272,6 +282,7 @@ function renderCanonReaderPage(target, page, moveToText=false) {
   }
   target.replaceChildren(sheet);
   target.setAttribute('aria-busy','false');
+  rememberSutta(mode,activePage);
   if(moveToText) {
     target.closest('section').scrollIntoView({block:'start'});
     target.tabIndex=-1;
@@ -427,7 +438,10 @@ async function loadCanonReading(mode) {
   const vietnamese=canonVietnameseEdition(editions);
   const sectionId=currentRoute.area?.id==='vi-dieu-phap'?currentRoute.section?.id:null;
   const abhi=abhidhammaEdition(sectionId,id,'vi');
-  const selectedMode=mode||((vietnamese||abhi)?'vi':'pli');
+  // Mở lại bài đang đọc dở thì giữ ngôn ngữ và trang lần trước.
+  const resumed=!mode&&state.lastSutta?.id===id?state.lastSutta.mode:null;
+  const usable=resumed==='vi'?vietnamese:resumed==='parallel'?aligned&&root:resumed==='pli'?root:null;
+  const selectedMode=mode||(usable?resumed:(vietnamese||abhi)?'vi':'pli');
   const external=selectedMode==='vi'&&vietnamese?null:abhidhammaEdition(sectionId,id,selectedMode);
   const parallel=selectedMode==='parallel'&&!!aligned;
   const edition=parallel?aligned:selectedMode==='vi'&&vietnamese?vietnamese:root;
@@ -460,7 +474,8 @@ async function loadCanonReading(mode) {
     const sourceName=root?.[2]||root?.[1]||'Nguyên văn Pāli';
     const credit=(activeMode==='vi'?'Bản Việt '+(edition[2]||edition[1]):sourceName+(parallel?' · Bản Anh '+(aligned[2]||aligned[1]):''))+' · Nguồn SuttaCentral';
     target.reading={segments,mode:activeMode,credit,sourceUrl:canonEditionLink(id,edition[0],edition[1])};
-    renderCanonReaderPage(target,1);
+    const resume=!mode&&state.lastSutta?.id===id?state.lastSutta:null;
+    renderCanonReaderPage(target,resume?.mode===activeMode?resume.page:1);
   } catch {
     if(!current())return;
     const message=readerElement('p','empty','Chưa tải được văn bản từ SuttaCentral.');

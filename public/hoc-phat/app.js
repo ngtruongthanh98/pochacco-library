@@ -32,13 +32,15 @@ const seed = {
 };
 let state = loadStudyState(seed);
 function save() {
-  try { localStorage.setItem(studyStorageKey,JSON.stringify(state)); return true; }
+  try { localStorage.setItem(studyStorageKey,JSON.stringify(state)); syncSoon(); return true; }
   catch { return false; }
 }
 const nav = [
   {hash:'#/',label:'Hôm nay',icon:'home'},
   {hash:'#/doc',label:'Đọc bài',icon:'book'},
   {hash:'#/24-duyen',label:'24 duyên',icon:'leaf'},
+  {hash:'#/on-tap',label:'Ôn tập',icon:'mark'},
+  {hash:'#/tu-sach',label:'Tủ sách',icon:'book'},
   {hash:'#/video',label:'Video',icon:'video'},
   {hash:researchBase,label:'Nghiên cứu',icon:'layers'},
   {hash:'#/de-tai',label:'Đề tài',icon:'file'},
@@ -90,6 +92,7 @@ function route() {
   const p = nav.some(n => n.hash === path) ? path : '#/';
   const params = new URLSearchParams(query);
   if (p === '#/doc') return {path:p,id:params.get('bai') || params.get('lo-trinh')};
+  if (p === '#/on-tap') return {path:p,mode:params.get('muc')||''};
   if (p === '#/24-duyen') return {path:p,id:params.get('bai')};
   if (p === '#/de-tai') {
     const tab = params.get('muc');
@@ -113,7 +116,7 @@ function home() {
   const sampleVisible = !sampleReadingHidden('tam-tang');
   return '<div class="page-head"><h1>Hôm nay</h1><p>Đọc tiếp một bài, nghe giảng hoặc quay lại đề tài đang viết.</p></div>'+
     '<div class="intro-grid"><section class="hero"><div class="hero-copy">'+(sampleVisible?'<div class="kicker">LUẬN TẠNG · VI DIỆU PHÁP</div><h2>Bộ Vị Trí<br>và 24 duyên</h2><p>Đọc đối chiếu Pāli, tiếng Việt và tiếng Anh.</p>':'<h2>Bài đọc</h2>')+'<a class="btn light" href="'+resume+'">'+icon('book')+(last?(done?'Đọc lại bài':'Tiếp tục đọc'):'Xem bài đọc')+'</a></div>'+art()+'</section>'+
-    '<section class="card queue"><h2>Đang học</h2>'+(last?'<div class="meta">'+(done?'Đã hoàn thành bài gần nhất':'Đang đọc bài gần nhất')+'</div><div class="progress" role="progressbar" aria-label="Tiến độ bài gần nhất" aria-valuenow="'+Number(done)+'" aria-valuemax="1"><span style="width:'+(done?100:0)+'%"></span></div><a href="'+resume+'">'+icon('book')+'<span><strong>'+esc(last.title)+'</strong><small>'+ (done?'Đã học':'Bài đọc đang mở')+'</small></span></a>':'')+'<a href="#/doc">'+icon('mark')+'<span><strong>Từ vựng đã lưu</strong><small>'+state.terms.length+' thuật ngữ</small></span></a></section></div>'+
+    '<section class="card queue"><h2>Đang học</h2>'+(last?'<div class="meta">'+(done?'Đã hoàn thành bài gần nhất':'Đang đọc bài gần nhất')+'</div><div class="progress" role="progressbar" aria-label="Tiến độ bài gần nhất" aria-valuenow="'+Number(done)+'" aria-valuemax="1"><span style="width:'+(done?100:0)+'%"></span></div><a href="'+resume+'">'+icon('book')+'<span><strong>'+esc(last.title)+'</strong><small>'+ (done?'Đã học':'Bài đọc đang mở')+'</small></span></a>':'')+suttaResumeLink()+reviewHomeLink()+shelfHomeLink()+'</section></div>'+suttaFinder()+
     '<section><div class="section-head"><h2>Lộ trình học</h2><img class="section-sticker" src="../assets/sticker-divider.webp" width="244" height="75" alt=""></div><div class="path-grid">'+paths.map(p=>'<a class="card path" href="'+(p.href || (sampleReadingHidden(p.course)?'#/doc':readingHref(p.course)))+'"><span class="icon-tile">'+icon(p.icon)+'</span><h3>'+p.title+'</h3><p>'+p.desc+'</p></a>').join('')+'</div></section>'+
     '<section class="pt-home-link card"><div><h2>24 duyên trong Bộ Vị Trí</h2><p>24 bài học Pāḷi · tiếng Việt · sơ đồ trợ duyên · ví dụ · nguồn Tịnh Sự</p></div><a href="#/24-duyen" class="btn">Bắt đầu học →</a></section>'+ 
     researchCardList()+
@@ -138,7 +141,9 @@ function render({focus=false}={}) {
     '<a class="nav-link tab" href="'+n.hash+'"'+(path===n.hash?' aria-current="page"':'')+'>'+icon(n.icon)+'<span>'+n.label+'</span></a>'
   ).join('');
   document.title = (current.catalog ? 'Thư mục Theravāda' : section?.title || area?.title || nav.find(n=>n.hash===path).label)+' · Học Phật | Pochacco Library';
-  pageContent.innerHTML = path==='#/24-duyen'?renderPatthanaPage(id):path==='#/doc'?studyReadingPage(id):path==='#/video'?videoPage():path==='#/de-tai'?studyProjectPage(id,studyTab):current.catalog?commentaryPage(current):path===researchBase?workspaceResearch(current):home();
+  pageContent.innerHTML = path==='#/24-duyen'?renderPatthanaPage(id):path==='#/on-tap'?reviewPage(current.mode):path==='#/tu-sach'?shelfPage():path==='#/doc'?studyReadingPage(id):path==='#/video'?videoPage():path==='#/de-tai'?studyProjectPage(id,studyTab):current.catalog?commentaryPage(current):path===researchBase?workspaceResearch(current):home();
+  fillLibrary();
+  if(path==='#/24-duyen'&&ptView.tab==='tinh-su') fillConditionPassage(ptLessons.find(l=>l.id===id)||ptLessons[0]);
   if(current.tab==='van-ban') renderCanonWorkspace(current);
   if(focus){main.focus({preventScroll:true});if(current.tab==='van-ban')main.scrollIntoView();else window.scrollTo(0,0);}
 }
@@ -150,7 +155,7 @@ function form(body,label,id) {
   return '<form class="form" id="'+id+'">'+body+'<div class="form-error" role="alert"></div><div><button class="btn" type="submit">'+label+'</button></div></form>';
 }
 function selectTerm() {
-  modal('Hetu-paccaya','<div class="stack" style="margin-top:12px"><p><strong>Tiếng Việt</strong> · Nhân duyên</p><p><strong>English</strong> · Root condition</p><div>'+btn(state.terms.includes('Hetu-paccaya')?'Bỏ khỏi danh sách ôn':'Lưu để ôn','save-term','', 'mark')+'</div></div>');
+  modal('Hetu-paccaya','<div class="stack" style="margin-top:12px"><p><strong>Tiếng Việt</strong> · Nhân duyên</p><p><strong>English</strong> · Root condition</p><div>'+btn(state.schedule['d-hetu']?'Bỏ khỏi danh sách ôn':'Lưu để ôn','save-term','', 'mark')+'</div></div>');
 }
 function updateSelection(button,active,selector,replacement) {
   const container = button.parentElement;
@@ -163,6 +168,7 @@ document.querySelector('.skip').addEventListener('click', event => {
   main.scrollIntoView();
 });
 window.addEventListener('storage',event=>{
+  if (event.key===ptProgressKey && route().path!=='#/24-duyen') return;
   if (event.key===ptProgressKey) { if(route().path==='#/24-duyen')render(); return; }
   if (event.key !== studyStorageKey || !event.newValue) return;
   state = loadStudyState(seed);
@@ -188,6 +194,7 @@ document.addEventListener('keydown',event=>{
   menu.open = false;
   menu.querySelector('summary').focus();
 });
+document.addEventListener('keydown',reviewKey);
 document.addEventListener('click', event => {
   for (const menu of document.querySelectorAll('.study-menu[open]')) {
     if (!menu.contains(event.target)) menu.open = false;
@@ -196,6 +203,10 @@ document.addEventListener('click', event => {
   if(!button) return;
   const {action,value} = button.dataset;
   if (action === 'close') dialog.close();
+  if (action.startsWith('review-')) {reviewClick(action.slice(7),value);return;}
+  if (action === 'library-retry') {loadLibrary();return;}
+  if (action === 'library-quote') {quoteCondition(value);return;}
+  if (action === 'canon-done') {toggleSuttaDone(value);return;}
   if (action.startsWith('pt-')) {ptClick(action,value);return;}
   if (action.startsWith('study-')) {
     const menu = button.closest('details.study-menu');
@@ -218,14 +229,18 @@ document.addEventListener('click', event => {
   if(action==='video-tab'){view.group=value;updateSelection(button,value,'#video-grid',filteredVideos());}
   if(action==='term') selectTerm();
   if(action==='save-term'){
-    const exists=state.terms.includes('Hetu-paccaya');
-    state.terms=exists?state.terms.filter(t=>t!=='Hetu-paccaya'):[...state.terms,'Hetu-paccaya'];
+    const exists=Boolean(state.schedule['d-hetu']);
+    state.terms=state.terms.filter(t=>t!=='Hetu-paccaya');
+    if(exists) delete state.schedule['d-hetu'];
+    else state.schedule['d-hetu']={step:0,due:reviewDay(),last:'',updated:studyTime()};
     persist(exists?'Đã bỏ khỏi danh sách ôn.':'Đã lưu thuật ngữ.');
     dialog.close();
     render();
   }
 });
 document.addEventListener('input', event=>{
+  if(event.target.id==='library-search') {libraryQuery=event.target.value;document.querySelector('#library-shelf').innerHTML=libraryShelfList();return;}
+  if(event.target.id==='sutta-search') {searchSuttas(event.target.value);return;}
   if(event.target.id==='pt-search') {ptSearch(event.target.value);return;}
   if(event.target.form?.id==='canon-filters' && event.target.name==='q') updateCanonFilters(event.target.form);
   if(event.target.form?.id==='commentary-filters' && event.target.name==='q') updateCommentaryFilters(event.target.form);
@@ -233,12 +248,15 @@ document.addEventListener('input', event=>{
   studyInput(event.target);
 });
 document.addEventListener('change',event=>{
+  if(event.target.matches('[data-library-pick]')) {libraryPicked(event.target);return;}
   if(event.target.form?.id==='canon-filters' && event.target.tagName==='SELECT') updateCanonFilters(event.target.form);
   if(event.target.form?.id==='commentary-filters' && event.target.tagName==='SELECT') updateCommentaryFilters(event.target.form);
   if(event.target.id==='topic'){view.topic=event.target.value;document.querySelector('#video-grid').innerHTML=filteredVideos();}
   studyChange(event.target);
 });
 document.addEventListener('submit',event=>{
+  if(event.target.id==='library-find'){event.preventDefault();const text=event.target.querySelector('input').value.trim();if(text.length>1)location.href=findHref(text);return;}
+  if(event.target.id==='sutta-finder'){event.preventDefault();document.querySelector('#sutta-results a')?.click();return;}
   if(['commentary-filters','canon-filters'].includes(event.target.id)){event.preventDefault();return;}
   if(!dialog.contains(event.target)) return;
   event.preventDefault();
@@ -259,3 +277,5 @@ document.addEventListener('submit',event=>{
   render();
 });
 render();
+syncStart();
+loadLibrary();

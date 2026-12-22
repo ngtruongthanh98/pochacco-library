@@ -102,6 +102,8 @@ export async function saveText(cfg: StoreConfig, fileId: string, text: BookText,
 
 export const forgetTexts = async () => {
   session.clear()
+  // Danh sách sách rút gọn mà trang Học Phật giữ lại.
+  for (const store of [localStorage, sessionStorage]) store.removeItem('pochacco-library:hoc-phat:library')
   try {
     indexedDB.deleteDatabase(DB)
   } catch {

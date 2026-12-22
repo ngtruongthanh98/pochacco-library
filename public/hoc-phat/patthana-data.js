@@ -651,3 +651,18 @@ const ptLessons = [
     ]
   }
 ].map((item,index)=>({...item,number:index+1}));
+
+/* Tên các duyên và số trang trong bản in Bộ Vị Trí, quyển thứ nhất và thứ hai (Trưởng lão Tịnh Sự dịch), Phần đầu đề yếu lược tr. 8,
+   Phần giải thích duyên tr. 9-14. Ban ấn hành ghi chú ở tr. 8 rằng về sau Trưởng lão đổi một số từ, thành các tên dùng ở bài học này. */
+const ptPrinted = {
+  first:9, last:14,
+  names:{
+    hetu:['Nhân duyên',9], arammana:['Cảnh duyên',9], adhipati:['Trưởng duyên',9], anantara:['Vô gián duyên',9], samanantara:['Liên tiếp duyên',10],
+    sahajata:['Đồng sanh duyên',11], annamanna:['Hỗ tương duyên',11], nissaya:['Y chỉ duyên',11], upanissaya:['Cận y duyên',12], purejata:['Tiền sanh duyên',12],
+    pacchajata:['Hậu sanh duyên',12], asevana:['Cố hưởng duyên',12], kamma:['Nghiệp duyên',13], vipaka:['Quả duyên',13], ahara:['Thực duyên',13],
+    indriya:['Quyền duyên',13], jhana:['Thiền duyên',13], magga:['Đạo duyên',13], sampayutta:['Tương ưng duyên',13], vippayutta:['Bất tương ưng duyên',13],
+    atthi:['Hiện hữu duyên',13], natthi:['Vô hữu duyên',14], vigata:['Ly duyên',14], avigata:['Bất ly duyên',14],
+  },
+};
+const ptShortName = lesson => lesson.vi.replace(/ \(.*/,'');
+const ptOtherName = lesson => ptPrinted.names[lesson.id][0] === ptShortName(lesson) ? '' : ptPrinted.names[lesson.id][0];

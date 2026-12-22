@@ -31,7 +31,7 @@ let studyImport;
 
 function studyHeader(title, action) {
   return '<div class="page-head head-split"><h1>'+title+'</h1><div class="buttons">'+action+
-    studyButton('Sao lưu','backup')+'</div></div>';
+    studyButton('Đồng bộ và sao lưu','backup')+'</div></div>';
 }
 
 function studyReadingMenu(item) {
@@ -85,7 +85,7 @@ function studyReadingPage(id) {
     (glossary ? studyButton('Lưu trích dẫn','sample-quote',id) : studyButton('Lưu trích dẫn','edit-quote',id))+
     '</div></article><aside class="panel side-panel"><div class="head-split"><h2>Ghi chú</h2>'+
     studyButton('Thêm ghi chú','edit-note')+'</div>'+
-    (glossary ? '<button class="text-button" data-action="term">Hetu-paccaya · Nhân duyên</button><p class="meta">'+state.terms.length+' thuật ngữ đã lưu</p>' : '')+
+    (glossary ? '<button class="text-button" data-action="term">Hetu-paccaya · Nhân duyên</button><p class="meta">'+reviewCards().length+' thuật ngữ trong phần Ôn tập</p>' : '')+
     (notes.length ? '<div class="stack">'+notes.map(note=>'<div class="study-note">'+
       '<p class="note study-text">'+esc(note.text)+'</p>'+studyMenu('ghi chú',note.id,[['Chỉnh sửa','edit-note'],['Xóa','delete-note']])+
       '</div>').join('')+'</div>' : studyEmpty('Chưa có ghi chú.'))+'</aside></div>';
@@ -302,7 +302,7 @@ function studyEditProjectItem(kind, id) {
   const isSource = kind==='source';
   const item = (isSource?project.sources:project.outline).find(row=>row.id===id) || {};
   const heading = (item.id?'Chỉnh sửa ':'Thêm ')+(isSource?'nguồn':'mục dàn ý');
-  studyForm(heading,kind,item,formField(isSource?'Tên tài liệu':'Tên luận điểm','title',item.title,{required:true})+
+  studyForm(heading,kind,item,(isSource&&!item.id?libraryPicker():'')+formField(isSource?'Tên tài liệu':'Tên luận điểm','title',item.title,{required:true})+
     formField(isSource?'Tác giả, dịch giả, ấn bản hoặc ghi chú':'Mô tả','detail',item.detail,{textarea:true,max:2000})+
     (isSource?formField('Mã văn bản hoặc số trang','location',item.location,{max:240})+
       formField('Đường dẫn','url',item.url,{type:'url',max:2000}):''),
@@ -392,8 +392,8 @@ async function studyCopyVideo(id) {
 
 function studyBackupDialog() {
   studyImport = undefined;
-  modal('Sao lưu Học Phật','<div class="stack study-backup">'+
-    '<p class="meta">Bản sao gồm bài đọc, ghi chú, video, đề tài và tiến độ trên trình duyệt này.</p>'+
+  modal('Đồng bộ và sao lưu','<div class="stack study-backup">'+syncPanel()+'<h3>Tệp sao lưu</h3>'+
+    '<p class="meta">Bản sao gồm mọi dữ liệu Học Phật trên trình duyệt này: bài đọc, ghi chú, video, đề tài, thuật ngữ, lịch ôn, nhật ký và tiến độ.</p>'+
     '<div>'+studyButton('Xuất bản sao JSON','export')+'</div>'+
     '<label>Nhập bản sao<input type="file" id="study-import" accept=".json,application/json"></label>'+
     '<div id="study-import-preview" aria-live="polite"></div></div>');
@@ -435,7 +435,7 @@ async function studyPreviewBackup(input) {
 function studyImportBackup(replace) {
   if (!studyImport) return;
   if (replace) {
-    modal('Khôi phục từ bản sao','<p>Bài đọc, ghi chú, video, đề tài và tiến độ hiện tại sẽ được thay bằng dữ liệu trong tệp.</p>'+
+    modal('Khôi phục từ bản sao','<p>Mọi dữ liệu Học Phật hiện tại, gồm cả thuật ngữ, lịch ôn và nhật ký, sẽ được thay bằng dữ liệu trong tệp.</p>'+
       '<div class="buttons study-form-actions">'+studyButton('Sao lưu dữ liệu hiện tại','export')+
       studyButton('Xác nhận khôi phục','confirm-restore',null,'primary')+studyButton('Quay lại','backup')+'</div>');
     return;
@@ -446,8 +446,9 @@ function studyImportBackup(replace) {
 function applyStudyBackup(data) {
   if (!data) return;
   const previous = state;
-  state = {...state,...data};
-  if (!save()) {
+  const {conditions, ...rest} = data;
+  state = {...state,...rest};
+  if (!save() || !savePtProgress(conditions)) {
     state = previous;
     notify('Chưa nhập được bản sao vì trình duyệt không lưu được dữ liệu.');
     return;
@@ -563,6 +564,12 @@ function studyClick(action, value, button) {
       break;
     }
     case 'backup': studyBackupDialog(); break;
+    case 'word': wordForm(state.words.find(w=>w.id===value)); break;
+    case 'word-selection': wordFromCanon(); break;
+    case 'delete-word': studyRemove(state.words,value,'Đã xóa thuật ngữ.'); break;
+    case 'sync-on': syncEnable(); break;
+    case 'sync-now': syncNow(true); break;
+    case 'sync-off': syncDisable(); break;
     case 'export': studyExportBackup(); break;
     case 'import-add': studyImportBackup(false); break;
     case 'import-restore': studyImportBackup(true); break;
@@ -577,6 +584,9 @@ function studyInput(target) {
   } else if (target.id === 'study-project-search') {
     studyView.projectSearch = target.value;
     document.querySelector('#study-project-list').innerHTML = studyProjectCards();
+  } else if (target.id === 'word-search') {
+    reviewView.query = target.value;
+    document.querySelector('#word-list').innerHTML = wordList();
   } else if (target.id === 'study-draft') {
     const project = activeProject();
     if (!project) return;
@@ -670,6 +680,14 @@ function studySubmit(formElement, field, error) {
       message = 'Đã lưu trích dẫn vào «'+project.title+'».';
       break;
     }
+    case 'word':
+      if (!field('term') || !field('meaning')) return error('Nhập thuật ngữ và nghĩa.');
+      record = {id:id||newRecordId(),term:field('term'),meaning:field('meaning'),english:field('english'),note:field('note'),
+        source:field('source'),url:field('link'),updated:studyTime()};
+      if (state.words.some(w=>w.id!==id && normalize(w.term)===normalize(record.term) && normalize(w.meaning)===normalize(record.meaning))) return error('Thuật ngữ này đã có.');
+      items = state.words;
+      message = id?'Đã sửa thuật ngữ.':'Đã thêm vào danh sách ôn.';
+      break;
     default: return;
   }
 
@@ -682,7 +700,7 @@ function studySubmit(formElement, field, error) {
   studySaved(message);
   dialog.close();
   if (next) location.hash = next;
-  else if (kind !== 'quote' || activeProject()) {
+  else if (!['quote','word'].includes(kind) || activeProject() || (kind==='word' && route().path==='#/on-tap')) {
     const previousScroll = window.scrollY;
     render();
     if (kind === 'video') window.scrollTo(0,previousScroll);

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { CATEGORY_GROUPS } from '../data/categories'
 import { quoteWithCite } from '../data/cite'
 import type { StoreConfig } from '../data/githubStore'
 import { openAtPage } from '../data/lastPage'
@@ -34,6 +35,8 @@ export default function TextSearch({
   books,
   scope,
   onScope,
+  startQuery,
+  onStarted,
   driveApiKey,
   allTopics,
   excerptActions,
@@ -45,6 +48,8 @@ export default function TextSearch({
   books: Book[]
   scope: string | null
   onScope: (s: string | null) => void
+  startQuery: string
+  onStarted: () => void
   driveApiKey?: string
   allTopics: string[]
   excerptActions: ExcerptActions
@@ -100,6 +105,7 @@ export default function TextSearch({
         const ids = new Set(series.find((x) => x.key === s.slice(3))?.entries.map((x) => x.book.id))
         return targets.filter((t) => ids.has(t.book.id))
       }
+      if (s?.startsWith('loai:')) return targets.filter((t) => t.book.categories?.includes(s.slice(5)))
       return targets
     },
     [targets, series],
@@ -112,6 +118,14 @@ export default function TextSearch({
       .filter((s) => s.n > 1)
       .sort((a, b) => b.n - a.n)
   }, [series, targets])
+  const kinds = useMemo(() => {
+    const count = new Map<string, Set<string>>()
+    for (const { book } of targets) for (const c of book.categories ?? []) count.set(c, (count.get(c) ?? new Set()).add(book.id))
+    return CATEGORY_GROUPS.flatMap((g) => g.items)
+      .map((c) => ({ id: c.id, label: c.label, n: count.get(c.id)?.size ?? 0 }))
+      .filter((c) => c.n > 1 || scope === `loai:${c.id}`)
+      .sort((a, b) => b.n - a.n)
+  }, [targets, scope])
   const only = scope?.startsWith('sach:') ? books.find((b) => b.id === scope.slice(5)) : undefined
   const toLoad = scoped.reduce((a, t) => a + (local.has(t.entry.sha) ? 0 : t.entry.size), 0)
   const bookCount = (list: Target[]) => new Set(list.map((t) => t.book.id)).size
@@ -187,6 +201,14 @@ export default function TextSearch({
     show(false)
     if (!ctl.signal.aborted) setLocal(await localShas())
   }
+  // Mở từ trang Học Phật với sẵn một thuật ngữ: tìm luôn khi có danh sách.
+  useEffect(() => {
+    if (!startQuery || !scoped.length) return
+    onStarted()
+    setQ(startQuery)
+    if (compileQuery(startQuery)) void search(startQuery)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scoped, startQuery])
   const stop = () => {
     current.current?.abort()
     setRun((r) => ({ ...r, running: false }))
@@ -266,11 +288,20 @@ export default function TextSearch({
             <span>Tìm trong</span>
             <select value={scope ?? ''} onChange={(e) => changeScope(e.target.value || null)}>
               <option value="">Mọi cuốn đã có chữ ({vi(bookCount(targets))})</option>
-              {groupsOf.map((s) => (
-                <option key={s.key} value={`bo:${s.key}`}>
-                  {s.name} ({s.n})
-                </option>
-              ))}
+              <optgroup label="Chủ đề">
+                {kinds.map((c) => (
+                  <option key={c.id} value={`loai:${c.id}`}>
+                    {c.label} ({c.n})
+                  </option>
+                ))}
+              </optgroup>
+              <optgroup label="Bộ sách">
+                {groupsOf.map((s) => (
+                  <option key={s.key} value={`bo:${s.key}`}>
+                    {s.name} ({s.n})
+                  </option>
+                ))}
+              </optgroup>
               {only && <option value={`sach:${only.id}`}>Chỉ cuốn: {only.title}</option>}
             </select>
           </label>

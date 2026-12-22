@@ -44,8 +44,10 @@ export type Route = {
   /** Trang tác giả, nhân vật: null là danh sách chung */
   person: string | null
   series: string | null
-  /** Trang Tìm trong sách: null là mọi cuốn, 'bo:<mã bộ>' hoặc 'sach:<id>' */
+  /** Trang Tìm trong sách: null là mọi cuốn, 'bo:<mã bộ>', 'loai:<mã chủ đề>' hoặc 'sach:<id>' */
   textScope: string | null
+  /** Cụm từ cần tìm ngay khi mở trang Tìm trong sách từ nơi khác (?tu=…); không ghi lại vào địa chỉ. */
+  textQuery?: string
 }
 
 export const EMPTY_ROUTE: Route = {
@@ -133,7 +135,7 @@ export function parseRoute(hash: string): Route {
   if (parts[0] === 'goi-y') return { ...r, page: 'suggest' }
   if (parts[0] === 'xep-ke') return { ...r, page: 'shelves' }
   if (parts[0] === 'bo-sach') return { ...r, page: 'series', series: parts[1] ?? null }
-  if (parts[0] === 'tim-trong-sach') return { ...r, page: 'texts', textScope: new URLSearchParams(qs).get('trong') }
+  if (parts[0] === 'tim-trong-sach') return { ...r, page: 'texts', textScope: new URLSearchParams(qs).get('trong'), ...(new URLSearchParams(qs).get('tu') ? { textQuery: new URLSearchParams(qs).get('tu')! } : {}) }
   if (parts[0] === 'tac-gia') return { ...r, page: 'people', person: parts[1] ?? null }
   if (parts[0] === 'tai-lieu-tham-khao') return { ...r, page: 'refs', refList: parts[1] ?? null }
   if (parts[0] === 'trich-dan') return { ...r, page: 'quotes', topic: new URLSearchParams(qs).get('chu-de') }

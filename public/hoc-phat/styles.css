@@ -218,3 +218,49 @@ main{padding:18px 14px 55px}.intro-grid,.reader-grid,.research-grid{grid-templat
 .abhidhamma-sheet .canon-text-credit { margin-inline:0 }
 .abhidhamma-frame { display:block; width:100%; height:clamp(420px,72dvh,900px); margin-top:12px; border:1px solid var(--line); border-radius:8px; background:white }
 .canon-reader-options .canon-font[hidden] { display:none }
+
+.review-today { display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:12px }
+.review-today > div:first-child { flex:1 1 260px }
+.review-card { max-width:640px; margin-inline:auto; text-align:center; padding-block:28px }
+.review-front { font:700 clamp(1.5rem,5.5vw,2.1rem)/1.35 var(--serif); margin:10px 0 18px; overflow-wrap:anywhere }
+.review-question { font:1.15rem/1.6 var(--serif); margin:10px 0 18px }
+.review-back { border-top:1px solid var(--line); padding-top:16px; margin-top:16px; display:grid; gap:6px; justify-items:center }
+.review-answer { font-size:1.3rem; font-weight:700; color:var(--red-dark) }
+.review-grades { justify-content:center; margin-top:18px }
+.review-grades .btn { min-width:96px }
+.review-keys { text-align:center; margin-top:10px }
+.review-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px }
+.review-options .btn { white-space:normal; min-height:52px; overflow-wrap:anywhere }
+.review-options .btn:disabled { opacity:1 }
+.review-options .right { background:#e4efda; border-color:#7f9a5a; color:#39511c }
+.review-options .wrong { background:var(--soft); border-color:var(--red); color:var(--red-dark) }
+.review-wrong { display:block }
+.review-end { margin-top:16px }
+.sutta-finder { margin-top:16px; display:grid; gap:8px }
+.sutta-finder label { font-weight:650 }
+.sutta-finder input { width:100%; min-width:0; font-size:16px }
+.canon-entry:has(.canon-done) { grid-template-columns:clamp(74px,14vw,114px) minmax(0,1fr) auto }
+.canon-done { color:#47764b; font-weight:750 }
+@media(hover:none) { .review-keys { display:none } }
+@media(max-width:600px) { .section-bar .section-nav { grid-template-columns:repeat(4,minmax(0,1fr)) } }
+@media(max-width:420px) { .review-options { grid-template-columns:minmax(0,1fr) } .review-grades .btn { flex:1; min-width:0 } }
+
+.library-box { margin-top:14px; border-top:1px solid var(--line); padding-top:12px }
+.library-book h3 { font-size:1rem; overflow-wrap:anywhere }
+.library-book h3 a:hover { text-decoration:underline }
+.library-book .library-tags { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; margin-top:4px }
+.library-find { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px }
+.library-box details summary { cursor:pointer; font-weight:650; color:var(--red-dark); padding:6px 0 }
+.library-row summary { cursor:pointer; display:flex; align-items:baseline; gap:10px }
+.library-row summary h2 { font-size:1.15rem }
+.library-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:12px }
+.library-find-row { display:flex; gap:8px }
+.library-find-row input { flex:1 }
+.section-label .meta { font-size:.85rem }
+.canon-detail .library-box .btn { white-space:normal }
+.pt-pali-title .meta { font-family:var(--sans); font-size:.85rem }
+@media(max-width:620px) { .library-grid { grid-template-columns:minmax(0,1fr) } }
+.pt-text-source .pt-translation.study-text { white-space:pre-line; margin:10px 0 }
+.review-options .btn.right,.review-options .btn.right:hover { background:#e4efda; border-color:#7f9a5a; color:#39511c }
+.sutta-finder + .filters { margin-top:16px }
+@media(max-width:600px) { .section-bar nav.section-nav.tabs { grid-template-columns:repeat(4,minmax(0,1fr)) } }

@@ -31,7 +31,7 @@ function researchLanding(group) {
   const groups = group ? [group] : ['Tam tạng','Thiền'];
   return '<div class="page-head head-split"><div><h1>Nghiên cứu Phật giáo Nam tông</h1><p>Mở mảng đang làm để tra mục lục, lưu tư liệu và ghi chép theo từng chủ đề.</p></div>'+
     '<a class="btn secondary" href="'+commentaryBase+'">'+icon('book')+'Thư mục Theravāda</a></div>' +
-    (group ? '<a class="text-button" href="'+researchBase+'">Xem cả năm mảng</a>' : '')+
+    (group ? '<a class="text-button" href="'+researchBase+'">Xem cả năm mảng</a>' : '')+suttaFinder()+
     groups.map(group => '<section class="area-group"><div class="section-head"><h2>'+group+'</h2></div><div class="area-grid">'+
       researchAreas.filter(area => area.group === group).map(area =>
         '<a class="card area-card" href="'+researchHref(area)+'"><span class="icon-tile">'+icon(area.icon)+'</span><div><h3>'+area.title+'</h3><p class="kicker">'+area.pali+'</p><p class="meta">'+area.desc+'</p></div></a>'
@@ -62,7 +62,7 @@ function researchSources(area, section) {
   const extra = !section && area.extra?.length ?
     '<div class="source-list"><h3>Chú giải và luận giải</h3>'+area.extra.map(item => referenceCard(item, area)).join('')+'</div>' : '';
   return '<div class="stack"><div class="head-split"><h2>Tài liệu</h2>'+btn('Thêm nguồn','research-source','', 'plus')+'</div>'+
-    '<div class="source-list"><h3>Tư liệu tham khảo</h3>'+(defaults.length ? defaults.map(item => referenceCard(item, area)).join('') : '<p class="empty">Chưa có tài liệu gợi ý cho chủ đề này.</p>')+'</div>'+extra+commentarySection(area,section)+
+    '<div class="source-list"><h3>Tư liệu tham khảo</h3>'+(defaults.length ? defaults.map(item => referenceCard(item, area)).join('') : '<p class="empty">Chưa có tài liệu gợi ý cho chủ đề này.</p>')+'</div>'+extra+libraryBox(section&&libraryRules[section.id]?section.id:area.id,'Trong thư viện của bạn')+commentarySection(area,section)+
     '<div class="source-list"><h3>Nguồn của bạn</h3>'+(added.length ? added.map(item => referenceCard(item, area)).join('') : '<p class="empty">Chưa có nguồn tự thêm.</p>')+'</div></div>';
 }
 function journalCards(area,section) {
@@ -131,7 +131,7 @@ function openResearchForm(action,id) {
   const hidden = '<input type="hidden" name="record-id" value="'+esc(item.id)+'">';
   const scope = researchSectionField(area, existing ? item.section : section?.id);
   if (isSource) {
-    modal(heading,form(hidden+formField('Tên tài liệu','title',item.title,{required:true})+
+    modal(heading,form(hidden+(existing?'':libraryPicker())+formField('Tên tài liệu','title',item.title,{required:true})+
       '<label>Loại tài liệu<select name="kind">'+sourceTypes.map(kind => '<option'+(item.kind===kind?' selected':'')+'>'+kind+'</option>').join('')+'</select></label>'+
       scope+formField('Tác giả, dịch giả hoặc ấn bản','detail',item.detail,{max:240})+
       formField('Mã văn bản, số trang hoặc mốc thời gian','location',item.location)+formField('Đường dẫn','url',item.url,{type:'url'})+
