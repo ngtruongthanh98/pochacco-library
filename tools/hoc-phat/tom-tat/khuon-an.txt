@@ -1,0 +1,315 @@
+# tamtu
+D vs Hai loại tâm | Không tu = khó dùng; đem hại; đem khổ | Có tu = dễ dùng; đem lợi; đem lạc
+K citta=tâm; bhāvita=được tu tập; danta=được điều phục
+# thienphap
+D vs Pháp nào làm thiện pháp tăng | Giảm = phóng dật; lười; nhiều muốn; không biết đủ; tác ý sai; bạn xấu | Tăng = không phóng dật; tinh tấn; ít muốn; biết đủ; tác ý đúng; bạn lành
+K appamāda=không phóng dật; appicchatā=ít muốn; santuṭṭhi=biết đủ; kalyāṇamittatā=có bạn lành
+# taiphap
+D vs Hai cách cho | Tài vật = giúp thân, một lúc | Pháp = giúp giải thoát: hơn
+K āmisa=tài vật; dhammadāna=pháp thí
+# haidoi
+D vs Năm cặp | Nên bỏ = giận, hiềm hận; gièm pha, khinh; ganh, keo; dối, lừa; vô tàm, vô úy | Nên có = các pháp ngược lại
+K kodha=giận; upanāha=hiềm hận; issā=ganh; macchariya=keo; māyā=dối
+# ngutri
+D vs Nhận ra người ngu, người trí | Người ngu = ba điều sai nêu trong bài: tự hại, bị chê, tạo vô phước | Người trí = ba điều đúng: không tự hại, được khen, tạo phước
+K bāla=người ngu; paṇḍita=người trí
+# thietthuc
+D > Thấy ngay trong hiện tại | Tham, sân, si điều khiển > Nghĩ hại mình, hại người > Tâm khổ, ưu > Bỏ tham, sân, si > Không nghĩ hại, không khổ: tự thấy
+K sandiṭṭhika=thiết thực hiện tại; nibbāna=Niết-bàn
+# baminh
+D : Ba minh trong Luật bậc Thánh | Nhớ đời trước | Thấy chúng sinh sinh tử theo nghiệp | Lậu tận
+K tevijja=ba minh; pubbenivāsa=đời trước; dibbacakkhu=thiên nhãn; āsavakkhaya=lậu tận
+# bahoc
+D : Ba học | Tăng thượng giới = giữ giới bổn | Tăng thượng tâm = bốn thiền | Tăng thượng tuệ = biết Tứ đế, lậu tận
+K sikkhā=học; adhisīla=tăng thượng giới; adhicitta=tăng thượng tâm; adhipaññā=tăng thượng tuệ
+# bahocqua
+D > Trọn đến đâu, quả đến đó | Trọn giới: Dự lưu, Nhất lai > Trọn thêm định: Bất lai > Trọn thêm tuệ: A-la-hán
+K sikkhā=học; paripūrakārī=làm trọn
+# nguaquy
+D : Ngựa quý và tỳ-khưu | Sắc = có giới | Sức = tinh tấn | Tốc độ = mức chứng ngộ nêu trong bài
+K ājānīya=ngựa thuần chủng
+# nguaba
+D : Ba loại ngựa và tỳ-khưu | Tốc độ = biết Tứ đế (hoặc quả nêu trong bài) | Sắc = trả lời trôi chảy về Pháp và Luật | Sức = được nhiều cúng dường | Hạng ba = đủ cả ba
+# mainha
+D vs Mái nhà | Lợp xấu = nóc, kèo, vách đều ướt, mục: tâm không giữ thì thân, lời, ý hư | Lợp tốt = tất cả đều khô, bền: tâm được giữ
+# bahong
+D vs Ba hỏng và ba thành | Hỏng = giới: mười nghiệp ác; tâm: tham, sân; kiến: tà kiến | Thành = giới; tâm; kiến ngược lại
+K sīlavipatti=hỏng giới; diṭṭhisampadā=thành tựu kiến
+# batrong
+D : Ba trong sạch | Thân = không giết; không trộm; không tà hạnh | Lời = không dối; không hai lưỡi; không thô ác; không phù phiếm | Ý = không tham; không sân; chánh kiến
+K soceyya=sự trong sạch
+# banghiep
+D vs Ba nghiệp | Bất thiện = thân; lời; ý: địa ngục, tự đào mình | Thiện = thân; lời; ý: sinh thiên, tạo phước
+K kāyakamma=thân nghiệp; vacīkamma=khẩu nghiệp; manokamma=ý nghiệp
+# bonphap
+D : Bốn pháp của bậc Thánh | Giới | Định | Tuệ | Giải thoát
+K sīla=giới; samādhi=định; paññā=tuệ; vimutti=giải thoát
+# bonnoluc
+D : Bốn nỗ lực | Phòng hộ = giữ các căn | Từ bỏ = không dung ác tầm | Tu tập = bảy giác chi | Hộ trì = giữ tướng của định
+K saṁvara=phòng hộ; pahāna=từ bỏ; bhāvanā=tu tập; anurakkhaṇa=hộ trì
+# bonthienvi
+D : Bốn lối đi sai (thiên vị) | Vì thương | Vì ghét | Vì mê lầm | Vì sợ
+K agati=lối đi sai; chanda=thương, muốn; dosa=ghét; moha=si; bhaya=sợ
+# tunhiep
+D : Tứ nhiếp pháp | Bố thí | Lời dịu dàng | Làm lợi ích | Đối xử như nhau
+K saṅgahavatthu=nhiếp pháp; peyyavajja=ái ngữ; atthacariyā=lợi hành; samānattatā=đồng sự
+# trongphap
+D vs Trọng cái gì | Trọng giận, gièm pha, lợi lộc, cung kính = không lớn trong Pháp, như hạt giống thối | Trọng Chánh pháp = lớn mạnh trong Pháp
+# vochong
+D : Bốn cặp vợ chồng | Chồng ác, vợ ác = tử thi với tử thi | Chồng ác, vợ lành = tử thi với thiên nữ | Chồng lành, vợ ác = thiên nam với tử thi | Cả hai lành = thiên nam với thiên nữ
+# chothucan
+D : Cho vật thực là cho | Sống lâu | Sắc đẹp | An lạc | Sức mạnh
+K āyu=thọ; vaṇṇa=sắc; sukha=lạc; bala=sức
+# xuonglen
+D vs Hai hướng đi | Các pháp xấu nêu trong bài = tự hại, bị chê, rơi địa ngục | Bỏ chúng = không tự hại, được khen, sinh cõi trời
+K niraya=địa ngục; sagga=cõi trời
+# toisang
+D : Bốn hạng | Tối đến tối = nghèo hèn, làm ác | Tối đến sáng = nghèo hèn, làm lành | Sáng đến tối = sang giàu, làm ác | Sáng đến sáng = sang giàu, làm lành
+K tama=tối; joti=sáng
+# bonsamon
+D : Bốn hạng sa-môn | Bất động = còn học, đang tiến | Sen trắng = lậu tận, không có tám giải thoát | Sen hồng = lậu tận, có tám giải thoát | Tinh tế = được cúng dường nhiều mà không dính: chính là Phật
+K samaṇa=sa-môn; puṇḍarīka=sen trắng; paduma=sen hồng
+# chiquan
+D : Tâm chỉ và tuệ quán | Có chỉ, thiếu quán = hãy tập quán | Có quán, thiếu chỉ = hãy tập chỉ | Thiếu cả hai = gắng như đầu đang cháy | Có cả hai = tiến đến lậu tận
+K cetosamatha=tâm chỉ; adhipaññādhammavipassanā=tuệ quán pháp
+# loiminhnguoi
+D : Bốn hạng | Không lợi mình, không lợi người = kém nhất | Lợi người, không lợi mình | Lợi mình, không lợi người | Lợi cả hai = cao nhất
+K attahita=lợi mình; parahita=lợi người
+# bontuong
+D : Bề ngoài và bên trong | Dáng đẹp, không thấy Tứ đế | Dáng thường, thấy Tứ đế | Không cả hai | Cả hai
+# phamthanh
+D vs Cùng một tầng thiền | Phàm phu = hết thọ ở cõi Phạm thiên, có thể rơi vào khổ cảnh | Thánh đệ tử = hết thọ, nhập Niết-bàn từ đó
+# quantrongthien
+D > Quán ngay trong thiền | Vào tầng thiền > Sắc, thọ, tưởng, hành, thức ở đó là vô thường, khổ, vô ngã > Chết sinh cõi Tịnh cư: khác hẳn phàm phu
+K suddhāvāsa=Tịnh cư
+# tronbahoc
+D : Bốn hạng | Không trọn gì | Trọn giới | Trọn giới, định | Trọn giới, định, tuệ
+# bonsang
+D : Bốn thứ sáng | Mặt trăng | Mặt trời | Lửa | Tuệ = sáng nhất
+K paññāpabhā=ánh sáng của tuệ
+# bonloi
+D vs Bốn lối nói | Ác = nói dối; hai lưỡi; thô ác; phù phiếm | Thiện = nói thật; hòa giải; dịu dàng; có suy xét
+K vacīduccarita=ác hạnh về lời; vacīsucarita=thiện hạnh về lời
+# bondaolo
+D : Bốn đạo lộ | Khổ, chậm chứng | Khổ, mau chứng | Lạc, chậm chứng | Lạc, mau chứng = hơn cả
+K paṭipadā=đạo lộ; dandhābhiññā=chậm chứng; khippābhiññā=mau chứng
+# totxau
+D : Bốn mức | Xấu = tự làm ác | Xấu hơn = còn xúi người | Tốt = tự bỏ ác | Tốt hơn = còn khuyên người bỏ
+K sappurisa=bậc chân nhân
+# bonnghiep
+D : Bốn loại nghiệp | Đen, quả đen = có hại | Trắng, quả trắng = không hại | Đen trắng, quả đen trắng = lẫn lộn | Không đen không trắng = tư để bỏ cả ba, đưa đến nghiệp diệt
+K kamma=nghiệp; kaṇha=đen; sukka=trắng; kammakkhaya=nghiệp tận
+# bonpheptue
+D > Bốn pháp làm lớn trí tuệ | Gần bậc chân nhân > Nghe Chánh pháp > Như lý tác ý > Thực hành pháp đúng theo pháp
+K sappurisasaṁseva=gần chân nhân; yoniso manasikāra=như lý tác ý
+# loithanh
+D vs Bốn lời nói (thấy, nghe, cảm, biết) | Không thánh = có nói không; không nói có | Thánh = có nói có; không nói không
+K diṭṭha=thấy; suta=nghe; muta=cảm; viññāta=biết
+# nguabon
+D : Ngựa quý và tỳ-khưu | Sắc = có giới | Sức = tinh tấn | Tốc độ = chứng ngộ nêu trong bài | Thân hình = được y, vật thực, chỗ ở, thuốc
+# bonmuc
+D : Bốn mức dự phần | Tự làm | Xúi người làm | Tán thành | Khen việc ấy
+# namluchuuhoc
+D : Năm lực của hữu học | Tín | Tàm = biết thẹn | Úy = biết sợ lỗi | Tấn | Tuệ
+K sekhabala=lực hữu học; hirī=tàm; ottappa=úy
+# namphan
+D : Năm phần của Pháp | Giới | Định | Tuệ | Giải thoát | Giải thoát tri kiến
+K dhammakkhandha=pháp uẩn; vimuttiñāṇadassana=giải thoát tri kiến
+# namtaisan
+D : Năm tài sản của người có lòng tin | Tín = tin sự giác ngộ của Phật | Giới = năm giới | Văn = nghe học nhiều | Thí = lòng không keo kiệt | Tuệ = thấy sinh diệt
+K sampadā=thành tựu; saddhā=tín; suta=văn; cāga=thí
+# namkhongduoc
+D : Năm điều không ai tránh được | Cái phải già thì già | Phải bệnh thì bệnh | Phải chết thì chết | Phải tận thì tận | Phải mất thì mất
+D > Nhổ mũi tên sầu | Mất mát đến > "Không chỉ riêng ta, mọi loài đều vậy" > Than khóc chỉ hại thân, bỏ việc > Không sầu > Tiếp tục việc phải làm
+K sokasalla=mũi tên sầu
+# namchitancan
+D : Năm chi tinh cần | Có lòng tin nơi Như Lai | Ít bệnh | Không gian dối | Siêng năng | Có tuệ thấy sinh diệt
+K padhāniyaṅga=chi tinh cần
+# namtuong
+D > Tưởng tu đúng | Tu tập nhiều các tưởng nêu trong bài > Quả lớn, lợi ích lớn > Chìm vào bất tử > Đích là bất tử
+K saññā=tưởng; amata=bất tử
+# namquan
+D : Năm pháp quán | Bất tịnh trong thân | Ghê tởm trong thức ăn | Không ưa mọi thế gian | Vô thường trong mọi hành | Tưởng về cái chết
+K asubhānupassī=quán bất tịnh; maraṇasaññā=tưởng chết
+# namnguy
+D > Nghĩ về ngày mai để gắng hôm nay | Nguy hiểm chưa đến nhưng có thể đến > Lúc ấy khó tu > Vậy gắng ngay bây giờ > Để chứng điều chưa chứng
+K anāgatabhaya=nguy hiểm tương lai
+# truonglao
+D vs Vị trưởng lão | Không được mến = có năm điều xấu | Được mến, kính, noi theo = có năm điều tốt
+K thera=trưởng lão
+# huuhocsuy
+D vs Bậc hữu học | Suy = ưa việc; ưa nói; ưa ngủ; ưa tụ họp; không xét tâm mình | Không suy = ngược lại
+K sekha=hữu học; parihāna=suy giảm
+# hoitho5
+D > Giúp niệm hơi thở mau thành | Ít việc > Ăn ít > Ít ngủ > Nghe nhiều > Xét tâm đã giải thoát đến đâu
+K ānāpānassati=niệm hơi thở; akuppa=bất động
+# namhoa
+D : Sống hòa hợp | Từ trong việc làm | Từ trong lời nói | Từ trong ý nghĩ | Cùng giữ giới | Cùng một cái thấy
+K mettā=từ; sabrahmacārī=bạn đồng tu
+# namkeo
+D : Năm loại keo kiệt | Chỗ ở | Gia đình thí chủ | Lợi lộc | Khen ngợi | Pháp = tệ nhất
+K macchariya=keo kiệt
+# niphap
+D vs Khen chê và tín thí | Vào địa ngục = khen, chê, tin, nghi mà không xét; làm hỏng vật tín thí | Sinh thiên = xét kỹ rồi mới khen chê; giữ gìn tín thí
+# nghephap
+D vs Nghe Pháp | Không vào được chánh đạo = khinh lời, khinh người, khinh mình; tâm tán loạn; tác ý sai | Vào được = không khinh; nhất tâm; tác ý đúng
+K saddhamma=Chánh pháp; sammatta=chánh tánh
+# phapmat
+D vs Chánh pháp mất hay còn | Mất = học, giảng, tụng, suy xét, thực hành không cẩn thận | Còn = học, giảng, tụng, suy xét, thực hành cẩn thận
+K saddhamma=Chánh pháp; sammosa=mất, lẫn
+# namdauda
+D : Năm lý do làm việc ấy | Vì ngu | Vì ác dục, muốn được khen | Vì điên | Vì Phật khen | Vì ít muốn, biết đủ, viễn ly = đáng khen nhất, như váng sữa đề hồ
+K dhutaṅga=hạnh đầu-đà; appicchatā=ít muốn
+# trutri
+D vs Vị trụ trì | Đáng quý = có giới; đa văn; nói dịu; có thiền; lo cho chùa và cư sĩ | Đáng chê = khen chê không xét; keo kiệt; phí của tín thí
+K āvāsika=tỳ-khưu trụ xứ
+# achanh
+D vs Ác hạnh và thiện hạnh | Ác hạnh = tự trách; người trí chê; tiếng xấu; chết mê loạn; khổ cảnh | Thiện hạnh = không tự trách; được khen; tiếng tốt; chết tỉnh; cõi lành
+K duccarita=ác hạnh; sucarita=thiện hạnh
+# dangcung
+D > Vì sao đáng cúng dường | Có các phẩm chất nêu trong bài > Đáng được cung kính, tiếp đãi, cúng dường > Là ruộng phước vô thượng cho đời
+K āhuneyya=đáng cung kính; dakkhiṇeyya=đáng cúng dường; puññakkhetta=ruộng phước
+# sauvothuong
+D : Sáu điều vô thượng | Thấy = gặp Như Lai, đệ tử Ngài | Nghe = nghe Pháp | Được = được lòng tin | Học = tăng thượng giới, tâm, tuệ | Hầu = phục vụ Như Lai, đệ tử Ngài | Nhớ = niệm Như Lai
+K anuttariya=vô thượng
+# sautuyniem
+D : Sáu tùy niệm | Phật | Pháp | Tăng | Giới | Thí | Chư thiên
+D > Tùy niệm đưa đến định | Nhớ các ân đức > Tham, sân, si không vây tâm > Hân hoan > Hỷ > Khinh an > Lạc > Định
+K anussati=tùy niệm
+# lucghoa
+D : Sáu pháp hòa kính | Thân từ | Khẩu từ | Ý từ | Chia sẻ lợi lộc | Cùng giữ giới | Cùng một thánh kiến
+K sāraṇīyadhamma=pháp đáng nhớ, hòa kính
+# uasau
+D vs Sống thế nào, chết thế ấy | Chết không tốt = ưa việc; ưa nói; ưa ngủ; ưa tụ họp; ưa gần gũi; ưa hý luận | Chết tốt = không ưa sáu thứ ấy
+K papañca=hý luận
+# batam
+D vs Ba tầm | Xấu = dục; sân; hại | Tốt = xuất ly; vô sân; vô hại
+K vitakka=tầm; nekkhamma=xuất ly; avihiṁsā=vô hại
+# sauduluu
+D : Sáu pháp bậc Dự lưu đã bỏ | Thân kiến | Nghi | Giới cấm thủ | Tham đưa đến khổ cảnh | Sân đưa đến khổ cảnh | Si đưa đến khổ cảnh
+K sakkāyadiṭṭhi=thân kiến; vicikicchā=nghi; sīlabbataparāmāsa=giới cấm thủ
+# khongthe
+D > Vì sao không thể | Đã thấy Pháp > Hết thân kiến, nghi > Sáu điều ấy không còn chỗ khởi
+K diṭṭhisampanna=người đủ chánh kiến; abhabbaṭṭhāna=điều không thể
+# thuanthu
+D > Thấy đúng mới tiến | Thấy vô thường, khổ, vô ngã, Niết-bàn là lạc > Có thuận nhẫn > Vào chánh tánh > Bốn quả
+K anulomikā khanti=thuận nhẫn; sammattaniyāma=chánh tánh ly sinh
+# bapha
+D > Bỏ bằng cái đối trị | Ba pháp phải bỏ > Ba pháp đối trị nêu trong bài > Tu tập > Ba pháp kia hết
+K pahāna=từ bỏ; bhāvanā=tu tập
+# duocmen
+D vs Bạn đồng tu mến hay không | Không mến = có các điều xấu nêu trong bài | Mến, kính = có các điều ngược lại: ít muốn, tàm, úy, chánh kiến
+K sabrahmacārī=bạn đồng tu
+# bayluc
+D : Bảy lực | Tín | Tấn | Tàm | Úy | Niệm | Định | Tuệ
+K bala=lực
+# baytaisan
+D : Bảy tài sản bậc Thánh | Tín | Giới | Tàm | Úy | Văn | Thí | Tuệ
+K ariyadhana=thánh tài
+# baykietsu
+D : Bảy kiết sử | Ưa thích | Chống đối | Kiến | Nghi | Mạn | Hữu tham | Vô minh
+K saṁyojana=kiết sử
+# baytuymien
+D : Bảy tùy miên | Dục tham | Sân | Kiến | Nghi | Mạn | Hữu tham | Vô minh
+K anusaya=tùy miên
+# baynuoc
+D : Bảy pháp không suy của người Vajjī | Thường họp bàn | Họp, giải tán, làm việc trong hòa hợp | Không bỏ luật cũ | Kính trưởng lão | Không cướp đoạt phụ nữ | Kính nơi thờ tự | Che chở A-la-hán
+K aparihāniyadhamma=pháp không suy giảm
+# bathoi7
+D > Pháp không suy | Các pháp nêu trong bài còn nơi Tăng > Tăng được thấy sống theo đó > Chỉ mong lớn mạnh, không suy
+K aparihāniyadhamma=pháp không suy giảm
+# baytuong
+D : Bảy tưởng | Bất tịnh | Chết | Ghê tởm thức ăn | Không ưa thế gian | Vô thường | Khổ trong vô thường | Vô ngã trong khổ
+K saññā=tưởng
+# cusi7
+D vs Cư sĩ | Suy = bỏ thăm tỳ-khưu; bỏ nghe Pháp; bỏ tập giới; mất tin; nghe để bắt lỗi; tìm ruộng phước ngoài; cúng nơi ấy trước | Không suy = ngược lại
+K upāsaka=nam cư sĩ
+# kinh7
+D : Kính trọng những gì | Phật | Pháp | Tăng | Học giới | Và các điều nêu trong bài
+K gārava=kính trọng
+# triluat
+D : Vị trì luật | Biết = tội; không tội; tội nhẹ; tội nặng | Có = giới; bốn thiền; lậu tận
+K vinayadhara=vị trì luật; āpatti=tội
+# phabay
+D : Bảy pháp phải phá | Thân kiến | Nghi | Giới cấm thủ | Tham | Sân | Si | Mạn
+K bhikkhu=tỳ-khưu; samaṇa=sa-môn; arahā=A-la-hán
+# tamphong
+D : Tám pháp ở đời | Được – mất | Có danh – mất danh | Khen – chê | Lạc – khổ
+K lokadhamma=pháp ở đời
+# tambien
+D : Biển và giáo pháp: tám điều | Sâu dần = học, hành, chứng tuần tự | Không vượt bờ = đệ tử không vượt giới | Không chứa xác chết = Tăng không chứa người ác giới | Sông vào mất tên = bốn giai cấp thành Thích tử | Không vơi không đầy = Niết-bàn giới | Một vị mặn = một vị giải thoát | Nhiều châu báu = 37 phẩm | Chỗ ở loài lớn = bốn đôi tám vị
+# cusituloi
+D : Thế nào là cư sĩ | Là cư sĩ = quy y Phật, Pháp, Tăng | Có giới = giữ năm giới | Lợi mình = tự có tín, giới, thí, thăm tỳ-khưu, nghe Pháp, nhớ, xét nghĩa, thực hành | Lợi cả người = khuyên người cũng làm vậy
+K upāsaka=nam cư sĩ
+# bacquan
+D : Tám chi của Uposatha | Không sát sinh | Không trộm cắp | Không dâm | Không nói dối | Không uống rượu | Không ăn phi thời | Không múa hát, trang sức | Không nằm giường cao rộng
+K uposatha=ngày trai giới; aṭṭhaṅgasamannāgata=đủ tám chi
+# khay
+D : Tám điều, theo nếp gia đình thời ấy | Dậy trước ngủ sau | Kính người chồng kính | Khéo việc nhà | Biết chăm người làm | Giữ của | Quy y | Giữ năm giới | Rộng lòng bố thí
+# bontamloi
+D : Lợi ích đời này và đời sau | Đời này = siêng năng; giữ gìn; bạn lành; sống cân đối | Đời sau = tín; giới; thí; tuệ
+K uṭṭhāna=siêng năng; ārakkha=giữ gìn; samajīvitā=sống cân đối
+# tamnguoi
+D : Bốn đôi, tám vị | Dự lưu = đạo; quả | Nhất lai = đạo; quả | Bất lai = đạo; quả | A-la-hán = đạo; quả
+K magga=đạo; phala=quả
+# duchominh
+D : Các phần cho mình và cho người | Cho mình = nhớ Pháp; xét nghĩa; thực hành | Cho người = nói hay; chỉ dạy, khích lệ được
+# tronphan
+D > Trọn từng phần | Tín > Giới > Đa văn > Giảng Pháp > Vào hội chúng, tự tin > Bốn thiền (hoặc các giải thoát tịch tịnh) > Lậu tận
+# bontri
+D : Bốn pháp tu thêm | Bất tịnh = bỏ tham | Từ = bỏ sân | Niệm hơi thở = cắt tầm | Tưởng vô thường = nhổ ngã mạn
+K ānāpānassati=niệm hơi thở; aniccasaññā=tưởng vô thường; asmimāna=ngã mạn
+# tutuyenbo9
+D : Tự biết mình là Dự lưu | Lắng năm sợ hãi = giữ trọn năm giới | Bốn dự lưu phần = tin Phật; tin Pháp; tin Tăng; giới bậc Thánh ưa
+K vera=oán thù; sotāpattiyaṅga=dự lưu phần
+# khonghoi
+D > Như cây đủ cành lá | Giới > Không hối hận > Hân hoan > Hỷ > Khinh an > Lạc > Định > Tri kiến như thật > Nhàm chán, ly tham > Giải thoát tri kiến
+K avippaṭisāra=không hối hận; pāmojja=hân hoan; upanisā=duyên gần
+# muoimot
+D > Pháp chảy sang pháp | Giới > Không hối hận > Hân hoan > Hỷ > Khinh an > Lạc > Định > Tri kiến > Nhàm chán > Ly tham > Giải thoát tri kiến
+K dhammatā=lẽ tự nhiên của pháp; avippaṭisāra=không hối hận
+# muoichecho
+D : Mười pháp che chở | Giới | Đa văn | Bạn lành | Dễ dạy | Khéo lo việc chung | Ưa Pháp | Tinh tấn | Biết đủ | Niệm | Tuệ
+K nāthakaraṇadhamma=pháp làm chỗ che chở
+# thanhcu
+D : Mười thánh cư | Bỏ năm = năm triền cái | Đủ sáu = xả trước sáu trần | Một bảo vệ = niệm | Bốn chỗ dựa = suy xét rồi dùng; nhẫn; tránh; trừ | Bỏ chân lý riêng | Dứt tìm cầu | Tư duy không đục | Thân hành lắng = tứ thiền | Tâm khéo giải thoát | Tuệ khéo giải thoát
+K ariyavāsa=thánh cư
+# muoiluc
+D : Mười lực của Như Lai | Biết điều có thể, không thể | Biết quả của nghiệp | Biết mọi con đường đưa đến đâu | Biết thế giới nhiều giới | Biết khuynh hướng của người | Biết căn cơ của người | Biết ô nhiễm, trong sạch của thiền định | Nhớ đời trước | Thiên nhãn | Lậu tận
+K dasabala=mười lực
+# muoicauhoi
+D : Mười câu hỏi lớn | Một = mọi loài sống nhờ thức ăn | Hai = danh và sắc | Ba = ba thọ | Bốn = bốn thức ăn | Năm = năm thủ uẩn | Sáu = sáu nội xứ | Bảy = bảy thức trú | Tám = tám pháp ở đời | Chín = chín chỗ ở của chúng sinh | Mười = mười ác nghiệp
+K mahāpañha=câu hỏi lớn
+# muoithay
+D : Mười đức của người thầy | Tự mình = có giới; đa văn; thuộc giới bổn | Với học trò = chăm khi bệnh; dẹp bất mãn; gỡ nghi; gỡ tà kiến | Dạy được = tăng thượng giới; tâm; tuệ
+K upajjhāya=thầy tế độ; ācariya=thầy dạy; nissaya=nương tựa
+# chiare
+D vs Tăng chia rẽ hay hòa hợp | Chia rẽ = nói phi pháp là pháp; phi luật là luật; điều Phật không nói là có nói… | Hòa hợp = nói pháp là pháp; luật là luật; điều Phật nói là có nói…
+K saṅghabheda=chia rẽ Tăng; saṅghasāmaggī=Tăng hòa hợp
+# soiguong
+D > Soi tâm như soi gương | Tự hỏi: ta hay tham? sân? hôn trầm? trạo cử? nghi? giận? lười? > Thấy vết thì gắng lau, gấp như cháy đầu > Không thấy vết: vững trong thiện pháp, gắng tiếp
+K paccavekkhaṇā=xét lại; sacitta=tâm mình
+# muoituong
+D : Mười tưởng | Tu để = quả lớn; chìm vào bất tử | Gồm = bất tịnh; chết; ghê tởm thức ăn; không ưa đời; vô thường; khổ; vô ngã; và các tưởng nêu trong bài
+K saññā=tưởng; amatogadha=chìm vào bất tử
+# vongthucan
+D > Thức ăn của vô minh | Gần người xấu > Nghe phi diệu pháp > Bất tín > Tác ý sai > Thất niệm > Không giữ căn > Ba ác hạnh > Năm triền cái > Vô minh
+D > Thức ăn của minh và giải thoát | Gần bậc chân nhân > Nghe diệu pháp > Tín > Tác ý đúng > Niệm tỉnh giác > Giữ căn > Ba thiện hạnh > Bốn niệm xứ > Bảy giác chi > Minh, giải thoát
+K avijjā=vô minh; bhavataṇhā=hữu ái; āhāra=thức ăn
+# muoihang
+D : Mười hạng | Xong ở đây = nhiều nhất bảy đời; hai ba đời; một đời; Nhất lai; A-la-hán hiện tại | Xong sau khi rời đây = năm hạng Bất lai
+# muoidetai
+D : Mười đề tài nên nói | Ít muốn | Biết đủ | Viễn ly | Không quấn quýt | Tinh tấn | Giới | Định | Tuệ | Giải thoát | Giải thoát tri kiến
+K kathāvatthu=đề tài
+# muoitachanh
+D vs Mười tà, mười chánh | Tà = kiến; tư duy; ngữ; nghiệp; mạng; tinh tấn; niệm; định; trí; giải thoát | Chánh = cũng mười chi ấy, đúng
+K micchatta=tà tánh; sammatta=chánh tánh; sammāñāṇa=chánh trí; sammāvimutti=chánh giải thoát
+# muoinghiep2
+D : Mười nghiệp: ác và thiện | Thân = sát sinh; trộm cắp; tà hạnh | Lời = nói dối; hai lưỡi; thô ác; phù phiếm | Ý = tham; sân; tà kiến | Thiện = bỏ cả mười
+K kammapatha=nghiệp đạo; kusala=thiện; akusala=bất thiện
+# tuongdiet
+D > Không tưởng về gì mà vẫn có tưởng | Không đất, nước, lửa, gió, vô sắc, đời này, đời sau, điều thấy nghe > Còn một tưởng: "Đây là tịch tịnh, đây là vi diệu" > Mọi hành lắng, ái tận > Niết-bàn
+K santa=tịch tịnh; paṇīta=vi diệu; sabbasaṅkhārasamatha=mọi hành lắng
+# chanbo
+D : Người chăn bò và tỳ-khưu | Biết sắc = biết bốn đại và sắc y sinh | Biết tướng = biết ngu, trí qua việc làm | Nhặt trứng ruồi = bỏ ác tầm | Băng vết thương = phòng hộ căn | Hun khói = giảng Pháp cho người | Biết chỗ lội = hỏi bậc đa văn | Biết chỗ uống = hoan hỷ khi nghe Pháp | Biết đường = biết Bát chánh đạo | Biết bãi cỏ = bốn niệm xứ | Không vắt cạn sữa = biết lượng khi nhận | Quý bò đầu đàn = kính trưởng lão
+K gopālaka=người chăn bò
