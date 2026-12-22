@@ -1148,3 +1148,33 @@ picture { display: contents; }
 .overdue { color: var(--red-dark); }
 .retry-row { justify-content: center; }
 .offline-note { margin: 10px 0; padding: 10px 14px; border-radius: 12px; background: #fdf0d9; border: 1.5px solid var(--gold); }
+
+/* Tìm sách theo đề tài */
+.topic-finder { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.topic-finder > * { margin-block: 0; }
+.topic-form { display: grid; gap: 8px; }
+.topic-form textarea { width: 100%; }
+.topic-form .actions { justify-content: flex-end; align-items: center; }
+.topic-concepts { display: grid; gap: 10px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--paper); }
+.topic-missing { margin: 0; color: #7a5600; }
+.topic-sec { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.topic-sec > .small-btn { justify-self: start; }
+.topic-sec h3, .topic-sec p { margin: 0; }
+.topic-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.topic-row { display: flex; gap: 12px; align-items: flex-start; padding: 10px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--paper); }
+.topic-row.on { border-color: var(--red); background: #fdf3ec; }
+.topic-row > input { flex: none; width: 20px; height: 20px; margin-top: 4px; }
+.topic-row .cover-sm { width: 46px; height: 66px; flex: none; }
+.topic-body { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; overflow-wrap: anywhere; }
+.topic-title { font-weight: 700; text-align: left; justify-self: start; }
+.topic-why, .topic-tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.topic-why span { font-size: 0.8rem; padding: 1px 8px; border-radius: 99px; background: #eef4e4; color: #4f6a16; }
+.topic-why span.near { background: transparent; border: 1px dashed #b9c79a; }
+.topic-tags details { flex-basis: 100%; font-size: 0.88rem; }
+.topic-tags details ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; max-height: 260px; overflow-y: auto; }
+.topic-bar { position: sticky; bottom: 10px; z-index: 5; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 10px 14px; border-radius: 14px; background: var(--cream); border: 1.5px solid var(--red); box-shadow: 0 8px 24px rgba(40, 22, 17, 0.2); }
+.topic-bar select { flex: 1 1 200px; min-width: 0; width: auto; }
+.refs-find { display: grid; gap: 4px; width: 100%; text-align: left; padding: 12px 14px; border-radius: 14px; background: #fdf3ec; color: var(--ink); border: 1.5px solid var(--red); font-weight: 400; }
+.refs-find b { color: var(--red-dark); }
+.refs-find:hover { background: #fbe9e4; }
+@media (max-width: 700px) { .topic-bar { padding-right: 72px; } .topic-bar select { flex-basis: 100%; } }

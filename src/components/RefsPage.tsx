@@ -297,6 +297,7 @@ export default function RefsPage({
   onOpenBook,
   onEditBook,
   onBulk,
+  onFind,
 }: {
   view: string | null
   lists: RefList[]
@@ -312,6 +313,8 @@ export default function RefsPage({
   onOpenBook: (b: Book) => void
   onEditBook: (b: Book) => void
   onBulk: (books: Book[]) => void
+  /** Mở trang tìm sách theo đề tài, kèm danh mục nhận sách nếu có */
+  onFind: (list?: RefList) => void
 }) {
   const [tempStyle, setTempStyle] = useState<StyleId>(loadStyle)
   const [tempNum, setTempNum] = useState(() => localStorage.getItem(NUM_KEY) !== '0')
@@ -347,6 +350,10 @@ export default function RefsPage({
             + Tạo danh mục
           </button>
         </form>
+        <button type="button" className="refs-find" onClick={() => onFind()}>
+          <b>Tìm sách theo đề tài</b>
+          <span className="small">Dán tên bài hoặc tóm tắt, app gom sách liên quan trong thư viện để bạn chọn vào danh mục</span>
+        </button>
         <ul className="refs-lists">
           {tempIds.length > 0 && (
             <li>
@@ -466,6 +473,9 @@ export default function RefsPage({
         onBulk={onBulk}
         headActions={
           <>
+            <button className="secondary small-btn" onClick={() => onFind(l)}>
+              Tìm theo đề tài
+            </button>
             {renaming === null && (
               <button className="link" onClick={() => setRenaming(l.name)}>
                 Đổi tên

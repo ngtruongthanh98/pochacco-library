@@ -21,6 +21,7 @@ import { buildAccountFile, isValidUsername, login, LoginError } from './auth/acc
 import { clearConfig, forgetCatalog, fetchCatalog, fetchTaxonomy, loadConfig, saveConfig, type StoreConfig } from './data/githubStore'
 import { Settings } from './components/Settings'
 // Trò chơi: gói riêng ở repo pochacco-library-game, nhúng qua git submodule tại game/
+const TopicFinder = lazy(() => import('./components/TopicFinder'))
 const GamesPage = lazy(() => import('../game/src/GamesPage'))
 import { ReaderSettings } from './components/ReaderSettings'
 import { readConfigFile, type ReaderConfig } from './data/configStore'
@@ -31,6 +32,7 @@ import type { Excerpt } from './types/excerpt'
 import { buildIndex } from './search/searchIndex'
 import { duplicateDraft, editionDraft } from './data/duplicate'
 import RefsPage from './components/RefsPage'
+import { prepareTopicFinder } from './data/topicFinderState'
 import BulkEdit from './components/BulkEdit'
 import BackupPanel, { downloadBackup, LAST_BACKUP_KEY } from './components/BackupPanel'
 import { loadRefLists, newListId, saveRefLists, type RefList } from './data/refLists'
@@ -552,6 +554,14 @@ export default function App() {
   const now = () => new Date().toISOString()
   const patchList = (id: string, patch: Partial<Pick<RefList, 'books' | 'style' | 'numbered' | 'name'>>) =>
     changeLists((ls) => ls.map((l) => (l.id === id ? { ...l, ...patch, updatedAt: now() } : l)), `Danh mục tài liệu: ${refListsRef.current.find((l) => l.id === id)?.name ?? ''}`)
+  const createList = (name: string, ids: string[]) => {
+    const id = newListId()
+    const t = now()
+    changeLists((ls) => [...ls, { id, name, style: (localStorage.getItem('pochacco-library:cite-style') as RefList['style']) || 'vn', numbered: true, books: ids, createdAt: t, updatedAt: t }], `Tạo danh mục tài liệu: ${name}`)
+    setPickTarget(id)
+    setRefView(id)
+    window.scrollTo(0, 0)
+  }
   const togglePick = (id: string) => {
     if (targetList) {
       const has = targetList.books.includes(id)
@@ -909,6 +919,32 @@ export default function App() {
               }}
             />
           )
+        ) : page === 'refs' && refView === 'tim' ? (
+          loading ? (
+            <State img="anim-read" title="Pochacco đang xem tủ sách..." />
+          ) : (
+            <Suspense fallback={<State img="anim-read" title="Pochacco đang tìm sách..." />}>
+              <TopicFinder
+                cfg={cfg}
+                books={books}
+                lists={refLists}
+                onBack={(id) => {
+                  setRefView(id)
+                  window.scrollTo(0, 0)
+                }}
+                onCreate={createList}
+                onAdd={(id, ids) => {
+                  const l = refListsRef.current.find((x) => x.id === id)
+                  if (l) patchList(id, { books: [...new Set([...l.books, ...ids])] })
+                }}
+                onOpenBook={(b) => {
+                  setPage('library')
+                  setOpenId(b.id)
+                  window.scrollTo(0, 0)
+                }}
+              />
+            </Suspense>
+          )
         ) : page === 'refs' ? (
           <RefsPage
             view={refView}
@@ -920,13 +956,12 @@ export default function App() {
               setRefView(v)
               window.scrollTo(0, 0)
             }}
-            onCreate={(name, ids) => {
-              const id = newListId()
-              const t = now()
-              changeLists((ls) => [...ls, { id, name, style: (localStorage.getItem('pochacco-library:cite-style') as RefList['style']) || 'vn', numbered: true, books: ids, createdAt: t, updatedAt: t }], `Tạo danh mục tài liệu: ${name}`)
-              setPickTarget(id)
-              setRefView(id)
+            onFind={(l) => {
+              prepareTopicFinder(l)
+              setRefView('tim')
+              window.scrollTo(0, 0)
             }}
+            onCreate={createList}
             onRename={(id, name) => patchList(id, { name })}
             onDelete={(id) => {
               changeLists((ls) => ls.filter((l) => l.id !== id), 'Xóa danh mục tài liệu')

@@ -28,6 +28,7 @@ Mỗi lần push lên nhánh `main`, workflow `.github/workflows/deploy.yml` bui
 - `src/data/catalogCache.ts`: bản sao danh mục trên máy (IndexedDB, khóa theo sha của tệp), chỉ dùng khi chọn "Ghi nhớ trên thiết bị này", xóa khi đăng xuất
 - `src/data/bookDraft.ts`: chuyển giữa bản ghi và biểu mẫu Thêm/Sửa sách; ô không sửa thì giữ nguyên giá trị gốc
 - `src/search/`: tìm kiếm (không dấu, ISBN, tên phiên âm), bộ lọc, thống kê
+- `src/search/topicFinder.ts`, `src/search/themes.ts`: tìm sách theo đề tài; thêm khái niệm hoặc từ đồng nghĩa mới vào `themes.ts`
 - `src/tests/`: kiểm thử, chạy bằng `npm test`; `npm run build` tự chạy trước khi đóng gói nên lỗi thì không triển khai
 
 ## Hình ảnh
