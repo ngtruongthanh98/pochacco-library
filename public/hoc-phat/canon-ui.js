@@ -58,7 +58,16 @@ function canonCodeContains(wanted,code) {
 }
 const arraysMatch=(a,b)=>a.length===b.length && a.every((value,index)=>value===b[index]);
 
-function canonFilter(data,query) {
+const canonSummaryText = new WeakMap();
+// Tìm được cả theo lời tóm tắt, ví dụ "mũi tên" ra SN 36.6.
+function canonSummaryWords(summaries,id) {
+  if (!summaries?.own[id]) return '';
+  let texts = canonSummaryText.get(summaries);
+  if (!texts) canonSummaryText.set(summaries,texts = new Map());
+  if (!texts.has(id)) texts.set(id,normalize(summaries.own[id][0]));
+  return texts.get(id);
+}
+function canonFilter(data,query,summaries) {
   const group=query.get('nhom-vb');
   const search=query.get('q')||'';
   const code=canonCodeParts(search);
@@ -67,11 +76,13 @@ function canonFilter(data,query) {
     if(group && group!==entry[entryAt.group]) return false;
     if(code) return canonCodeContains(code,entry[entryAt.code]) || canonCodeContains(code,entry[entryAt.id]);
     const label = normalize(entry.slice(0,5).join(' '));
-    return words.every(word=>label.includes(word));
+    if (words.every(word=>label.includes(word))) return true;
+    const phrase = words.join(' ');
+    return phrase.length > 3 && canonSummaryWords(summaries,entry[entryAt.id]).includes(phrase);
   });
 }
-function canonResultPane(data,area,section,query) {
-  const matches=canonFilter(data,query);
+function canonResultPane(data,area,section,query,summaries) {
+  const matches=canonFilter(data,query,summaries);
   const lastPage=Math.max(1,Math.ceil(matches.length/canonPageSize));
   const rawPage=Number.parseInt(query.get('trang')||'1',10);
   const page=Math.max(1,Math.min(lastPage,Number.isFinite(rawPage)?rawPage:1));
@@ -83,6 +94,7 @@ function canonResultPane(data,area,section,query) {
       '"><span class="status canon-code">'+esc(code)+'</span><span><strong>'+
       esc(canonName(entry)===code?'Văn bản '+code:canonName(entry))+'</strong>'+
       canonAlternateNames(entry).slice(0,1).map(name=>'<small>'+esc(name)+'</small>').join('')+
+      (summaries?.own[entry[entryAt.id]]?'<small class="canon-gist">'+esc(summaries.own[entry[entryAt.id]][0])+'</small>':'')+
       '</span>'+(state.suttas[entry[entryAt.id]]?.done?'<span class="canon-done" aria-label="Đã đọc" title="Đã đọc">✓</span>':'')+'</a>';
   }).join('');
   if (!matches.length) return summary+'<p class="empty">Không tìm thấy văn bản với từ khóa hoặc nhóm đã chọn.</p>';
@@ -96,21 +108,22 @@ function canonResultPane(data,area,section,query) {
     (page<lastPage?pageLink(page+1,'Trang sau'):'')+'</div>':'';
   return summary+'<div class="stack canon-results">'+links+'</div>'+paging;
 }
-function canonList(data,area,section,query) {
+const canonOverview=(data,section,query,summaries)=>summaryOverview(summaries,query.get('nhom-vb'),data.groups[query.get('nhom-vb')]||section.title);
+function canonList(data,area,section,query,summaries) {
   const groupOptions=Object.entries(data.groups);
   const groupValue=query.get('nhom-vb');
   return '<div class="stack"><div><h2>'+esc(section.title)+'</h2><p class="kicker">'+esc(section.pali)+'</p><p class="meta">'+esc(section.desc)+'</p></div>'+
-    '<form class="canon-filters" id="canon-filters" role="search"><label>Tìm mã hoặc tên văn bản<input name="q" type="search" placeholder="Ví dụ MN 118, niệm xứ, Paṭṭhāna" value="'+esc(query.get('q'))+'"></label>'+
+    '<form class="canon-filters" id="canon-filters" role="search"><label>Tìm mã, tên hoặc nội dung tóm tắt<input name="q" type="search" placeholder="Ví dụ MN 118, niệm xứ, Paṭṭhāna" value="'+esc(query.get('q'))+'"></label>'+
     (groupOptions.length>1?'<label>Nhóm văn bản<select name="nhom-vb"><option value="">Mọi nhóm</option>'+
       groupOptions.map(([key,label])=>'<option value="'+esc(key)+'"'+(key===groupValue?' selected':'')+'>'+esc(label)+'</option>').join('')+'</select></label>':'')+
-    '</form><div id="canon-list-results">'+canonResultPane(data,area,section,query)+'</div>'+
+    '</form><div id="canon-overview">'+canonOverview(data,section,query,summaries)+'</div><div id="canon-list-results">'+canonResultPane(data,area,section,query,summaries)+'</div>'+
     (section.id==='vi-tri'?'<div class="buttons"><a class="btn secondary" href="#/doc">Bài đọc mẫu về 24 duyên</a><a class="btn secondary" href="#/de-tai">Đề tài Trưởng lão Tịnh Sự</a></div>':'')+
     '<p class="meta">Mục lục theo <a href="https://suttacentral.net" target="_blank" rel="noopener noreferrer">SuttaCentral</a>. Mã theo dải được giữ nguyên khi ấn bản gộp nhiều bài hoặc điều học trong một mục.</p></div>';
 }
 function canonEditionLink(id, language, author) {
   return scOrigin+'/'+[id,language,author].map(encodeURIComponent).join('/');
 }
-function canonDetail(data,area,section,query,id) {
+function canonDetail(data,area,section,query,id,summaries) {
   const index=data.entries.findIndex(entry=>entry[entryAt.id]===id);
   if (index<0) return '<div class="stack"><p class="empty">Không tìm thấy mã trong mục này.</p><div><a class="btn secondary" href="'+esc(canonHref(area,section,query))+'">Về danh sách văn bản</a></div></div>';
   const entry=data.entries[index];
@@ -128,7 +141,7 @@ function canonDetail(data,area,section,query,id) {
   const inlineRead=canonReaderMarkup(root,aligned,id,vietnameseEdition,abhi);
   return '<article class="stack canon-detail"><div><a class="text-button" href="'+esc(lookup)+'">Danh sách '+esc(section.title)+'</a></div>'+
     '<div><span class="status canon-code">'+esc(code)+'</span><h2>'+esc(canonName(entry))+'</h2><p class="meta">'+esc(groupLabel)+'</p></div>'+
-    inlineRead+suttaDoneButton(id)+
+    summaryPanel(summaries,entry,data.groups[group]?.startsWith('Nhóm mã')||!data.groups[group]?section.title:data.groups[group])+inlineRead+suttaDoneButton(id)+
     '<details class="canon-edition-details"><summary>Thông tin văn bản và các bản dịch</summary><dl class="canon-fields">'+
     (vietnamese?'<div><dt>Tiếng Việt</dt><dd>'+esc(vietnamese)+'</dd></div>':'')+
     (pali?'<div><dt>Pāli</dt><dd>'+esc(pali)+'</dd></div>':'')+
@@ -144,12 +157,13 @@ async function renderCanonWorkspace(current) {
   const target=document.querySelector('#canon-workspace');
   if (!target || !current.section) return;
   try {
-    const data=await loadCanonIndex(current.section.id);
+    const [data,summaries]=await Promise.all([loadCanonIndex(current.section.id),loadSummaries(current.section.id)]);
     if (!target.isConnected) return;
     target.canonData=data;
+    target.canonSummaries=summaries;
     const id=current.query.get('vb');
-    target.innerHTML=id?canonDetail(data,current.area,current.section,current.query,id):
-      canonList(data,current.area,current.section,current.query);
+    target.innerHTML=id?canonDetail(data,current.area,current.section,current.query,id,summaries):
+      canonList(data,current.area,current.section,current.query,summaries);
     fillLibrary();
     if (id) loadCanonReading();
   } catch {
@@ -165,7 +179,9 @@ function updateCanonFilters(formElement) {
     if(value.trim()) params.set(name,value.trim());
   }
   history.replaceState(null,'',canonHref(current.area,current.section,params));
-  document.querySelector('#canon-list-results').innerHTML=canonResultPane(data,current.area,current.section,params);
+  const summaries=document.querySelector('#canon-workspace').canonSummaries;
+  document.querySelector('#canon-overview').innerHTML=canonOverview(data,current.section,params,summaries);
+  document.querySelector('#canon-list-results').innerHTML=canonResultPane(data,current.area,current.section,params,summaries);
 }
 
 

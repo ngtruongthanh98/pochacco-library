@@ -206,6 +206,7 @@ document.addEventListener('click', event => {
   if (action.startsWith('review-')) {reviewClick(action.slice(7),value);return;}
   if (action === 'library-retry') {loadLibrary();return;}
   if (action === 'library-quote') {quoteCondition(value);return;}
+  if (action === 'summary-words') {addSummaryWords(value,button);return;}
   if (action === 'canon-done') {toggleSuttaDone(value);return;}
   if (action.startsWith('pt-')) {ptClick(action,value);return;}
   if (action.startsWith('study-')) {

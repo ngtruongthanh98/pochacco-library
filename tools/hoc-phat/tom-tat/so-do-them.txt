@@ -1,0 +1,230 @@
+#kp1
+D > Quy y ba lần | Con xin nương tựa Phật > Con xin nương tựa Pháp > Con xin nương tựa Tăng > Lần thứ hai > Lần thứ ba
+K saraṇa=nơi nương tựa
+#kp2
+D : Mười học giới sa-di | Năm giới đầu = không sát sinh; không trộm cắp; sống phạm hạnh; không nói dối; không dùng chất say | Năm giới sau = không ăn phi thời; không múa hát; không trang sức; không nằm giường cao; không nhận vàng bạc
+K sikkhāpada=học giới
+#kp3
+D : Ba mươi hai thể trược, nhóm để học thuộc | Năm phần da = tóc; lông; móng; răng; da | Năm phần thận = thịt; gân; xương; tủy; thận | Năm phần phổi = tim; gan; màng; lá lách; phổi | Năm phần óc = ruột; màng ruột; vật thực mới; phân; óc | Phần lỏng = mật; đàm; mủ; máu; mồ hôi; mỡ; nước mắt; mỡ nước; nước bọt; nước mũi; nước khớp; nước tiểu
+K kāyagatāsati=niệm thân
+#kp4
+D > Từ một đến mười | Một: mọi chúng sinh nhờ thức ăn > Hai: danh và sắc > Ba: ba thọ > Bốn: Tứ đế > Năm: năm thủ uẩn > Sáu: sáu nội xứ > Bảy: bảy giác chi > Tám: Bát chánh đạo > Chín: chín chỗ ở của chúng sinh > Mười: đủ mười pháp là A-la-hán
+#kp5
+D > Phúc lành từ ngoài vào trong | Chọn bạn, chọn nơi ở > Học nghề, giữ giới, nói lời hay > Phụng dưỡng cha mẹ, lo vợ con > Bố thí, bỏ rượu, không phóng dật > Kính nhường, biết đủ, biết ơn, nghe Pháp > Khổ hạnh, phạm hạnh, thấy Thánh đế > Tâm không sầu, vô nhiễm, an ổn
+K maṅgala=phúc lành, điềm lành
+#kp6
+D : Châu báu nơi Tam bảo | Phật = không châu báu nào sánh bằng Như Lai; nói Pháp tối thượng | Pháp = ly tham, bất tử; định không gián đoạn | Tăng = tám bậc Thánh; bậc Dự lưu bỏ ba kiết sử; không giấu lỗi
+K ratana=châu báu
+#kp7
+D > Hồi hướng cho người đã khuất | Bố thí, cúng dường Tăng > Nghĩ: mong phước này đến bà con > Người khuất tùy hỷ > Họ được an vui, chúc lành người cho
+K pattidāna=hồi hướng phước
+#kp8
+D vs Hai loại kho | Của chôn cất = bị dời chỗ; bị trộm; người thừa kế lấy | Kho phước = bố thí; giữ giới; tự chế; đi theo mình qua các đời
+K puññanidhi=kho phước
+#kp9
+D > Ba chặng của Kinh Từ Bi | Chuẩn bị: ngay thẳng, dịu dàng, biết đủ, ít việc > Ước nguyện: mọi loài được an lạc > Trải tâm: như mẹ thương con một, khắp mười phương > Kết quả: bỏ tà kiến, dục tham, không vào thai nữa
+K mettā=từ
+#dhp1-20
+D vs Song yếu | Tâm ô nhiễm = nói, làm; khổ theo như bánh xe theo chân bò | Tâm thanh tịnh = nói, làm; vui theo như bóng theo hình
+K manopubbaṅgamā=tâm dẫn đầu; avera=không hận thù
+#dhp21-32
+D vs Hai con đường | Không phóng dật = đường bất tử; người trí giữ như kho báu | Phóng dật = đường tử; như chết rồi
+K appamāda=không phóng dật
+#dhp33-43
+D > Uốn tâm | Tâm dao động, khó giữ > Người trí uốn thẳng như thợ làm tên > Tâm chế ngự đem an lạc > Tâm hướng đúng, cha mẹ cũng không cho được bằng
+K citta=tâm
+#dhp44-59
+D : Các hình ảnh hoa | Hoa đẹp không hương = lời hay không làm | Ong lấy mật = bậc ẩn sĩ đi vào làng, không hại hoa | Hương giới đức = bay ngược gió, khắp mọi phương | Sen trong bùn = đệ tử Phật giữa đời
+K sīlagandha=hương giới đức
+#dhp60-75
+D > Đường của người ngu | Không biết mình ngu > Làm ác mà tưởng ngọt như mật > Nghiệp chưa chín thì còn vui > Nghiệp chín: khổ
+K bāla=người ngu
+#dhp76-89
+D : Dấu hiệu người trí | Mừng khi được chỉ lỗi | Không động vì khen chê | Tự điều phục mình như thợ uốn tên | Bỏ dục, vui trong viễn ly
+K paṇḍita=người trí
+#dhp90-99
+D : Bậc A-la-hán giống như | Đất = không giận ai | Hồ sâu = trong lặng | Chim trên trời = không để dấu | Ngựa thuần = các căn an tịnh
+K arahant=A-la-hán
+#dhp100-115
+D vs Một hơn một ngàn (trăm) | Nhiều mà kém = ngàn lời vô ích; thắng ngàn quân địch; sống trăm năm phá giới | Ít mà hơn = một lời nghe rồi được an; tự thắng mình; sống một ngày trì giới, tu thiền
+K attajita=tự thắng mình
+#dhp116-128
+D > Giọt nước đầy bình | Đừng khinh điều ác nhỏ: từng giọt cũng đầy > Đừng khinh điều lành nhỏ: từng giọt cũng đầy > Không trời, biển, núi nào trốn được quả ác
+K pāpa=điều ác; puñña=phước
+#dhp129-145
+D > Lấy mình suy ra người | Ai cũng sợ gậy > Ai cũng thương mạng mình > Lấy mình làm ví dụ > Không giết, không bảo giết
+K daṇḍa=gậy, hình phạt
+#dhp146-156
+D > Thấy người thợ xây | Lang thang bao đời tìm người xây nhà > Thấy được: đó là ái > Đòn dông gãy, rui mè sụp > Tâm đến vô hành, ái tận
+K jarā=già; gahakāraka=thợ xây nhà
+#dhp157-166
+D > Tự mình trước | Đặt mình vào điều phải > Rồi mới dạy người > Tự mình là nơi nương tựa > Tự mình làm sạch, làm dơ mình
+K attā=tự mình; nātha=nơi nương tựa
+#dhp167-178
+D vs Nhìn đời | Người mê = đắm như vào cỗ xe đẹp; che lấp như người mù | Người thấy = đời như bọt nước, ảo ảnh; thần chết không thấy
+K loka=thế gian
+#dhp179-196
+D : Lời chư Phật dạy | Không làm mọi điều ác | Làm các điều lành | Giữ tâm trong sạch
+D vs Nơi nương tựa | Không an toàn = núi, rừng, cây, đền | An toàn = Phật, Pháp, Tăng; thấy khổ, tập, diệt, đạo
+K sāsana=lời dạy
+#dhp197-208
+D : Bốn điều tối thượng | Không bệnh = lợi lớn nhất | Biết đủ = của lớn nhất | Tin cậy = bà con thân nhất | Niết-bàn = lạc lớn nhất
+K santuṭṭhi=biết đủ; ārogya=không bệnh
+#dhp209-220
+D > Từ thân ái đến sợ hãi | Thân ái, luyến ái, dục, ái > Sinh sầu > Sinh sợ > Thoát thân ái: không sầu, đâu còn sợ
+K piya=thân ái
+#dhp221-234
+D : Lấy gì thắng gì | Giận = thắng bằng không giận | Ác = thắng bằng lành | Keo kiệt = thắng bằng bố thí | Nói dối = thắng bằng lời thật
+K kodha=phẫn nộ
+#dhp235-255
+D > Cấu uế nặng dần | Không tụng làm hỏng kinh > Không siêng làm hỏng nhà > Bất cẩn làm hại người canh > Ác hạnh > Vô minh: cấu uế lớn nhất
+K mala=cấu uế; avijjā=vô minh
+#dhp256-272
+D vs Tên gọi và thực chất | Chưa đủ = nói nhiều; tóc bạc; cạo đầu; đi khất thực; im lặng | Mới đúng = xử công bằng; chân thật, tự chế; lắng ác; biết rõ hai mặt mà bỏ ác
+K dhammaṭṭha=người công chánh
+#dhp273-289
+D : Tốt nhất | Trong các đường = Bát chánh đạo | Trong các chân lý = Tứ đế | Trong các pháp = ly tham | Trong loài hai chân = bậc có mắt (Phật)
+D > Ba kệ minh sát | Mọi hành vô thường > Mọi hành là khổ > Mọi pháp vô ngã > Thấy bằng tuệ thì nhàm chán khổ: đường thanh tịnh
+K magga=đạo; anattā=vô ngã
+#dhp290-305
+D : Đệ tử Gotama luôn tỉnh giác, ngày đêm nhớ | Phật | Pháp | Tăng | Thân hành | Không hại | Tu tập
+K sati=niệm
+#dhp306-319
+D : Bốn hậu quả của tà hạnh với vợ người | Mang tội | Ngủ không yên | Bị chê trách | Đọa địa ngục
+K niraya=địa ngục
+#dhp320-333
+D vs Chọn bạn | Có bạn trí, sống lành = vui đi cùng, vượt hiểm nạn | Không có bạn như vậy = đi một mình như voi trong rừng; không kết bạn với kẻ ngu
+K nāga=voi
+#dhp334-359
+D > Dây leo tham ái | Phóng dật > Ái lớn như dây māluvā > Chạy từ đời này sang đời khác như khỉ tìm trái > Nhổ tận gốc > Sầu rụng như nước trên lá sen
+K taṇhā=ái; dhammadāna=pháp thí
+#dhp360-382
+D > Tỷ-khưu đi lên | Phòng hộ mắt, tai, mũi, lưỡi, thân, ý > Trú tâm từ > Tát cạn chiếc thuyền: bỏ tham, sân > Thiền và tuệ đi đôi > Gần Niết-bàn
+K bhikkhu=tỷ-khưu
+#dhp383-423
+D vs Ai là Bà-la-môn | Không do = tóc bện; dòng họ; mẹ sinh; áo da thú | Do = chân thật và Pháp; hết kiết sử; nhẫn chịu; không dính như nước trên lá sen; biết hết đời mình
+K brāhmaṇa=Bà-la-môn
+#ud1.1
+D > Duyên khởi chiều thuận | Vô minh > Hành > Thức > Danh sắc > Sáu xứ > Xúc > Thọ > Ái > Thủ > Hữu > Sinh > Già chết
+K idappaccayatā=tính duyên này
+#ud1.2
+D > Duyên khởi chiều nghịch | Vô minh diệt > Hành diệt > Thức diệt > Danh sắc diệt > … > Sinh diệt > Già chết, sầu khổ diệt
+K nirodha=diệt
+#ud1.3
+D vs Hai chiều cùng lúc | Thuận = cái này có, cái kia có; cái này sinh, cái kia sinh | Nghịch = cái này không, cái kia không; cái này diệt, cái kia diệt
+K paṭiccasamuppāda=duyên khởi
+#ud1.10
+D > Lời dạy Bāhiya | Trong thấy chỉ là thấy > Trong nghe chỉ là nghe > Trong cảm nhận chỉ là cảm nhận > Trong biết chỉ là biết > Không "ông" trong đó, ở đây, ở kia > Chấm dứt khổ
+K diṭṭhe diṭṭhamatta=trong thấy chỉ là thấy
+#ud4.1
+D : Năm điều giúp tâm chín muồi | Bạn lành | Giữ giới bổn | Nghe lời giúp ly tham, an chỉ | Tinh tấn | Tuệ thấy sinh diệt
+D : Thêm bốn pháp để tu | Bất tịnh = bỏ tham | Từ = bỏ sân | Niệm hơi thở = cắt suy tầm | Tưởng vô thường = nhổ ngã mạn
+K kalyāṇamitta=bạn lành
+#ud6.2
+D : Biết người bằng cách nào | Biết giới = sống chung lâu | Biết sự trong sạch = qua giao dịch, nói năng | Biết sức chịu đựng = lúc hoạn nạn | Biết tuệ = lúc đàm luận
+K sīla=giới
+#ud6.4
+D : Người mù sờ voi | Sờ đầu = như cái ghè | Sờ tai = như cái sàng | Sờ ngà = như lưỡi cày | Sờ vòi = như cán cày | Sờ chân = như cột nhà | Sờ đuôi = như cái chổi
+K diṭṭhi=quan điểm
+#ud8.1
+D : Xứ ấy không có | Bốn đại = đất; nước; lửa; gió | Các cõi = bốn vô sắc; đời này, đời khác; mặt trăng, mặt trời | Chuyển động = đến; đi; trú; chết; sinh
+K āyatana=xứ; nibbāna=Niết-bàn
+#ud8.3
+D vs Lối thoát | Sinh, hiện hữu, bị làm, hữu vi = thế giới của duyên sinh | Không sinh, không hiện hữu, không bị làm, vô vi = nhờ có cái này mới có lối thoát
+K ajāta=không sinh; asaṅkhata=vô vi
+#ud8.4
+D > Từ không nương tựa đến hết khổ | Không nương tựa > Không dao động > Khinh an > Không thiên lệch > Không đến đi > Không chết và sinh > Chấm dứt khổ
+K anissita=không nương tựa
+#snp1.2
+D vs Hai kiểu yên tâm | Dhaniya = cơm chín, sữa vắt; nhà lợp, lửa nhóm; vợ hiền, con khỏe | Đức Phật = không giận, hết khắc khe; lửa tham đã tắt; tâm đã giải thoát
+K upadhi=sinh y
+#snp1.4
+D : Cày ruộng tâm | Hạt giống = tín | Mưa = thu thúc | Ách và cày = tuệ | Cán cày = tàm | Dây buộc = ý | Lưỡi cày, roi = niệm | Bò kéo = tinh tấn | Mùa gặt = bất tử
+K kasi=cày ruộng
+#snp1.6
+D : Cửa suy vong | Với Pháp = ghét Pháp; ưa pháp kẻ xấu | Với bản thân = ham ngủ, ham bạn; lười; hay giận; kiêu dòng dõi | Với người = giàu mà bỏ cha mẹ; nói dối; ăn ngon một mình; khinh bà con | Với tài sản = gái, rượu, cờ bạc; giao của cho người phung phí
+K parābhava=suy vong
+#snp1.7
+D vs Hạ tiện hay cao quý | Do sinh ra? = không | Do hành vi = giận, hận, giả dối; giết hại; trộm cắp; quỵt nợ; tà hạnh; bỏ cha mẹ
+K vasala=kẻ hạ tiện
+#snp1.8
+D > Ba chặng của Kinh Từ Bi | Chuẩn bị: ngay thẳng, dịu dàng, biết đủ, ít việc > Ước nguyện: mọi loài được an lạc > Trải tâm: như mẹ thương con một, khắp mười phương > Kết quả: bỏ tà kiến, dục tham, không vào thai nữa
+K mettā=từ
+#snp1.10
+D : Đố và đáp | Tài sản tốt nhất? = tín | Khéo tu gì đem an lạc? = Pháp | Vị ngọt nhất? = chân thật | Sống thế nào là cao nhất? = sống với tuệ | Vượt bộc lưu bằng gì? = tín | Vượt biển bằng gì? = không phóng dật | Vượt khổ bằng gì? = tinh tấn | Được thanh tịnh bằng gì? = tuệ
+K yakkha=dạ-xoa
+#snp2.1
+D : Châu báu nơi Tam bảo | Phật = không châu báu nào sánh bằng Như Lai; nói Pháp tối thượng | Pháp = ly tham, bất tử; định không gián đoạn | Tăng = tám bậc Thánh; bậc Dự lưu bỏ ba kiết sử; không giấu lỗi
+K ratana=châu báu
+#snp2.4
+D > Phúc lành từ ngoài vào trong | Chọn bạn, chọn nơi ở > Học nghề, giữ giới, nói lời hay > Phụng dưỡng cha mẹ, lo vợ con > Bố thí, bỏ rượu, không phóng dật > Kính nhường, biết đủ, biết ơn, nghe Pháp > Khổ hạnh, phạm hạnh, thấy Thánh đế > Tâm không sầu, vô nhiễm, an ổn
+K maṅgala=phúc lành, điềm lành
+#snp3.2
+D > Các đạo quân của Ma vương | Dục > Bất lạc > Đói khát > Ái > Hôn trầm > Sợ hãi > Hoài nghi > Gièm pha, ngoan cố > Lợi danh, khen mình chê người
+K padhāna=tinh cần
+#snp3.3
+D : Lời khéo nói | Khéo nói, không vụng về | Đúng Pháp | Dễ thương | Chân thật
+K subhāsita=lời khéo nói
+#snp3.8
+D > Nhổ mũi tên sầu | Mạng sống không báo trước > Sinh ra thì phải chết > Than khóc chỉ hại mình > Hiểu lẽ của đời > Nhổ mũi tên sầu, được an
+K salla=mũi tên
+#snp3.12
+D vs Cách quán hai mặt | Mặt thứ nhất = khổ có do cái này: sinh y, vô minh, hành, thức, xúc, thọ, ái, thủ… | Mặt thứ hai = cái này diệt không còn thì khổ không sinh
+K dvayatā=hai mặt
+#snp4.1
+D > Dục và lối thoát | Muốn dục > Được thì vui > Mất thì đau như trúng tên > Bị phiền não tràn vào như nước vào thuyền thủng > Chánh niệm tránh dục: tát thuyền, sang bờ
+K kāma=dục
+#snp4.11
+D > Lần tìm gốc của tranh cãi | Tranh cãi, sầu, kiêu > Vật ưa thích > Dục > Khoái và không khoái > Xúc > Danh và sắc > Tưởng: gốc của hý luận
+K papañcasaṅkhā=hý luận
+#snp4.15
+D > Mũi tên trong tim | Thấy người giẫy giụa như cá thiếu nước > Tìm chỗ nương không có > Thấy mũi tên cắm nơi tim > Bị nó đâm thì chạy mọi hướng > Rút ra: không chạy, không chìm
+K saṁvega=xúc động
+#snp5.2
+D : Ajita hỏi, Phật đáp | Đời bị gì che? = vô minh | Vì sao không sáng? = tham và phóng dật | Vết bẩn của đời? = mong cầu | Nỗi sợ lớn? = khổ | Gì ngăn dòng? = niệm | Gì đóng dòng? = tuệ
+K sota=dòng
+#snp5.7
+D > Ngọn lửa tắt | Nương "không có gì" mà vượt > Ở đó như ngọn lửa bị gió thổi > Tắt, không còn tính đếm > Khi mọi pháp đã dứt, mọi lối nói cũng dứt
+K ākiñcañña=không có gì
+#snp5.16
+D > Nhìn đời là trống không | Luôn chánh niệm > Nhổ kiến chấp về ngã > Nhìn đời là không > Vượt tử thần > Thần chết không thấy
+K suññato=là trống không
+#iti44
+D vs Hai Niết-bàn giới | Còn dư y = A-la-hán còn sống; năm căn còn; tham, sân, si đã tận | Không dư y = khi mạng chung; mọi cảm thọ nguội lạnh ngay ở đây
+K nibbānadhātu=Niết-bàn giới
+#iti43
+D vs Lối thoát | Sinh, hữu vi = thế giới duyên sinh | Không sinh, vô vi = nhờ có cái này mới có lối thoát
+K asaṅkhata=vô vi
+#iti49
+D : Ba hướng với hữu | Thụt lùi = ưa hữu, không hướng đến diệt | Chạy quá = chán hữu, mong đoạn diệt | Có mắt = thấy hữu là hữu, tu đến nhàm chán, ly tham
+K bhava=hữu; vibhava=phi hữu
+#iti53
+D : Xem ba thọ | Lạc thọ = là khổ | Khổ thọ = là mũi tên | Không khổ không lạc = là vô thường
+K vedanā=thọ
+#iti60
+D : Ba nền tạo phước | Bố thí | Giữ giới | Tu tập (tâm từ)
+K puññakiriyavatthu=nền tạo phước
+#iti85
+D : Ba đề mục, ba điều được bỏ | Bất tịnh = tham với sắc đẹp | Niệm hơi thở = suy tầm bên ngoài | Vô thường nơi các hành = vô minh, minh sinh khởi
+K asubha=bất tịnh
+#iti93
+D : Ba lửa và cách dập | Lửa tham = tưởng bất tịnh | Lửa sân = từ tâm | Lửa si = tuệ hướng đến thể nhập
+K aggi=lửa
+#iti109
+D : Ví dụ dòng sông | Dòng sông = ái | Vẻ dễ thương = sáu nội xứ | Hồ phía dưới = năm hạ phần kiết sử | Sóng = phẫn não | Nước xoáy = năm dục | Cá dữ = người nữ | Bơi ngược = xuất ly
+K taṇhā=ái
+#iti112
+D : Như Lai, đối với thế gian | Thế gian = đã giác ngộ, đã thoát | Tập khởi = đã giác ngộ, đã đoạn | Đoạn diệt = đã giác ngộ, đã chứng | Con đường = đã giác ngộ, đã tu
+K tathāgata=Như Lai
+#ps1.3
+D > Từ hơi thở đến trí | Mười sáu bước niệm hơi thở > Biết chướng ngại và trợ giúp của định > Biết mười tám cấu uế > Niệm xứ > Các trí đi kèm
+K ānāpāna=hơi thở vào ra
+#ps1.8
+D : Bốn điên đảo | Thường = trong cái vô thường | Lạc = trong cái khổ | Ngã = trong cái vô ngã | Sạch = trong cái bất tịnh
+K vipallāsa=điên đảo
+#ps2.1
+D : Mười cấu uế của minh sát | Dễ lầm là đạo = ánh sáng; trí; hỷ; khinh an; lạc | Cũng vậy = thắng giải; tinh cần; niệm hiện rõ; xả; ưa thích
+K yuganaddha=song hành; vipassanupakkilesa=cấu uế của minh sát
+#ps3.9
+D > Đường minh sát | Quán hành là vô thường > Là khổ > Là vô ngã > Thuận nhẫn > Vào chánh định đạo > Chứng quả
+K vipassanā=minh sát

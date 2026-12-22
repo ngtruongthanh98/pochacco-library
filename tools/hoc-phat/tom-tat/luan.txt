@@ -1,0 +1,279 @@
+#ds1.1
+T Mẫu đề tam: hai mươi hai nhóm ba dùng để phân loại mọi pháp, mở đầu bằng thiện, bất thiện, vô ký. Đây là "bảng chia ngăn" cho cả tạng Abhidhamma, và Bộ Vị Trí cũng dùng lại đúng hai mươi hai nhóm này.
+D : Vài nhóm ba đầu tiên | Đạo đức = pháp thiện; pháp bất thiện; pháp vô ký | Cảm thọ = tương ưng lạc thọ; khổ thọ; không khổ không lạc | Quả = quả; có nhân sinh quả; không phải cả hai | Thủ = do thủ mà thành và cảnh thủ; không do thủ nhưng cảnh thủ; không cả hai | Tầm tứ = có tầm có tứ; không tầm có tứ; không tầm không tứ
+K mātikā=mẫu đề, đầu đề; tika=nhóm ba
+#ds1.2
+T Mẫu đề nhị: một trăm nhóm hai của Abhidhamma, mỗi nhóm chia mọi pháp thành có và không, ví dụ là nhân và không là nhân. Các nhóm được gom thành cụm theo nhân, lậu, kiết, phược, triền cái, thủ, phiền não…
+D : Các cụm nhóm hai | Nhân = là nhân; hữu nhân; tương ưng nhân | Phiền não = lậu; kiết; phược; bộc; phối; triền cái; khinh thị; thủ; phiền não | Tâm và sắc = tâm; sở hữu tâm; bắt cảnh; y sinh | Đường tu = kiến đoạn; tu đoạn; hữu thượng; hữu tranh
+K duka=nhóm hai; gocchaka=cụm
+#ds1.3
+T Bốn mươi hai nhóm hai lấy theo cách nói của Kinh tạng, như minh và vô minh, danh và sắc, chỉ và quán, tàm và úy. Phần này nối Abhidhamma với lời kinh.
+D : Vài cặp tiêu biểu | Nên bỏ = vô minh và hữu ái; vô tàm và vô úy; khó dạy và bạn ác | Nên tu = chỉ và quán; niệm và tỉnh giác; giới đầy đủ và tri kiến đầy đủ
+K suttantika=theo Kinh tạng
+#ds2.1.1
+T Tâm thiện dục giới: tám thứ tâm đại thiện khởi khi bố thí, giữ giới, tu thiền trong đời thường. Bản văn hỏi "thế nào là pháp thiện?" rồi liệt kê mọi pháp có mặt khi tâm ấy sinh: xúc, thọ, tưởng, tư, tâm…
+D : Cách chia tám tâm đại thiện | Theo thọ = câu hành hỷ; câu hành xả | Theo trí = tương ưng trí; bất tương ưng trí | Theo sự nhắc bảo = vô dẫn; hữu dẫn
+K kāmāvacara=dục giới; kusala=thiện; sasaṅkhārika=hữu dẫn
+#ds2.1.2
+T Tâm thiện sắc giới: tâm của người chứng thiền sắc giới nhờ đề mục như biến xứ đất. Trình bày theo cách bốn bậc của Kinh và cách năm bậc của Abhidhamma.
+D > Năm bậc thiền theo Abhidhamma | Sơ thiền: tầm, tứ, hỷ, lạc, định > Nhị thiền: tứ, hỷ, lạc, định > Tam thiền: hỷ, lạc, định > Tứ thiền: lạc, định > Ngũ thiền: xả, định
+K rūpāvacara=sắc giới; kasiṇa=biến xứ; jhāna=thiền
+#ds2.1.3
+T Tâm thiện vô sắc giới: bốn bậc thiền vượt qua sắc tưởng. Chi thiền chỉ còn xả và định; các bậc khác nhau ở đối tượng.
+D > Bốn bậc vô sắc | Không vô biên xứ > Thức vô biên xứ > Vô sở hữu xứ > Phi tưởng phi phi tưởng xứ
+K arūpāvacara=vô sắc giới
+#ds2.1.4
+T Tâm thiện của cả ba cõi được xét theo mức độ thấp, vừa, cao và theo pháp nào làm trưởng: dục, cần, tâm hay thẩm.
+D : Hai cách chia | Theo mức = thấp; trung bình; cao | Theo pháp trưởng = dục trưởng; cần trưởng; tâm trưởng; thẩm trưởng
+K tebhūmaka=ba cõi; adhipati=trưởng
+#ds2.1.5
+T Tâm thiện siêu thế: tâm đạo của bốn bậc Thánh, lấy Niết-bàn làm cảnh, đưa ra khỏi luân hồi. Mỗi đạo đoạn hoặc làm nhẹ một số kiết sử nhất định.
+D > Bốn tâm đạo | Dự lưu đạo: bỏ thân kiến, nghi, giới cấm thủ > Nhất lai đạo: làm nhẹ dục ái, sân > Bất lai đạo: đoạn dục ái, sân > A-la-hán đạo: đoạn năm kiết sử còn lại
+K lokuttara=siêu thế; magga=đạo
+#ds2.1.6
+T Mười hai tâm bất thiện, phân theo gốc: tám tâm tham, hai tâm sân, hai tâm si.
+D : Mười hai tâm bất thiện | Tham (8) = thọ hỷ hay xả; hợp tà hay không hợp tà; vô dẫn hay hữu dẫn | Sân (2) = thọ ưu; vô dẫn; hữu dẫn | Si (2) = hợp hoài nghi; hợp phóng dật
+K akusala=bất thiện; lobha dosa moha=tham, sân, si
+#ds2.1.7
+T Tâm quả vô ký: kết quả của nghiệp thiện ba cõi, gồm năm thức, tiếp thâu, quan sát, các tâm quả lớn và quả thiền. Quả thì không còn là thiện hay bất thiện nữa.
+D > Trong một lộ nhãn môn | Khán ngũ môn > Nhãn thức > Tiếp thâu > Quan sát > Phân đoán > Đổng lực > Na cảnh (cảnh rõ)
+K vipāka=quả; abyākata=vô ký
+#ds2.1.8
+T Tâm quả siêu thế: tâm quả sinh ngay sau tâm đạo, hưởng Niết-bàn, bắt đầu từ quả của đạo thứ nhất. Quả này được phân theo không tánh, vô tướng, vô nguyện.
+D > Đạo và quả | Tâm đạo: một sát-na > Tâm quả: nối ngay sau > Về sau có thể nhập quả định
+K phala=quả; suññata=không tánh; appaṇihita=vô nguyện
+#ds2.1.9
+T Tâm quả bất thiện: bảy tâm vô nhân là quả của nghiệp ác, gồm năm thức gặp cảnh xấu, tiếp thâu và quan sát.
+D : Bảy tâm quả bất thiện | Năm thức = mắt; tai; mũi; lưỡi; thân (câu hành khổ) | Sau đó = tiếp thâu; quan sát
+K akusalavipāka=quả bất thiện
+#ds2.1.10
+T Tâm duy tác: chỉ làm phận sự, không tạo quả. Có tâm vô nhân như khai ngũ môn, khai ý môn, tiếu sinh, và tâm duy tác của bậc A-la-hán.
+D : Tâm duy tác | Vô nhân = khai ngũ môn; khai ý môn; tiếu sinh | Hữu nhân của A-la-hán = tám đại duy tác; năm sắc giới; bốn vô sắc
+K kiriya=duy tác; ahetuka=vô nhân
+#ds2.2.1
+T Mở đầu chương về sắc: thế nào là tất cả sắc? Là bốn đại và các sắc y nơi bốn đại.
+D : Hai loại sắc | Sắc tứ đại = đất; nước; lửa; gió | Sắc y sinh = năm sắc thần kinh, cảnh sắc, sắc tính, sắc ý quyền, sắc vật thực…
+K mahābhūta=đại hiển; upādārūpa=sắc y sinh
+#ds2.2.2
+T Mẫu đề của sắc: các cách gom sắc theo nhóm một đến mười một, dùng làm mục lục cho phần phân tích sau.
+D > Cách trình bày sắc | Nhóm một: mọi sắc đều phi nhân, hữu duyên > Nhóm hai: y sinh hay không > Nhóm ba > … > Nhóm mười một
+K rūpa=sắc; mātikā=mẫu đề
+#ds2.2.3
+T Phân tích chi tiết từng thứ sắc: định nghĩa nhãn xứ, sắc xứ, nữ tính, nam tính, mạng quyền, thân biểu tri, khẩu biểu tri, hư không, các trạng thái của sắc.
+D : Các nhóm sắc | Thần kinh và cảnh = mắt, tai, mũi, lưỡi, thân; sắc, thanh, hương, vị | Tính và mạng = nữ tính; nam tính; mạng quyền | Biểu tri = thân biểu tri; khẩu biểu tri | Trạng thái = nhẹ; mềm; thích sự; sinh; tiến; dị; diệt
+K rūpavibhatti=phân tích sắc; jīvitindriya=mạng quyền
+#ds2.3.1
+T Toát yếu các nhóm ba: định nghĩa ngắn gọn từng ngăn của hai mươi hai nhóm ba, ví dụ thế nào là pháp thiện: ba nhân thiện, các uẩn tương ưng với chúng, và nghiệp do chúng phát sinh.
+D : Định nghĩa nhóm ba thứ nhất | Pháp thiện = vô tham, vô sân, vô si; danh uẩn tương ưng; thân, khẩu, ý nghiệp từ đó | Pháp bất thiện = tham, sân, si; danh uẩn tương ưng; nghiệp từ đó | Pháp vô ký = quả; duy tác; sắc; Niết-bàn
+K nikkhepa=toát yếu
+#ds2.3.2
+T Toát yếu các nhóm hai: định nghĩa ngắn từng cặp trong một trăm nhóm hai, như thế nào là pháp nhân, pháp hữu nhân, lậu, kiết, phược.
+D : Vài định nghĩa | Nhân = tham, sân, si; vô tham, vô sân, vô si | Bốn lậu = dục; hữu; kiến; vô minh | Sáu triền cái = dục dục; sân; hôn trầm thụy miên; phóng dật hối hận; hoài nghi; vô minh
+K hetu=nhân; āsava=lậu; nīvaraṇa=triền cái
+#ds2.3.3
+T Định nghĩa bốn mươi hai cặp theo Kinh tạng, như danh và sắc, vô minh và hữu ái, khó dạy và bạn ác, niệm và tỉnh giác.
+D : Vài cặp | Danh và sắc = danh: thọ, tưởng, hành, thức, Niết-bàn; sắc: bốn đại và sắc y sinh | Chỉ và quán = chỉ: tâm vững trụ; quán: tuệ biết rõ
+K nāma rūpa=danh và sắc
+#ds2.4.1
+T Trích yếu các nhóm ba theo lối chú giải: chỉ ra từng ngăn gồm đúng những tâm nào, sở hữu tâm nào, sắc nào. Phần này thường được xem là lời giải của Tôn giả Sāriputta.
+D : Nhóm ba thứ nhất, tính theo tâm | Thiện = tâm thiện ở bốn cõi | Bất thiện = mười hai tâm bất thiện | Vô ký = tâm quả bốn cõi; duy tác ba cõi; sắc; Niết-bàn
+K atthuddhāra=trích yếu nghĩa
+#ds2.4.2
+T Trích yếu các nhóm hai: chỉ rõ từng cặp gồm những tâm, sở hữu, sắc nào.
+D : Ví dụ nhóm nhân | Pháp nhân = ba nhân thiện; ba nhân bất thiện; ba nhân vô ký | Pháp phi nhân = các pháp còn lại, kể cả sắc và Niết-bàn
+K atthuddhāra=trích yếu nghĩa
+#vb1
+T Phân tích năm uẩn. Mỗi uẩn được xét theo Kinh (quá khứ, vị lai, hiện tại, trong, ngoài, thô, tế, hèn, sang, xa, gần), theo Abhidhamma (nhóm một đến mười), rồi vấn đáp theo mẫu đề.
+D : Năm uẩn | Sắc = biến hoại | Thọ = lạc; khổ; xả | Tưởng = nhận biết dấu hiệu | Hành = tư và các sở hữu khác | Thức = biết cảnh
+K khandha=uẩn
+#vb2
+T Phân tích mười hai xứ: chỗ gặp nhau của căn và cảnh. Theo Kinh, xứ nào cũng vô thường, khổ, vô ngã.
+D : Mười hai xứ | Trong = mắt; tai; mũi; lưỡi; thân; ý | Ngoài = sắc; thanh; hương; vị; xúc; pháp
+K āyatana=xứ
+#vb3
+T Phân tích giới: theo Kinh là sáu giới và các nhóm dục, sân, hại; theo Abhidhamma là mười tám giới.
+D : Mười tám giới | Căn = mắt; tai; mũi; lưỡi; thân; ý | Cảnh = sắc; thanh; hương; vị; xúc; pháp | Thức = nhãn; nhĩ; tỷ; thiệt; thân; ý thức
+K dhātu=giới
+#vb4
+T Phân tích bốn đế: theo Kinh giải rộng từng câu; theo Abhidhamma xét ái và các phiền não khác làm tập đế, xét đạo trong tâm siêu thế.
+D : Bốn đế | Khổ đế = nên biết khắp | Tập đế = ái; nên đoạn | Diệt đế = nên chứng | Đạo đế = Bát chánh đạo; nên tu
+K sacca=đế
+#vb5
+T Phân tích hai mươi hai quyền: những pháp làm chủ trong phần việc của mình. Chương này không có phần phân theo Kinh.
+D : Hai mươi hai quyền | Sáu căn = nhãn; nhĩ; tỷ; thiệt; thân; ý | Tính và mạng = nữ; nam; mạng | Năm thọ = lạc; khổ; hỷ; ưu; xả | Năm quyền tu = tín; tấn; niệm; định; tuệ | Ba quyền siêu thế = tri dị tri; tri dĩ tri; tri cụ tri
+K indriya=quyền
+#vb6
+T Phân tích duyên khởi: theo Kinh, mười hai chi trải ra trong dòng đời; theo Abhidhamma, cả vòng xảy ra ngay trong một sát-na tâm.
+D o Mười hai chi | Vô minh > Hành > Thức > Danh sắc > Sáu xứ > Xúc > Thọ > Ái > Thủ > Hữu > Sinh > Già chết
+D vs Hai cách nhìn | Theo Kinh = trải qua nhiều đời | Theo Abhidhamma = trong một sát-na tâm; có cho cả tâm thiện, quả, duy tác
+K paṭiccasamuppāda=duyên khởi
+#vb7
+T Phân tích bốn niệm xứ: theo Kinh, quán thân, thọ, tâm, pháp trong và ngoài; theo Abhidhamma, niệm xứ là niệm trong tâm đạo siêu thế.
+D : Bốn niệm xứ | Thân = quán thân | Thọ = quán thọ | Tâm = quán tâm | Pháp = quán pháp
+K satipaṭṭhāna=niệm xứ
+#vb8
+T Phân tích bốn chánh cần: ngăn ác chưa sinh, bỏ ác đã sinh, làm sinh thiện chưa sinh, giữ và phát triển thiện đã sinh.
+D vs Bốn chánh cần | Với pháp ác = chưa sinh: ngăn; đã sinh: đoạn | Với pháp thiện = chưa sinh: làm sinh; đã sinh: duy trì, tăng trưởng
+K sammappadhāna=chánh cần
+#vb9
+T Phân tích bốn như ý túc: định nhờ dục, nhờ cần, nhờ tâm, nhờ thẩm, cùng với hành tinh tấn, làm nền cho sự thành tựu.
+D : Bốn như ý túc | Dục = ước muốn làm thiện | Cần = tinh tấn | Tâm = tâm quyết ý | Thẩm = trí suy xét
+K iddhipāda=như ý túc
+#vb10
+T Phân tích bảy giác chi: niệm, trạch pháp, cần, hỷ, tịnh, định, xả, theo thứ tự cái trước dẫn đến cái sau.
+D > Bảy giác chi | Niệm > Trạch pháp > Cần > Hỷ > Tịnh (khinh an) > Định > Xả
+K bojjhaṅga=giác chi
+#vb11
+T Phân tích đạo: theo Kinh là tám chi; theo Abhidhamma xét trong tâm đạo siêu thế, có cách tính tám chi và cách tính năm chi vì ba chi giới được xem riêng.
+D : Tám chi đạo | Tuệ = chánh kiến; chánh tư duy | Giới = chánh ngữ; chánh nghiệp; chánh mạng | Định = chánh tinh tấn; chánh niệm; chánh định
+K maggaṅga=chi đạo
+#vb12
+T Phân tích thiền: phần theo Kinh giải thích từng chữ trong đoạn văn tu tập của tỳ-khưu, từ giữ giới bổn đến các bậc thiền; phần Abhidhamma chia theo bốn bậc và năm bậc.
+D > Trước khi vào thiền | Giữ giới bổn > Phòng hộ căn > Tiết độ ăn > Tỉnh thức > Chánh niệm tỉnh giác > Chỗ vắng > Bỏ năm triền cái > Vào thiền
+K jhāna=thiền
+#vb13
+T Phân tích bốn vô lượng tâm: từ, bi, tùy hỷ, xả trải khắp mọi phương. Ba tâm đầu đi với các bậc thiền có lạc, xả đi với bậc thiền cao nhất của sắc giới.
+D : Bốn vô lượng tâm | Từ = chúng sinh được an vui | Bi = chúng sinh thoát khổ | Tùy hỷ = vui với thành tựu của người | Xả = bình thản trước mọi chúng sinh
+K appamaññā=vô lượng
+#vb14
+T Phân tích năm học giới: giới là sự ngăn trừ, là tư (cetanā) khi tránh, và là các pháp đi cùng tâm thiện lúc ấy. Chương này không có phần phân theo Kinh.
+D : Năm học giới | Tránh = sát sinh; trộm cắp; tà hạnh; nói dối; dùng chất say | Bản chất của giới = sự ngăn trừ; tư; các pháp tương ưng
+K sikkhāpada=học giới; virati=ngăn trừ
+#vb15
+T Phân tích bốn vô ngại giải: trí phân tích về nghĩa (quả), về pháp (nhân), về ngôn ngữ và về chính các trí ấy.
+D : Bốn vô ngại giải | Nghĩa = trí về quả, về nghĩa | Pháp = trí về nhân, về lời dạy | Ngữ = trí về ngôn ngữ diễn đạt nghĩa và pháp | Biện tài = trí về ba trí trên
+K paṭisambhidā=vô ngại giải, đạt thông
+#vb16
+T Phân tích trí theo nhóm một đến mười. Nhóm một nói về năm thức; nhóm ba có văn, tư, tu; nhóm mười là mười Như Lai lực.
+D : Vài nhóm trí | Nhóm ba = tuệ do nghe; do suy xét; do tu tập | Nhóm bốn = trí về nghiệp quả; tùy thuận chân đế; đạo; quả | Nhóm mười = mười Như Lai lực
+K ñāṇa=trí; paññā=tuệ
+#vb17
+T Phân tích các pháp tiểu phần: danh mục rất dài về phiền não, từ nhóm một (kiêu vì dòng dõi, vì sức khỏe, vì tuổi trẻ…) đến 62 tà kiến. Hữu ích như một danh sách để tự soi mình.
+D : Vài nhóm phiền não | Nhóm một = kiêu do sinh chủng, sức khỏe, tuổi trẻ, học rộng | Nhóm ba = ba gốc bất thiện; ba ái | Nhóm năm = năm hạ phần kiết sử; năm triền cái | Cuối cùng = 18 và 36 ái hành; 62 tà kiến
+K khuddakavatthu=tiểu phần; mada=kiêu
+#vb18
+T Phân tích tâm yếu của pháp: chương tổng hợp, xét uẩn, xứ, giới, đế, quyền, nhân, thực, xúc, thọ, tưởng, tư, tâm có ở cõi nào, ai có bao nhiêu, và tuổi thọ các cõi.
+D : Mười hai đề mục | Nhóm phân loại = năm uẩn; mười hai xứ; mười tám giới; bốn đế; hai mươi hai quyền | Nhóm pháp danh = chín nhân; bốn thực; bảy xúc; bảy thọ; bảy tưởng; bảy tư; bảy tâm
+K dhammahadaya=tâm yếu của pháp
+#dt1.1
+T Mẫu đề phương pháp: mười bốn cách hỏi về việc một pháp được thâu hay không được thâu vào uẩn, xứ, giới; và tương ưng hay bất tương ưng với chúng.
+D : Mười bốn cách | Cách 1 đến 5 = thâu và không thâu (yếu hiệp, bất yếu hiệp) | Cách 6 đến 10 = tương ưng và bất tương ưng | Cách 11 đến 14 = kết hợp cả hai
+K naya=phương pháp; saṅgaha=yếu hiệp, thâu vào
+#dt1.2
+T Mẫu đề nội phần: các pháp được đem ra hỏi, gồm uẩn, xứ, giới, đế, quyền, duyên khởi, niệm xứ, chánh cần, như ý túc, thiền, vô lượng, quyền, lực, giác chi, đạo và vài pháp khác.
+D : Pháp được đem hỏi | Khung phân loại = năm uẩn; mười hai xứ; mười tám giới; bốn đế; hai mươi hai quyền; duyên khởi | Pháp tu = niệm xứ; chánh cần; như ý túc; thiền; vô lượng; lực; giác chi; đạo | Pháp chung = xúc; thọ; tưởng; tư; tâm; thắng giải; tác ý
+K abbhantara=bên trong
+#dt1.3
+T Mẫu đề cửa vào phương pháp: thâu và không thâu xét qua ba thứ uẩn, xứ, giới; tương ưng và bất tương ưng xét qua bốn danh uẩn.
+D vs Hai cửa | Thâu, không thâu = hỏi theo uẩn, xứ, giới | Tương ưng, bất tương ưng = chỉ áp dụng cho danh: bốn danh uẩn
+K sampayoga=tương ưng; vippayoga=bất tương ưng
+#dt1.4
+T Mẫu đề trạng thái: nguyên tắc để định thâu hay không thâu là cùng hay khác bản chất.
+D vs Nguyên tắc | Được thâu = cùng bản chất (sabhāga) | Không được thâu = khác bản chất (visabhāga)
+K sabhāga=đồng phần; visabhāga=dị phần
+#dt1.5
+T Mẫu đề ngoại phần: các nhóm ba và nhóm hai của Bộ Pháp Tụ cũng được đem ra hỏi theo cùng phương pháp.
+D : Lấy từ Bộ Pháp Tụ | Nhóm ba = hai mươi hai nhóm | Nhóm hai = một trăm nhóm
+K bāhira=bên ngoài
+#dt2.1
+T Cách thứ nhất, thâu và không thâu: mỗi pháp được mấy uẩn, mấy xứ, mấy giới thâu, và mấy uẩn, xứ, giới không thâu.
+D > Ví dụ sắc uẩn | Sắc uẩn > Được thâu vào 1 uẩn, 11 xứ, 11 giới > Không được thâu vào 4 uẩn, 1 xứ, 7 giới
+K saṅgahita=được thâu; asaṅgahita=không được thâu
+#dt2.2
+T Cách thứ hai: có pháp cùng uẩn với một pháp cho trước nhưng khác xứ, khác giới; các pháp ấy lại không được mấy uẩn, xứ, giới thâu?
+D > Cách hỏi | Pháp A > Tìm B: cùng uẩn, khác xứ và giới với A > Hỏi: B không được thâu vào bao nhiêu uẩn, xứ, giới?
+K saṅgahitena asaṅgahita=không được thâu với pháp được thâu
+#dt2.3
+T Cách thứ ba: có pháp khác uẩn nhưng cùng xứ, cùng giới với pháp cho trước; các pháp ấy được mấy uẩn, xứ, giới thâu?
+D > Cách hỏi | Pháp A > Tìm B: khác uẩn, cùng xứ và giới với A > Hỏi: B được thâu vào bao nhiêu uẩn, xứ, giới?
+K asaṅgahitena saṅgahita=được thâu với pháp không được thâu
+#dt2.4
+T Cách thứ tư: tìm pháp cùng uẩn, xứ, giới với pháp cho trước, rồi lại tìm pháp cùng uẩn, xứ, giới với pháp vừa tìm.
+D > Cách hỏi | Pháp A > B cùng uẩn, xứ, giới với A > C cùng uẩn, xứ, giới với B > Hỏi: C được thâu vào bao nhiêu uẩn, xứ, giới?
+K saṅgahitena saṅgahita=được thâu với pháp được thâu
+#dt2.5
+T Cách thứ năm: tìm pháp khác uẩn, xứ, giới với pháp cho trước, rồi pháp khác uẩn, xứ, giới với pháp vừa tìm.
+D > Cách hỏi | Pháp A > B khác uẩn, xứ, giới với A > C khác uẩn, xứ, giới với B > Hỏi: C không được thâu vào bao nhiêu uẩn, xứ, giới?
+K asaṅgahitena asaṅgahita=không được thâu với pháp không được thâu
+#dt2.6
+T Cách thứ sáu, tương ưng và bất tương ưng: pháp nào đi chung, cùng sinh cùng diệt cùng cảnh với bao nhiêu uẩn, xứ, giới. Sắc và Niết-bàn không tương ưng với gì.
+D > Ví dụ thọ uẩn | Thọ uẩn > Tương ưng với 3 uẩn (tưởng, hành, thức), 1 xứ, 7 giới > Bất tương ưng với 1 uẩn (sắc), 10 xứ, 10 giới
+K sampayoga=tương ưng; vippayoga=bất tương ưng
+#dt2.7
+T Cách thứ bảy: tìm pháp tương ưng với pháp cho trước, rồi pháp bất tương ưng với pháp vừa tìm.
+D > Cách hỏi | Pháp A > B tương ưng với A > C bất tương ưng với B > Hỏi: C bất tương ưng với bao nhiêu uẩn, xứ, giới?
+K sampayuttena vippayutta=bất tương ưng với pháp tương ưng
+#dt2.8
+T Cách thứ tám: tìm pháp bất tương ưng rồi hỏi pháp tương ưng với chúng. Câu trả lời cho mọi trường hợp là không có, nên phần này rất ngắn.
+D > Cách hỏi | Pháp A > B bất tương ưng với A > Có gì tương ưng với B theo cách hỏi này? > Không có
+K vippayuttena sampayutta=tương ưng với pháp bất tương ưng
+#dt2.9
+T Cách thứ chín: tìm pháp tương ưng với pháp cho trước, rồi pháp tương ưng với pháp vừa tìm.
+D > Cách hỏi | Pháp A > B tương ưng với A > C tương ưng với B > Hỏi: C tương ưng với bao nhiêu uẩn, xứ, giới?
+K sampayuttena sampayutta=tương ưng với pháp tương ưng
+#dt2.10
+T Cách thứ mười: tìm pháp bất tương ưng với pháp cho trước, rồi pháp bất tương ưng với pháp vừa tìm.
+D > Cách hỏi | Pháp A > B bất tương ưng với A > C bất tương ưng với B > Hỏi: C bất tương ưng với bao nhiêu uẩn, xứ, giới?
+K vippayuttena vippayutta=bất tương ưng với pháp bất tương ưng
+#dt2.11
+T Cách thứ mười một: từ pháp được thâu cùng uẩn, xứ, giới, hỏi chúng tương ưng và bất tương ưng với bao nhiêu uẩn, xứ, giới.
+D > Cách hỏi | Pháp A > B cùng uẩn, xứ, giới với A > Hỏi: B tương ưng, bất tương ưng với bao nhiêu uẩn, xứ, giới?
+K saṅgahitena sampayutta=tương ưng với pháp được thâu
+#dt2.12
+T Cách thứ mười hai: từ pháp tương ưng, hỏi chúng được thâu và không được thâu vào bao nhiêu uẩn, xứ, giới.
+D > Cách hỏi | Pháp A > B tương ưng với A > Hỏi: B được thâu, không được thâu vào bao nhiêu uẩn, xứ, giới?
+K sampayuttena saṅgahita=được thâu với pháp tương ưng
+#dt2.13
+T Cách thứ mười ba: từ pháp không được thâu cùng uẩn, xứ, giới, hỏi chúng tương ưng và bất tương ưng với bao nhiêu uẩn, xứ, giới.
+D > Cách hỏi | Pháp A > B khác uẩn, xứ, giới với A > Hỏi: B tương ưng, bất tương ưng với bao nhiêu uẩn, xứ, giới?
+K asaṅgahitena sampayutta=tương ưng với pháp không được thâu
+#dt2.14
+T Cách thứ mười bốn: từ pháp bất tương ưng, hỏi chúng được thâu và không được thâu vào bao nhiêu uẩn, xứ, giới.
+D > Cách hỏi | Pháp A > B bất tương ưng với A > Hỏi: B được thâu, không được thâu vào bao nhiêu uẩn, xứ, giới?
+K vippayuttena saṅgahita=được thâu với pháp bất tương ưng
+#pp1.1
+T Mẫu đề hạng một người, đứng sau sáu loại chế định: uẩn, xứ, giới, đế, quyền và nhân. Bộ này chỉ khai triển loại cuối, tức cách gọi tên các hạng người.
+D : Sáu chế định | Về pháp = uẩn; xứ; giới; đế; quyền | Về người = nhân (puggala), được giảng trong bộ này
+K puggala=hạng người, nhân; paññatti=chế định
+#pp2.1
+T Giải thích các hạng người nêu từng loại một: thời giải thoát, phi thời giải thoát, phàm phu, bậc chuyển tộc, hữu học, vô học, Phật Độc giác, Chánh đẳng giác, câu phần giải thoát, tuệ giải thoát, bậc Dự lưu và các hạng khác.
+D > Từ phàm phu đến A-la-hán | Phàm phu > Chuyển tộc (gotrabhū) > Dự lưu > Nhất lai > Bất lai > A-la-hán
+D : Bậc Dự lưu có ba hạng | Còn tối đa bảy đời = sattakkhattuparama | Từ nhà này sang nhà khác = kolaṅkola: hai, ba đời | Một hạt giống = ekabījī: một đời người
+K puthujjana=phàm phu; gotrabhū=chuyển tộc
+#pp2.2
+T Các cặp hạng người, mỗi cặp nêu tính trái nhau hoặc cùng nhóm: hay giận và hay hiềm hận, khó dạy và bạn ác, biết ơn trước và biết đền ơn.
+D vs Vài cặp | Nên tránh = hay giận và hiềm hận; ganh tị và bỏn xẻn; vô tàm và vô úy; ăn không tiết độ | Nên theo = không giận, không hiềm; tàm và úy; dễ dạy và bạn lành; tiết độ
+K kodhana=người hay giận; kataññū=người biết ơn
+#pp2.3
+T Các nhóm ba hạng người, nhiều nhóm lấy từ Tăng chi bộ: người như chữ khắc trên đá, trên đất, trên nước về cơn giận; người có tâm như ghẻ lở, như chớp, như kim cương.
+D : Người giận như | Chữ khắc trên đá = giận lâu, không phai | Chữ viết trên đất = giận nhưng mau phai | Chữ viết trên nước = bị nói nặng vẫn hòa được ngay
+K lekha=nét khắc, nét viết
+#pp2.4
+T Các nhóm bốn hạng người: sống vì lợi mình, lợi người, cả hai hay không ai; bốn hạng nghe Pháp mau hiểu hay chậm hiểu; từ tối đến sáng.
+D : Bốn cách đi trong đời | Tối đến tối = sinh khó khăn, làm ác | Tối đến sáng = sinh khó khăn, làm lành | Sáng đến tối = sinh đầy đủ, làm ác | Sáng đến sáng = sinh đầy đủ, làm lành
+D : Bốn hạng nghe Pháp | Ugghaṭitaññū = vừa nêu đã hiểu | Vipañcitaññū = giảng rộng thì hiểu | Neyya = học hỏi, tu tập dần mới hiểu | Padaparama = học nhiều nhưng đời này chưa chứng
+K tama=tối; joti=sáng
+#pp2.5
+T Các nhóm năm hạng người: hạng phạm lỗi rồi hối, phạm mà không hối; người cho rồi khinh; năm hạng chiến sĩ ví với tỳ-khưu trước cám dỗ; năm hạng tu hạnh đầu-đà.
+D > Ví dụ người chiến sĩ | Thấy bụi đã sợ > Thấy cờ mới sợ > Nghe tiếng ồn mới sợ > Ra trận bị thương > Thắng trận: tỳ-khưu vượt được cám dỗ
+K yodhājīva=chiến sĩ
+#pp2.6
+T Các hạng người theo cách giác ngộ và mức chứng: người không thầy mà tự giác ngộ mọi pháp, người tự giác ngộ mà không đạt toàn tri, và các bậc đệ tử.
+D : Sáu hạng | Tự giác ngộ = Chánh đẳng giác; Phật Độc giác | A-la-hán đệ tử = Sāriputta, Moggallāna; các A-la-hán khác | Hữu học = Bất lai; Dự lưu và Nhất lai
+K sammāsambuddha=Chánh đẳng giác
+#pp2.7
+T Bảy hạng người ví với người trong nước, từ chìm hẳn đến qua bờ, và bảy hạng bậc Thánh theo cách đạt quả.
+D > Bảy hạng người trong nước | Chìm một lần rồi chìm luôn > Nổi rồi chìm > Nổi và đứng > Nổi, nhìn quanh: Dự lưu > Bơi qua: Nhất lai > Tới chỗ chân chạm đất: Bất lai > Qua bờ: A-la-hán
+K udakūpama=ví dụ nước
+#pp2.8
+T Tám hạng bậc Thánh: bốn hạng đang ở đạo và bốn hạng đã đạt quả.
+D > Bốn đôi, tám vị | Dự lưu đạo, quả > Nhất lai đạo, quả > Bất lai đạo, quả > A-la-hán đạo, quả
+K ariyapuggala=bậc Thánh
+#pp2.9
+T Chín hạng người: Chánh đẳng giác, Phật Độc giác và bảy hạng bậc Thánh đệ tử.
+D : Chín hạng | Tự giác ngộ = Chánh đẳng giác; Phật Độc giác | Đệ tử = câu phần giải thoát; tuệ giải thoát; thân chứng; kiến đáo; tín giải thoát; tùy pháp hành; tùy tín hành
+K ubhatobhāgavimutta=câu phần giải thoát
+#pp2.10
+T Mười hạng bậc Thánh, chia theo nơi hoàn tất con đường: năm hạng hoàn tất ở cõi dục và năm hạng hoàn tất sau khi rời cõi này.
+D vs Mười hạng | Hoàn tất ở cõi này = Dự lưu còn bảy đời; Dự lưu vài đời; Dự lưu một đời; Nhất lai; A-la-hán hiện tại | Hoàn tất ở cõi Tịnh cư = năm hạng Bất lai: nửa đời trước; nửa đời sau; không gắng sức; có gắng sức; lên dần tới Sắc cứu cánh
+K suddhāvāsa=Tịnh cư

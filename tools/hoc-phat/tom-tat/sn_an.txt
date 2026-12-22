@@ -1,0 +1,364 @@
+#sn1.1
+T Một thiên nhân hỏi Đức Phật vượt bộc lưu bằng cách nào. Ngài đáp: không đứng lại, không bước vội. Đứng lại thì chìm, bước vội thì trôi. Hãy tinh tấn vừa phải.
+D : Hai cái lỗi | Đứng lại = lười biếng, dính mắc: chìm xuống | Bước vội = căng quá mức: trôi dạt
+K ogha=bộc lưu
+#sn12.2
+T Định nghĩa từng chi trong mười hai chi duyên khởi, từ già chết ngược về vô minh. Nên thuộc bài này trước khi học duyên khởi.
+D o Mười hai chi | Vô minh: không biết Tứ đế > Hành: thân, khẩu, ý hành > Thức: sáu thức > Danh sắc > Sáu xứ > Xúc > Thọ > Ái > Thủ: bốn thủ > Hữu: dục, sắc, vô sắc > Sinh > Già chết
+K paṭiccasamuppāda=duyên khởi
+#sn12.15
+T Kaccānagotta hỏi chánh kiến là gì. Đức Phật dạy thế gian thường nương vào hai cực "có" và "không có"; người thấy như thật sự tập khởi và đoạn diệt của thế gian không theo cực nào.
+D vs Hai cực và con đường giữa | Hai cực = "tất cả có"; "tất cả không có" | Con đường giữa = do vô minh có hành…; do vô minh diệt, hành diệt…
+K sammādiṭṭhi=chánh kiến; majjhena=trung đạo
+#sn12.23
+T Lậu tận cũng có duyên. Đức Phật nối chuỗi duyên khởi đưa đến khổ với chuỗi duyên đưa đến giải thoát: khổ làm duyên cho tín, và cứ thế lên dần, như nước mưa đầy khe rồi đầy sông, đầy biển.
+D > Từ khổ đến lậu tận | Khổ > Tín > Hân hoan > Hỷ > Khinh an > Lạc > Định > Tri kiến như thật > Nhàm chán > Ly tham > Giải thoát > Trí về sự đoạn tận
+K upanisā=duyên, điều làm nền
+#sn12.61
+T Người ít nghe còn có thể nhàm chán thân, nhưng khó nhàm chán tâm vì bao đời xem nó là "ta". Mà tâm lại đổi nhanh hơn thân, như khỉ chuyền cành.
+D > Thấy tâm là duyên sinh | Tâm đổi ngày đêm như khỉ chuyền cành > Quán duyên khởi: xúc nào thì thọ ấy > Nhàm chán năm uẩn > Giải thoát
+K citta=tâm; assutavā=người ít nghe
+#sn12.63
+T Bốn loại thức ăn với bốn ví dụ mạnh để thấy sự nguy hiểm của việc nuôi dưỡng luân hồi.
+D : Bốn thức ăn | Đoàn thực = như ăn thịt con giữa sa mạc để sống sót | Xúc thực = như con bò bị lột da | Tư niệm thực = như bị kéo tới hố than hừng | Thức thực = như tội nhân bị đâm ba trăm mũi giáo mỗi ngày
+K āhāra=thức ăn
+#sn12.65
+T Đức Phật kể lần theo duyên khởi đến chỗ thức và danh sắc duyên nhau, rồi tìm ra con đường xưa của chư Phật quá khứ, như người gặp lối cũ dẫn đến kinh thành cổ.
+D > Con đường xưa | Già chết do sinh… > Lần tới danh sắc và thức duyên nhau > Thấy đường diệt > Bát chánh đạo: con đường cổ > Chỉ lại cho đời
+K nagara=thành
+#sn15.3
+T Nước mắt đã đổ trong luân hồi khi mất cha mẹ, con cái, người thân nhiều hơn nước bốn biển. Bấy nhiêu đủ để nhàm chán các hành.
+D > Suy ngẫm | Luân hồi không thấy điểm đầu > Nước mắt nhiều hơn bốn biển > Đủ để nhàm chán, ly tham, giải thoát
+K saṁsāra=luân hồi
+#sn22.22
+T Năm thủ uẩn là gánh nặng, con người là kẻ mang gánh, ái là mang lấy gánh, ái diệt là đặt gánh xuống.
+D : Gánh nặng | Gánh = năm thủ uẩn | Người mang = vị có tên như vậy, họ như vậy | Mang lên = ái | Đặt xuống = ái diệt
+K bhāra=gánh nặng
+#sn22.53
+T Thức nương vào sắc, thọ, tưởng, hành mà lớn lên. Bỏ dục tham với chúng thì chỗ nương mất, thức không trú, không tăng trưởng, được giải thoát.
+D > Thức hết chỗ trú | Dục tham với uẩn: thức có chỗ trú > Bỏ dục tham > Chỗ nương cắt đứt > Thức không trú > Giải thoát, an tịnh
+K upaya=tham luyến
+#sn22.56
+T Đức Phật chỉ xưng mình giác ngộ khi hiểu năm uẩn theo bốn mặt: uẩn, tập khởi, đoạn diệt, con đường.
+D : Nhân của từng uẩn | Sắc = do vật thực | Thọ, tưởng, hành = do xúc | Thức = do danh sắc
+K upādānakkhandha=thủ uẩn
+#sn22.59
+T Bài kinh Vô ngã tướng, giảng cho năm vị tỳ-khưu đầu tiên: nếu sắc là ngã thì đã sai khiến được nó. Nghe xong cả năm vị đắc A-la-hán.
+D > Lập luận | Nếu uẩn là ngã thì không bệnh, bảo gì được nấy > Không được như vậy > Vô thường > Khổ > Không phải của ta, là ta, là ngã của ta > Nhàm chán, ly tham, giải thoát
+K anattā=vô ngã; anattalakkhaṇa=tướng vô ngã
+#sn22.76
+T Người hiểu năm uẩn vô thường, khổ, vô ngã thì tâm giải thoát. Các vị A-la-hán là tối thượng trong mọi cõi hữu tình.
+D > Đường đến A-la-hán | Uẩn vô thường > Khổ > Vô ngã > Nhàm chán > Ly tham > Giải thoát
+K arahant=A-la-hán
+#sn22.79
+T Nhớ đời trước cũng chỉ là nhớ năm uẩn. Người thánh đệ tử nghĩ: hiện tại tôi bị sắc ăn mòn, xưa cũng vậy; nên không ham uẩn đã qua hay chưa đến.
+D : Vì sao gọi là | Sắc = bị biến hoại | Thọ = cảm nhận | Tưởng = nhận biết | Hành = làm thành pháp hữu vi | Thức = biết rõ
+K khajjanīya=bị ăn mòn
+#sn22.85
+T Yamaka cho rằng A-la-hán chết là đoạn diệt. Tôn giả Sāriputta hỏi: ông có tìm thấy "Như Lai" trong hay ngoài năm uẩn không? Ngay đời này còn không thể nắm bắt, sao nói sau khi chết.
+D > Gỡ quan điểm đoạn diệt | "A-la-hán chết là hết" > Như Lai là sắc? Không > Ở ngoài sắc? Không > Là cả năm uẩn? Không > Ngay đời này đã không nắm bắt được > Chỉ có khổ đoạn tận
+K uccheda=đoạn diệt
+#sn22.86
+T Anurādha nói Như Lai được chỉ ra ngoài bốn cách nói thông thường. Đức Phật đưa ông qua cùng lập luận rồi kết: xưa cũng như nay, Ta chỉ nói lên khổ và sự diệt khổ.
+D vs Điều được và không được nói | Không chỉ ra được = Như Lai còn, mất, vừa còn vừa mất, không còn không mất | Được nói lên = khổ; sự diệt khổ
+K tathāgata=Như Lai
+#sn22.87
+T Vakkali bệnh nặng, tiếc không đến gặp được Phật. Ngài đến thăm: thấy thân hôi hám này làm gì, ai thấy Pháp là thấy Ta.
+D > Thấy Phật ở đâu | Mong thấy thân Phật > "Ai thấy Pháp là thấy Ta" > Quán năm uẩn vô thường > Hết dục tham với uẩn
+K dhamma=Pháp
+#sn22.89
+T Khemaka bệnh, nói mình không xem uẩn nào là ngã nhưng chưa hết ngã mạn "tôi là", như mùi hoa còn vương sau khi áo đã giặt. Quán sinh diệt của uẩn thì mùi ấy cũng hết. Sáu mươi vị nghe đều giải thoát.
+D > Phai dần | Bỏ thân kiến: không uẩn nào là ngã > Còn "tôi là" tổng quát > Ví như mùi muối còn trên áo giặt > Quán sinh diệt > Mùi hết: A-la-hán
+K asmimāna=ngã mạn "tôi là"
+#sn22.95
+T Đức Phật ví năm uẩn với những thứ trống rỗng khi nhìn kỹ: khối bọt trên sông Hằng, bong bóng, ráng nắng, cây chuối, trò ảo thuật.
+D : Ví dụ năm uẩn | Sắc = khối bọt nước | Thọ = bong bóng mưa | Tưởng = ráng nắng | Hành = thân cây chuối không lõi | Thức = trò ảo thuật
+K pheṇapiṇḍa=khối bọt nước
+#sn35.23
+T "Tất cả" là gì? Là mắt và sắc, tai và tiếng, mũi và hương, lưỡi và vị, thân và xúc, ý và pháp. Ai nói có "tất cả" khác thì chỉ là lời nói suông.
+D : Tất cả | Căn = mắt; tai; mũi; lưỡi; thân; ý | Trần = sắc; tiếng; hương; vị; xúc; pháp
+K sabba=tất cả
+#sn35.28
+T Bài thuyết Pháp thứ ba, cho một nghìn đạo sĩ thờ lửa: tất cả đang bốc cháy với lửa tham, sân, si. Nghe xong cả nghìn vị giải thoát.
+D > Từ cháy đến mát | Mắt, sắc, thức, xúc, thọ bốc cháy > Vì lửa tham, sân, si > Nhàm chán > Ly tham > Giải thoát
+K āditta=bốc cháy
+#sn35.85
+T Ānanda hỏi vì sao gọi thế giới là trống không. Vì trống tự ngã và những gì thuộc tự ngã: mắt, sắc, thức, xúc, thọ đều vậy.
+D : Trống không | Trống cái gì = ngã; sở thuộc của ngã | Ở đâu = sáu căn; sáu trần; sáu thức; sáu xúc; thọ
+K suñña=trống không
+#sn35.88
+T Puṇṇa xin dạy trước khi đi xứ Sunāparanta hung dữ. Kinh có nội dung gần MN 145: hoan hỷ với sáu trần thì khổ sinh; bị hại tới đâu cũng giữ lòng nhẫn.
+D > Khổ sinh từ hoan hỷ | Ưa sắc, tiếng… > Hoan hỷ sinh > Khổ sinh > Thôi hoan hỷ: khổ diệt
+K khanti=kham nhẫn
+#sn35.95
+T Mālukyaputta đã già xin lời dạy tóm tắt. Đức Phật dạy: trong thấy chỉ là thấy, trong nghe chỉ là nghe, thì ông không ở trong đó, không ở đây, không ở kia: đó là chấm dứt khổ.
+D > Trong thấy chỉ là thấy | Thấy sắc > Không thêm "của ta" hay ưa ghét > Không dính trong đó > Không ở đây, kia, giữa > Chấm dứt khổ
+K diṭṭhe diṭṭhamatta=trong thấy chỉ là thấy
+#sn35.241
+T Khúc gỗ trôi sông Hằng sẽ ra biển nếu không mắc cạn. Người tu cũng xuôi về Niết-bàn nếu không vướng tám thứ.
+D : Tám chỗ mắc cạn | Hai bờ = sáu nội xứ; sáu ngoại xứ | Chìm giữa dòng = hỷ tham | Mắc bãi = ngã mạn | Bị người vớt = giao du thân cận với cư sĩ | Bị phi nhân nhặt = tu để cầu sinh thiên | Cuốn vào nước xoáy = năm dục | Mục nát = ác giới, giả tu
+K dārukkhandha=khúc gỗ
+#sn35.246
+T Giữ ruộng lúa thì đừng để bò vào ăn; giữ sáu căn cũng vậy. Ông vua nghe tiếng đàn hay, bẻ đàn ra tìm tiếng đàn thì không thấy; tìm "ta" trong uẩn cũng thế.
+D > Tìm tiếng đàn | Nghe đàn hay > Đòi lấy tiếng đàn > Chẻ đàn, đốt, sàng tro > Không thấy tiếng > Quán uẩn cũng không thấy "ta"
+K vīṇā=đàn
+#sn36.6
+T Người thường và bậc Thánh đều có khổ thọ. Người thường trúng hai mũi tên: thân đau rồi tâm than khóc. Bậc Thánh chỉ trúng một: thân đau, tâm không đau.
+D vs Hai mũi tên | Phàm phu = đau thân; thêm đau tâm; tìm vui trong dục | Thánh đệ tử = chỉ đau thân; không oán hận; biết sinh, diệt, vị ngọt, nguy, xuất ly của thọ
+K salla=mũi tên
+#sn45.2
+T Ānanda nói bạn lành là một nửa phạm hạnh. Đức Phật bảo đừng nói vậy: bạn lành là toàn bộ phạm hạnh, vì nhờ bạn lành mà Bát chánh đạo được tu tập.
+D > Vì sao bạn lành là tất cả | Có bạn lành > Tu Bát chánh đạo, y viễn ly, ly tham, đoạn diệt > Đức Phật là bạn lành lớn nhất > Chúng sinh thoát sinh già chết
+K kalyāṇamittatā=có bạn lành
+#sn45.8
+T Bài phân tích từng chi Bát chánh đạo, là định nghĩa chuẩn hay được dẫn nhất.
+D : Tám chi | Chánh kiến = biết Tứ đế | Chánh tư duy = ly dục; không sân; không hại | Chánh ngữ = không dối; không hai lưỡi; không thô ác; không phù phiếm | Chánh nghiệp = không giết; không trộm; không tà hạnh | Chánh mạng = bỏ tà mạng | Chánh tinh tấn = bốn chánh cần | Chánh niệm = bốn niệm xứ | Chánh định = bốn thiền
+K ariyo aṭṭhaṅgiko maggo=thánh đạo tám ngành
+#sn46.3
+T Nghe Pháp, nhớ và suy xét lời dạy là bắt đầu của bảy giác chi, giác chi trước sinh giác chi sau, đưa đến bảy quả lợi ích.
+D > Bảy giác chi nối nhau | Nghe, nhớ Pháp: niệm > Trạch pháp > Tinh tấn > Hỷ > Khinh an > Định > Xả
+K bojjhaṅga=giác chi
+#sn46.53
+T Khi tâm thụ động như lửa sắp tắt thì nhóm thêm bằng trạch pháp, tinh tấn, hỷ. Khi tâm dao động như lửa quá lớn thì dịu lại bằng khinh an, định, xả. Niệm thì lúc nào cũng cần.
+D vs Tu đúng lúc | Tâm thụ động = trạch pháp; tinh tấn; hỷ | Tâm dao động = khinh an; định; xả
+K sati=niệm
+#sn47.6
+T Chim cút ra khỏi ruộng quê cha nên bị chim ưng bắt; về lại giữa những tảng đất cày thì thắng. Ruộng quê của người tu là bốn niệm xứ, đất lạ là năm dục.
+D vs Hai vùng | Đất của người khác = năm dục: Ma vương có dịp | Ruộng quê cha = bốn niệm xứ: Ma vương không có dịp
+K gocara=hành xứ
+#sn47.13
+T Tin Tôn giả Sāriputta mất khiến Ānanda chao đảo. Đức Phật hỏi: vị ấy có mang giới, định, tuệ của ông đi không? Hãy tự làm hòn đảo cho mình, lấy Pháp làm nơi nương tựa.
+D > Nương tựa khi mất bậc thầy | Người thân yêu rồi cũng chia lìa > Giới, định, tuệ không mất theo > Tự làm hòn đảo > Tu bốn niệm xứ
+K attadīpa=tự mình là hòn đảo
+#sn47.19
+T Hai thầy trò làm xiếc trên cây tre bàn nhau ai giữ ai. Đức Phật dạy: tự giữ mình là giữ người, giữ người là tự giữ mình, cả hai nhờ tu niệm xứ.
+D vs Giữ mình và giữ người | Giữ mình mà giữ được người = nhờ tu tập, làm sung mãn | Giữ người mà giữ được mình = nhờ nhẫn nại, không hại, từ, thương tưởng
+K satipaṭṭhāna=niệm xứ
+#sn47.20
+T Một người phải bưng bát dầu đầy đi giữa đám đông và cô gái đẹp múa hát, có kẻ cầm gươm theo sau. Bát dầu là niệm thân: phải giữ như vậy.
+D > Ví dụ bát dầu | Bát dầu đầy > Đám đông và người đẹp > Kẻ cầm gươm theo sau > Không rơi giọt nào: niệm thân
+K kāyagatāsati=niệm thân
+#sn48.10
+T Định nghĩa năm căn.
+D : Năm căn | Tín = tin sự giác ngộ của Như Lai | Tinh tấn = bốn chánh cần | Niệm = nhớ việc đã làm từ lâu; bốn niệm xứ | Định = nhất tâm; bốn thiền | Tuệ = thấy sinh diệt; biết Tứ đế
+K indriya=căn, quyền
+#sn51.15
+T Bà-la-môn Uṇṇābha hỏi: bỏ dục bằng dục thì có bao giờ hết? Ānanda hỏi lại: trước đây ông muốn đến công viên, đến rồi thì cái muốn ấy còn không? Cũng vậy với bậc A-la-hán.
+D > Dục bỏ dục | Muốn đến công viên > Nỗ lực, tính toán, đi > Đến nơi > Cái muốn ấy lắng > Bậc A-la-hán: mọi mong muốn tu tập đã xong
+K chanda=dục, ý muốn
+#sn54.9
+T Đức Phật dạy quán bất tịnh rồi nhập thất. Có người hiểu lệch, chán ghét thân quá mức và gây nên thảm kịch. Ngài trở lại, dạy niệm hơi thở là đề mục an tịnh, thuần túy lạc trú. Bài học: đề mục nào cũng cần người hướng dẫn và sự quân bình.
+D > Bài học về quân bình | Tu sai cách, chán ghét thân > Phật dạy lại > Niệm hơi thở > Tịch tịnh, an lạc > Ác pháp khởi lên mau lắng
+K ānāpānassati=niệm hơi thở
+#sn55.5
+T Đức Phật hỏi Tôn giả Sāriputta về bốn dự lưu phần, dòng và bậc nhập dòng.
+D : Hỏi đáp | Bốn dự lưu phần = gần bậc chân nhân; nghe Chánh pháp; như lý tác ý; thực hành đúng theo Pháp | Dòng là gì = Bát chánh đạo | Dự lưu là ai = người có Bát chánh đạo
+K sotāpattiyaṅga=dự lưu phần
+#sn55.7
+T Cư sĩ Veḷudvāra xin dạy cách sống có nhà, có con mà được an vui. Đức Phật dạy lấy mình suy ra người: mình không thích bị giết, bị trộm, bị dối thì đừng làm vậy với ai.
+D : Bảy điều lấy mình suy ra người | Thân = không giết; không trộm; không tà hạnh | Lời = không dối; không chia rẽ; không thô ác; không phù phiếm
+K attūpanāyika=lấy mình làm ví dụ
+#sn55.24
+T Sarakāni người Sakya từng uống rượu, được Phật xác nhận là bậc Dự lưu khi mất; nhiều người chê. Ngài dạy: người nương Tam bảo lâu dài sao đọa được; ông đã hoàn thành học giới lúc mạng chung.
+D : Các mức không đọa | Tin bất động, đủ tuệ = A-la-hán, Bất lai, Nhất lai, Dự lưu | Có năm căn, suy xét chấp nhận Pháp = không đọa | Có năm căn, tin mến Như Lai = không đọa
+K sotāpanna=Dự lưu
+#sn56.11
+T Bài thuyết Pháp đầu tiên tại vườn Nai cho năm vị: tránh hai cực đoan, đi theo trung đạo là Bát chánh đạo; bốn thánh đế với ba lần xét, mười hai hành tướng. Koṇḍañña khởi pháp nhãn.
+D vs Hai cực đoan nên tránh | Hưởng thụ dục lạc = thấp hèn, phàm tục | Hành xác khổ hạnh = đau khổ, vô ích
+D : Tứ đế, việc phải làm | Khổ = phải biết khắp | Tập (ái) = phải đoạn | Diệt = phải chứng | Đạo (Bát chánh đạo) = phải tu
+D > Ba lần xét mỗi đế | Đây là… (biết đế) > Phải làm gì (biết việc) > Đã làm xong (biết xong) > 4 đế × 3 = 12 hành tướng
+K dhammacakka=Pháp luân; majjhimā paṭipadā=trung đạo; dhammacakkhu=pháp nhãn
+#sn56.31
+T Cầm nắm lá simsapā, Đức Phật hỏi: lá trong tay hay lá trong rừng nhiều hơn? Điều Ngài biết mà không nói thì nhiều, vì không đưa đến Niết-bàn; điều Ngài nói là Tứ đế.
+D vs Lá trong tay, lá trong rừng | Lá trong rừng = điều biết mà không nói, vì không ích cho giải thoát | Lá trong tay = khổ, tập, diệt, đạo
+K siṁsapā=cây simsapā
+#sn56.47
+T Rùa mù trăm năm trồi lên một lần chui vào lỗ ách trôi trên biển còn dễ hơn kẻ ngu đã đọa trở lại làm người, vì ở đó không có Pháp hành.
+D > Cơ hội hiếm | Rùa mù 100 năm trồi một lần > Một cái ách một lỗ trên biển > Gặp nhau: hiếm > Trở lại làm người từ khổ cảnh: hiếm hơn > Hãy gắng hiểu Tứ đế
+K kāṇakacchapa=rùa mù
+#sn56.48
+T Ách trôi khắp bốn hướng theo gió, rùa mù chui vào được là chuyện hy hữu. Được thân người, gặp Như Lai ra đời, gặp Pháp Luật được giảng cũng hy hữu như vậy.
+D : Ba điều hiếm được | Được làm người | Như Lai xuất hiện ở đời | Pháp và Luật được giảng sáng tỏ
+K dullabha=hiếm có
+#an2.32-41
+T Phẩm Tâm thăng bằng: người chân chánh biết ơn, đền ơn. Dù cõng cha mẹ trên vai trăm năm cũng chưa đền đủ ơn; chỉ khi giúp cha mẹ có tín, giới, thí, tuệ mới là đền ơn xứng đáng. Phẩm còn nói vì sao người ta tranh cãi và hai hạng người có kiết sử trong, ngoài.
+D > Đền ơn cha mẹ | Cõng, tắm rửa trăm năm: chưa đủ > Trao cả quyền uy: chưa đủ > Giúp có tín, giới, thí, tuệ: đủ
+K kataññū=biết ơn; katavedī=đền ơn
+#an3.38
+T Một kệ Sakka đọc ở cõi trời về giữ Uposatha được Đức Phật sửa lại: chỉ bậc A-la-hán mới đáng nói "hãy như tôi", vì đã hết tham, sân, si; Sakka thì chưa.
+D vs Ai đáng nói "hãy như tôi" | Sakka = chưa thoát sinh già chết | A-la-hán = đã hết lậu hoặc
+K uposatha=ngày trai giới
+#an3.61
+T Ba quan điểm bế tắc: mọi cảm thọ do nghiệp trước, do đấng tạo hóa, hay không nhân không duyên. Cả ba đều dẫn đến không cần làm gì. Rồi Đức Phật giảng sáu giới, sáu xúc xứ, mười tám ý cận hành, Tứ đế.
+D : Ba lối bế tắc | Tất cả do nghiệp trước = hết ý chí hiện tại | Tất cả do đấng tạo hóa = hết trách nhiệm | Tất cả do ngẫu nhiên = hết đạo đức
+K akiriya=không hành động
+#an3.65
+T Người Kālāma không biết tin ai giữa nhiều vị thầy. Đức Phật dạy đừng vội tin vì mười căn cứ; hãy tự biết điều nào bất thiện, bị người trí chê, đưa đến khổ thì bỏ, điều nào thiện thì làm theo.
+D > Cách xét | Nghe một lời dạy > Đừng tin chỉ vì mười căn cứ > Tự biết: thiện hay bất thiện? > Người trí khen hay chê? > Đưa đến hại hay lợi? > Bỏ hoặc theo
+D : Mười căn cứ chưa đủ để tin | Theo nguồn = nghe nói; truyền thống; tin đồn; kinh điển | Theo lý = lý luận; suy diễn; xét bề ngoài | Theo người = hợp quan điểm mình; vẻ có uy; là thầy của mình
+K kesamutti=người ở Kesaputta; kālāma=dòng họ Kālāma
+#an3.70
+T Ba kiểu giữ Uposatha: kiểu người chăn bò, chỉ nghĩ món ăn ngày mai; kiểu Nigaṇṭha; kiểu bậc Thánh, dùng tùy niệm Phật, Pháp, Tăng, giới, chư thiên để tẩy sạch tâm và giữ tám giới.
+D : Ba kiểu Uposatha | Người chăn bò = giữ giới mà nghĩ ăn uống ngày mai | Nigaṇṭha = giữ giới nửa vời | Bậc Thánh = tẩy tâm bằng tùy niệm; giữ tám giới
+K uposatha=ngày trai giới
+#an3.100
+T Cùng một nghiệp nhỏ, có người đọa, có người chỉ chịu chút ít đời này. Như nhúm muối bỏ vào chén nước thì mặn, bỏ vào sông Hằng thì không.
+D vs Nhúm muối | Chén nước = người không tu thân, giới, tâm, tuệ: quả nặng | Sông Hằng = người tu tập, tâm rộng: quả nhẹ
+K loṇaphala=hạt muối
+#an3.101
+T Tu tâm như đãi vàng: bỏ sỏi đá trước, rồi cát, rồi bụi mịn, sau cùng nung chảy. Tâm cũng bỏ từ thô đến tế rồi mới nhu nhuyến, dùng được.
+D > Lọc vàng, lọc tâm | Sỏi, cát thô: ác hạnh thân khẩu ý > Sạn vừa: dục, sân, hại tầm > Bụi mịn: tầm về bà con, xứ sở, danh dự > Còn suy tầm về Pháp > Định tĩnh, nhu nhuyến
+K adhicitta=tăng thượng tâm
+#an4.41
+T Bốn cách tu định đưa đến bốn kết quả khác nhau.
+D : Bốn cách tu định | Hiện tại lạc trú = bốn thiền | Tri kiến = tưởng ánh sáng, tưởng ban ngày | Chánh niệm tỉnh giác = biết rõ thọ, tưởng, tầm sinh, trụ, diệt | Lậu tận = quán sinh diệt của năm thủ uẩn
+K samādhibhāvanā=tu tập định
+#an4.62
+T Bốn hạnh phúc của người tại gia, nói cho Anāthapiṇḍika. Lạc vì không lỗi lầm hơn cả ba lạc kia.
+D : Bốn lạc của gia chủ | Có của = tài sản do sức mình, đúng pháp | Dùng của = hưởng dùng và làm phước | Không nợ = không thiếu ai | Không lỗi = ba nghiệp trong sạch
+K ānaṇya=không nợ; anavajja=không lỗi
+#an4.77
+T Bốn điều không nên cố suy lường, vì chỉ dẫn đến rối loạn, khổ não.
+D : Bốn điều bất khả tư nghị | Cảnh giới chư Phật | Cảnh giới thiền của người nhập thiền | Quả dị thục của nghiệp | Tư duy về thế giới (nguồn gốc vũ trụ)
+K acinteyya=không thể nghĩ bàn
+#an4.111
+T Người luyện ngựa Kesi có ba cách dạy: mềm, cứng, cả hai; con nào không dạy được thì giết. Đức Phật cũng dạy bằng ba cách; ai không dạy được thì không nói tới nữa, trong giáo pháp đó là "giết".
+D : Cách dạy | Mềm mỏng = chỉ thiện hạnh và quả lành | Cứng rắn = chỉ ác hạnh và quả dữ | Cả hai = chỉ cả hai mặt | Không dạy được = không khuyên bảo nữa
+K dammasārathi=người điều phục
+#an4.159
+T Một tỳ-khưu-ni giả bệnh để gặp Ānanda. Tôn giả giảng: thân này do ăn, ái, mạn, dâm dục mà thành; nương ăn bỏ ăn, nương ái bỏ ái, nương mạn bỏ mạn; dâm dục thì cắt đứt cầu.
+D > Nương để bỏ | Nương vật thực, ăn có suy xét: bỏ vật thực > Nương ái, muốn được lậu tận như người khác: bỏ ái > Nương mạn, "họ làm được sao mình không": bỏ mạn > Dâm dục: cắt đứt
+K setughāta=cắt đứt cây cầu
+#an4.170
+T Tôn giả Ānanda nói ai chứng A-la-hán đều đi theo một trong bốn cách kết hợp chỉ và quán.
+D : Bốn cách | Chỉ trước, quán sau = định rồi mới quán | Quán trước, chỉ sau = quán rồi tâm định | Chỉ và quán song hành = đi đôi | Tâm trạo cử về Pháp được lắng = đến lúc tâm an trú, đạo sinh
+K samatha=chỉ; vipassanā=quán; yuganaddha=đi đôi
+#an4.180
+T Bốn đại giáo pháp để xét một lời được cho là của Phật: không chấp nhận hay bác ngay, mà đem so với Kinh, đối với Luật.
+D > Cách xét | Nghe "đây là lời Phật" (từ Phật, Tăng, nhiều vị, hay một vị trưởng lão) > Không khen, không chê vội > So với Kinh, đối với Luật > Hợp: giữ; Không hợp: bỏ
+K mahāpadesa=đại giáo pháp; sutta=Kinh; vinaya=Luật
+#an5.28
+T Chánh định cao quý năm phần với các ví dụ: cục bột tắm thấm nước, hồ nước mạch ngầm, hoa sen trong nước, người trùm vải trắng, và tướng để quán lại.
+D : Năm phần và ví dụ | Sơ thiền = bột tắm thấm nước | Nhị thiền = hồ có mạch ngầm | Tam thiền = hoa sen chìm trong nước | Tứ thiền = người trùm vải trắng | Quán tướng = người đứng nhìn người ngồi
+K samādhi=định
+#an5.34
+T Tướng Sīha hỏi quả của bố thí thấy được ngay đời này. Đức Phật kể năm quả.
+D : Năm quả bố thí | Đời này = được nhiều người thương; bậc lành thân cận; tiếng tốt; vào hội chúng nào cũng tự tin | Đời sau = sinh cõi lành
+K dāna=bố thí
+#an5.38
+T Người có tín như cây lớn ở ngã tư, chim chóc nương vào. Năm lợi ích: được bậc lành thương trước, đến thăm trước, nhận cúng trước, giảng Pháp cho trước, và sinh cõi lành.
+D : Lợi ích của tín | Bậc lành ưu tiên = thương tưởng; đến thăm; nhận cúng; giảng Pháp | Sau khi chết = sinh cõi trời
+K saddhā=tín
+#an5.57
+T Năm điều mà ai cũng nên thường xuyên suy xét, dù nam hay nữ, tại gia hay xuất gia.
+D : Năm điều thường suy xét | Tôi phải già = bỏ kiêu tuổi trẻ | Tôi phải bệnh = bỏ kiêu sức khỏe | Tôi phải chết = bỏ kiêu sự sống | Tôi phải xa người mến yêu = bớt tham | Tôi là chủ nhân, thừa tự nghiệp của mình = bỏ ác hạnh
+K abhiṇhapaccavekkhaṇa=thường quán sát
+#an5.73
+T Học nhiều, giảng nhiều, tụng nhiều, nghĩ nhiều về Pháp mà bỏ độc cư, không lo tâm an chỉ thì chưa gọi là người sống theo Pháp.
+D vs Hai hạng | Lấy việc học làm xong = học thuộc; giảng; tụng; suy tầm cả ngày | Sống theo Pháp = học vừa đủ; không bỏ độc cư; chuyên tâm chỉ tịnh
+K dhammavihārī=sống theo Pháp
+#an5.148
+T Bậc chân nhân bố thí theo năm cách, mỗi cách cho thêm một quả ngoài sự giàu có.
+D : Cách cho và quả | Với lòng tin = đẹp đẽ | Với kính trọng = người thân vâng lời | Đúng thời = của đến đúng lúc | Không tiếc = tâm biết hưởng dùng | Không hại mình, hại người = tài sản không bị phá
+K sappurisadāna=bố thí của bậc chân nhân
+#an5.161
+T Khi khởi hiềm hận với ai, có năm cách trừ.
+D : Năm cách trừ hiềm hận | Tu tâm từ | Tu tâm bi | Tu tâm xả | Không nhớ, không tác ý đến người ấy | Nhớ rằng người ấy là chủ nhân, thừa tự nghiệp của họ
+K āghāta=hiềm hận
+#an5.177
+T Năm nghề buôn bán người cư sĩ không nên làm.
+D : Năm nghề nên tránh | Buôn vũ khí | Buôn người | Buôn thịt | Buôn chất say | Buôn thuốc độc
+K vaṇijjā=buôn bán
+#an6.19
+T Các tỳ-khưu kể cách niệm chết: có vị nghĩ mình còn sống một ngày đêm, có vị nghĩ còn một bữa ăn. Đức Phật khen người nghĩ chỉ còn một miếng ăn, một hơi thở.
+D > Niệm chết gấp dần | Một ngày đêm > Một ngày > Một bữa ăn > Bốn, năm miếng > Một miếng ăn > Một hơi thở vào ra: không phóng dật
+K maraṇassati=niệm chết
+#an6.55
+T Soṇa tinh tấn quá mức đến chảy máu chân mà chưa giải thoát, nghĩ đến hoàn tục. Đức Phật dùng cây đàn ông từng chơi: dây căng quá hay chùng quá đều không thành tiếng.
+D vs Dây đàn | Căng quá = tinh tấn quá mức: trạo cử | Chùng quá = tinh tấn yếu: lười biếng
+D : Soṇa đã giải thoát, hướng về sáu điều | Xuất ly | Viễn ly | Không não hại | Ái tận | Thủ tận | Tâm không si
+K viriya=tinh tấn
+#an6.63
+T Pháp môn quyết trạch: sáu pháp, mỗi pháp hiểu theo sáu mặt. Có câu quan trọng: Ta nói tư (cetanā) là nghiệp.
+D : Sáu pháp | Dục = tham trong tâm, không phải vật đẹp ngoài đời | Thọ = lạc; khổ; trung tính | Tưởng = sáu tưởng | Lậu = dục; hữu; vô minh | Nghiệp = tư là nghiệp | Khổ = sinh; già; bệnh; chết…
+D > Sáu mặt của mỗi pháp | Pháp ấy > Duyên khởi > Sai khác > Quả > Diệt > Con đường diệt
+K cetanā=tư, ý chí; kamma=nghiệp
+#an7.6
+T Bảy tài sản của bậc Thánh, không bị lửa, nước, vua, trộm lấy mất.
+D : Bảy thánh tài | Nền = tín; giới | Hổ thẹn = tàm; úy | Trí và cho = đa văn; thí; tuệ
+K ariyadhana=thánh tài
+#an7.63
+T Nàng dâu Sujātā kiêu kỳ làm náo loạn nhà Anāthapiṇḍika. Đức Phật kể bảy hạng vợ; nghe xong nàng xin làm hạng vợ như người tớ hiền.
+D vs Bảy hạng vợ | Ba hạng xấu = như kẻ sát nhân; như kẻ trộm; như bà chủ lười và dữ | Bốn hạng tốt = như mẹ; như chị em; như bạn; như người tớ nhẫn nhịn
+K bhariyā=người vợ
+#an7.70
+T Tôn giả Sāriputta tự hỏi người tu nên kính trọng, nương tựa điều gì để bỏ ác làm lành, và trình lên Đức Phật bảy điều.
+D : Bảy điều nên kính trọng | Tam bảo = Phật; Pháp; Tăng | Việc tu = học giới; định; không phóng dật; tiếp đón chu đáo
+K gārava=kính trọng
+#an8.6
+T Tám pháp cứ xoay vần theo đời. Người ít nghe và bậc thánh đệ tử đều gặp; khác nhau ở chỗ bậc thánh biết chúng vô thường nên không thuận, không nghịch.
+D vs Tám pháp thế gian | Được ưa = lợi dưỡng; danh vọng; tán thán; an lạc | Không ưa = tổn thất; mất danh; chỉ trích; đau khổ
+D > Bậc thánh đệ tử | Gặp được hay mất > "Cái này vô thường, khổ, biến hoại" > Tâm không bị chiếm giữ > Không thuận, không nghịch > Thoát sầu khổ
+K lokadhamma=pháp thế gian
+#an8.19
+T A-tu-la Pahārāda kể tám điều khiến họ thích biển; Đức Phật đáp tám điều khiến đệ tử thích giáo pháp này.
+D : Biển và giáo pháp | Sâu dần = tu tập tuần tự | Không vượt bờ = không vượt học giới | Không chứa xác chết = không chứa người ác giới | Sông mất tên khi vào biển = bốn giai cấp bỏ tên cũ | Không vơi không đầy = Niết-bàn giới | Một vị mặn = một vị giải thoát | Nhiều châu báu = 37 phẩm | Loài lớn cư ngụ = bậc Thánh
+K vimuttirasa=vị giải thoát
+#an8.30
+T Tôn giả Anuruddha nghĩ ra bảy ý nghĩ của bậc đại nhân; Đức Phật hiện đến thêm ý thứ tám.
+D : Pháp này dành cho người | Bảy ý của Anuruddha = ít muốn; biết đủ; viễn ly; tinh cần; trú niệm; định tĩnh; có tuệ | Ý thứ tám Đức Phật thêm = không ưa hý luận
+K mahāpurisavitakka=tư niệm của bậc đại nhân
+#an8.41
+T Giữ tám giới trọn một ngày đêm là sống theo hạnh các bậc A-la-hán trong ngày ấy, có quả lớn, lợi ích lớn.
+D : Tám giới | Thân và lời = không sát sinh; không trộm cắp; sống phạm hạnh; không nói dối; không dùng chất say | Nếp sống = không ăn phi thời; không ca múa, trang sức; không nằm giường cao rộng
+K aṭṭhaṅga uposatha=trai giới tám chi
+#an8.53
+T Bà Mahāpajāpatī xin lời dạy tóm tắt. Đức Phật cho tiêu chuẩn để biết đâu là Pháp, là Luật, là lời dạy của Thầy.
+D vs Nhận ra lời Phật | Không phải Pháp = đưa đến tham; trói buộc; tích tập; nhiều dục; không biết đủ; tụ hội; biếng nhác; khó nuôi | Là Pháp = ly tham; cởi trói; giảm bớt; ít dục; biết đủ; viễn ly; tinh cần; dễ nuôi
+K virāga=ly tham
+#an8.54
+T Dīghajāṇu nói mình là cư sĩ còn hưởng đời, xin lời dạy hợp với mình. Đức Phật dạy bốn điều cho hạnh phúc đời này và bốn điều cho đời sau.
+D : Hạnh phúc hiện tại | Tháo vát = giỏi nghề, siêng năng | Giữ gìn = bảo vệ tài sản làm ra đúng pháp | Bạn lành = gần người có tín, giới, thí, tuệ | Sống điều độ = chi không quá thu
+D : Hạnh phúc đời sau | Đủ tín | Đủ giới | Đủ thí | Đủ tuệ
+K uṭṭhāna=tháo vát; samajīvitā=sống điều độ
+#an9.20
+T Kể chuyện Bà-la-môn Velāma bố thí cực lớn, Đức Phật chỉ ra những việc quả còn lớn hơn dần.
+D > Quả lớn dần | Bố thí của Velāma > Cúng một bậc chánh kiến > Cúng bậc Thánh, cúng Tăng > Dựng tinh xá > Quy y Tam bảo > Giữ năm giới > Tâm từ chừng một lần vắt sữa bò > Tưởng vô thường chừng một búng tay
+K aniccasaññā=tưởng vô thường
+#an9.36
+T Lậu tận nương vào thiền: từ sơ thiền đến vô sở hữu xứ, ở mỗi tầng quán các uẩn có trong đó là vô thường, khổ, vô ngã rồi hướng tâm đến bất tử.
+D > Quán ngay trong thiền | Vào một tầng thiền > Thấy các uẩn ở đó vô thường, khổ, như bệnh, vô ngã > Quay tâm khỏi chúng > Hướng đến bất tử > Lậu tận hoặc Bất lai
+K jhāna=thiền
+#an10.1
+T Ānanda hỏi giới có mục đích gì. Đức Phật nối từng bước đến giải thoát tri kiến.
+D > Từ giới đến giải thoát | Giới > Không hối tiếc > Hân hoan > Hỷ > Khinh an > Lạc > Định > Tri kiến như thật > Nhàm chán, ly tham > Giải thoát tri kiến
+K avippaṭisāra=không hối tiếc
+#an10.2
+T Người có giới không cần cố ý mong "tôi không hối tiếc"; đó là lẽ tự nhiên. Pháp này tự chảy vào pháp kia, tự làm đầy pháp kia.
+D > Tự nhiên mà đến | Có giới > Không hối tiếc > Hân hoan > Hỷ > Khinh an > Lạc > Định > Tri kiến > Nhàm chán, ly tham > Giải thoát
+K dhammatā=lẽ tự nhiên
+#an10.13
+T Mười kiết sử trói chúng sinh vào luân hồi, chia thành năm hạ phần và năm thượng phần.
+D vs Mười kiết sử | Năm hạ phần = thân kiến; nghi; giới cấm thủ; dục tham; sân | Năm thượng phần = sắc tham; vô sắc tham; mạn; trạo cử; vô minh
+D > Bốn quả đoạn trừ | Dự lưu: ba kiết sử đầu > Nhất lai: làm nhẹ dục tham, sân > Bất lai: đoạn năm hạ phần > A-la-hán: đoạn cả mười
+K saṁyojana=kiết sử
+#an10.48
+T Mười điều người xuất gia nên luôn suy xét.
+D : Mười điều | Về đời sống = tôi không còn giai cấp; đời tôi tùy thuộc người khác; cử chỉ tôi phải khác | Về giới = tự mình, bạn trí có chê giới tôi không | Về lẽ đời = phải xa mọi thứ mến yêu; tôi là chủ nhân nghiệp mình | Về tu tập = ngày đêm qua, tôi đang làm gì; tôi có thích chỗ vắng không; tôi có chứng gì để khi chết không hổ thẹn
+K pabbajita=người xuất gia
+#an10.60
+T Girimānanda bệnh nặng. Đức Phật nhờ Ānanda đến nói mười tưởng; nghe xong bệnh lắng dịu.
+D : Mười tưởng | Về ba tướng = vô thường; vô ngã | Về thân = bất tịnh; nguy hại | Về buông bỏ = đoạn tận; ly tham; diệt | Về đời và hành = không hoan hỷ mọi thế gian; vô thường nơi mọi hành | Đề mục = niệm hơi thở
+K saññā=tưởng
+#an10.176
+T Cunda, con người thợ rèn, theo nghi thức rửa sạch bằng nước, lửa của Bà-la-môn phương Tây. Đức Phật dạy sạch hay không là do mười nghiệp, không do nghi thức.
+D : Mười nghiệp làm sạch hay dơ | Thân (3) = giết; trộm; tà hạnh | Khẩu (4) = dối; hai lưỡi; thô ác; phù phiếm | Ý (3) = tham; sân; tà kiến
+K soceyya=trong sạch
+#an11.1
+T Giống AN 10.1, nhưng tách nhàm chán và ly tham thành hai bước, nên đủ mười một.
+D > Mười một bước | Giới > Không hối tiếc > Hân hoan > Hỷ > Khinh an > Lạc > Định > Tri kiến như thật > Nhàm chán > Ly tham > Giải thoát tri kiến
+K vimuttiñāṇadassana=giải thoát tri kiến
+#an11.15
+T Tâm từ tu tập thuần thục, làm thành cỗ xe, làm thành nền tảng thì được mười một lợi ích.
+D : Mười một lợi ích | Giấc ngủ = ngủ an; thức an; không ác mộng | Với người khác = người thương; phi nhân thương; chư thiên hộ trì; lửa, độc, vũ khí không hại | Nội tâm = mau định; sắc mặt sáng; chết không mê; sinh Phạm thiên nếu chưa chứng cao hơn
+K mettā=từ

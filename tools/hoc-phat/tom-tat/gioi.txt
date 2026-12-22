@@ -1,0 +1,347 @@
+bu-pj1|Hành dâm, dù với loài vật, khi chưa xả giới. Duyên khởi là Sudinna trở về với vợ cũ để có con nối dõi theo lời mẹ.
+bu-pj2|Lấy của không cho với ý trộm cắp, ở mức mà vua có thể bắt giam, trục xuất hay xử tử người lấy. Duyên khởi là Dhaniya, con người thợ gốm, lấy gỗ của vua Bimbisāra.
+bu-pj3|Cố ý tước mạng sống con người, tìm hung khí cho người, hoặc ca ngợi cái chết, xúi giục người tìm cái chết.
+bu-pj4|Tự nhận có pháp thượng nhân (thiền, đạo, quả, thần thông) mà biết mình không có. Trường hợp lầm tưởng mình đã chứng thì không phạm.
+bu-ss1|Cố ý làm xuất tinh, trừ khi chiêm bao.
+bu-ss2|Có tâm dục, chạm vào thân người nữ: nắm tay, nắm tóc hay sờ bất cứ phần thân thể nào.
+bu-ss3|Có tâm dục, nói với người nữ những lời thô tục liên hệ đến việc dâm.
+bu-ss4|Có tâm dục, ca ngợi trước người nữ việc hiến dâng thân mình để hầu hạ mình là sự phục vụ tối thượng.
+bu-ss5|Làm mai mối: chuyển ý người nam đến người nữ hoặc ngược lại, để thành vợ chồng hay nhân tình, dù chỉ trong chốc lát.
+bu-ss6|Xin vật liệu để dựng cốc cho riêng mình mà quá kích thước, không trình Tăng xác định chỗ đất, hoặc chọn chỗ gây hại và không có khoảng trống chung quanh.
+bu-ss7|Xây trú xá lớn có thí chủ mà không trình Tăng xác định chỗ đất, hoặc chọn chỗ gây hại và không có khoảng trống chung quanh.
+bu-ss8|Vì sân hận, vu cáo tỳ-khưu khác tội Bất cộng trụ không có căn cứ, muốn vị ấy phải rời đời sống phạm hạnh.
+bu-ss9|Vì sân hận, mượn một chi tiết của việc khác làm cớ để vu cáo tỳ-khưu khác tội Bất cộng trụ.
+bu-ss10|Vận động chia rẽ Tăng đang hòa hợp và không chịu từ bỏ sau ba lần Tăng khuyên bảo.
+bu-ss11|Theo phe và bênh vực người chia rẽ Tăng, không chịu từ bỏ sau ba lần Tăng khuyên bảo.
+bu-ss12|Khó dạy, không cho các tỳ-khưu khác góp ý với mình, không chịu từ bỏ sau ba lần Tăng khuyên bảo.
+bu-ss13|Làm hư hỏng các gia đình bằng cách lấy lòng và có hạnh xấu; khi bị Tăng mời rời chỗ ấy thì chê trách Tăng, không chịu từ bỏ sau ba lần khuyên bảo.
+bu-ay1|Ngồi riêng với một người nữ ở chỗ kín, đủ để hành dâm. Khi có nữ cư sĩ đáng tin tố giác, xử theo điều vị ấy thừa nhận: Bất cộng trụ, Tăng tàng hoặc Ưng đối trị.
+bu-ay2|Ngồi riêng với một người nữ ở chỗ không kín nhưng đủ để nói lời thô tục. Khi có nữ cư sĩ đáng tin tố giác, xử theo Tăng tàng hoặc Ưng đối trị.
+bu-np1|Cất giữ y dư quá mười ngày sau khi việc may y đã xong và thời hạn Kaṭhina đã hết.
+bu-np2|Ở xa một trong ba y dù chỉ một đêm, khi thời hạn Kaṭhina đã hết, trừ khi được Tăng cho phép.
+bu-np3|Giữ vải chưa đủ may y quá một tháng để chờ thêm vải.
+bu-np4|Nhờ tỳ-khưu-ni không phải thân quyến giặt, nhuộm hay đập y cũ.
+bu-np5|Nhận y từ tay tỳ-khưu-ni không phải thân quyến, trừ khi trao đổi.
+bu-np6|Xin y nơi gia chủ không phải thân quyến, trừ khi y bị cướp hoặc bị mất.
+bu-np7|Khi được gia chủ mời nhận nhiều vải sau lúc mất y, nhận quá mức một y nội và một thượng y.
+bu-np8|Tự đến chỉ dẫn gia chủ dùng tiền sắm y sao cho được loại tốt hơn, khi chưa được mời trước.
+bu-np9|Như điều trước, nhưng đề nghị nhiều gia chủ góp tiền sắm y lại để mua một y tốt hơn.
+bu-np10|Nhắc người giữ tiền sắm y quá mức cho phép: nói tối đa ba lần, đứng im lặng tối đa sáu lần. Không được thì báo lại cho người cúng.
+bu-np11|Làm ngọa cụ có trộn tơ tằm.
+bu-np12|Làm ngọa cụ toàn bằng lông cừu đen.
+bu-np13|Làm ngọa cụ mới không theo tỷ lệ: hai phần lông đen, một phần trắng, một phần nâu.
+bu-np14|Làm ngọa cụ mới khi cái cũ dùng chưa đủ sáu năm, trừ khi được Tăng cho phép.
+bu-np15|Làm tọa cụ mới mà không lấy một gang từ mép tấm cũ ghép vào cho bớt đẹp.
+bu-np16|Tự mang lông cừu đi quá ba do-tuần.
+bu-np17|Nhờ tỳ-khưu-ni không phải thân quyến giặt, nhuộm hay chải lông cừu.
+bu-np18|Nhận vàng bạc, tiền, bảo người khác nhận, hoặc ưng thuận cho cất giữ phần mình.
+bu-np19|Tham gia các hình thức mua bán bằng vàng bạc, tiền.
+bu-np20|Tham gia các hình thức đổi chác hàng hóa.
+bu-np21|Cất giữ bình bát dư quá mười ngày.
+bu-np22|Đổi lấy bát mới khi bát đang dùng chưa đủ năm chỗ vá.
+bu-np23|Dùng năm thứ dược phẩm (bơ lỏng, bơ đặc, dầu, mật ong, đường mía) cất giữ quá bảy ngày.
+bu-np24|Tìm vải y tắm mưa khi mùa nóng còn hơn một tháng, hoặc may mặc khi còn hơn nửa tháng.
+bu-np25|Đã cho y đến tỳ-khưu khác rồi vì giận mà lấy lại, hoặc bảo người lấy lại.
+bu-np26|Tự xin chỉ sợi rồi thuê thợ dệt thành vải y.
+bu-np27|Chưa được mời mà đến dặn thợ dệt dệt y cho đẹp hơn, dày hơn, kèm lời hứa cho quà.
+bu-np28|Cất giữ y được cúng gấp trước ngày mãn mùa mưa quá thời hạn của mùa y.
+bu-np29|Ở trú xứ rừng nguy hiểm, gửi y trong làng rồi xa y ấy quá sáu đêm, trừ khi được Tăng cho phép.
+bu-np30|Biết lợi lộc đã dành cho Tăng mà chuyển về cho riêng mình.
+bu-pc1|Cố ý nói dối.
+bu-pc2|Nói lời mắng nhiếc, hạ nhục.
+bu-pc3|Nói đâm thọc giữa các tỳ-khưu.
+bu-pc4|Dạy người chưa tu lên bậc trên đọc tụng Pháp theo từng câu.
+bu-pc5|Nằm chung chỗ ngủ với người chưa tu lên bậc trên quá hai, ba đêm.
+bu-pc6|Nằm chung chỗ ngủ với người nữ.
+bu-pc7|Thuyết Pháp cho người nữ quá năm, sáu câu khi không có người nam hiểu chuyện ở đó.
+bu-pc8|Nói với người chưa tu lên bậc trên về pháp thượng nhân mà mình thật có.
+bu-pc9|Kể tội nặng của tỳ-khưu cho người chưa tu lên bậc trên, trừ khi được Tăng đồng ý.
+bu-pc10|Đào đất hoặc bảo người khác đào.
+bu-pc11|Phá hoại cây cỏ, thảo mộc.
+bu-pc12|Nói tránh né hoặc im lặng gây khó khi bị Tăng hỏi tội.
+bu-pc13|Than phiền, chê bai vị được Tăng giao phận sự.
+bu-pc14|Đem giường, ghế, nệm của Tăng ra ngoài trời rồi bỏ đi, không cất, không nhờ cất, không báo.
+bu-pc15|Trải chỗ nằm trong trú xá của Tăng rồi bỏ đi, không cất, không nhờ cất, không báo.
+bu-pc16|Biết vị khác đã đến trước mà vẫn nằm chen vào, để vị ấy thấy chật mà bỏ đi.
+bu-pc17|Vì giận mà đuổi tỳ-khưu khác ra khỏi trú xá của Tăng.
+bu-pc18|Ngồi hay nằm trên giường ghế chân tháo rời đặt ở tầng gác trong trú xá của Tăng, dễ rơi xuống người bên dưới.
+bu-pc19|Khi làm trú xá lớn, trét hay lợp nhiều lớp quá mức cho phép.
+bu-pc20|Biết nước có sinh vật mà đổ lên cỏ hay đất, hoặc bảo người đổ.
+bu-pc21|Giáo giới tỳ-khưu-ni khi chưa được Tăng chỉ định.
+bu-pc22|Dù được chỉ định, giáo giới tỳ-khưu-ni khi mặt trời đã lặn.
+bu-pc23|Đến chỗ ở của tỳ-khưu-ni để giáo giới, trừ khi có vị ni bệnh.
+bu-pc24|Nói rằng các vị trưởng lão giáo giới tỳ-khưu-ni vì lợi lộc.
+bu-pc25|Cho y đến tỳ-khưu-ni không phải thân quyến, trừ khi trao đổi.
+bu-pc26|May y cho tỳ-khưu-ni không phải thân quyến, hoặc nhờ người may.
+bu-pc27|Hẹn đi chung đường với tỳ-khưu-ni, trừ khi đường nguy hiểm cần đi theo đoàn.
+bu-pc28|Hẹn lên chung thuyền với tỳ-khưu-ni đi ngược hay xuôi dòng, trừ khi chỉ sang ngang.
+bu-pc29|Biết vật thực do tỳ-khưu-ni vận động mà vẫn ăn, trừ khi gia chủ đã định cúng từ trước.
+bu-pc30|Ngồi riêng một mình với tỳ-khưu-ni ở chỗ khuất.
+bu-pc31|Không bệnh mà ăn quá một bữa tại nhà bố thí công cộng.
+bu-pc32|Ăn thành nhóm, trừ các trường hợp: bệnh, mùa cúng y, lúc may y, đi đường, đi thuyền, dịp đông người, bữa ăn của sa-môn.
+bu-pc33|Đã nhận lời mời một nơi lại ăn ở nơi khác trước, trừ khi bệnh, mùa cúng y hoặc lúc may y.
+bu-pc34|Nhận bánh hay lương khô ở một nhà quá hai, ba bát; phần nhận về phải chia cho các tỳ-khưu.
+bu-pc35|Đã ăn xong và từ chối thêm mà lại ăn vật thực không phải đồ dư đã làm phép.
+bu-pc36|Biết vị khác đã ăn xong và từ chối thêm mà mời ăn nữa, có ý bắt lỗi vị ấy.
+bu-pc37|Ăn phi thời, tức từ giữa trưa đến rạng đông hôm sau.
+bu-pc38|Ăn vật thực đã cất giữ qua ngày.
+bu-pc39|Không bệnh mà xin các món ngon cho mình rồi ăn: bơ, dầu, mật, đường, cá, thịt, sữa, sữa đông.
+bu-pc40|Đưa vào miệng vật thực chưa được dâng tận tay, trừ nước và tăm xỉa răng.
+bu-pc41|Tự tay cho vật thực đến đạo sĩ lõa thể, nam hay nữ du sĩ ngoại đạo.
+bu-pc42|Rủ vị khác đi khất thực rồi đuổi về, chỉ vì không muốn có mặt vị ấy.
+bu-pc43|Ngồi chen vào nhà đang có đôi vợ chồng muốn riêng tư.
+bu-pc44|Ngồi riêng với người nữ ở chỗ kín có che khuất.
+bu-pc45|Ngồi riêng một mình với người nữ.
+bu-pc46|Đã được mời ăn mà trước hoặc sau bữa đi thăm các nhà không báo cho vị tỳ-khưu có mặt, trừ mùa cúng y và lúc may y.
+bu-pc47|Không bệnh mà nhận lời mời xin vật dụng quá bốn tháng, trừ khi được mời thêm hoặc mời trọn đời.
+bu-pc48|Đi xem quân đội xuất trận, trừ khi có lý do chính đáng.
+bu-pc49|Có lý do đến chỗ quân đội nhưng ở lại quá hai, ba đêm.
+bu-pc50|Đang ở chỗ quân đội mà đi xem đánh trận, điểm binh, dàn quân, duyệt binh.
+bu-pc51|Uống rượu và chất say.
+bu-pc52|Thọc lét người khác bằng ngón tay.
+bu-pc53|Đùa giỡn trong nước.
+bu-pc54|Tỏ thái độ không tôn trọng khi được nhắc nhở.
+bu-pc55|Dọa cho tỳ-khưu khác sợ hãi.
+bu-pc56|Không bệnh mà đốt lửa để sưởi hoặc bảo người đốt, trừ khi có lý do chính đáng.
+bu-pc57|Tắm khi chưa đủ nửa tháng, trừ mùa nóng, lúc bệnh, làm việc, đi đường, mưa gió. Điều này áp dụng ở vùng Trung Ấn.
+bu-pc58|Dùng y mới mà không làm dấu hoại sắc bằng một trong ba màu: xanh, bùn, nâu sẫm.
+bu-pc59|Đã chú nguyện chung y với vị khác mà tự dùng khi vị ấy chưa xả lại.
+bu-pc60|Giấu bát, y, tọa cụ, ống kim hay dây lưng của vị khác, dù chỉ để đùa.
+bu-pc61|Cố ý giết loài vật.
+bu-pc62|Biết nước có sinh vật mà vẫn dùng.
+bu-pc63|Biết tranh tụng đã được giải quyết đúng Pháp mà khơi lại.
+bu-pc64|Biết vị khác phạm tội nặng mà che giấu.
+bu-pc65|Biết người chưa đủ hai mươi tuổi mà cho tu lên bậc trên. Sự tu lên ấy không thành.
+bu-pc66|Biết là đoàn buôn trộm cướp mà hẹn đi chung đường.
+bu-pc67|Hẹn đi chung đường với người nữ.
+bu-pc68|Giữ tà kiến rằng các pháp chướng ngại Đức Phật dạy không đủ sức làm chướng ngại, không từ bỏ sau ba lần khuyên. Duyên khởi là Ariṭṭha, cũng gặp ở MN 22.
+bu-pc69|Biết vị kia đã bị án treo vì tà kiến mà vẫn thọ hưởng chung, ở chung, nằm chung chỗ.
+bu-pc70|Biết sa-di đã bị trục xuất vì tà kiến mà còn dụ dỗ, dùng hầu hạ, ở chung.
+bu-pc71|Khi được nhắc đúng Pháp thì thoái thác rằng sẽ chưa học điều này cho tới khi hỏi được vị rành Luật khác.
+bu-pc72|Chê bai việc tụng các điều học nhỏ nhặt là chỉ gây hối hận, phiền nhiễu.
+bu-pc73|Giả vờ rằng nay mới biết điều học này có trong giới bổn, dù đã dự lễ tụng nhiều lần.
+bu-pc74|Vì giận mà đánh tỳ-khưu khác.
+bu-pc75|Vì giận mà giơ tay dọa đánh tỳ-khưu khác.
+bu-pc76|Vu cáo tỳ-khưu khác tội Tăng tàng không căn cứ.
+bu-pc77|Cố ý gợi nỗi nghi ngờ, hối hận nơi tỳ-khưu khác để vị ấy bất an.
+bu-pc78|Đứng nghe lén khi các tỳ-khưu đang tranh cãi.
+bu-pc79|Đã trao sự ưng thuận cho hành sự đúng Pháp rồi sau lại chê trách.
+bu-pc80|Rời chỗ ngồi bỏ đi khi Tăng đang bàn việc mà không trao sự ưng thuận.
+bu-pc81|Đã cùng Tăng hòa hợp chia y rồi sau lại chê các vị ấy thiên vị.
+bu-pc82|Biết lợi lộc đã dành cho Tăng mà chuyển sang cho một cá nhân.
+bu-pc83|Chưa báo trước mà bước qua ngưỡng phòng ngủ của vua khi vua và hoàng hậu còn ở đó.
+bu-pc84|Nhặt hay bảo nhặt vật quý, trừ khi ở trong tu viện hay chỗ trú; khi ấy nhặt để giữ lại cho chủ.
+bu-pc85|Vào làng phi thời mà không báo cho vị tỳ-khưu có mặt, trừ việc khẩn cấp.
+bu-pc86|Làm ống đựng kim bằng xương, ngà hay sừng; phải đập bỏ rồi sám hối.
+bu-pc87|Làm giường ghế mới có chân cao quá tám ngón tay; phải cắt bớt rồi sám hối.
+bu-pc88|Làm giường ghế nhồi bông gòn; phải moi bông ra rồi sám hối.
+bu-pc89|Làm tọa cụ quá cỡ dài hai gang, rộng một gang rưỡi, viền một gang; phải cắt bớt rồi sám hối.
+bu-pc90|Làm vải đắp ghẻ quá cỡ dài bốn gang, rộng hai gang; phải cắt bớt rồi sám hối.
+bu-pc91|Làm y tắm mưa quá cỡ dài sáu gang, rộng hai gang rưỡi; phải cắt bớt rồi sám hối.
+bu-pc92|Làm y bằng hay lớn hơn y của Đức Thiện Thệ (dài chín gang, rộng sáu gang); phải cắt bớt rồi sám hối.
+bu-pd1|Nhận vật thực tận tay từ tỳ-khưu-ni không phải thân quyến đã đi vào xóm nhà, rồi ăn.
+bu-pd2|Khi thọ thực ở nhà cư sĩ có tỳ-khưu-ni đứng chỉ bảo dọn món này món kia mà không vị nào lên tiếng ngăn.
+bu-pd3|Không bệnh, không được mời mà nhận vật thực ở gia đình đã được Tăng công nhận là bậc hữu học, vốn tín tâm nhưng nghèo khó.
+bu-pd4|Ở trú xứ rừng nguy hiểm, không báo trước cho thí chủ biết hiểm nguy mà tự tay nhận vật thực trong khuôn viên rồi ăn.
+bu-sk1|Quấn y nội cho tròn đều, che kín từ rốn tới dưới đầu gối.
+bu-sk2|Trùm thượng y cho tròn đều.
+bu-sk3|Che thân kín đáo khi đi trong xóm nhà.
+bu-sk4|Che thân kín đáo khi ngồi trong xóm nhà.
+bu-sk5|Khéo thu thúc tay chân khi đi trong xóm nhà.
+bu-sk6|Khéo thu thúc tay chân khi ngồi trong xóm nhà.
+bu-sk7|Mắt nhìn xuống khi đi trong xóm nhà.
+bu-sk8|Mắt nhìn xuống khi ngồi trong xóm nhà.
+bu-sk9|Không vén y lên khi đi trong xóm nhà.
+bu-sk10|Không vén y lên khi ngồi trong xóm nhà.
+bu-sk11|Không cười lớn khi đi trong xóm nhà.
+bu-sk12|Không cười lớn khi ngồi trong xóm nhà.
+bu-sk13|Giữ giọng nhỏ nhẹ khi đi trong xóm nhà.
+bu-sk14|Giữ giọng nhỏ nhẹ khi ngồi trong xóm nhà.
+bu-sk15|Không lắc lư thân mình khi đi trong xóm nhà.
+bu-sk16|Không lắc lư thân mình khi ngồi trong xóm nhà.
+bu-sk17|Không vung vẩy cánh tay khi đi trong xóm nhà.
+bu-sk18|Không vung vẩy cánh tay khi ngồi trong xóm nhà.
+bu-sk19|Không lắc đầu khi đi trong xóm nhà.
+bu-sk20|Không lắc đầu khi ngồi trong xóm nhà.
+bu-sk21|Không chống nạnh khi đi trong xóm nhà.
+bu-sk22|Không chống nạnh khi ngồi trong xóm nhà.
+bu-sk23|Không trùm đầu khi đi trong xóm nhà.
+bu-sk24|Không trùm đầu khi ngồi trong xóm nhà.
+bu-sk25|Không đi kiểu ngồi chồm hổm, nhón gót trong xóm nhà.
+bu-sk26|Không ngồi bó gối trong xóm nhà.
+bu-sk27|Nhận vật thực khất thực với thái độ trân trọng.
+bu-sk28|Chú ý vào bình bát khi nhận vật thực.
+bu-sk29|Nhận xúp đậu theo tỷ lệ vừa phải so với cơm.
+bu-sk30|Nhận vật thực vừa ngang miệng bát, không vun lên.
+bu-sk31|Thọ dụng vật thực với thái độ trân trọng.
+bu-sk32|Chú ý vào bình bát khi ăn.
+bu-sk33|Ăn tuần tự, không bới chỗ này chỗ kia.
+bu-sk34|Ăn xúp đậu theo tỷ lệ vừa phải so với cơm.
+bu-sk35|Không vun cơm thành đống rồi lấy từ đỉnh mà ăn.
+bu-sk36|Không lấy cơm che món ăn vì muốn được thêm.
+bu-sk37|Không bệnh thì không tự xin cơm hay xúp cho mình rồi ăn.
+bu-sk38|Không nhìn bát của người khác để bắt lỗi.
+bu-sk39|Không vắt miếng cơm quá lớn.
+bu-sk40|Vắt miếng cơm tròn gọn.
+bu-sk41|Không há miệng khi miếng cơm chưa đưa tới.
+bu-sk42|Không đưa cả bàn tay vào miệng khi ăn.
+bu-sk43|Không nói khi miệng đang ngậm cơm.
+bu-sk44|Không ăn bằng cách tung vắt cơm vào miệng.
+bu-sk45|Không cắn miếng cơm ra từng phần.
+bu-sk46|Không ăn phồng má.
+bu-sk47|Không vẩy tay khi ăn.
+bu-sk48|Không làm rơi vãi cơm khi ăn.
+bu-sk49|Không thè lưỡi khi ăn.
+bu-sk50|Không chép miệng khi ăn.
+bu-sk51|Không húp sột soạt khi ăn.
+bu-sk52|Không liếm tay khi ăn.
+bu-sk53|Không vét liếm bát khi ăn.
+bu-sk54|Không liếm môi khi ăn.
+bu-sk55|Không cầm bình nước uống bằng tay dính thức ăn.
+bu-sk56|Không đổ nước rửa bát có lẫn cơm trong xóm nhà.
+bu-sk57|Không thuyết Pháp cho người không bệnh đang cầm dù.
+bu-sk58|Không thuyết Pháp cho người không bệnh đang cầm gậy.
+bu-sk59|Không thuyết Pháp cho người không bệnh đang cầm dao.
+bu-sk60|Không thuyết Pháp cho người không bệnh đang cầm vũ khí.
+bu-sk61|Không thuyết Pháp cho người không bệnh đang mang guốc.
+bu-sk62|Không thuyết Pháp cho người không bệnh đang mang dép.
+bu-sk63|Không thuyết Pháp cho người không bệnh đang ngồi xe.
+bu-sk64|Không thuyết Pháp cho người không bệnh đang nằm.
+bu-sk65|Không thuyết Pháp cho người không bệnh đang ngồi bó gối.
+bu-sk66|Không thuyết Pháp cho người không bệnh đang đội khăn.
+bu-sk67|Không thuyết Pháp cho người không bệnh đang trùm đầu.
+bu-sk68|Không ngồi dưới đất mà thuyết Pháp cho người không bệnh ngồi trên chỗ ngồi.
+bu-sk69|Không ngồi chỗ thấp mà thuyết Pháp cho người không bệnh ngồi chỗ cao.
+bu-sk70|Không đứng mà thuyết Pháp cho người không bệnh đang ngồi.
+bu-sk71|Không đi phía sau mà thuyết Pháp cho người không bệnh đi phía trước.
+bu-sk72|Không đi bên lề mà thuyết Pháp cho người không bệnh đi giữa đường.
+bu-sk73|Không bệnh thì không đứng mà đại tiện, tiểu tiện.
+bu-sk74|Không bệnh thì không đại tiện, tiểu tiện, khạc nhổ lên cây cỏ.
+bu-sk75|Không bệnh thì không đại tiện, tiểu tiện, khạc nhổ xuống nước.
+bu-as1-7|Bảy cách dàn xếp tranh tụng: giải quyết có mặt đủ các bên, xác nhận do nhớ rõ mình vô tội, xác nhận do không còn điên cuồng, xử theo sự thú nhận, quyết theo số đông, án gạn hỏi người gian dối, và bỏ qua như lấy cỏ che lấp.
+bi-pj1-4|Bốn điều Bất cộng trụ chung với tỳ-khưu: hành dâm, trộm cắp, giết người, khoe pháp thượng nhân.
+bi-pj5|Có tâm dục, ưng thuận cho người nam có tâm dục chạm, nắm, ôm phần thân từ dưới xương đòn đến trên đầu gối.
+bi-pj6|Biết vị ni khác phạm tội Bất cộng trụ mà không tự khuyên cáo, cũng không báo cho hội chúng.
+bi-pj7|Theo phe tỳ-khưu đã bị Tăng hòa hợp phạt án treo mà chưa sửa đổi, không từ bỏ sau ba lần khuyên.
+bi-pj8|Có tâm dục, làm một chuỗi việc với người nam nhằm hành vi bất tịnh: để nắm tay, nắm y, đứng chung, trò chuyện, hẹn hò.
+bi-ss1|Đi kiện tụng với gia chủ, con gia chủ, người làm công, hay cả với sa-môn, du sĩ.
+bi-ss2|Biết là nữ phạm nhân đáng tội chết mà cho xuất gia, không xin phép nhà vua, hội chúng hay phường hội, trừ người đã được tha.
+bi-ss3|Đi một mình sang làng khác, qua sông một mình, ở đêm một mình, hoặc tụt lại một mình sau nhóm.
+bi-ss4|Phục hồi vị ni đã bị Tăng phạt án treo đúng Pháp mà không xin phép Tăng đã hành sự và không biết ý hội chúng.
+bi-ss5|Có tâm dục, tự tay nhận vật thực từ người nam có tâm dục rồi ăn.
+bi-ss6|Xúi vị ni khác nhận vật thực từ người nam có tâm dục, bảo rằng mình không có tâm dục thì không sao.
+bi-ss10|Vì giận mà tuyên bố từ bỏ Phật, Pháp, Tăng, bảo rằng vẫn còn nữ sa-môn khác; không từ bỏ thái độ ấy sau ba lần khuyên.
+bi-ss11|Bị xử thua trong tranh tụng thì giận mà chê các vị ni thiên vị, không từ bỏ sau ba lần khuyên.
+bi-ss12|Các vị ni sống giao du thân cận, có hạnh xấu, tiếng xấu, che giấu lỗi cho nhau, không từ bỏ sau ba lần khuyên.
+bi-ss13|Xúi các vị ni ấy cứ sống giao du thân cận, bảo rằng hội chúng chỉ ức hiếp họ; không từ bỏ sau ba lần khuyên.
+bi-np1|Tích trữ bình bát.
+bi-np2|Tính vải y phi thời thành vải đúng thời rồi đem chia.
+bi-np3|Đã đổi y với vị ni khác rồi về sau giật lại.
+bi-np4|Đã xin thứ này lại đổi ý xin thứ khác.
+bi-np5|Đã sắm thứ này lại đổi ý sắm thứ khác.
+bi-np6|Dùng tài vật của Tăng đã định cho việc này để đổi lấy vật khác.
+bi-np7|Như điều trước, nhưng tài vật ấy do chính vị ni xin.
+bi-np8|Dùng tài vật của nhóm đã định cho việc này để đổi lấy vật khác.
+bi-np9|Như điều trước, nhưng tài vật ấy do chính vị ni xin.
+bi-np10|Dùng tài vật cá nhân đã xin cho việc này để đổi lấy vật khác.
+bi-np11|Sắm áo choàng dày trị giá quá bốn kaṁsa.
+bi-np12|Sắm áo choàng nhẹ trị giá quá hai kaṁsa rưỡi.
+bi-pc1|Ăn tỏi.
+bi-pc2|Nhổ, cạo lông ở chỗ kín.
+bi-pc3|Vỗ bàn tay vào chỗ kín.
+bi-pc4|Dùng vật giả dương.
+bi-pc5|Rửa bằng nước quá hai lóng ngón tay.
+bi-pc6|Đứng hầu nước, quạt cho tỳ-khưu đang ăn.
+bi-pc7|Xin lúa sống, rang, giã, nấu hoặc nhờ người làm rồi ăn.
+bi-pc8|Đổ phân, nước tiểu, rác, thức ăn thừa qua tường rào.
+bi-pc9|Đổ phân, nước tiểu, rác, thức ăn thừa lên cây cỏ.
+bi-pc10|Đi xem múa, hát, đàn.
+bi-pc11|Đứng hay nói chuyện riêng với người nam trong đêm tối không đèn.
+bi-pc12|Đứng hay nói chuyện riêng với người nam ở chỗ che khuất.
+bi-pc13|Đứng hay nói chuyện riêng với người nam ở chỗ trống.
+bi-pc14|Đứng, nói chuyện hay thì thầm riêng với người nam ở đường phố, ngõ cụt, ngã tư, hoặc bảo vị ni đi cùng về trước.
+bi-pc15|Đến nhà cư sĩ trước bữa ăn, ngồi xuống rồi ra về không báo gia chủ.
+bi-pc16|Đến nhà cư sĩ sau bữa ăn, ngồi hay nằm mà không hỏi gia chủ.
+bi-pc17|Đến nhà cư sĩ phi thời, trải chỗ nằm rồi ngồi hay nằm mà không hỏi gia chủ.
+bi-pc18|Hiểu lầm, xét không kỹ mà đi than phiền người khác.
+bi-pc19|Đem địa ngục hay đời sống phạm hạnh ra thề độc, nguyền rủa mình hoặc người.
+bi-pc20|Tự đánh mình rồi khóc lóc.
+bi-pc21|Tắm lõa thể.
+bi-pc22|Làm y tắm quá cỡ dài bốn gang, rộng hai gang; phải cắt bớt rồi sám hối.
+bi-pc23|Tháo y của vị ni khác ra để may giúp rồi bỏ đó, không may cũng không nhờ người may, trừ trong bốn, năm ngày.
+bi-pc24|Để quá năm ngày không kiểm lại, thay phơi các y.
+bi-pc25|Mặc y mượn mà phải trả lại.
+bi-pc26|Gây trở ngại cho việc hội chúng nhận y.
+bi-pc27|Ngăn cản việc chia y đúng Pháp.
+bi-pc28|Cho y sa-môn đến gia chủ, nam hay nữ du sĩ.
+bi-pc29|Để trôi qua thời hạn chia y vì trông đợi vào nguồn vải không chắc chắn.
+bi-pc30|Ngăn cản việc thu hồi Kaṭhina đúng Pháp.
+bi-pc31|Hai vị ni nằm chung một giường.
+bi-pc32|Hai vị ni nằm chung một tấm trải, một tấm đắp.
+bi-pc33|Cố ý làm vị ni khác khó chịu, mất an lạc.
+bi-pc34|Không chăm sóc đệ tử đang bệnh, cũng không lo nhờ người chăm sóc.
+bi-pc35|Cho vị ni khác chỗ ở rồi vì giận mà đuổi ra.
+bi-pc36|Giao du thân cận với gia chủ hay con gia chủ, không từ bỏ sau ba lần khuyên.
+bi-pc37|Du hành không theo đoàn trong nước, ở vùng được biết là nguy hiểm.
+bi-pc38|Du hành không theo đoàn ngoài nước, ở vùng được biết là nguy hiểm.
+bi-pc39|Du hành trong mùa mưa.
+bi-pc40|Đã mãn mùa mưa mà không lên đường du hành ít nhất năm, sáu do-tuần.
+bi-pc41|Đi xem cung vua, nhà triển lãm, công viên, vườn cảnh, hồ sen.
+bi-pc42|Dùng ghế cao hay giường nệm sang trọng.
+bi-pc43|Quay sợi, xe chỉ.
+bi-pc44|Làm việc hầu hạ cho người tại gia.
+bi-pc45|Đã nhận lời giải quyết tranh tụng giúp vị ni khác rồi bỏ mặc.
+bi-pc46|Tự tay cho vật thực đến gia chủ, nam hay nữ du sĩ.
+bi-pc47|Giữ dùng mãi y nội dùng chung trong lúc có kinh mà không xả lại.
+bi-pc48|Lên đường du hành mà không bàn giao chỗ ở.
+bi-pc49|Học các môn thế tục vô ích.
+bi-pc50|Dạy các môn thế tục vô ích.
+bi-pc51|Biết tu viện có tỳ-khưu mà vào không hỏi trước.
+bi-pc52|Mắng nhiếc, chê bai tỳ-khưu.
+bi-pc53|Nổi giận mà chê bai hội chúng ni.
+bi-pc54|Đã được mời ăn, đã từ chối thêm mà lại ăn vật thực khác.
+bi-pc55|Bỏn xẻn gia đình thí chủ, muốn giữ riêng cho mình.
+bi-pc56|An cư mùa mưa ở nơi không có tỳ-khưu.
+bi-pc57|Mãn mùa mưa mà không thỉnh cả hai Tăng chỉ lỗi về điều được thấy, nghe, nghi.
+bi-pc58|Không đi dự buổi giáo giới hay lễ sinh hoạt chung.
+bi-pc59|Để quá nửa tháng mà không đến Tăng tỳ-khưu hỏi ngày Uposatha và thỉnh giáo giới.
+bi-pc60|Ở riêng với người nam, nhờ nặn, mổ, rửa, băng nhọt ở phần dưới thân khi chưa xin phép hội chúng hay nhóm.
+bi-pc61|Cho phụ nữ đang mang thai tu lên bậc trên.
+bi-pc62|Cho phụ nữ đang cho con bú tu lên bậc trên.
+bi-pc63|Cho học ni chưa học đủ sáu pháp trong hai năm tu lên bậc trên.
+bi-pc64|Cho học ni đã học đủ hai năm nhưng chưa được hội chúng chấp thuận tu lên bậc trên.
+bi-pc65|Cho người nữ đã có chồng mà chưa đủ mười hai tuổi tu lên bậc trên.
+bi-pc66|Cho người nữ đã có chồng, đủ mười hai tuổi nhưng chưa học sáu pháp trong hai năm tu lên bậc trên.
+bi-pc67|Cho người nữ đã có chồng, đủ tuổi, đã học hai năm nhưng chưa được hội chúng chấp thuận tu lên bậc trên.
+bi-pc68|Cho đệ tử tu lên bậc trên rồi suốt hai năm không dạy dỗ, cũng không nhờ người dạy dỗ.
+bi-pc69|Không theo hầu ni sư tế độ trong hai năm sau khi tu lên bậc trên.
+bi-pc70|Cho đệ tử tu lên bậc trên rồi không đưa đi xa ít nhất năm, sáu do-tuần.
+bi-pc71|Cho thiếu nữ chưa đủ hai mươi tuổi tu lên bậc trên.
+bi-pc72|Cho thiếu nữ đủ hai mươi tuổi nhưng chưa học sáu pháp trong hai năm tu lên bậc trên.
+bi-pc73|Cho thiếu nữ đủ tuổi, đã học hai năm nhưng chưa được hội chúng chấp thuận tu lên bậc trên.
+bi-pc74|Chưa đủ mười hai năm thâm niên mà làm ni sư tế độ.
+bi-pc75|Đủ mười hai năm thâm niên nhưng chưa được hội chúng chấp thuận mà làm ni sư tế độ.
+bi-pc76|Được hội chúng bảo hãy tạm ngưng tế độ, đã nhận lời rồi về sau lại than trách.
+bi-pc77|Hứa với học ni rằng cho y thì sẽ cho tu lên bậc trên, rồi không làm cũng không lo liệu.
+bi-pc78|Hứa với học ni rằng theo hầu hai năm thì sẽ cho tu lên bậc trên, rồi không làm cũng không lo liệu.
+bi-pc79|Cho học ni giao du với đàn ông, thanh niên, tính nóng nảy, khó sống chung tu lên bậc trên.
+bi-pc80|Cho học ni chưa được cha mẹ hoặc chồng cho phép tu lên bậc trên.
+bi-pc81|Cho học ni tu lên bậc trên bằng sự ưng thuận đã hết hiệu lực.
+bi-pc82|Mỗi năm đều cho người tu lên bậc trên, không cách năm.
+bi-pc83|Trong một năm cho hai người tu lên bậc trên.
+bi-pc84|Không bệnh mà dùng dù, dép.
+bi-pc85|Không bệnh mà đi xe.
+bi-pc86|Mang đồ trang sức quanh hông.
+bi-pc87|Đeo trang sức phụ nữ.
+bi-pc88|Tắm với hương thơm, phấn màu.
+bi-pc89|Tắm với bã mè thơm.
+bi-pc90|Nhờ tỳ-khưu-ni khác xoa bóp.
+bi-pc91-93|Nhờ học ni, sa-di-ni hay người nữ tại gia xoa bóp.
+bi-pc94|Ngồi xuống trước mặt tỳ-khưu mà không hỏi trước.
+bi-pc95|Hỏi tỳ-khưu khi chưa được vị ấy cho phép.
+bi-pc96|Vào làng mà không mặc áo che ngực.
+bi-pd1|Không bệnh mà xin bơ lỏng rồi ăn.
+bi-pd2-8|Không bệnh mà xin dầu, mật ong, đường mía, cá, thịt, sữa hay sữa đông rồi ăn.
+bi-sk1|Mặc y nội cho tròn đều. Đây là điều đầu của phần Ưng học pháp dành cho tỳ-khưu-ni; các điều ở giữa giống bên tỳ-khưu.
+bi-sk75|Không bệnh thì không đại tiện, tiểu tiện, khạc nhổ xuống nước.
+bi-as1-7|Bảy cách dàn xếp tranh tụng, giống phần của tỳ-khưu.

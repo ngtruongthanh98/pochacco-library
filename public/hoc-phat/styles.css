@@ -264,3 +264,49 @@ main{padding:18px 14px 55px}.intro-grid,.reader-grid,.research-grid{grid-templat
 .review-options .btn.right,.review-options .btn.right:hover { background:#e4efda; border-color:#7f9a5a; color:#39511c }
 .sutta-finder + .filters { margin-top:16px }
 @media(max-width:600px) { .section-bar nav.section-nav.tabs { grid-template-columns:repeat(4,minmax(0,1fr)) } }
+
+/* Tóm tắt và sơ đồ */
+.canon-gist{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.summary-panel{padding:14px 18px}
+.summary-panel>summary,.summary-more>summary{cursor:pointer}
+.summary-panel>summary h3{display:inline;color:var(--red-dark)}
+.summary-panel[open]>summary{margin-bottom:10px}
+.summary-text,.summary-english{max-width:74ch;font:1.08rem/1.65 var(--serif)}
+.summary-note{margin-top:12px}
+.summary-panel>.status{margin:14px 0 6px}
+.summary-more{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.summary-more>summary{font-size:14px;font-weight:700;color:var(--red-dark)}
+.summary-more>:not(summary){margin-top:8px}
+.summary-terms{margin-top:14px}
+.summary-terms dl{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0}
+.summary-terms dl div{display:flex;gap:6px;flex-wrap:wrap}
+.summary-terms dt{font-weight:700;color:var(--olive)}.summary-terms dt::after{content:":"}
+.summary-terms dd{margin:0}
+.sd{margin:16px 0 0;min-width:0}
+.sd figcaption{font-weight:700;margin-bottom:8px}
+.sd ol,.sd ul{list-style:none;margin:0;padding:0}
+.sd-flow ol,.sd-cycle ol{display:flex;flex-wrap:wrap;gap:8px 0}
+.sd-flow ol>li,.sd-cycle ol>li{display:flex;align-items:center;max-width:100%}
+.sd-flow ol>li>span,.sd-cycle ol>li>span{background:#f9eddb;border:1.5px solid #dfbf9b;border-radius:10px;padding:7px 11px;font-size:.95rem;max-width:27ch;overflow-wrap:anywhere}
+.sd-flow ol>li:last-child>span{background:#eeedd2;border-color:#a9a56a}
+.sd-flow li:not(:last-child)::after,.sd-cycle li:not(:last-child)::after{content:"→";flex:none;color:var(--red-dark);font-weight:700;padding:0 7px}
+.sd-cycle li:last-child::after{content:"↺";flex:none;color:var(--red-dark);font-weight:700;padding:0 7px}
+.sd-cycle .meta{margin-top:7px}
+.sd-branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:9px}
+.sd-branches>li{background:#f9eddb;border:1.5px solid #dfbf9b;border-radius:10px;padding:9px 12px;font-size:.95rem;overflow-wrap:anywhere}
+.sd-branches>li>strong{display:block;color:var(--red-dark)}
+.sd-branches>li.sd-leaf>strong{font-weight:600;color:var(--ink)}
+.sd-branches ul{margin-top:4px;display:grid;gap:3px}
+.sd-branches ul li{padding-left:13px;position:relative}
+.sd-branches ul li::before{content:"";position:absolute;left:1px;top:.65em;width:5px;height:5px;border-radius:50%;background:var(--red)}
+.sd-branches p{margin-top:3px}
+.sd-compare .sd-branches>li:nth-child(even){background:#eeedd2;border-color:#a9a56a}
+@media(max-width:600px){
+  .summary-panel{padding:12px 13px}
+  .sd-flow ol,.sd-cycle ol{flex-direction:column;gap:0}
+  .sd-flow ol>li,.sd-cycle ol>li{flex-direction:column;align-items:stretch}
+  .sd-flow ol>li>span,.sd-cycle ol>li>span{max-width:none}
+  .sd-flow li:not(:last-child)::after,.sd-cycle li:not(:last-child)::after{content:"↓";text-align:center;padding:1px 0;line-height:1.3}
+  .sd-cycle li:last-child::after{text-align:center}
+  .sd-branches{grid-template-columns:repeat(auto-fit,minmax(132px,1fr))}
+}
