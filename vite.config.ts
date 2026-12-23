@@ -40,6 +40,28 @@ const pdfjsAssets = (): Plugin => ({
   },
 })
 
+/** Bộ đọc chữ trên ảnh (Tesseract) và dữ liệu tiếng Việt, phục vụ tại <base>ocr/; chỉ tải khi thêm ảnh trang sách. */
+const OCR_FILES: Record<string, string> = {
+  'worker.min.js': 'tesseract.js/dist/worker.min.js',
+  'vie.traineddata.gz': '@tesseract.js-data/vie/4.0.0_best_int/vie.traineddata.gz',
+  ...Object.fromEntries(['', '-simd', '-relaxedsimd'].map((x) => [`tesseract-core${x}-lstm.wasm.js`, `tesseract.js-core/tesseract-core${x}-lstm.wasm.js`])),
+}
+const ocrAssets = (): Plugin => ({
+  name: 'ocr-assets',
+  configureServer(server) {
+    server.middlewares.use(`${BASE}ocr/`, (req, res, next) => {
+      const from = OCR_FILES[(req.url ?? '').split('?')[0].replace(/^\//, '')]
+      if (!from) return next()
+      if (from.endsWith('.js')) res.setHeader('Content-Type', 'text/javascript')
+      createReadStream(join(import.meta.dirname, 'node_modules', from)).pipe(res)
+    })
+  },
+  async generateBundle() {
+    for (const [name, from] of Object.entries(OCR_FILES))
+      this.emitFile({ type: 'asset', fileName: `ocr/${name}`, source: await readFile(join(import.meta.dirname, 'node_modules', from)) })
+  },
+})
+
 /**
  * Tạo sw.js kèm danh sách tệp của đúng bản build này: vỏ ứng dụng, trang Kiểm tra khi mua và bộ đọc mã vạch.
  * Các trang khác và mục Học Phật không được giữ sẵn, vẫn tải từ mạng như trước.
@@ -78,6 +100,6 @@ const offlineShell = (): Plugin => ({
 // GitHub Pages phục vụ tại https://<user>.github.io/pochacco-library/
 export default defineConfig({
   base: BASE,
-  plugins: [react(), pdfjsAssets(), offlineShell()],
+  plugins: [react(), pdfjsAssets(), ocrAssets(), offlineShell()],
   test: { include: ['src/tests/**/*.test.ts'] },
 })

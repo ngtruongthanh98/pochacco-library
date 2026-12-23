@@ -3,7 +3,7 @@ import { respace } from './respace'
 import { fromTcvn3, isLegacyVi, repairLostU } from './vnLegacy'
 
 /** Chữ của một tệp sách: `text` là các trang nối nhau bằng \f; `pages[i]` = [trang trong tệp PDF, số trang in (0 nếu không đọc được)]. */
-export type BookText = { v: 1; pages: [pdf: number, printed: number][]; text: string }
+export type BookText = { v: 1; pages: [pdf: number, printed: number][]; text: string; /** Bản số hóa sách giấy: số in trên từng trang (53, iv), rỗng nếu trang không số */ labels?: string[] }
 export const PAGE_BREAK = '\f'
 
 export type Piece = { str: string; x: number; y: number; w: number; h: number }

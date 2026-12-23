@@ -9,9 +9,11 @@ import { foldVi } from '../search/normalizeVi'
 import { APPROX_MIN_WORDS, compileQuery, hitPage, queryWords, type TextHit, type TextResult } from '../search/textSearch'
 import type { Ask, Reply } from '../search/textWorker'
 import { nameToString, type Book, type EbookHolding } from '../types/book'
+import { scanTextId } from '../data/scan'
 import { CopyBtn, QuoteForm, type ExcerptActions } from './Quotes'
 
-type Target = { book: Book; at: number; holding: EbookHolding; entry: TextEntry }
+/** at = -1: bản số hóa sách giấy */
+type Target = { book: Book; at: number; holding?: EbookHolding; entry: TextEntry }
 type Group = Omit<Target, 'holding'> & { fileId: string } & TextResult
 type Run = { q: string; approx: boolean; done: number; total: number; groups: Group[]; failed: string[]; running: boolean }
 
@@ -27,6 +29,7 @@ const pdfsOf = (b: Book) =>
 
 const pageText = (h: TextHit) => {
   const range = (a: number, b: number) => (b > a ? `${a}–${b}` : `${a}`)
+  if (h.label !== undefined) return h.label ? `tr. ${h.labelEnd && h.labelEnd !== h.label ? `${h.label}–${h.labelEnd}` : h.label}` : 'trang không đánh số'
   return h.printed ? `tr. ${range(h.printed, h.printedEnd)}` : `trang PDF ${range(h.pdf, h.pdfEnd)}`
 }
 
@@ -42,6 +45,7 @@ export default function TextSearch({
   excerptActions,
   onOpenBook,
   onRead,
+  onScan,
   onSettings,
 }: {
   cfg: StoreConfig
@@ -55,6 +59,8 @@ export default function TextSearch({
   excerptActions: ExcerptActions
   onOpenBook: (b: Book) => void
   onRead: (b: Book, holding: number) => void
+  /** Mở trang thứ mấy của bản số hóa */
+  onScan: (b: Book, nth: number) => void
   onSettings: () => void
 }) {
   const fresh = memory.cfg === cfg
@@ -95,7 +101,13 @@ export default function TextSearch({
     for (const s of [...series].sort((a, b) => b.entries.length - a.entries.length))
       for (const x of [...s.entries].sort(compareSeriesEntries)) if (!order.has(x.book.id)) order.set(x.book.id, order.size)
     return books
-      .flatMap((book) => pdfsOf(book).flatMap(({ holding, at, fileId }) => (entries.has(fileId) ? [{ book, at, holding, entry: entries.get(fileId)! }] : [])))
+      .flatMap((book): Target[] => {
+        const scan = entries.get(scanTextId(book.id))
+        return [
+          ...pdfsOf(book).flatMap(({ holding, at, fileId }) => (entries.has(fileId) ? [{ book, at, holding, entry: entries.get(fileId)! }] : [])),
+          ...(scan ? [{ book, at: -1, entry: scan }] : []),
+        ]
+      })
       .sort((a, b) => (order.get(a.book.id) ?? 1e9) - (order.get(b.book.id) ?? 1e9) || a.book.title.localeCompare(b.book.title, 'vi', { numeric: true }))
   }, [entries, books, series])
   const inScope = useCallback(
@@ -224,6 +236,7 @@ export default function TextSearch({
   const groups = run.approx ? [...run.groups].sort((a, b) => (b.hits[0]?.score ?? 0) - (a.hits[0]?.score ?? 0)).slice(0, 20) : run.groups
 
   const goTo = (g: Group, h: TextHit) => {
+    if (g.at < 0) return onScan(g.book, h.pdf)
     openAtPage(g.fileId, h.pdf)
     onRead(g.book, g.at)
   }
@@ -237,7 +250,8 @@ export default function TextSearch({
           <button type="button" className="linkish" onClick={() => goTo(g, h)}>
             {pageText(h)}
           </button>
-          {h.printed > 0 && <span className="muted small"> · trang PDF {h.pdf}</span>}
+          {g.at < 0 && <span className="tag olive">Sách giấy số hóa</span>}
+          {g.at >= 0 && h.printed > 0 && <span className="muted small"> · trang PDF {h.pdf}</span>}
           {h.score !== undefined && <span className="tag olive">Giống khoảng {Math.round(h.score * 100)}%</span>}
         </div>
         <p className="text-snippet">

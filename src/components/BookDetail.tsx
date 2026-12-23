@@ -1,5 +1,6 @@
 import { printCopyIds } from '../data/printCopies'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { scannedBooks } from '../data/scan'
 import { categoryLabel } from '../data/categories'
 import { isEbookOnly } from '../data/format'
 import type { Excerpt } from '../types/excerpt'
@@ -16,6 +17,24 @@ import { unlinkEdition } from '../data/linkEditions'
 import Cover from './Cover'
 import LinkEditions from './LinkEditions'
 import AudioPanel from './AudioPanel'
+
+/** Vào bản số hóa của sách giấy; chưa có thì mời chụp. Cuốn chỉ có bản điện tử thì không hiện. */
+function ScanButton({ cfg, book, onScan }: { cfg: StoreConfig; book: Book; onScan: () => void }) {
+  const [has, setHas] = useState(false)
+  useEffect(() => {
+    let live = true
+    scannedBooks(cfg).then((ids) => live && setHas(ids.has(book.id)), () => undefined)
+    return () => {
+      live = false
+    }
+  }, [cfg, book.id])
+  if (!has && !book.holdings.some((h) => h.kind === 'print')) return null
+  return (
+    <button className={has ? 'read-now' : 'secondary small-btn scan-start'} onClick={onScan}>
+      {has ? 'Xem bản số hóa' : 'Số hóa sách giấy này'}
+    </button>
+  )
+}
 
 function Description({ text, onEdit }: { text?: string; onEdit: () => void }) {
   const [open, setOpen] = useState(false)
@@ -120,6 +139,7 @@ export default function BookDetail({
   onCategory,
   onRead,
   onSearchText,
+  onScan,
   driveApiKey,
   readingBox,
 }: {
@@ -152,6 +172,7 @@ export default function BookDetail({
   onCategory: (id: string) => void
   onRead: (h: EbookHolding) => void
   onSearchText: () => void
+  onScan: () => void
 }) {
   const [confirming, setConfirming] = useState(false)
   const [linking, setLinking] = useState(false)
@@ -320,6 +341,7 @@ export default function BookDetail({
               </button>
             ) : null
           })()}
+          <ScanButton cfg={cfg} book={book} onScan={onScan} />
           {readingBox}
           {book.status === 'wishlist' && onBought && (
             <button className="read-now bought-btn" onClick={onBought}>

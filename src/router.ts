@@ -8,6 +8,7 @@ import { isAddedFilter } from './search/added'
 //   #/sach/<id>                 chi tiết sách
 //   #/sach/<id>/sua             sửa sách
 //   #/sach/<id>/doc/<i>         đọc bản điện tử thứ i
+//   #/sach/<id>/so-hoa[/<trang>] bản số hóa sách giấy
 //   #/tim-trong-sach            tìm một cụm từ trong nội dung sách; ?trong=… phạm vi
 //   #/xep-ke                    gợi ý xếp sách lên kệ
 //   #/them  #/quet  #/quet-ke  #/nhap-ebook
@@ -24,6 +25,8 @@ export type Route = {
   openId: string | null
   editing: boolean
   reading: number | null
+  /** Bản số hóa sách giấy: '' là chưa chọn trang, còn lại là mã trang hoặc 'thu-<n>' */
+  scan: string | null
   scanMode: ScanMode | null
   adding: boolean
   q: string
@@ -58,6 +61,7 @@ export const EMPTY_ROUTE: Route = {
   openId: null,
   editing: false,
   reading: null,
+  scan: null,
   scanMode: null,
   adding: false,
   q: '',
@@ -85,6 +89,7 @@ export function formatRoute(r: Route): string {
   if (r.openId) {
     const base = `#/sach/${encodeURIComponent(r.openId)}`
     if (r.reading !== null) return `${base}/doc/${r.reading}`
+    if (r.scan !== null) return `${base}/so-hoa${r.scan ? `/${encodeURIComponent(r.scan)}` : ''}`
     return r.editing ? `${base}/sua` : base
   }
   if (r.adding) return '#/them'
@@ -131,6 +136,7 @@ export function parseRoute(hash: string): Route {
   if (parts[0] === 'sach' && parts[1]) {
     r.openId = parts[1]
     if (parts[2] === 'sua') r.editing = true
+    if (parts[2] === 'so-hoa') r.scan = parts[3] ?? ''
     if (parts[2] === 'doc' && /^\d+$/.test(parts[3] ?? '')) r.reading = Number(parts[3])
     return r
   }
@@ -175,6 +181,8 @@ export function parseRoute(hash: string): Route {
 
 /** Hai địa chỉ chỉ khác nhau ở từ khóa tìm kiếm hoặc cách sắp xếp: thay thế thay vì thêm mục lịch sử mới. */
 export function onlyQueryChanged(a: Route, b: Route): boolean {
+  // Lật trang trong bản số hóa: nút Quay lại phải về trang sách, không lùi từng trang.
+  if (a.openId && a.openId === b.openId && a.scan !== null && b.scan !== null) return true
   const list = (r: Route) => !r.openId && r.page === 'library' && !r.scanMode && !r.adding
   return list(a) && list(b) && a.group === b.group && a.cat === b.cat
     && a.fmt === b.fmt && a.added === b.added && a.table === b.table && a.readSt === b.readSt

@@ -10,6 +10,9 @@ export type TextHit = {
   before: string
   match: string
   after: string
+  /** Chỉ có ở bản số hóa sách giấy: số in trên trang, rỗng nếu trang không in số. */
+  label?: string
+  labelEnd?: string
   /** Trọn câu chứa chỗ khớp, để chép làm trích dẫn. */
   quote: string
   /** Độ giống (0 tới 1) khi tìm gần đúng. */
@@ -125,6 +128,7 @@ const hitAt = (book: BookText, starts: number[], from: number, to: number, score
     printed,
     pdfEnd,
     printedEnd,
+    ...(book.labels ? { label: book.labels[pdf - 1] ?? '', labelEnd: book.labels[pdfEnd - 1] ?? '' } : {}),
     before: flow(a > 0 ? before.slice(before.search(/\s/) + 1) : before).trimStart(),
     match: flow(text.slice(from, to)),
     after: flow(to + SIDE < text.length ? after.slice(0, Math.max(0, after.search(/\s\S*$/))) : after).trimEnd(),
@@ -198,7 +202,8 @@ export function searchApprox(book: BookText, q: string, min = 0.4, limit = 3): T
 }
 
 /** "tr. 45", "tr. 45–46", hoặc theo trang PDF khi không đọc được số trang in. */
-export const hitPage = (h: Pick<TextHit, 'pdf' | 'printed' | 'pdfEnd' | 'printedEnd'>): { page: string; source: 'print' | 'ebook' } => {
+export const hitPage = (h: Pick<TextHit, 'pdf' | 'printed' | 'pdfEnd' | 'printedEnd' | 'label' | 'labelEnd'>): { page: string; source: 'print' | 'ebook' } => {
+  if (h.label !== undefined) return { page: h.label && h.labelEnd && h.labelEnd !== h.label ? `${h.label}-${h.labelEnd}` : h.label, source: 'print' }
   const print = h.printed > 0
   const a = print ? h.printed : h.pdf
   const b = print ? h.printedEnd : h.pdfEnd

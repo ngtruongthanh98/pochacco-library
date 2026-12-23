@@ -27,6 +27,7 @@ import { Settings } from './components/Settings'
 // Trò chơi: gói riêng ở repo pochacco-library-game, nhúng qua git submodule tại game/
 const TopicFinder = lazy(() => import('./components/TopicFinder'))
 const BuyCheck = lazy(() => import('./components/BuyCheck'))
+const ScanBook = lazy(() => import('./components/ScanBook'))
 const TextSearch = lazy(() => import('./components/TextSearch'))
 const GamesPage = lazy(() => import('../game/src/GamesPage'))
 import { ReaderSettings } from './components/ReaderSettings'
@@ -354,6 +355,7 @@ export default function App() {
   const [openId, setOpenId] = useState<string | null>(initial.openId)
   const [editing, setEditing] = useState(initial.editing)
   const [scanMode, setScanMode] = useState<ScanMode | null>(initial.scanMode)
+  const [scan, setScan] = useState<string | null>(initial.scan)
   const [prefill, setPrefill] = useState<Partial<Book> | null>(null)
   const [dupFrom, setDupFrom] = useState<Book | null>(null)
   const [dupMode, setDupMode] = useState<'copy' | 'edition'>('copy')
@@ -455,7 +457,7 @@ export default function App() {
   const [taxSha, setTaxSha] = useState<string | null>(null)
 
   // --- Đồng bộ trang đang xem với địa chỉ web (nút Quay lại, chia sẻ link) ---
-  const route: Route = { page, openId, editing, reading, scanMode, adding, q, group, cat, sort, fmt, filters: catalogFilters, readSt, table, topic, added, pg: pgState.pg, refList: page === 'refs' ? refView : null, person: page === 'people' ? person : null, series: page === 'series' ? series : null, textScope: page === 'texts' ? textScope : null }
+  const route: Route = { page, openId, editing, reading, scan: openId ? scan : null, scanMode, adding, q, group, cat, sort, fmt, filters: catalogFilters, readSt, table, topic, added, pg: pgState.pg, refList: page === 'refs' ? refView : null, person: page === 'people' ? person : null, series: page === 'series' ? series : null, textScope: page === 'texts' ? textScope : null }
   const routeHash = formatRoute(route)
   const navMode = useRef<'push' | 'replace'>('replace')
   const lastRoute = useRef(route)
@@ -478,6 +480,7 @@ export default function App() {
       setOpenId(r.openId)
       setEditing(r.editing)
       setReading(r.reading)
+      setScan(r.scan)
       setScanMode(r.scanMode)
       setAdding(r.adding)
       setQ(r.q)
@@ -746,6 +749,10 @@ export default function App() {
     (!lastBackup || Date.now() - new Date(lastBackup).getTime() > 7 * 86_400_000) &&
     (!snooze || Date.now() > new Date(snooze).getTime())
   const openBook = openId ? byId.get(openId) : undefined
+  // Rời trang sách thì thoát bản số hóa, để mở cuốn khác không vào nhầm.
+  useEffect(() => {
+    if (!openId) setScan(null)
+  }, [openId])
   const readingHolding =
     openBook && reading !== null && openBook.holdings[reading]?.kind === 'ebook'
       ? (openBook.holdings[reading] as EbookHolding)
@@ -943,6 +950,12 @@ export default function App() {
                   setPage('library')
                   setOpenId(b.id)
                   setReading(i)
+                }}
+                onScan={(b, nth) => {
+                  setPage('library')
+                  setOpenId(b.id)
+                  setScan(`thu-${nth}`)
+                  window.scrollTo(0, 0)
                 }}
                 onSettings={() => goTab('settings')}
               />
@@ -1176,6 +1189,20 @@ export default function App() {
               goBack(() => { setEditing(false); setBuyMode(false) })
             }}
           />
+        ) : openId && scan !== null && byId.get(openId) ? (
+          <Suspense fallback={<State img="anim-read" title="Pochacco đang mở bản số hóa..." />}>
+            <ScanBook
+              key={openId}
+              cfg={cfg}
+              book={byId.get(openId)!}
+              at={scan}
+              allTopics={allTopics}
+              excerptActions={excerptActions}
+              onAt={setScan}
+              onDirty={(d) => (formDirty.current = d)}
+              onBack={() => goBack(() => setScan(null))}
+            />
+          </Suspense>
         ) : openId && byId.get(openId) ? (
           <>
             <BookDetail
@@ -1197,6 +1224,7 @@ export default function App() {
               excerptActions={excerptActions}
               onTopic={(t) => openTopic(t)}
               onSearchText={() => void openTexts(`sach:${openId}`)}
+              onScan={() => { setScan(''); window.scrollTo(0, 0) }}
               books={books}
               index={index}
               onUpdated={(changed) => {
