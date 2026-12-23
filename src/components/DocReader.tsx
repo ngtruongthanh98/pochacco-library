@@ -40,9 +40,10 @@ const clean = (html: string) => {
 }
 
 const frameCss = ({ size, spacing }: Prefs) => `
+  @font-face { font-family: 'Noto Serif'; src: url('${new URL(`${import.meta.env.BASE_URL}hoc-phat/fonts/noto-serif-reader.woff2`, location.href).href}') format('woff2'); font-weight: 400 700; font-display: swap; }
   html { color-scheme: light; background: #fffaf2; }
   body { box-sizing: border-box; max-width: 780px !important; margin: 0 auto !important; padding: 28px 24px 64px !important;
-    background: #fffaf2 !important; color: #2b2320; font-family: Georgia, 'Times New Roman', serif; zoom: ${size / 100}; }
+    background: #fffaf2 !important; color: #2b2320; font-family: 'Noto Serif', 'Times New Roman', serif; zoom: ${size / 100}; }
   p, li, blockquote, td { line-height: ${spacing} !important; }
   p { text-align: justify; hyphens: auto; }
   img, svg, table { max-width: 100% !important; height: auto; }

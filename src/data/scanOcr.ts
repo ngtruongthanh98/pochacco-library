@@ -60,7 +60,8 @@ export function cleanOcr(lines: OcrLine[], width: number, height: number, bookTi
     text += i === 0 ? l.text : opens ? `\n\n${l.text}` : /\p{L}-$/u.test(text) ? l.text : ` ${l.text}`
   })
   const area = kept.length ? { left, right, bottom: Math.max(...kept.map((l) => l.y1)) } : undefined
-  return { text: text.replace(/ +([,.;:!?])/g, '$1'), ...(area ? { area } : {}), ...(label ? { label } : {}), ...(head ? { head } : {}) }
+  // Dấu và chữ gộp thành một ký tự, để hiện và tìm được như chữ gõ thường.
+  return { text: text.normalize('NFC').replace(/ +([,.;:!?])/g, '$1'), ...(area ? { area } : {}), ...(label ? { label } : {}), ...(head ? { head } : {}) }
 }
 
 let worker: Promise<Worker> | null = null

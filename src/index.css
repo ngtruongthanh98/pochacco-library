@@ -1,4 +1,14 @@
+/* Phông cho chữ của sách: đủ mọi dấu tiếng Việt và chữ Pāli. Georgia trên iPhone thiếu nhiều chữ có dấu,
+   trình duyệt phải mượn từng chữ từ phông khác nên trông như bị tách rời. Dùng chung tệp với trang Học Phật. */
+@font-face {
+  font-family: 'Noto Serif';
+  src: url('/hoc-phat/fonts/noto-serif-reader.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
 :root {
+  --book-font: 'Noto Serif', 'Times New Roman', serif;
   --red: #bf2c27;
   --red-dark: #8f1f1b;
   --cream: #fef5e9;
@@ -479,7 +489,7 @@ a.drive-link { margin-left: 6px; font-size: 0.85rem; font-weight: 600; color: va
 .book-quotes h3, .quote-group h3 { margin: 0; color: var(--red-dark); }
 .quote-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 12px; }
 .quote { padding: 14px 16px 12px; border-radius: 12px; background: var(--paper); border: 1.5px solid var(--line); border-left: 4px solid var(--gold); }
-.quote blockquote { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 1.04rem; line-height: 1.65; color: var(--ink); }
+.quote blockquote { margin: 0; font-family: var(--book-font); font-size: 1.04rem; line-height: 1.65; color: var(--ink); }
 .quote blockquote p { margin: 0 0 0.6em; white-space: pre-line; }
 .quote blockquote p:first-child::before { content: '“'; color: var(--gold); font-size: 1.5em; line-height: 0; margin-right: 2px; vertical-align: -0.25em; }
 .quote blockquote p:last-child { margin-bottom: 0; }
@@ -495,7 +505,7 @@ a.drive-link { margin-left: 6px; font-size: 0.85rem; font-weight: 600; color: va
 .quote-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
 .quote.editing { border-left-color: var(--red); }
 .quote-form { display: grid; gap: 10px; padding: 12px 0 4px; }
-.quote-form textarea { font-family: Georgia, 'Times New Roman', serif; line-height: 1.55; }
+.quote-form textarea { font-family: var(--book-font); line-height: 1.55; }
 .quote-form-row { display: flex; gap: 12px; flex-wrap: wrap; }
 .quote-form-row label { flex: 1 1 180px; }
 .quote-form-row .quote-page { flex: 0 1 140px; }
@@ -689,7 +699,7 @@ picture { display: contents; }
 .refs-list li.err { border-left-color: var(--red); }
 .refs-num { font-weight: 700; color: var(--muted); min-width: 2.2em; }
 .refs-entry { flex: 1; min-width: 0; }
-.refs-entry p { margin: 0; font-family: 'Times New Roman', Georgia, serif; font-size: 1.05rem; line-height: 1.5; padding-left: 2em; text-indent: -2em; }
+.refs-entry p { margin: 0; font-family: var(--book-font); font-size: 1.05rem; line-height: 1.5; padding-left: 2em; text-indent: -2em; }
 .refs-list ol.numbered .refs-entry p { padding-left: 0; text-indent: 0; }
 .refs-entry pre { margin: 0; white-space: pre-wrap; font-size: 0.85rem; background: #faf6ef; padding: 8px 10px; border-radius: 8px; }
 .refs-meta { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; margin-top: 3px; }
@@ -1194,7 +1204,7 @@ picture { display: contents; }
 .text-hit { padding: 10px 14px; border-radius: 12px; background: var(--paper); border: 1.5px solid var(--line); }
 .text-hit-page { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
 .text-hit-page .linkish { font-weight: 700; }
-.text-snippet { margin: 4px 0 0; font-family: Georgia, 'Times New Roman', serif; line-height: 1.6; overflow-wrap: anywhere; }
+.text-snippet { margin: 4px 0 0; font-family: var(--book-font); line-height: 1.6; overflow-wrap: anywhere; }
 .text-snippet mark { background: #fbdc9b; color: var(--ink); padding: 0 2px; border-radius: 3px; }
 .text-add { margin-top: 22px; padding-top: 14px; border-top: 1.5px solid var(--line); }
 .text-add summary { cursor: pointer; font-weight: 650; }
@@ -1285,7 +1295,7 @@ button.scan-chip.on { background: var(--red); border-color: var(--red); color: v
 .scan-photo.zoom button { width: 220%; cursor: zoom-out; }
 .scan-photo p { padding: 16px; }
 .scan-text { min-width: 0; display: grid; gap: 10px; }
-.scan-body { font-family: 'Noto Serif', Georgia, 'Times New Roman', serif; line-height: 1.7; }
+.scan-body { font-family: var(--book-font); line-height: 1.7; }
 .scan-body p { margin: 0 0 0.9em; white-space: pre-line; overflow-wrap: anywhere; }
 .scan-edit { display: grid; gap: 10px; }
 .scan-add { display: grid; gap: 10px; } .scan-add h3 { margin: 0; color: var(--red-dark); } .scan-add p { margin: 0; }
