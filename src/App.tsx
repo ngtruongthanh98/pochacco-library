@@ -642,6 +642,7 @@ export default function App() {
     else if (destination === 'series') openSeries(null)
     else if (destination === 'refs') openRefs(null)
     else if (destination === 'desk') openDesk(null)
+    else if (destination === 'texts') void openTexts(null)
     else if (isKnowledgePage(destination)) {
       setLearn(null)
       goTab(destination)

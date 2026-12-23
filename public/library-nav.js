@@ -10,6 +10,7 @@
   // Trên máy tính: mọi mục nằm trên một hàng theo đúng thứ tự này.
   // Trên điện thoại: các mục phụ gom vào nút "Khác"; khi đang ở một mục phụ, nút hiện tên mục đó.
   const secondary = [
+    ['texts', 'Tìm chữ', '#/tim-trong-sach', 'M4 5h16M4 10h7M4 15h5m7 2a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm3-1 3 3', 'Tìm trong sách'],
     ['topics', 'Chuyên trang', '#/chuyen-trang', 'M12 3v5m0 0-6 5m6-5 6 5M9 3h6v5H9ZM3 13h6v5H3Zm12 0h6v5h-6Z'],
     ['people', 'Tác giả', '#/tac-gia', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-8 9c0-4 4-6 8-6s8 2 8 6'],
     ['series', 'Bộ sách', '#/bo-sach', 'M4 4h4v16H4ZM10 4h4v16h-4ZM16 5l3-1 4 15-4 1Z'],
@@ -70,7 +71,8 @@
       this.summaryLabel = label
       const panel = document.createElement('div')
       panel.className = 'library-menu-panel'
-      panel.append(...secondary.map(entry => link(entry, 'library-menu-item')))
+      // Phần tử thứ năm là tên đầy đủ, vì trong bảng "Khác" có đủ chỗ.
+      panel.append(...secondary.map(([page, label, path, glyph, full]) => link([page, full ?? label, path, glyph], 'library-menu-item')))
       if (this.hasAttribute('library-session')) {
         const logout = document.createElement('button')
         logout.type = 'button'
