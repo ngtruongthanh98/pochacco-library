@@ -41,7 +41,7 @@ export type SourceRef = [string, string, string, number]
 export type KnowledgeLink = [string, string, string]
 export type Thread = { id: string; name: string; intro: string; steps: [string, string][] }
 export type Knowledge = {
-  key: 'triet-hoc' | 'lich-su' | 'van-hoa' | 'mac-lenin' | 'dat-nam-bo' | 'dia-ly-viet-nam' | 'dia-ly-the-gioi' | 'chinh-tri' | 'ai-cong-nghe' | 'lao-dong-ngon-ngu' | 'my-hoc'
+  key: 'triet-hoc' | 'lich-su' | 'van-hoa' | 'mac-lenin' | 'dat-nam-bo' | 'dia-ly-viet-nam' | 'dia-ly-the-gioi' | 'chinh-tri' | 'ai-cong-nghe' | 'lao-dong-ngon-ngu' | 'my-hoc' | 'van-hoc' | 'ho-chi-minh-va-dang' | 'kinh-te-hoc' | 'tu-tuong-phuong-dong'
   title: string
   /** Tên ngắn cho nút chuyển trang */
   short?: string
@@ -51,7 +51,7 @@ export type Knowledge = {
   /** Nhóm phân loại khác cũng tìm sách, ngoài các nhóm chung */
   also?: string[]
   /** Bảng so các lập trường: mỗi hàng là [mã mục, từng ô theo `heads`] */
-  stances?: { intro: string; heads: string[]; rows: string[][] }
+  stances?: { title?: string; first?: string; intro: string; heads: string[]; rows: string[][] }
   lanes: { id: string; name: string; tone: number; /** Tìm sách nền khi một mục có ít sách riêng */ words: string[] }[]
   /** Các mốc chia trục thời gian; để trống thì sơ đồ xếp theo mảng. khoảng giữa hai mốc rộng bằng nhau để thời cận hiện đại không bị dồn */
   ticks: number[]

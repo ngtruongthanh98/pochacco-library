@@ -7,17 +7,17 @@ import { CopyBtn } from './Quotes'
 
 /** Bảng so các lập trường; trên điện thoại mỗi hàng thành một thẻ. */
 export function Stances({ k, onItem }: { k: Knowledge; onItem: (id: string) => void }) {
-  const { intro, heads, rows } = k.stances!
+  const { title = 'Ai nghĩ gì', first = 'Lập trường', intro, heads, rows } = k.stances!
   const name = new Map(k.items.map((i) => [i.id, i.name]))
   return (
     <section>
-      <h3>Ai nghĩ gì</h3>
+      <h3>{title}</h3>
       <p className="muted small">{intro}</p>
-      <div className="kn-stances" tabIndex={0} role="region" aria-label="Bảng so các lập trường">
+      <div className="kn-stances" tabIndex={0} role="region" aria-label={`Bảng: ${title}`}>
         <table>
           <thead>
             <tr>
-              <th scope="col">Lập trường</th>
+              <th scope="col">{first}</th>
               {heads.map((h) => (
                 <th scope="col" key={h}>
                   {h}
