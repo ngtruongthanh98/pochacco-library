@@ -64,6 +64,7 @@ const bindingTags = (b: Book): Binding[] => {
   const all = [...new Set(b.holdings.flatMap((h) => (h.kind === 'print' && h.binding ? [h.binding] : [])))]
   return all.length > 1 ? all : all.filter((x) => x !== 'paperback')
 }
+import { scannedBooks } from './data/scan'
 import { FORMAT_OPTIONS, isEbookOnly, matchFormat, type FormatFilter } from './data/format'
 import { ConfirmDialog } from './components/ConfirmDialog'
 import { ScrollTop } from './components/ScrollTop'
@@ -297,7 +298,7 @@ function CreateAccount({ onBack }: { onBack: () => void }) {
   )
 }
 
-function BookRow({ b, cfg, readSt, onOpen, index = 0, selecting = false, picked = false, onPick }: { b: Book; cfg: StoreConfig; readSt?: ReadingStatus; onOpen: () => void; index?: number; selecting?: boolean; picked?: boolean; onPick?: () => void }) {
+function BookRow({ b, cfg, readSt, scanned = false, onOpen, index = 0, selecting = false, picked = false, onPick }: { b: Book; cfg: StoreConfig; readSt?: ReadingStatus; scanned?: boolean; onOpen: () => void; index?: number; selecting?: boolean; picked?: boolean; onPick?: () => void }) {
   const people = (b.authors ?? []).map(nameToString).join(', ')
   const print = b.holdings.find((h) => h.kind === 'print')
   const hasEbook = b.holdings.some((h) => h.kind === 'ebook')
@@ -345,6 +346,7 @@ function BookRow({ b, cfg, readSt, onOpen, index = 0, selecting = false, picked 
           <span key={x} className="tag binding">{bindingLabel(x as Binding)}</span>
         ))}
         {ebookOnly ? <span className="tag ebook-only">Ebook only</span> : hasEbook && <span className="tag olive">Sách điện tử</span>}
+        {scanned && <span className="tag scanned">Đã số hóa</span>}
         {b.status === 'lent' && <span className="tag warn">Đang cho mượn</span>}
         {b.status === 'wishlist' && <span className="tag gold">Muốn mua</span>}
         {readSt && <span className={`tag read-${readSt}`}>{readingLabel(readSt)}</span>}
@@ -353,6 +355,8 @@ function BookRow({ b, cfg, readSt, onOpen, index = 0, selecting = false, picked 
     </li>
   )
 }
+
+const NO_SCANS: ReadonlySet<string> = new Set()
 
 export default function App() {
   const [cfg, setCfg] = useState<StoreConfig | null>(() => loadConfig())
@@ -366,6 +370,7 @@ export default function App() {
   const [editing, setEditing] = useState(initial.editing)
   const [scanMode, setScanMode] = useState<ScanMode | null>(initial.scanMode)
   const [scan, setScan] = useState<string | null>(initial.scan)
+  const [scanned, setScanned] = useState<ReadonlySet<string>>(NO_SCANS)
   const [prefill, setPrefill] = useState<Partial<Book> | null>(null)
   const [dupFrom, setDupFrom] = useState<Book | null>(null)
   const [dupMode, setDupMode] = useState<'copy' | 'edition'>('copy')
@@ -839,6 +844,16 @@ export default function App() {
     (!lastBackup || Date.now() - new Date(lastBackup).getTime() > 7 * 86_400_000) &&
     (!snooze || Date.now() > new Date(snooze).getTime())
   const openBook = openId ? byId.get(openId) : undefined
+  // Hỏi lại khi rời bản số hóa, để cuốn vừa chụp có nhãn ngay. Không tải được thì chỉ thiếu nhãn.
+  const inScan = scan !== null
+  useEffect(() => {
+    if (!cfg || inScan) return
+    let live = true
+    scannedBooks(cfg).then((ids) => live && setScanned(new Set(ids)), () => undefined)
+    return () => {
+      live = false
+    }
+  }, [cfg, inScan])
   // Rời trang sách thì thoát bản số hóa, để mở cuốn khác không vào nhầm.
   useEffect(() => {
     if (!openId) setScan(null)
@@ -868,8 +883,8 @@ export default function App() {
   }, [shelf.books, byId])
   const inAllCategories = useMemo(() => {
     const ok = addedMatcher(added)
-    return added || fmt ? matched.filter((b) => ok(b) && matchFormat(b, fmt)) : matched
-  }, [matched, added, fmt])
+    return added || fmt ? matched.filter((b) => ok(b) && matchFormat(b, fmt, scanned)) : matched
+  }, [matched, added, fmt, scanned])
   // Đếm một lượt cho mọi nhóm và mục con, thay vì duyệt lại cả thư viện cho từng mục.
   const counts = useMemo(() => {
     const groupOf = new Map(CATEGORY_GROUPS.flatMap((g, i) => g.items.map((c) => [c.id, i] as const)))
@@ -899,8 +914,8 @@ export default function App() {
   }, [matched, cat, group, taxVer])
   const inAdded = useMemo(() => (added ? inCats.filter(addedMatcher(added)) : inCats), [inCats, added])
   const addedCount = (f: string) => inCats.filter(addedMatcher(f)).length
-  const fmtCount = (k: FormatFilter) => (k ? inAdded.filter((b) => matchFormat(b, k)).length : inAdded.length)
-  const filtered = useMemo(() => (fmt ? inAdded.filter((b) => matchFormat(b, fmt)) : inAdded), [inAdded, fmt])
+  const fmtCount = (k: FormatFilter) => (k ? inAdded.filter((b) => matchFormat(b, k, scanned)).length : inAdded.length)
+  const filtered = useMemo(() => (fmt ? inAdded.filter((b) => matchFormat(b, fmt, scanned)) : inAdded), [inAdded, fmt, scanned])
   const filtering = searching || group >= 0 || advCount > 0
   // Đang tìm thì mặc định xếp theo độ phù hợp; không tìm thì theo lựa chọn đã nhớ.
   const sortKey: SortKey = sort ?? (searching ? 'phu-hop' : sortPref)
@@ -2013,7 +2028,7 @@ export default function App() {
             {!loading && !error && books.length > 0 && filtering && sorted.length === 0 && (
               <State
                 img="sticker-magnifier.webp"
-                title={metadataCount ? 'Không có sách khớp bộ lọc hiện tại' : searching ? 'Chưa có cuốn này trong thư viện' : added ? `Không có sách nhập ${addedLabel(added).toLowerCase()}` : fmt === 'ebook' ? 'Không có cuốn nào chỉ có bản điện tử' : fmt ? 'Không có sách thuộc dạng này' : 'Mục này chưa có sách'}
+                title={metadataCount ? 'Không có sách khớp bộ lọc hiện tại' : searching ? 'Chưa có cuốn này trong thư viện' : added ? `Không có sách nhập ${addedLabel(added).toLowerCase()}` : fmt === 'ebook' ? 'Không có cuốn nào chỉ có bản điện tử' : fmt === 'scanned' ? 'Chưa có cuốn nào đã số hóa ở đây' : fmt ? 'Không có sách thuộc dạng này' : 'Mục này chưa có sách'}
                 text={metadataCount ? 'Thử bỏ một điều kiện hoặc chọn giá trị khác trong Tìm kiếm nâng cao.' : searching ? 'Thử gõ ít chữ hơn, hoặc tìm theo tác giả, ISBN.' : added ? 'Chọn “Mọi lúc” để xem toàn bộ.' : fmt ? 'Chọn “Mọi dạng” để xem toàn bộ.' : 'Gắn danh mục khi thêm sách để sách hiện ở đây.'}
               />
             )}
@@ -2072,6 +2087,7 @@ export default function App() {
               results.length > 0 && (
                 <CatalogTable
                   books={results}
+                  scanned={scanned}
                   picked={selecting ? new Set(workingIds) : undefined}
                   onPick={togglePick}
                   onOpen={(book) => { setNotice(null); setOpenId(book.id); window.scrollTo(0, 0) }}
@@ -2085,6 +2101,7 @@ export default function App() {
                     b={b}
                     cfg={cfg}
                     readSt={shelf.books[b.id]?.status}
+                    scanned={scanned.has(b.id)}
                     index={i}
                     selecting={selecting}
                     picked={workingIds.includes(b.id)}
