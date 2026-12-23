@@ -10,6 +10,7 @@ import { isAddedFilter } from './search/added'
 //   #/sach/<id>/doc/<i>         đọc bản điện tử thứ i
 //   #/sach/<id>/so-hoa[/<trang>] bản số hóa sách giấy
 //   #/tim-trong-sach            tìm một cụm từ trong nội dung sách; ?trong=… phạm vi
+//   #/triet-hoc, #/lich-su      chuyên trang; /<mục>, /mach/<mạch>, /on (tự kiểm tra)
 //   #/xep-ke                    gợi ý xếp sách lên kệ
 //   #/them  #/quet  #/quet-ke  #/nhap-ebook
 import { CATEGORY_GROUPS } from './data/categories'
@@ -21,7 +22,7 @@ import { CATALOG_FILTERS, readCatalogFilters, writeCatalogFilters, type CatalogF
 export type ScanMode = 'one' | 'shelf' | 'ebooks'
 
 export type Route = {
-  page: 'library' | 'stats' | 'settings' | 'quotes' | 'games' | 'refs' | 'people' | 'suggest' | 'shelves' | 'series' | 'texts'
+  page: 'library' | 'stats' | 'settings' | 'quotes' | 'games' | 'refs' | 'people' | 'suggest' | 'shelves' | 'series' | 'texts' | 'philosophy' | 'history'
   openId: string | null
   editing: boolean
   reading: number | null
@@ -52,6 +53,8 @@ export type Route = {
   /** Trang tác giả, nhân vật: null là danh sách chung */
   person: string | null
   series: string | null
+  /** Chuyên trang Triết học, Lịch sử: null là trang chung, '<mục>', 'mach/<mạch>' hoặc 'on' (tự kiểm tra) */
+  learn: string | null
   /** Trang Tìm trong sách: null là mọi cuốn, 'bo:<mã bộ>', 'loai:<mã chủ đề>' hoặc 'sach:<id>' */
   textScope: string | null
   /** Cụm từ cần tìm ngay khi mở trang Tìm trong sách từ nơi khác (?tu=…); không ghi lại vào địa chỉ. */
@@ -81,6 +84,7 @@ export const EMPTY_ROUTE: Route = {
   refList: null,
   person: null,
   series: null,
+  learn: null,
   textScope: null,
 }
 
@@ -103,6 +107,7 @@ export function formatRoute(r: Route): string {
   if (r.page === 'shelves') return '#/xep-ke'
   if (r.page === 'series') return r.series ? `#/bo-sach/${encodeURIComponent(r.series)}` : '#/bo-sach'
   if (r.page === 'texts') return r.textScope ? `#/tim-trong-sach?${new URLSearchParams({ trong: r.textScope })}` : '#/tim-trong-sach'
+  if (r.page === 'philosophy' || r.page === 'history') return `#/${r.page === 'philosophy' ? 'triet-hoc' : 'lich-su'}${r.learn ? `/${r.learn}` : ''}`
   if (r.page === 'people') return r.person ? `#/tac-gia/${encodeURIComponent(r.person)}` : '#/tac-gia'
   if (r.page === 'refs') return r.refList ? `#/tai-lieu-tham-khao/${encodeURIComponent(r.refList)}` : '#/tai-lieu-tham-khao'
   if (r.page === 'quotes') {
@@ -153,6 +158,7 @@ export function parseRoute(hash: string): Route {
   if (parts[0] === 'xep-ke') return { ...r, page: 'shelves' }
   if (parts[0] === 'bo-sach') return { ...r, page: 'series', series: parts[1] ?? null }
   if (parts[0] === 'tim-trong-sach') return { ...r, page: 'texts', textScope: new URLSearchParams(qs).get('trong'), ...(new URLSearchParams(qs).get('tu') ? { textQuery: new URLSearchParams(qs).get('tu')! } : {}) }
+  if (parts[0] === 'triet-hoc' || parts[0] === 'lich-su') return { ...r, page: parts[0] === 'triet-hoc' ? 'philosophy' : 'history', learn: parts.slice(1).join('/') || null }
   if (parts[0] === 'tac-gia') return { ...r, page: 'people', person: parts[1] ?? null }
   if (parts[0] === 'tai-lieu-tham-khao') return { ...r, page: 'refs', refList: parts[1] ?? null }
   if (parts[0] === 'trich-dan') return { ...r, page: 'quotes', topic: new URLSearchParams(qs).get('chu-de'), paper: new URLSearchParams(qs).get('bai') }

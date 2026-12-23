@@ -29,6 +29,7 @@ const TopicFinder = lazy(() => import('./components/TopicFinder'))
 const BuyCheck = lazy(() => import('./components/BuyCheck'))
 const ScanBook = lazy(() => import('./components/ScanBook'))
 const TextSearch = lazy(() => import('./components/TextSearch'))
+const KnowledgePage = lazy(() => import('./components/KnowledgePage'))
 const GamesPage = lazy(() => import('../game/src/GamesPage'))
 import { ReaderSettings } from './components/ReaderSettings'
 import { readConfigFile, type ReaderConfig } from './data/configStore'
@@ -38,6 +39,7 @@ import { topicCounts } from './data/cite'
 import type { Excerpt } from './types/excerpt'
 import { QuoteToolsContext, type QuoteTools } from './data/quoteContext'
 import { openAtPage } from './data/lastPage'
+import { forgetLearning } from './data/learning'
 import { buildIndex } from './search/searchIndex'
 import { duplicateDraft, editionDraft } from './data/duplicate'
 import RefsPage from './components/RefsPage'
@@ -423,6 +425,7 @@ export default function App() {
   const [catalogFilters, setCatalogFilters] = useState<CatalogFilters>(initial.filters)
   const [table, setTable] = useState(initial.table)
   const [topic, setTopic] = useState<string | null>(initial.topic)
+  const [learn, setLearn] = useState<string | null>(initial.learn)
   const [quotePaper, setQuotePaper] = useState<string | null>(initial.paper)
   const [added, setAdded] = useState<string | null>(initial.added)
   const [rangeOpen, setRangeOpen] = useState(false)
@@ -460,7 +463,7 @@ export default function App() {
   const [taxSha, setTaxSha] = useState<string | null>(null)
 
   // --- Đồng bộ trang đang xem với địa chỉ web (nút Quay lại, chia sẻ link) ---
-  const route: Route = { page, openId, editing, reading, scan: openId ? scan : null, scanMode, adding, q, group, cat, sort, fmt, filters: catalogFilters, readSt, table, topic, paper: quotePaper, added, pg: pgState.pg, refList: page === 'refs' ? refView : null, person: page === 'people' ? person : null, series: page === 'series' ? series : null, textScope: page === 'texts' ? textScope : null }
+  const route: Route = { page, openId, editing, reading, scan: openId ? scan : null, scanMode, adding, q, group, cat, sort, fmt, filters: catalogFilters, readSt, table, topic, paper: quotePaper, added, pg: pgState.pg, refList: page === 'refs' ? refView : null, person: page === 'people' ? person : null, series: page === 'series' ? series : null, learn: page === 'philosophy' || page === 'history' ? learn : null, textScope: page === 'texts' ? textScope : null }
   const routeHash = formatRoute(route)
   const navMode = useRef<'push' | 'replace'>('replace')
   const lastRoute = useRef(route)
@@ -500,6 +503,7 @@ export default function App() {
       setRefView(r.refList)
       setPerson(r.person)
       setSeries(r.series)
+      setLearn(r.learn)
       setTextScope(r.textScope)
       setTextQuery(r.textQuery ?? '')
       setPgState({ pg: r.pg, key: '' })
@@ -516,6 +520,7 @@ export default function App() {
     void forgetCatalog()
     void forgetTexts()
     forgetReading()
+    forgetLearning()
     replaceNext()
     setConfirmLogout(false)
     setCfg(null)
@@ -621,6 +626,10 @@ export default function App() {
     if (destination === 'people') openPerson(null)
     else if (destination === 'series') openSeries(null)
     else if (destination === 'refs') openRefs(null)
+    else if (destination === 'philosophy' || destination === 'history') {
+      setLearn(null)
+      goTab(destination)
+    }
     else if (destination === 'library' || destination === 'stats' || destination === 'quotes' ||
       destination === 'games' || destination === 'suggest' || destination === 'shelves' || destination === 'settings') {
       goTab(destination)
@@ -805,7 +814,7 @@ export default function App() {
 
   useEffect(() => {
     const base = 'Pochacco Library'
-    document.title = openBook ? `${openBook.title} · ${base}` : page === 'stats' ? `Thống kê · ${base}` : page === 'settings' ? `Cài đặt · ${base}` : page === 'quotes' ? `Trích dẫn · ${base}` : page === 'games' ? `Trò chơi · ${base}` : page === 'refs' ? `Tài liệu tham khảo · ${base}` : page === 'people' ? `${person ?? 'Tác giả'} · ${base}` : page === 'series' ? `Bộ sách · ${base}` : page === 'suggest' ? `Gợi ý bổ sung · ${base}` : page === 'shelves' ? `Xếp kệ · ${base}` : page === 'texts' ? `Tìm trong sách · ${base}` : base
+    document.title = openBook ? `${openBook.title} · ${base}` : page === 'stats' ? `Thống kê · ${base}` : page === 'settings' ? `Cài đặt · ${base}` : page === 'quotes' ? `Trích dẫn · ${base}` : page === 'games' ? `Trò chơi · ${base}` : page === 'refs' ? `Tài liệu tham khảo · ${base}` : page === 'people' ? `${person ?? 'Tác giả'} · ${base}` : page === 'series' ? `Bộ sách · ${base}` : page === 'suggest' ? `Gợi ý bổ sung · ${base}` : page === 'shelves' ? `Xếp kệ · ${base}` : page === 'texts' ? `Tìm trong sách · ${base}` : page === 'philosophy' ? `Triết học · ${base}` : page === 'history' ? `Lịch sử · ${base}` : base
   }, [openBook, page, person])
   const facets = useMemo(() => catalogFacets(books), [books])
   // Gõ tìm kiếm: ô nhập phản hồi ngay, danh sách tính lại sau một nhịp.
@@ -1116,6 +1125,31 @@ export default function App() {
             }}
             onBulk={(bs) => setBulk(bs)}
           />
+        ) : (page === 'philosophy' || page === 'history') && !openId && !adding ? (
+          loading ? (
+            <State img="anim-read" title="Pochacco đang xem tủ sách..." />
+          ) : (
+            <Suspense fallback={<State img="anim-read" title="Pochacco đang mở sơ đồ..." />}>
+              <KnowledgePage
+                key={page}
+                cfg={cfg}
+                kind={page}
+                at={learn}
+                books={books}
+                excerpts={excerpts}
+                onAt={setLearn}
+                onOpenBook={(b) => {
+                  setPage('library')
+                  setOpenId(b.id)
+                  window.scrollTo(0, 0)
+                }}
+                onSearchText={(t) => {
+                  setTextQuery(t)
+                  void openTexts(null, t)
+                }}
+              />
+            </Suspense>
+          )
         ) : page === 'games' ? (
           <Suspense fallback={<State img="anim-read" title="Pochacco đang dọn sân chơi..." />}>
             <GamesPage

@@ -1,0 +1,573 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { quoteWithCite, sameTopic } from '../data/cite'
+import type { StoreConfig } from '../data/githubStore'
+import { useLearning } from '../data/learning'
+import { loadPerson, type WikiPerson } from '../data/wiki'
+import { HISTORY } from '../knowledge/history'
+import { layout, spanText, STEP, xOf, yearText } from '../knowledge/layout'
+import { PHILOSOPHY } from '../knowledge/philosophy'
+import { QIDS } from '../knowledge/qids'
+import type { Knowledge, KnowledgeItem, Thread } from '../knowledge/types'
+import { backgroundBooks, booksFor, findWork, type Hit } from '../search/knowledgeBooks'
+import { foldVi } from '../search/normalizeVi'
+import { nameToString, type Book } from '../types/book'
+import type { Excerpt } from '../types/excerpt'
+import Cover from './Cover'
+
+type Props = {
+  cfg: StoreConfig
+  kind: 'philosophy' | 'history'
+  /** null: trang chung; '<mã mục>'; 'mach/<mã mạch>'; 'on' là tự kiểm tra */
+  at: string | null
+  books: Book[]
+  excerpts: Excerpt[]
+  onAt: (at: string | null) => void
+  onOpenBook: (b: Book) => void
+  onSearchText: (text: string) => void
+}
+
+const hitCache = new WeakMap<Book[], Map<string, Hit[]>>()
+const hitsOf = (k: Knowledge, item: KnowledgeItem, books: Book[]) => {
+  let m = hitCache.get(books)
+  if (!m) hitCache.set(books, (m = new Map()))
+  let h = m.get(item.id)
+  if (!h) m.set(item.id, (h = booksFor(item, books, k.group)))
+  return h
+}
+
+function useWiki(id: string) {
+  const [w, setW] = useState<{ id: string; v: WikiPerson | null } | null>(null)
+  useEffect(() => {
+    let live = true
+    loadPerson(QIDS[id]).then(
+      (v) => live && setW({ id, v }),
+      () => live && setW({ id, v: null }),
+    )
+    return () => {
+      live = false
+    }
+  }, [id])
+  return w?.id === id ? w.v : undefined
+}
+
+function Portrait({ item, size }: { item: KnowledgeItem; size: 'lg' | 'sm' }) {
+  const w = useWiki(item.id)
+  const [bad, setBad] = useState(false)
+  if (w?.thumb && !bad) return <img className={`kn-img ${size}`} src={w.thumb} alt={size === 'lg' ? item.name : ''} loading="lazy" onError={() => setBad(true)} />
+  return (
+    <span className={`kn-img kn-blank ${size}`} aria-hidden="true">
+      {item.name.replace(/^(Nhà|Văn hóa|Chủ nghĩa|Trường phái) /, '').slice(0, 1)}
+    </span>
+  )
+}
+
+export default function KnowledgePage(p: Props) {
+  const k = p.kind === 'philosophy' ? PHILOSOPHY : HISTORY
+  const learned = useLearning(p.cfg)
+  const byId = useMemo(() => new Map(k.items.map((i) => [i.id, i])), [k])
+  const key = (id: string) => `${k.key}/${id}`
+  const item = p.at ? byId.get(p.at) : undefined
+  const thread = p.at?.startsWith('mach/') ? k.threads.find((t) => t.id === p.at!.slice(5)) : undefined
+  const go = (at: string | null) => {
+    p.onAt(at)
+    window.scrollTo(0, 0)
+  }
+  const shared = { ...p, k, byId, go, has: (id: string) => learned.has(key(id)), toggle: (id: string) => learned.toggle(key(id)) }
+  return (
+    <section className="card kn">
+      {learned.failed && <p className="warn-text small">Chưa ghi được tiến độ học lên kho, máy này vẫn giữ và sẽ thử lại.</p>}
+      {item ? <ItemView key={item.id} {...shared} item={item} /> : thread ? <ThreadView key={thread.id} {...shared} thread={thread} /> : p.at === 'on' ? <Review {...shared} /> : <Overview {...shared} />}
+    </section>
+  )
+}
+type Shared = Props & { k: Knowledge; byId: Map<string, KnowledgeItem>; go: (at: string | null) => void; has: (id: string) => boolean; toggle: (id: string) => void }
+
+// ---------------- Trang chung ----------------
+
+function Overview(s: Shared) {
+  const { k, go, has, books } = s
+  const [q, setQ] = useState('')
+  const [lane, setLane] = useState('')
+  const [counts, setCounts] = useState<Map<string, number>>(new Map())
+  // Đếm sách sau khi trang đã hiện, để mở trang không phải chờ.
+  useEffect(() => {
+    const t = window.setTimeout(() => setCounts(new Map(k.items.map((i) => [i.id, hitsOf(k, i, books).length]))), 60)
+    return () => window.clearTimeout(t)
+  }, [k, books])
+  const done = k.items.filter((i) => has(i.id)).length
+  const fq = foldVi(q.trim())
+  const list = k.items.filter((i) => (!lane || i.lane === lane) && (!fq || foldVi([i.name, i.line, ...(i.people ?? []), ...(i.words ?? []), ...(i.works ?? []), ...(i.ideas ?? []).map((x) => x[0])].join(' ')).includes(fq)))
+  return (
+    <>
+      <h2>{k.title}</h2>
+      <p className="muted">{k.intro}</p>
+      <p>
+        {k.items.length} mục, đã học {done}.{' '}
+        <button type="button" className="link" onClick={() => go('on')}>
+          Tự kiểm tra
+        </button>
+      </p>
+
+      <h3>Học theo mạch</h3>
+      <ul className="kn-threads">
+        {k.threads.map((t) => {
+          const n = t.steps.filter(([id]) => has(id)).length
+          return (
+            <li key={t.id}>
+              <button type="button" onClick={() => go(`mach/${t.id}`)}>
+                <b>{t.name}</b>
+                <span>{t.intro}</span>
+                <span className="muted small">
+                  {t.steps.length} chặng{n ? `, đã học ${n}` : ''}
+                </span>
+              </button>
+            </li>
+          )
+        })}
+      </ul>
+
+      <h3>Sơ đồ</h3>
+      <TimeMap {...s} counts={counts} />
+
+      <h3>Tra theo tên</h3>
+      <div className="kn-find">
+        <input className="search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={k.key === 'triet-hoc' ? 'Tên, tác phẩm, khái niệm…' : 'Tên, sự kiện, nhân vật…'} aria-label="Tìm trong chuyên trang" />
+        <div className="topic-cloud" role="group" aria-label="Nhóm">
+          <button type="button" className={`fmt-pill${lane ? '' : ' active'}`} onClick={() => setLane('')}>
+            Tất cả
+          </button>
+          {k.lanes.map((l) => (
+            <button type="button" key={l.id} className={`fmt-pill${lane === l.id ? ' active' : ''}`} onClick={() => setLane(lane === l.id ? '' : l.id)}>
+              {l.name}
+            </button>
+          ))}
+        </div>
+      </div>
+      <ul className="kn-list">
+        {list.map((i) => (
+          <li key={i.id}>
+            <button type="button" onClick={() => go(i.id)}>
+              <span className="kn-list-head">
+                <b>{i.name}</b> <span className="muted small">{spanText(i)}</span>
+                {has(i.id) && <span className="kn-done">đã học</span>}
+              </span>
+              <span className="small">{i.line}</span>
+              {counts.has(i.id) && <span className="muted small">{counts.get(i.id) ? `${counts.get(i.id)} đầu sách trong tủ` : 'Chưa có sách trong tủ'}</span>}
+            </button>
+          </li>
+        ))}
+      </ul>
+      {list.length === 0 && <p className="muted">Không có mục nào khớp.</p>}
+      <Source />
+    </>
+  )
+}
+
+const Source = () => (
+  <p className="muted small kn-source">
+    Phần tóm tắt do Claude soạn để bắt đầu học, tên và phần lớn niên đại đã so với Wikipedia, nhưng chưa đối chiếu từng câu với sách. Khi viết bài, hãy dẫn từ sách trong tủ, không dẫn từ trang này.
+  </p>
+)
+
+// ---------------- Sơ đồ thời gian ----------------
+
+function TimeMap({ k, byId, go, has, counts }: Shared & { counts: Map<string, number> }) {
+  const L = useMemo(() => layout(k), [k])
+  const [pick, setPick] = useState<string | null>(null)
+  const box = useRef<HTMLDivElement>(null)
+  const at = useMemo(() => new Map(L.placed.map((x) => [x.item.id, x])), [L])
+  const cur = pick ? byId.get(pick) : undefined
+  const near = new Set(pick ? k.links.flatMap(([a, b]) => (a === pick ? [b] : b === pick ? [a] : [])) : [])
+  const jump = (year: number) => box.current?.scrollTo({ left: xOf(k.ticks, year) - 20, behavior: 'smooth' })
+  const eras: [string, number][] = k.key === 'triet-hoc' ? [['Cổ đại', -800], ['Trung đại', 0], ['Cận đại', 1500], ['Thế kỷ 19', 1800], ['Thế kỷ 20', 1900]] : [['Cổ đại', -3500], ['Trung đại', 900], ['Cận đại', 1600], ['1858–1945', 1850], ['Từ 1945', 1945]]
+  return (
+    <div className="kn-map">
+      <div className="topic-cloud" role="group" aria-label="Tới thời kỳ">
+        {eras.map(([n, y]) => (
+          <button type="button" key={n} className="fmt-pill" onClick={() => jump(y)}>
+            {n}
+          </button>
+        ))}
+      </div>
+      <p className="muted small">Bấm một mục để thấy nó nối với những mục nào. Các mốc năm cách đều nhau trên hình nhưng không cách đều về thời gian.</p>
+      <div className="kn-scroll" ref={box} tabIndex={0} role="region" aria-label={`Sơ đồ ${k.title.toLowerCase()} theo thời gian`}>
+        <div className="kn-canvas" style={{ width: L.width, height: L.height }}>
+          {k.ticks.map((t, i) => (
+            <span key={t} className="kn-tick" style={{ left: 16 + i * STEP, height: L.height }}>
+              {yearText(t)}
+            </span>
+          ))}
+          {L.lanes.map((l) => (
+            <div key={l.id} className={`kn-lane tone-${l.tone}`} style={{ top: l.y, height: l.h, width: L.width }}>
+              <span>{l.name}</span>
+            </div>
+          ))}
+          <svg width={L.width} height={L.height} aria-hidden="true">
+            {pick &&
+              k.links.map(([a, b]) => {
+                if (a !== pick && b !== pick) return null
+                const p = at.get(a)!
+                const q = at.get(b)!
+                const x1 = p.x + p.w / 2
+                const x2 = q.x + q.w / 2
+                const y1 = p.y + 15
+                const y2 = q.y + 15
+                const mid = (x1 + x2) / 2
+                return <path key={`${a}-${b}`} className={a === pick ? 'out' : 'in'} d={Math.abs(y1 - y2) < 4 ? `M${x1},${y1} Q${mid},${y1 - 34} ${x2},${y2}` : `M${x1},${y1} C${mid},${y1} ${mid},${y2} ${x2},${y2}`} />
+              })}
+          </svg>
+          {L.placed.map(({ item: i, x, y, w, span }) => (
+            <button
+              type="button"
+              key={i.id}
+              className={`kn-node tone-${k.lanes.find((l) => l.id === i.lane)!.tone}${pick === i.id ? ' on' : near.has(i.id) ? ' near' : pick ? ' dim' : ''}${has(i.id) ? ' done' : ''}`}
+              style={{ left: x, top: y, width: w }}
+              aria-pressed={pick === i.id}
+              title={`${i.name}, ${spanText(i)}`}
+              onClick={() => (pick === i.id ? go(i.id) : setPick(i.id))}
+            >
+              {i.name}
+              {span > 6 && <i style={{ width: span }} />}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="kn-pick" aria-live="polite">
+        {cur ? (
+          <>
+            <p>
+              <b>{cur.name}</b> <span className="muted">({spanText(cur)})</span>. {cur.line}
+            </p>
+            <p className="small">
+              {k.links.filter(([, b]) => b === cur.id).map(([a, , why]) => (
+                <button type="button" className="fmt-pill" key={`i${a}`} onClick={() => setPick(a)}>
+                  ← {byId.get(a)!.name}: {why}
+                </button>
+              ))}
+              {k.links.filter(([a]) => a === cur.id).map(([, b, why]) => (
+                <button type="button" className="fmt-pill" key={`o${b}`} onClick={() => setPick(b)}>
+                  → {byId.get(b)!.name}: {why}
+                </button>
+              ))}
+            </p>
+            <button type="button" className="small-btn" onClick={() => go(cur.id)}>
+              Mở trang{counts.get(cur.id) ? `, có ${counts.get(cur.id)} đầu sách` : ''}
+            </button>
+          </>
+        ) : (
+          <p className="muted small">Chưa chọn mục nào.</p>
+        )}
+      </div>
+    </div>
+  )
+}
+
+// ---------------- Trang một mục ----------------
+
+function BookRow({ h, cfg, onOpen }: { h: Hit; cfg: StoreConfig; onOpen: (b: Book) => void }) {
+  const b = h.book
+  return (
+    <li>
+      <button type="button" onClick={() => onOpen(b)}>
+        <Cover book={b} size="sm" cfg={cfg} />
+        <span>
+          <b>{b.title}</b>
+          <span className="muted small">
+            {[(b.authors ?? []).map(nameToString).slice(0, 3).join(', '), b.year].filter(Boolean).join(' · ')}
+            {h.more.length > 0 && ` · và ${h.more.length} tập hoặc bản in khác`}
+          </span>
+          <span className="small">{b.holdings.some((x) => x.kind === 'print') ? 'Sách giấy' : 'Sách điện tử'}</span>
+        </span>
+      </button>
+    </li>
+  )
+}
+
+function Shelf({ title, list, ...r }: { title: string; list: Hit[]; cfg: StoreConfig; onOpen: (b: Book) => void }) {
+  const [all, setAll] = useState(false)
+  if (!list.length) return null
+  return (
+    <>
+      <h4>
+        {title} ({list.length})
+      </h4>
+      <ul className="kn-books">
+        {(all ? list.slice(0, 200) : list.slice(0, 8)).map((h) => (
+          <BookRow key={h.book.id} h={h} {...r} />
+        ))}
+      </ul>
+      {list.length > 8 && (
+        <button type="button" className="link" onClick={() => setAll(!all)}>
+          {all ? 'Thu gọn' : `Xem ${list.length > 200 ? '200 cuốn đầu' : `cả ${list.length} cuốn`}`}
+        </button>
+      )}
+    </>
+  )
+}
+
+function ItemView({ k, item, byId, go, has, toggle, books, excerpts, cfg, onOpenBook, onSearchText }: Shared & { item: KnowledgeItem }) {
+  const w = useWiki(item.id)
+  const hits = useMemo(() => hitsOf(k, item, books), [k, item, books])
+  const lane = k.lanes.find((l) => l.id === item.lane)!
+  const base = useMemo(() => (hits.length < 5 ? backgroundBooks(lane.words, books, k.group, hits) : []), [hits, lane, books, k])
+  const [answer, setAnswer] = useState(false)
+  const before = k.links.filter(([, b]) => b === item.id)
+  const after = k.links.filter(([a]) => a === item.id)
+  const works = useMemo(() => (item.works ?? []).map((t) => ({ t, book: findWork(t, books, hits) })), [item, books, hits])
+  const inThreads = k.threads.filter((t) => t.steps.some(([id]) => id === item.id))
+  const quotes = useMemo(() => {
+    const own = new Set(hits.filter((h) => h.own || h.where === 'nhan đề').flatMap((h) => [h.book.id, ...h.more.map((b) => b.id)]))
+    const names = [item.name, ...(item.people ?? []), ...(item.words ?? [])]
+    return excerpts.filter((e) => own.has(e.bookId) || e.topics?.some((t) => names.some((n) => sameTopic(t, n))))
+  }, [excerpts, hits, item])
+  const byBook = useMemo(() => new Map(books.map((b) => [b.id, b])), [books])
+  const card = (id: string, why: string) => (
+    <button type="button" key={id} onClick={() => go(id)}>
+      <b>{byId.get(id)!.name}</b>
+      <span>{why}</span>
+    </button>
+  )
+  const list = (xs?: string[]) => <ul>{xs?.map((x) => <li key={x}>{x}</li>)}</ul>
+  return (
+    <article className="kn-item">
+      <button type="button" className="link back" onClick={() => go(null)}>
+        ← {k.title}
+      </button>
+      <header>
+        <figure>
+          <Portrait item={item} size="lg" />
+          {w?.thumb && w.pageUrl && (
+            <figcaption className="small">
+              <a href={w.pageUrl} target="_blank" rel="noopener noreferrer">
+                Ảnh: Wikipedia
+              </a>
+            </figcaption>
+          )}
+        </figure>
+        <div>
+          <h2>{item.name}</h2>
+          <p className="muted">
+            {spanText(item)} · {k.lanes.find((l) => l.id === item.lane)!.name}
+          </p>
+          <p className="kn-line">{item.line}</p>
+          <button type="button" className={has(item.id) ? 'secondary small-btn' : 'small-btn'} aria-pressed={has(item.id)} onClick={() => toggle(item.id)}>
+            {has(item.id) ? 'Đã học ✓' : 'Đánh dấu đã học'}
+          </button>
+        </div>
+      </header>
+
+      {item.why && (
+        <section>
+          <h3>Diễn tiến</h3>
+          <div className="kn-flow">
+            <div><h4>Vì sao</h4>{list(item.why)}</div>
+            <div><h4>Diễn biến</h4>{list(item.how)}</div>
+            <div><h4>Dẫn tới</h4>{list(item.then)}</div>
+          </div>
+        </section>
+      )}
+      {item.ideas && (
+        <section>
+          <h3>Ý chính</h3>
+          <dl className="kn-ideas">
+            {item.ideas.map(([t, d]) => (
+              <div key={t}>
+                <dt>{t}</dt>
+                <dd>{d}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
+      <section>
+        <h3>{k.key === 'triet-hoc' ? 'Tiếp nối và đối thoại' : 'Trước và sau'}</h3>
+        <div className="kn-ego">
+          <div className="side in">{before.length ? before.map(([a, , y]) => card(a, y)) : <p className="muted small">Mở đầu một nhánh trong sơ đồ</p>}</div>
+          <div className="mid">{item.name}</div>
+          <div className="side out">{after.length ? after.map(([, b, y]) => card(b, y)) : <p className="muted small">Chưa có mục nối tiếp trong sơ đồ</p>}</div>
+        </div>
+      </section>
+
+      {inThreads.length > 0 && (
+        <p>
+          Nằm trong mạch:{' '}
+          {inThreads.map((t) => (
+            <button type="button" className="fmt-pill" key={t.id} onClick={() => go(`mach/${t.id}`)}>
+              {t.name}
+            </button>
+          ))}
+        </p>
+      )}
+
+      <section>
+        <h3>Trong thư viện của bạn</h3>
+        {works.length > 0 && (
+          <>
+            <h4>Tác phẩm nên biết</h4>
+            <ul className="kn-works">
+              {works.map(({ t, book }) => (
+                <li key={t}>
+                  {book ? (
+                    <button type="button" className="linkish" onClick={() => onOpenBook(book)}>
+                      {t}
+                    </button>
+                  ) : (
+                    <>
+                      {t} <span className="muted small">(chưa thấy cuốn riêng)</span>
+                    </>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+        <Shelf title={k.key === 'triet-hoc' ? `Sách của ${item.name}` : 'Sách của tác giả liên quan'} list={hits.filter((h) => h.own)} cfg={cfg} onOpen={onOpenBook} />
+        <Shelf title="Sách liên quan" list={hits.filter((h) => !h.own)} cfg={cfg} onOpen={onOpenBook} />
+        {hits.length === 0 && <p className="muted">Chưa thấy cuốn nào có tên này trong nhan đề hoặc chủ đề.</p>}
+        <Shelf title="Sách nền để đọc trước" list={base} cfg={cfg} onOpen={onOpenBook} />
+        <button type="button" className="secondary small-btn" onClick={() => onSearchText(item.words?.[0] ?? item.people?.[0] ?? item.name)}>
+          Tìm trong nội dung sách
+        </button>
+        {(item.id === 'phat' || item.id === 'abhidhamma') && (
+          <p>
+            <a href="hoc-phat/index.html">Học kỹ hơn ở mục Học Phật</a>
+          </p>
+        )}
+      </section>
+
+      {quotes.length > 0 && (
+        <section>
+          <h3>Trích dẫn bạn đã lưu ({quotes.length})</h3>
+          <ul className="person-quotes">
+            {quotes.slice(0, 4).map((e) => (
+              <li key={e.id}>
+                <blockquote>{quoteWithCite(byBook.get(e.bookId), e)}</blockquote>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {item.ask && (
+        <section className="kn-ask">
+          <h3>Tự hỏi</h3>
+          <p>{item.ask[0]}</p>
+          {answer ? (
+            <p className="kn-answer">{item.ask[1]}</p>
+          ) : (
+            <button type="button" className="secondary small-btn" onClick={() => setAnswer(true)}>
+              Xem gợi ý trả lời
+            </button>
+          )}
+        </section>
+      )}
+
+      {w?.extract && (
+        <section>
+          <h3>Theo Wikipedia</h3>
+          <p>{w.extract}</p>
+          {w.pageUrl && (
+            <a href={w.pageUrl} target="_blank" rel="noopener noreferrer">
+              Đọc tiếp trên Wikipedia
+            </a>
+          )}
+        </section>
+      )}
+      <Source />
+    </article>
+  )
+}
+
+// ---------------- Mạch ----------------
+
+function ThreadView({ k, thread, byId, go, has, books }: Shared & { thread: Thread }) {
+  return (
+    <>
+      <button type="button" className="link back" onClick={() => go(null)}>
+        ← {k.title}
+      </button>
+      <h2>{thread.name}</h2>
+      <p className="muted">{thread.intro}</p>
+      <ol className="kn-steps">
+        {thread.steps.map(([id, note]) => {
+          const i = byId.get(id)!
+          const n = hitsOf(k, i, books).length
+          return (
+            <li key={id} className={has(id) ? 'done' : undefined}>
+              <button type="button" onClick={() => go(id)}>
+                <Portrait item={i} size="sm" />
+                <span>
+                  <b>{i.name}</b> <span className="muted small">{spanText(i)}</span>
+                  {has(id) && <span className="kn-done">đã học</span>}
+                  <span className="kn-note">{note}</span>
+                  <span className="muted small">{n ? `${n} đầu sách trong tủ` : 'Chưa có sách trong tủ'}</span>
+                </span>
+              </button>
+            </li>
+          )
+        })}
+      </ol>
+      <Source />
+    </>
+  )
+}
+
+// ---------------- Tự kiểm tra ----------------
+
+function Review({ k, go, has }: Shared) {
+  const [order] = useState(() =>
+    k.items
+      .filter((i) => i.ask)
+      .map((i) => ({ i, r: Math.random() + (has(i.id) ? 0 : 1) }))
+      .sort((a, b) => a.r - b.r)
+      .map((x) => x.i),
+  )
+  const [n, setN] = useState(0)
+  const [show, setShow] = useState(false)
+  const i = order[n]
+  const next = () => {
+    setShow(false)
+    setN(n + 1)
+  }
+  return (
+    <div className="kn-review">
+      <button type="button" className="link back" onClick={() => go(null)}>
+        ← {k.title}
+      </button>
+      <h2>Tự kiểm tra</h2>
+      {i ? (
+        <>
+          <p className="muted">
+            Câu {n + 1}/{order.length}. Tự trả lời trong đầu rồi hãy xem gợi ý. Các mục đã học được hỏi trước.
+          </p>
+          <p className="kn-question">{i.ask![0]}</p>
+          {show && <p className="kn-answer">{i.ask![1]}</p>}
+          <div className="kn-actions">
+            {show ? (
+              <>
+                <button type="button" onClick={next}>
+                  Câu tiếp
+                </button>
+                <button type="button" className="secondary" onClick={() => go(i.id)}>
+                  Xem lại {i.name}
+                </button>
+              </>
+            ) : (
+              <button type="button" onClick={() => setShow(true)}>
+                Xem gợi ý
+              </button>
+            )}
+          </div>
+        </>
+      ) : (
+        <>
+          <p>Hết câu hỏi rồi.</p>
+          <button type="button" className="secondary" onClick={() => setN(0)}>
+            Làm lại từ đầu
+          </button>
+        </>
+      )}
+    </div>
+  )
+}
