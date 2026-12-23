@@ -1,3 +1,4 @@
+import { googleToken, withAccount } from './googleAuth'
 import { API, contentJson, headers, utf8ToB64, type StoreConfig } from './githubStore'
 
 /** Đọc một tệp cấu hình JSON trong repo dữ liệu (config/<name>.json). Chưa có thì trả null. */
@@ -71,10 +72,13 @@ export type DriveMeta = { name: string; mimeType: string; size?: number }
 
 /** Tên, kiểu và dung lượng thật của tệp trên Drive (để chọn đúng trình đọc dù định dạng khai báo sai). */
 export async function driveFileMeta(fileId: string, key: string, resourceKey?: string): Promise<DriveMeta> {
-  const res = await fetch(
-    `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?fields=name,mimeType,size&supportsAllDrives=true&key=${encodeURIComponent(key)}`,
-    { headers: driveHeaders(fileId, resourceKey) },
-  )
+  const url = `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?fields=name,mimeType,size&supportsAllDrives=true&key=${encodeURIComponent(key)}`
+  const head = driveHeaders(fileId, resourceKey)
+  // Đã đăng nhập Google thì hỏi bằng tài khoản trước: xem được cả tệp chưa chia sẻ công khai.
+  const mine = googleToken()
+  const asMe = mine ? withAccount(url, head, mine) : null
+  const own = asMe ? await fetch(asMe.url, { headers: asMe.headers }).catch(() => null) : null
+  const res = own?.ok ? own : await fetch(url, { headers: head })
   if (!res.ok) throw new Error(await driveErrorText(res))
   const j = (await res.json()) as { name: string; mimeType: string; size?: string }
   return { name: j.name, mimeType: j.mimeType, size: j.size ? Number(j.size) : undefined }

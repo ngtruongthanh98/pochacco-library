@@ -42,6 +42,8 @@ import type { Excerpt } from './types/excerpt'
 import { QuoteToolsContext, type QuoteTools } from './data/quoteContext'
 import { openAtPage } from './data/lastPage'
 import { forgetLearning } from './data/learning'
+import { resetRun } from './data/textQueue'
+import { TextQueueChip } from './components/TextQueue'
 import { googleSignOut } from './data/googleAuth'
 import { forgetDesks } from './data/deskStore'
 import { buildIndex } from './search/searchIndex'
@@ -531,6 +533,7 @@ export default function App() {
     forgetLearning()
     forgetDesks()
     googleSignOut()
+    resetRun()
     forgetRefLists()
     replaceNext()
     setConfirmLogout(false)
@@ -2155,6 +2158,7 @@ export default function App() {
         />
       )}
       {cfg && <ScrollTop />}
+      {cfg && !(page === 'texts' && !openId) && <TextQueueChip onOpen={() => void openTexts(null)} />}
       {cfg && <Napper />}
       {confirmLogout && (
         <ConfirmDialog

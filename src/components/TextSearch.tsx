@@ -6,6 +6,8 @@ import { GoogleSignIn } from './GoogleSignIn'
 import type { StoreConfig } from '../data/githubStore'
 import { openAtPage } from '../data/lastPage'
 import { bookSeries, compareSeriesEntries } from '../data/series'
+import { addedTexts, pdfsOf, useRun } from '../data/textQueue'
+import { TextQueue } from './TextQueue'
 import { listTexts, loadText, localShas, saveText, type TextEntry } from '../data/textStore'
 import { foldVi } from '../search/normalizeVi'
 import { APPROX_MIN_WORDS, compileQuery, hitPage, queryWords, type TextHit, type TextResult } from '../search/textSearch'
@@ -26,8 +28,6 @@ const memory: { cfg: StoreConfig | null; q: string; scope: string; run: Run } = 
 const FIRST = 4
 const vi = (n: number) => n.toLocaleString('vi-VN')
 const mb = (n: number) => (n / 1048576).toLocaleString('vi-VN', { maximumFractionDigits: n < 10485760 ? 1 : 0 })
-const pdfsOf = (b: Book) =>
-  b.holdings.flatMap((h, at) => (h.kind === 'ebook' && h.format === 'pdf' && h.storage === 'gdrive' && h.fileId ? [{ holding: h, at, fileId: h.fileId }] : []))
 
 const pageText = (h: TextHit) => {
   const range = (a: number, b: number) => (b > a ? `${a}–${b}` : `${a}`)
@@ -96,6 +96,16 @@ export default function TextSearch({
   useEffect(() => {
     void loadList()
   }, [loadList])
+
+  // Cuốn vừa bóc xong ở hàng chờ thì tìm được ngay.
+  const queued = useRun().log.length
+  useEffect(() => {
+    if (!entries) return
+    const more = [...addedTexts()].filter(([id]) => !entries.has(id))
+    if (!more.length) return
+    setEntries(new Map([...entries, ...more]))
+    setLocal((s) => new Set([...s, ...more.map(([, e]) => e.sha)]))
+  }, [queued, entries])
 
   const series = useMemo(() => bookSeries(books), [books])
   /** Mọi tệp đã có chữ, xếp theo bộ rồi theo tập. */
@@ -412,6 +422,7 @@ export default function TextSearch({
         </div>
       )}
 
+      {entries && !only && driveApiKey && <TextQueue cfg={cfg} books={books} entries={entries} driveApiKey={driveApiKey} googleClientId={googleClientId} />}
       {entries && (
         <AddTexts
           key={only?.id ?? 'all'}
@@ -505,7 +516,7 @@ function AddTexts({
 
   return (
     <details className="text-add" open={!!only || !!state || undefined}>
-      <summary>Thêm sách vào kho chữ</summary>
+      <summary>{only ? 'Thêm sách vào kho chữ' : 'Tự chọn sách để thêm vào kho chữ'}</summary>
       <p className="muted small">
         Dành cho sách PDF có lớp chữ. Sách chỉ có ảnh quét thì chưa tìm được. Mỗi cuốn mất từ vài chục giây tới vài phút; hãy giữ trang này mở. Làm một lần là dùng được trên mọi máy.
       </p>

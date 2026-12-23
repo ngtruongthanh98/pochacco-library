@@ -1509,3 +1509,20 @@ main:has(.kn) { max-width: 1040px; }
 .google-account h4 { margin: 0; color: var(--red-dark); }
 .google-account p { margin: 0; }
 .google-error { color: var(--red-dark); font-weight: 600; }
+.text-queue { display: grid; gap: 8px; padding: 14px; border-radius: 12px; background: #fff8ec; border: 1.5px solid var(--line); min-width: 0; }
+.text-queue h3, .text-queue p { margin: 0; }
+.text-queue summary { cursor: pointer; font-weight: 650; color: var(--red-dark); }
+.tq-bar { display: flex; height: 8px; border-radius: 9px; background: #f1e3d2; overflow: hidden; }
+.tq-bar i { background: var(--olive); }
+.tq-bar i.skip { background: #cdb9a4; }
+.tq-go { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: end; }
+.tq-go label { display: grid; gap: 4px; font-size: 0.85rem; font-weight: 650; color: var(--muted); min-width: 0; }
+.tq-go label:first-child { flex: 0 1 320px; }
+.tq-go select { max-width: 100%; width: 100%; font-weight: 400; color: var(--ink); }
+.tq-paused { padding: 8px 12px; border-radius: 10px; background: #fff6dc; border: 1.5px solid var(--gold); }
+.tq-groups { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; }
+.tq-groups li { display: flex; justify-content: space-between; gap: 12px; }
+.tq-skip { margin-top: 6px; overflow-wrap: anywhere; }
+.tq-chip { position: fixed; left: 12px; bottom: 14px; z-index: 40; padding: 8px 14px; border-radius: 999px; font-size: 0.86rem; background: var(--olive); color: var(--cream); box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+.tq-chip:hover { background: #4a4820; }
+.tq-chip.paused { background: var(--gold); color: var(--ink); }
