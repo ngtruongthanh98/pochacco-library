@@ -1,4 +1,4 @@
-// Dữ liệu của hai chuyên trang Triết học và Lịch sử. Phần chữ là tóm tắt tự soạn; năm và tên bài Wikipedia được kiểm bằng tools/kiem_kien_thuc.py.
+// Dữ liệu của các chuyên trang. Phần chữ là tóm tắt tự soạn; năm và tên bài Wikipedia được kiểm bằng tools/kiem_kien_thuc.py.
 export type KnowledgeItem = {
   id: string
   name: string
@@ -28,15 +28,21 @@ export type KnowledgeItem = {
   words?: string[]
   /** Tên bài Wikipedia tiếng Việt, hoặc "en:…"; trống là không có bài riêng */
   wiki: string
+  /** Chỗ đọc trong tác phẩm gốc */
+  src?: SourceRef[]
   /** Tự kiểm tra: [câu hỏi, đáp án] */
   ask?: [string, string]
 }
+/** [tập, chỗ trong tác phẩm, trang theo sách in, trang của tệp PDF]; tập: 'M23' là Mác - Ăngghen Toàn tập, tập 23; 'M25 I' là tập 25, phần I; 'L27' là Lênin Toàn tập, tập 27 */
+export type SourceRef = [string, string, string, number]
 /** [từ, đến, quan hệ] */
 export type KnowledgeLink = [string, string, string]
 export type Thread = { id: string; name: string; intro: string; steps: [string, string][] }
 export type Knowledge = {
-  key: 'triet-hoc' | 'lich-su' | 'van-hoa'
+  key: 'triet-hoc' | 'lich-su' | 'van-hoa' | 'mac-lenin'
   title: string
+  /** Tên ngắn cho nút chuyển trang */
+  short?: string
   intro: string
   /** Nhóm phân loại trong thư viện */
   group: string
@@ -45,5 +51,7 @@ export type Knowledge = {
   ticks: number[]
   items: KnowledgeItem[]
   links: KnowledgeLink[]
+  /** Chuỗi khái niệm chính, hiện trên đầu sơ đồ */
+  spines?: { name: string; ids: string[] }[]
   threads: Thread[]
 }

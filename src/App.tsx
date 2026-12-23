@@ -30,6 +30,7 @@ const BuyCheck = lazy(() => import('./components/BuyCheck'))
 const ScanBook = lazy(() => import('./components/ScanBook'))
 const TextSearch = lazy(() => import('./components/TextSearch'))
 const KnowledgePage = lazy(() => import('./components/KnowledgePage'))
+const KnowledgeHub = lazy(() => import('./components/KnowledgePage').then((m) => ({ default: m.KnowledgeHub })))
 const GamesPage = lazy(() => import('../game/src/GamesPage'))
 import { ReaderSettings } from './components/ReaderSettings'
 import { readConfigFile, type ReaderConfig } from './data/configStore'
@@ -631,7 +632,7 @@ export default function App() {
       goTab(destination)
     }
     else if (destination === 'library' || destination === 'stats' || destination === 'quotes' ||
-      destination === 'games' || destination === 'suggest' || destination === 'shelves' || destination === 'settings') {
+      destination === 'games' || destination === 'topics' || destination === 'suggest' || destination === 'shelves' || destination === 'settings') {
       goTab(destination)
     } else return false
     return true
@@ -814,7 +815,7 @@ export default function App() {
 
   useEffect(() => {
     const base = 'Pochacco Library'
-    document.title = openBook ? `${openBook.title} · ${base}` : page === 'stats' ? `Thống kê · ${base}` : page === 'settings' ? `Cài đặt · ${base}` : page === 'quotes' ? `Trích dẫn · ${base}` : page === 'games' ? `Trò chơi · ${base}` : page === 'refs' ? `Tài liệu tham khảo · ${base}` : page === 'people' ? `${person ?? 'Tác giả'} · ${base}` : page === 'series' ? `Bộ sách · ${base}` : page === 'suggest' ? `Gợi ý bổ sung · ${base}` : page === 'shelves' ? `Xếp kệ · ${base}` : page === 'texts' ? `Tìm trong sách · ${base}` : page === 'philosophy' ? `Triết học · ${base}` : page === 'history' ? `Lịch sử · ${base}` : page === 'culture' ? `Văn hóa · ${base}` : base
+    document.title = openBook ? `${openBook.title} · ${base}` : page === 'stats' ? `Thống kê · ${base}` : page === 'settings' ? `Cài đặt · ${base}` : page === 'quotes' ? `Trích dẫn · ${base}` : page === 'games' ? `Trò chơi · ${base}` : page === 'refs' ? `Tài liệu tham khảo · ${base}` : page === 'people' ? `${person ?? 'Tác giả'} · ${base}` : page === 'series' ? `Bộ sách · ${base}` : page === 'suggest' ? `Gợi ý bổ sung · ${base}` : page === 'shelves' ? `Xếp kệ · ${base}` : page === 'texts' ? `Tìm trong sách · ${base}` : page === 'philosophy' ? `Triết học · ${base}` : page === 'history' ? `Lịch sử · ${base}` : page === 'culture' ? `Văn hóa · ${base}` : page === 'marxism' ? `Mác - Lênin · ${base}` : page === 'topics' ? `Chuyên trang · ${base}` : base
   }, [openBook, page, person])
   const facets = useMemo(() => catalogFacets(books), [books])
   // Gõ tìm kiếm: ô nhập phản hồi ngay, danh sách tính lại sau một nhịp.
@@ -1125,6 +1126,17 @@ export default function App() {
             }}
             onBulk={(bs) => setBulk(bs)}
           />
+        ) : page === 'topics' && !openId && !adding && cfg ? (
+          <Suspense fallback={<State img="anim-read" title="Pochacco đang mở chuyên trang..." />}>
+            <KnowledgeHub
+              cfg={cfg}
+              onPage={(slug) => {
+                setPage((Object.keys(KNOWLEDGE_SLUG) as KnowledgePageId[]).find((x) => KNOWLEDGE_SLUG[x] === slug)!)
+                setLearn(null)
+                window.scrollTo(0, 0)
+              }}
+            />
+          </Suspense>
         ) : isKnowledgePage(page) && !openId && !adding ? (
           loading ? (
             <State img="anim-read" title="Pochacco đang xem tủ sách..." />
@@ -1142,6 +1154,11 @@ export default function App() {
                   setPage((Object.keys(KNOWLEDGE_SLUG) as KnowledgePageId[]).find((x) => KNOWLEDGE_SLUG[x] === slug)!)
                   setLearn(at)
                   window.scrollTo(0, 0)
+                }}
+                onRead={(b, i) => {
+                  setPage('library')
+                  setOpenId(b.id)
+                  setReading(i)
                 }}
                 onOpenBook={(b) => {
                   setPage('library')

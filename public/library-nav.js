@@ -10,9 +10,7 @@
   // Trên máy tính: mọi mục nằm trên một hàng theo đúng thứ tự này.
   // Trên điện thoại: các mục phụ gom vào nút "Khác"; khi đang ở một mục phụ, nút hiện tên mục đó.
   const secondary = [
-    ['philosophy', 'Triết học', '#/triet-hoc', 'M9 18h6m-5 3h4M8 14a6 6 0 1 1 8 0c-.7.7-1 1.3-1 2H9c0-.7-.3-1.3-1-2Zm4-3V8m-2 1 2 2 2-2'],
-    ['history', 'Lịch sử', '#/lich-su', 'M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5m4-1v5l3 2'],
-    ['culture', 'Văn hóa', '#/van-hoa', 'M3 21h18M5 21V10m14 11V10M9 21v-7h6v7M2 10l10-7 10 7Z'],
+    ['topics', 'Chuyên trang', '#/chuyen-trang', 'M12 3v5m0 0-6 5m6-5 6 5M9 3h6v5H9ZM3 13h6v5H3Zm12 0h6v5h-6Z'],
     ['people', 'Tác giả', '#/tac-gia', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-8 9c0-4 4-6 8-6s8 2 8 6'],
     ['series', 'Bộ sách', '#/bo-sach', 'M4 4h4v16H4ZM10 4h4v16h-4ZM16 5l3-1 4 15-4 1Z'],
     ['suggest', 'Gợi ý', '#/goi-y', 'M9 18h6m-5 3h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3Z'],
@@ -22,6 +20,8 @@
   ]
   // Mục hiện kèm biểu tượng ngay cả trên máy tính (như thiết kế cũ).
   const deskIcon = new Set(['games', 'settings'])
+  // Các trang con của mục Chuyên trang.
+  const topicPages = new Set(['philosophy', 'marxism', 'history', 'culture'])
   const DOTS = 'M5 12h.01m7 0h.01m7 0h.01'
   const svg = 'http://www.w3.org/2000/svg'
 
@@ -118,7 +118,8 @@
     }
 
     updateCurrent() {
-      const current = this.getAttribute('active-page')
+      const page = this.getAttribute('active-page')
+      const current = topicPages.has(page) ? 'topics' : page
       for (const anchor of this.querySelectorAll('a[data-page]')) {
         if (anchor.dataset.page === current) anchor.setAttribute('aria-current', 'page')
         else anchor.removeAttribute('aria-current')

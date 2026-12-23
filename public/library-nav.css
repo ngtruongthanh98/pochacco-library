@@ -107,7 +107,7 @@ pochacco-nav {
   .library-menu { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 0 2px; overflow: visible; }
   .library-menu .library-menu-desk, .library-menu-out { display: none; }
   .library-menu-more { display: block; }
-  .library-menu-more > .library-menu-tab span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .library-menu-more > .library-menu-tab span { max-width: 100%; white-space: normal; text-align: center; }
   .library-menu .library-menu-tab {
     flex-direction: column;
     min-height: 54px;

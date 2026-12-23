@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'vitest'
 import { mergeLearned } from '../data/learning'
 import { PAGES, pageOf, seeAlso } from '../knowledge'
+import { sourcesOf, volumeTitle } from '../knowledge/sources'
+import { MARXISM } from '../knowledge/marxism'
 import { CULTURE } from '../knowledge/culture'
 import { layout } from '../knowledge/layout'
 import { PHILOSOPHY } from '../knowledge/philosophy'
@@ -86,5 +88,18 @@ test('gộp tiến độ học: lần đổi sau thắng', () => {
   expect(mergeLearned({ a: { on: true, at: '1' }, b: { on: true, at: '3' } }, { a: { on: false, at: '2' }, b: { on: false, at: '2' } })).toEqual({ a: { on: false, at: '2' }, b: { on: true, at: '3' } })
 })
 test('địa chỉ chuyên trang', () => {
-  for (const h of ['#/triet-hoc', '#/triet-hoc/kant', '#/lich-su/mach/giu-nuoc', '#/lich-su/on', '#/van-hoa/mach/khmer']) expect(formatRoute(parseRoute(h))).toBe(h)
+  for (const h of ['#/triet-hoc', '#/triet-hoc/kant', '#/lich-su/mach/giu-nuoc', '#/lich-su/on', '#/van-hoa/mach/khmer', '#/mac-lenin/hang-hoa', '#/chuyen-trang']) expect(formatRoute(parseRoute(h))).toBe(h)
+})
+
+test('mỗi chuỗi khái niệm chính đi theo mục có thật; hai khái niệm liền nhau đều có trong sơ đồ', () => {
+  const ids = new Set(MARXISM.items.map((i) => i.id))
+  for (const s of MARXISM.spines!) for (const id of s.ids) expect(ids.has(id), id).toBe(true)
+})
+test('chỗ dẫn tác phẩm gốc: tên tập, trang và tệp để mở', () => {
+  expect(volumeTitle('M25 I')).toBe('C. Mác và Ph. Ăngghen Toàn tập - Tập 25 - Phần I')
+  expect(volumeTitle('L27')).toBe('V.I. Lênin Toàn tập - Tập 27')
+  for (const i of MARXISM.items) for (const [v, , pages, pdf] of i.src ?? []) expect(/^[ML]\d+( II?)?$/.test(v) && /^\d+(-\d+)?$/.test(pages) && pdf > 0, `${i.id} ${v}`).toBe(true)
+  const book = { id: 'x', title: volumeTitle('M23'), status: 'owned', holdings: [{ kind: 'print' }, { kind: 'ebook', format: 'pdf', storage: 'gdrive', fileId: 'f' }] } as never
+  const [a, b] = sourcesOf([['M23', 'c', '71-80', 41], ['M24', 'c', '45', 19]], [book])
+  expect([a.at, a.fileId, a.shifted, b.book, b.at]).toEqual([1, 'f', true, undefined, -1])
 })

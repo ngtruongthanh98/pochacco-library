@@ -10,7 +10,7 @@ import { isAddedFilter } from './search/added'
 //   #/sach/<id>/doc/<i>         đọc bản điện tử thứ i
 //   #/sach/<id>/so-hoa[/<trang>] bản số hóa sách giấy
 //   #/tim-trong-sach            tìm một cụm từ trong nội dung sách; ?trong=… phạm vi
-//   #/triet-hoc, #/lich-su, #/van-hoa  chuyên trang; /<mục>, /mach/<mạch>, /on (tự kiểm tra)
+//   #/triet-hoc, #/lich-su, #/van-hoa, #/mac-lenin  chuyên trang; #/chuyen-trang là trang chung; /<mục>, /mach/<mạch>, /on (tự kiểm tra)
 //   #/xep-ke                    gợi ý xếp sách lên kệ
 //   #/them  #/quet  #/quet-ke  #/nhap-ebook
 import { CATEGORY_GROUPS } from './data/categories'
@@ -22,7 +22,7 @@ import { CATALOG_FILTERS, readCatalogFilters, writeCatalogFilters, type CatalogF
 export type ScanMode = 'one' | 'shelf' | 'ebooks'
 
 export type Route = {
-  page: 'library' | 'stats' | 'settings' | 'quotes' | 'games' | 'refs' | 'people' | 'suggest' | 'shelves' | 'series' | 'texts' | 'philosophy' | 'history' | 'culture'
+  page: 'library' | 'stats' | 'settings' | 'quotes' | 'games' | 'refs' | 'people' | 'suggest' | 'shelves' | 'series' | 'texts' | 'philosophy' | 'history' | 'culture' | 'marxism' | 'topics'
   openId: string | null
   editing: boolean
   reading: number | null
@@ -89,7 +89,7 @@ export const EMPTY_ROUTE: Route = {
 }
 
 /** Các chuyên trang và địa chỉ của chúng */
-export const KNOWLEDGE_SLUG = { philosophy: 'triet-hoc', history: 'lich-su', culture: 'van-hoa' } as const
+export const KNOWLEDGE_SLUG = { philosophy: 'triet-hoc', history: 'lich-su', culture: 'van-hoa', marxism: 'mac-lenin' } as const
 export type KnowledgePageId = keyof typeof KNOWLEDGE_SLUG
 export const isKnowledgePage = (p: string): p is KnowledgePageId => p in KNOWLEDGE_SLUG
 
@@ -112,6 +112,7 @@ export function formatRoute(r: Route): string {
   if (r.page === 'shelves') return '#/xep-ke'
   if (r.page === 'series') return r.series ? `#/bo-sach/${encodeURIComponent(r.series)}` : '#/bo-sach'
   if (r.page === 'texts') return r.textScope ? `#/tim-trong-sach?${new URLSearchParams({ trong: r.textScope })}` : '#/tim-trong-sach'
+  if (r.page === 'topics') return '#/chuyen-trang'
   const topicPage = r.page in KNOWLEDGE_SLUG ? KNOWLEDGE_SLUG[r.page as KnowledgePageId] : null
   if (topicPage) return `#/${topicPage}${r.learn ? `/${r.learn}` : ''}`
   if (r.page === 'people') return r.person ? `#/tac-gia/${encodeURIComponent(r.person)}` : '#/tac-gia'
@@ -164,6 +165,7 @@ export function parseRoute(hash: string): Route {
   if (parts[0] === 'xep-ke') return { ...r, page: 'shelves' }
   if (parts[0] === 'bo-sach') return { ...r, page: 'series', series: parts[1] ?? null }
   if (parts[0] === 'tim-trong-sach') return { ...r, page: 'texts', textScope: new URLSearchParams(qs).get('trong'), ...(new URLSearchParams(qs).get('tu') ? { textQuery: new URLSearchParams(qs).get('tu')! } : {}) }
+  if (parts[0] === 'chuyen-trang') return { ...r, page: 'topics' }
   const topicPage = (Object.keys(KNOWLEDGE_SLUG) as KnowledgePageId[]).find((k) => KNOWLEDGE_SLUG[k] === parts[0])
   if (topicPage) return { ...r, page: topicPage, learn: parts.slice(1).join('/') || null }
   if (parts[0] === 'tac-gia') return { ...r, page: 'people', person: parts[1] ?? null }

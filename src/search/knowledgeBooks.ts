@@ -10,9 +10,12 @@ const GROUPS = new Set(['triet-hoc', 'kinh-dien-mac-lenin', 'ton-giao', 'lich-su
 
 export type Hit = { book: Book; own: boolean; where: 'tác giả' | 'nhan đề' | 'chủ đề'; score: number; /** Các tập, các bản in khác của cùng cuốn */ more: Book[] }
 
-// "truyện" và "chuyện" là từ thường, không phải tên: "truyện cổ" không được mở rộng thành mọi cuốn có chữ "chuyện".
-const COMMON = new Set(['truyện', 'chuyện'])
-const keys = (forms: string[]) => [...new Set(forms.flatMap((f) => [f, ...aliasesIn(f).filter((x) => !COMMON.has(x))]).map((f) => viKey(f).trim()).filter(Boolean))]
+// Chỉ mở rộng khi cả cụm là một tên ("Mác" thêm "Marx"). "lịch sử chủ nghĩa Mác" hay "truyện cổ" thì giữ nguyên.
+const wholeName = (f: string) => {
+  const all = aliasesIn(f)
+  return all.some((x) => viKey(x) === viKey(f)) ? all : []
+}
+const keys = (forms: string[]) => [...new Set(forms.flatMap((f) => [f, ...wholeName(f)]).map((f) => viKey(f).trim()).filter(Boolean))]
 const pattern = (forms: string[]) => {
   const ks = keys(forms)
   // Dùng nhìn trước, nhìn sau cho dấu cách để hai cụm liền nhau vẫn bắt được.

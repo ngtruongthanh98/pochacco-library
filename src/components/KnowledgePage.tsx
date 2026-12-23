@@ -4,6 +4,8 @@ import type { StoreConfig } from '../data/githubStore'
 import { useLearning } from '../data/learning'
 import { loadPerson, type WikiPerson } from '../data/wiki'
 import { PAGES, pageOf, seeAlso } from '../knowledge'
+import { sourcesOf } from '../knowledge/sources'
+import { openAtPage } from '../data/lastPage'
 import { layout, spanText, STEP, xOf, yearText } from '../knowledge/layout'
 import { QIDS } from '../knowledge/qids'
 import type { Knowledge, KnowledgeItem, Thread } from '../knowledge/types'
@@ -25,6 +27,8 @@ type Props = {
   /** Sang chuyên trang khác */
   onPage: (page: Knowledge['key'], at: string | null) => void
   onOpenBook: (b: Book) => void
+  /** Mở tệp điện tử thứ `holding` của cuốn sách */
+  onRead: (b: Book, holding: number) => void
   onSearchText: (text: string) => void
 }
 
@@ -65,6 +69,33 @@ function Portrait({ item, size }: { item: KnowledgeItem; size: 'lg' | 'sm' }) {
   )
 }
 
+/** Trang chung của các chuyên trang. */
+export function KnowledgeHub({ cfg, onPage }: Pick<Props, 'cfg' | 'onPage'>) {
+  const learned = useLearning(cfg)
+  return (
+    <section className="card kn">
+      <h2>Chuyên trang</h2>
+      <p className="muted">Sơ đồ kiến thức theo từng lĩnh vực, nối thẳng với sách và trích dẫn trong thư viện của bạn.</p>
+      <ul className="kn-threads kn-hub">
+        {PAGES.map((k) => {
+          const n = k.items.filter((i) => learned.has(`${k.key}/${i.id}`)).length
+          return (
+            <li key={k.key}>
+              <button type="button" onClick={() => onPage(k.key, null)}>
+                <b>{k.title}</b>
+                <span>{k.intro}</span>
+                <span className="muted small">
+                  {k.items.length} mục, {k.threads.length} mạch học{n ? `, đã học ${n}` : ''}
+                </span>
+              </button>
+            </li>
+          )
+        })}
+      </ul>
+    </section>
+  )
+}
+
 export default function KnowledgePage(p: Props) {
   const k = pageOf(p.page)!
   const learned = useLearning(p.cfg)
@@ -82,7 +113,7 @@ export default function KnowledgePage(p: Props) {
       <nav className="kn-pages" aria-label="Các chuyên trang">
         {PAGES.map((x) => (
           <button type="button" key={x.key} className={`fmt-pill${x.key === k.key ? ' active' : ''}`} aria-current={x.key === k.key ? 'page' : undefined} onClick={() => (x.key === k.key ? go(null) : p.onPage(x.key, null))}>
-            {x.title}
+            {x.short ?? x.title}
           </button>
         ))}
       </nav>
@@ -96,7 +127,7 @@ type Shared = Props & { k: Knowledge; byId: Map<string, KnowledgeItem>; go: (at:
 // ---------------- Trang chung ----------------
 
 function Overview(s: Shared) {
-  const { k, go, has, books } = s
+  const { k, go, has, books, byId } = s
   const [q, setQ] = useState('')
   const [lane, setLane] = useState('')
   const [counts, setCounts] = useState<Map<string, number>>(new Map())
@@ -137,12 +168,27 @@ function Overview(s: Shared) {
         })}
       </ul>
 
+      {k.spines?.map((s) => (
+        <div className="kn-spine" key={s.name}>
+          <h3>{s.name}</h3>
+          <ol>
+            {s.ids.map((id) => (
+              <li key={id}>
+                <button type="button" className={has(id) ? 'done' : undefined} onClick={() => go(id)}>
+                  {byId.get(id)!.name}
+                </button>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
+
       <h3>Sơ đồ</h3>
       <TimeMap {...s} counts={counts} />
 
       <h3>Tra theo tên</h3>
       <div className="kn-find">
-        <input className="search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={{ 'triet-hoc': 'Tên, tác phẩm, khái niệm…', 'lich-su': 'Tên, sự kiện, nhân vật…', 'van-hoa': 'Tộc người, lễ hội, phong tục…' }[k.key]} aria-label="Tìm trong chuyên trang" />
+        <input className="search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={{ 'triet-hoc': 'Tên, tác phẩm, khái niệm…', 'lich-su': 'Tên, sự kiện, nhân vật…', 'van-hoa': 'Tộc người, lễ hội, phong tục…', 'mac-lenin': 'Khái niệm, tác giả, tác phẩm…' }[k.key]} aria-label="Tìm trong chuyên trang" />
         <div className="topic-cloud" role="group" aria-label="Nhóm">
           <button type="button" className={`fmt-pill${lane ? '' : ' active'}`} onClick={() => setLane('')}>
             Tất cả
@@ -328,7 +374,7 @@ function Shelf({ title, list, ...r }: { title: string; list: Hit[]; cfg: StoreCo
   )
 }
 
-function ItemView({ onPage, k, item, byId, go, has, toggle, books, excerpts, cfg, onOpenBook, onSearchText }: Shared & { item: KnowledgeItem }) {
+function ItemView({ onPage, onRead, k, item, byId, go, has, toggle, books, excerpts, cfg, onOpenBook, onSearchText }: Shared & { item: KnowledgeItem }) {
   const w = useWiki(item.id)
   const hits = useMemo(() => hitsOf(k, item, books), [k, item, books])
   const lane = k.lanes.find((l) => l.id === item.lane)!
@@ -339,6 +385,7 @@ function ItemView({ onPage, k, item, byId, go, has, toggle, books, excerpts, cfg
   const before = k.links.filter(([, b]) => b === item.id)
   const after = k.links.filter(([a]) => a === item.id)
   const works = useMemo(() => (item.works ?? []).map((t) => ({ t, book: findWork(t, books, hits) })), [item, books, hits])
+  const sources = useMemo(() => sourcesOf(item.src ?? [], books), [item, books])
   const inThreads = k.threads.filter((t) => t.steps.some(([id]) => id === item.id))
   const quotes = useMemo(() => {
     const own = new Set(hits.filter((h) => h.own || h.where === 'nhan đề').flatMap((h) => [h.book.id, ...h.more.map((b) => b.id)]))
@@ -356,7 +403,7 @@ function ItemView({ onPage, k, item, byId, go, has, toggle, books, excerpts, cfg
   return (
     <article className="kn-item">
       <button type="button" className="link back" onClick={() => go(null)}>
-        ← {k.title}
+        ← {k.short ?? k.title}
       </button>
       <header>
         <figure>
@@ -405,8 +452,45 @@ function ItemView({ onPage, k, item, byId, go, has, toggle, books, excerpts, cfg
         </section>
       )}
 
+      {sources.length > 0 && (
+        <section>
+          <h3>Đọc trong tác phẩm gốc</h3>
+          <ul className="kn-src">
+            {sources.map((s) => (
+              <li key={s.vol + s.place}>
+                <b>{s.place}</b>
+                <span className="muted">
+                  {s.vol.replace(' - ', ', ').replace(' - ', ', ').replace('Tập', 'tập').replace('Phần', 'phần')}, tr. {s.pages}
+                </span>
+                {s.book && s.at >= 0 ? (
+                  <button
+                    type="button"
+                    className="secondary small-btn"
+                    onClick={() => {
+                      openAtPage(s.fileId!, s.pdf)
+                      onRead(s.book!, s.at)
+                    }}
+                  >
+                    Mở đúng trang
+                  </button>
+                ) : s.book ? (
+                  <button type="button" className="secondary small-btn" onClick={() => onOpenBook(s.book!)}>
+                    Xem sách
+                  </button>
+                ) : (
+                  <span className="muted small">Chưa có tập này trong tủ</span>
+                )}
+              </li>
+            ))}
+          </ul>
+          <p className="muted small">
+            Số trang lấy theo mục lục và số in của từng tập, khi dẫn nguồn nên đối chiếu lại với sách giấy.{sources.some((s) => s.shifted) && ' Riêng tập 3, 23 và 42, số ở đầu trang của tệp điện tử bị lệch so với mục lục: hãy dùng số ghi ở đây.'}
+          </p>
+        </section>
+      )}
+
       <section>
-        <h3>{{ 'triet-hoc': 'Tiếp nối và đối thoại', 'lich-su': 'Trước và sau', 'van-hoa': 'Nối với' }[k.key]}</h3>
+        <h3>{{ 'triet-hoc': 'Tiếp nối và đối thoại', 'lich-su': 'Trước và sau', 'van-hoa': 'Nối với', 'mac-lenin': 'Từ đâu tới, dẫn tới đâu' }[k.key]}</h3>
         <div className="kn-ego">
           <div className="side in">{before.length ? before.map(([a, , y]) => card(a, y)) : <p className="muted small">{timed ? 'Mở đầu một nhánh trong sơ đồ' : 'Điểm bắt đầu của một nhánh'}</p>}</div>
           <div className="mid">{item.name}</div>
@@ -521,7 +605,7 @@ function ThreadView({ k, thread, byId, go, has, books }: Shared & { thread: Thre
   return (
     <>
       <button type="button" className="link back" onClick={() => go(null)}>
-        ← {k.title}
+        ← {k.short ?? k.title}
       </button>
       <h2>{thread.name}</h2>
       <p className="muted">{thread.intro}</p>
@@ -569,7 +653,7 @@ function Review({ k, go, has }: Shared) {
   return (
     <div className="kn-review">
       <button type="button" className="link back" onClick={() => go(null)}>
-        ← {k.title}
+        ← {k.short ?? k.title}
       </button>
       <h2>Tự kiểm tra</h2>
       {i ? (
