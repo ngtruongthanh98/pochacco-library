@@ -7,7 +7,10 @@ import './components/catalogTable.css'
 import Cover from './components/Cover'
 import EbookReader from './components/EbookReader'
 import ImportEbooks from './components/ImportEbooks'
-import ScanOne from './components/ScanOne'
+import ContinueReading, { ebookIndex } from './components/ContinueReading'
+import ReadingBox from './components/ReadingBox'
+import { forgetReading, READING_OPTIONS, readingLabel, type ReadingStatus } from './data/reading'
+import { useReading } from './data/useReading'
 import ShelfScan from './components/ShelfScan'
 import Stats from './components/Stats'
 import PersonPage from './components/PersonPage'
@@ -23,6 +26,7 @@ import { clearConfig, forgetCatalog, fetchCatalog, fetchTaxonomy, loadConfig, sa
 import { Settings } from './components/Settings'
 // Trò chơi: gói riêng ở repo pochacco-library-game, nhúng qua git submodule tại game/
 const TopicFinder = lazy(() => import('./components/TopicFinder'))
+const BuyCheck = lazy(() => import('./components/BuyCheck'))
 const TextSearch = lazy(() => import('./components/TextSearch'))
 const GamesPage = lazy(() => import('../game/src/GamesPage'))
 import { ReaderSettings } from './components/ReaderSettings'
@@ -282,7 +286,7 @@ function CreateAccount({ onBack }: { onBack: () => void }) {
   )
 }
 
-function BookRow({ b, cfg, onOpen, index = 0, selecting = false, picked = false, onPick }: { b: Book; cfg: StoreConfig; onOpen: () => void; index?: number; selecting?: boolean; picked?: boolean; onPick?: () => void }) {
+function BookRow({ b, cfg, readSt, onOpen, index = 0, selecting = false, picked = false, onPick }: { b: Book; cfg: StoreConfig; readSt?: ReadingStatus; onOpen: () => void; index?: number; selecting?: boolean; picked?: boolean; onPick?: () => void }) {
   const people = (b.authors ?? []).map(nameToString).join(', ')
   const print = b.holdings.find((h) => h.kind === 'print')
   const hasEbook = b.holdings.some((h) => h.kind === 'ebook')
@@ -332,6 +336,7 @@ function BookRow({ b, cfg, onOpen, index = 0, selecting = false, picked = false,
         {ebookOnly ? <span className="tag ebook-only">Ebook only</span> : hasEbook && <span className="tag olive">Sách điện tử</span>}
         {b.status === 'lent' && <span className="tag warn">Đang cho mượn</span>}
         {b.status === 'wishlist' && <span className="tag gold">Muốn mua</span>}
+        {readSt && <span className={`tag read-${readSt}`}>{readingLabel(readSt)}</span>}
       </div>
       </div>
     </li>
@@ -409,6 +414,8 @@ export default function App() {
   const [q, setQ] = useState(initial.q)
   const [sort, setSort] = useState<SortKey | null>(initial.sort)
   const [fmt, setFmt] = useState<FormatFilter>(initial.fmt)
+  const [readSt, setReadSt] = useState<ReadingStatus | null>(initial.readSt)
+  const shelf = useReading(cfg)
   const [catalogFilters, setCatalogFilters] = useState<CatalogFilters>(initial.filters)
   const [table, setTable] = useState(initial.table)
   const [topic, setTopic] = useState<string | null>(initial.topic)
@@ -425,9 +432,10 @@ export default function App() {
     }
   }
   const metadataCount = Object.keys(catalogFilters).length
-  const advCount = Number(!!fmt) + Number(!!added) + metadataCount
+  const advCount = Number(!!fmt) + Number(!!added) + Number(!!readSt) + metadataCount
   const clearAdvanced = () => {
     setFmt(null)
+    setReadSt(null)
     setAdded(null)
     setRangeOpen(false)
     setCatalogFilters({})
@@ -447,7 +455,7 @@ export default function App() {
   const [taxSha, setTaxSha] = useState<string | null>(null)
 
   // --- Đồng bộ trang đang xem với địa chỉ web (nút Quay lại, chia sẻ link) ---
-  const route: Route = { page, openId, editing, reading, scanMode, adding, q, group, cat, sort, fmt, filters: catalogFilters, table, topic, added, pg: pgState.pg, refList: page === 'refs' ? refView : null, person: page === 'people' ? person : null, series: page === 'series' ? series : null, textScope: page === 'texts' ? textScope : null }
+  const route: Route = { page, openId, editing, reading, scanMode, adding, q, group, cat, sort, fmt, filters: catalogFilters, readSt, table, topic, added, pg: pgState.pg, refList: page === 'refs' ? refView : null, person: page === 'people' ? person : null, series: page === 'series' ? series : null, textScope: page === 'texts' ? textScope : null }
   const routeHash = formatRoute(route)
   const navMode = useRef<'push' | 'replace'>('replace')
   const lastRoute = useRef(route)
@@ -478,6 +486,7 @@ export default function App() {
       setSort(r.sort)
       setFmt(r.fmt)
       setCatalogFilters(r.filters)
+      setReadSt(r.readSt)
       setTable(r.table)
       setAdded(r.added)
       setTopic(r.topic)
@@ -499,6 +508,7 @@ export default function App() {
     clearConfig()
     void forgetCatalog()
     void forgetTexts()
+    forgetReading()
     replaceNext()
     setConfirmLogout(false)
     setCfg(null)
@@ -751,8 +761,14 @@ export default function App() {
   const searching = dq.trim().length > 0
   const matched = useMemo(() => {
     const hits = searching ? index.search(dq).map((r) => byId.get(r.id)).filter((b): b is Book => !!b) : books
-    return metadataCount ? hits.filter(catalogMatcher(catalogFilters)) : hits
-  }, [searching, dq, index, byId, books, metadataCount, catalogFilters])
+    const known = metadataCount ? hits.filter(catalogMatcher(catalogFilters)) : hits
+    return readSt ? known.filter((b) => shelf.books[b.id]?.status === readSt) : known
+  }, [searching, dq, index, byId, books, metadataCount, catalogFilters, readSt, shelf.books])
+  const readCounts = useMemo(() => {
+    const n = { want: 0, reading: 0, done: 0 }
+    for (const [id, e] of Object.entries(shelf.books)) if (e.status && byId.has(id)) n[e.status]++
+    return n
+  }, [shelf.books, byId])
   const inAllCategories = useMemo(() => {
     const ok = addedMatcher(added)
     return added || fmt ? matched.filter((b) => ok(b) && matchFormat(b, fmt)) : matched
@@ -794,7 +810,7 @@ export default function App() {
   const sorted = useMemo(() => sortBooks(filtered, sortKey === 'phu-hop' && !searching ? 'moi' : sortKey), [filtered, sortKey, searching])
   const filterParams = new URLSearchParams()
   writeCatalogFilters(filterParams, catalogFilters)
-  const listKey = JSON.stringify([dq, group, cat, fmt, added, sortKey, filterParams.toString()])
+  const listKey = JSON.stringify([dq, group, cat, fmt, added, readSt, sortKey, filterParams.toString()])
   // Lần đầu (key rỗng) chấp nhận số trang từ địa chỉ web; sau đó chỉ giữ khi bộ lọc không đổi.
   const wantedPg = pgState.key === '' || pgState.key === listKey ? pgState.pg : 1
   const pages = pageSize === 0 ? 1 : Math.max(1, Math.ceil(sorted.length / pageSize))
@@ -1162,8 +1178,17 @@ export default function App() {
           />
         ) : openId && byId.get(openId) ? (
           <>
-                        <BookDetail
+            <BookDetail
               key={openId}
+              readingBox={
+                <ReadingBox
+                  book={byId.get(openId)!}
+                  entry={shelf.books[openId]}
+                  canOpen={ebookIndex(byId.get(openId)!) >= 0}
+                  onStatus={(st) => shelf.setStatus(openId, byId.get(openId)!.title, st)}
+                  onPlace={(p) => shelf.setPlace(openId, byId.get(openId)!.title, p)}
+                />
+              }
               driveApiKey={readerCfg.driveApiKey}
               cfg={cfg}
               book={byId.get(openId)!}
@@ -1250,24 +1275,26 @@ export default function App() {
             </div>
           </div>
         ) : scanMode === 'one' ? (
-          <ScanOne
-            cfg={cfg}
-            books={books}
-            onCancel={() => goBack(() => setScanMode(null))}
-            onOpen={(b) => {
-              replaceNext()
-              setScanMode(null)
-              setOpenId(b.id)
-              window.scrollTo(0, 0)
-            }}
-            onPrefill={(d) => {
-              replaceNext()
-              setScanMode(null)
-              setPrefill(d)
-              setAdding(true)
-              window.scrollTo(0, 0)
-            }}
-          />
+          <Suspense fallback={<State img="anim-read" title="Pochacco đang mở sổ..." />}>
+            <BuyCheck
+              cfg={cfg}
+              books={books}
+              index={index}
+              offline={offline}
+              onCancel={() => goBack(() => setScanMode(null))}
+              onOpen={(b) => {
+                setOpenId(b.id)
+                window.scrollTo(0, 0)
+              }}
+              onPrefill={(d) => {
+                setScanMode(null)
+                setDupFrom(null)
+                setPrefill(d)
+                setAdding(true)
+                window.scrollTo(0, 0)
+              }}
+            />
+          </Suspense>
         ) : scanMode === 'ebooks' ? (
           <ImportEbooks
             cfg={cfg}
@@ -1427,7 +1454,7 @@ export default function App() {
                 Quét theo kệ
               </button>
               <button className="secondary" onClick={() => { setSaved(null); setNotice(null); setScanMode('one') }}>
-                Quét ISBN
+                Kiểm tra khi mua
               </button>
               <button className="secondary" onClick={() => { setSaved(null); setNotice(null); setScanMode('ebooks') }}>
                 Nhập sách điện tử
@@ -1492,6 +1519,11 @@ export default function App() {
                       {FORMAT_OPTIONS.find((o) => o.key === fmt)?.label} ×
                     </button>
                   )}
+                  {!advOpen && readSt && (
+                    <button className="adv-chip" onClick={() => setReadSt(null)} aria-label={`Bỏ lọc ${readingLabel(readSt)}`}>
+                      {readingLabel(readSt)} ×
+                    </button>
+                  )}
                   {!advOpen && added && (
                     <button className="adv-chip" onClick={() => setAdded(null)} aria-label="Bỏ lọc ngày nhập">
                       Nhập: {addedLabel(added).toLowerCase()} ×
@@ -1532,6 +1564,17 @@ export default function App() {
                   )
                 })}
               </div>
+                    </div>
+                    <div className="adv-sec">
+                      <h4 id="adv-read">Trạng thái đọc</h4>
+                      <div className="fmt-filter" role="group" aria-labelledby="adv-read">
+                        <button className={`fmt-pill ${!readSt ? 'active' : ''}`} aria-pressed={!readSt} onClick={() => setReadSt(null)}>Tất cả</button>
+                        {READING_OPTIONS.map((o) => (
+                          <button key={o.key} className={`fmt-pill ${readSt === o.key ? 'active' : ''}`} aria-pressed={readSt === o.key} onClick={() => setReadSt(o.key)}>
+                            {o.label} <span className="n">{readCounts[o.key].toLocaleString('vi-VN')}</span>
+                          </button>
+                        ))}
+                      </div>
                     </div>
                     <div className="adv-sec">
                       <h4 id="adv-added">Ngày nhập</h4>
@@ -1609,7 +1652,7 @@ export default function App() {
                       key={`${cfg.owner}/${cfg.repo}/${cfg.branch ?? 'main'}`}
                       scope={`${cfg.owner}/${cfg.repo}/${cfg.branch ?? 'main'}`}
                       active={filtering}
-                      hash={formatRoute({ ...EMPTY_ROUTE, q, group, cat, fmt, added, filters: catalogFilters })}
+                      hash={formatRoute({ ...EMPTY_ROUTE, q, group, cat, fmt, added, readSt, filters: catalogFilters })}
                       onApply={(hash) => {
                         const saved = parseRoute(hash)
                         setQ(saved.q)
@@ -1618,6 +1661,7 @@ export default function App() {
                         setFmt(saved.fmt)
                         setAdded(saved.added)
                         setCatalogFilters(saved.filters)
+                        setReadSt(saved.readSt)
                         setRangeOpen(false)
                         setPgState({ pg: 1, key: '' })
                       }}
@@ -1630,6 +1674,20 @@ export default function App() {
                   </div>
                 )}
               </div>
+            )}
+            {!filtering && !selecting && curPage === 1 && books.length > 0 && (
+              <ContinueReading
+                cfg={cfg}
+                byId={byId}
+                reading={shelf.books}
+                recents={shelf.recents}
+                unsaved={shelf.unsaved}
+                onRead={(b, i) => { setOpenId(b.id); setReading(i) }}
+                onOpen={(b) => { setOpenId(b.id); window.scrollTo(0, 0) }}
+                onStatus={(b, st) => shelf.setStatus(b.id, b.title, st)}
+                onForget={shelf.forgetRecent}
+                onAll={() => setReadSt('reading')}
+              />
             )}
             <img className="divider" src={asset('sticker-divider.webp')} alt="" />
             {books.length > 0 && (
@@ -1801,6 +1859,7 @@ export default function App() {
                     key={b.id}
                     b={b}
                     cfg={cfg}
+                    readSt={shelf.books[b.id]?.status}
                     index={i}
                     selecting={selecting}
                     picked={workingIds.includes(b.id)}
@@ -1910,6 +1969,8 @@ export default function App() {
           book={openBook}
           holding={readingHolding}
           onClose={() => goBack(() => setReading(null))}
+          resume={shelf.books[openBook.id]?.status === 'reading' ? shelf.books[openBook.id].place : undefined}
+          onPlace={(p) => shelf.setPlace(openBook.id, openBook.title, p)}
           driveApiKey={readerCfg.driveApiKey}
           allTopics={allTopics}
           excerptActions={excerptActions}

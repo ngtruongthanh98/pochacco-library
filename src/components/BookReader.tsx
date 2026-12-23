@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import 'foliate-js/view.js'
 import { driveErrorText } from '../data/configStore'
+import { placeKey } from '../data/lastPage'
 
 type TocItem = { label: string; href: string; subitems?: TocItem[] }
 type Relocate = { fraction?: number; tocItem?: { label?: string }; pageItem?: { label?: string }; cfi?: string }
@@ -19,7 +20,7 @@ type FoliateView = HTMLElement & {
 
 const MB = 1024 * 1024
 const fmtMB = (n: number) => `${(n / MB).toLocaleString('vi-VN', { maximumFractionDigits: 1 })} MB`
-const locKey = (id: string) => `pochacco-library:last-cfi:${id}`
+const locKey = (id: string) => placeKey('book', id)
 const PREF_KEY = 'pochacco-library:book-reader'
 
 type Prefs = { size: number; flow: 'paginated' | 'scrolled'; spacing: number }
@@ -54,13 +55,17 @@ export default function BookReader({
   fileId,
   fileName,
   onQuote,
+  onPlace,
 }: {
   url: string
   headers?: Record<string, string>
   fileId: string
   fileName: string
   onQuote?: (text: string, where: { page?: string; chapter?: string }) => void
+  onPlace?: (cfi: string, fraction: number) => void
 }) {
+  const placeCb = useRef(onPlace)
+  placeCb.current = onPlace
   const hostRef = useRef<HTMLDivElement>(null)
   const viewRef = useRef<FoliateView | null>(null)
   const [progress, setProgress] = useState<{ loaded: number; total: number } | null>(null)
@@ -116,6 +121,7 @@ export default function BookReader({
           setLoc(d)
           try {
             if (d.cfi) localStorage.setItem(locKey(fileId), d.cfi)
+            if (d.cfi) placeCb.current?.(d.cfi, d.fraction ?? 0)
           } catch {
             /* bỏ qua */
           }

@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { driveErrorText, driveExportUrl, driveMediaUrl, type DocKind } from '../data/configStore'
+import { placeKey } from '../data/lastPage'
 
-const posKey = (id: string) => `pochacco-library:doc-pos:${id}`
+const posKey = (id: string) => placeKey('doc', id)
 const PREF_KEY = 'pochacco-library:doc-reader'
 type Prefs = { size: number; spacing: number }
 const loadPrefs = (): Prefs => {
@@ -65,12 +66,14 @@ export default function DocReader({
   apiKey,
   headers,
   onQuote,
+  onPlace,
 }: {
   fileId: string
   kind: DocKind
   apiKey: string
   headers?: Record<string, string>
   onQuote?: (text: string, where: { chapter?: string }) => void
+  onPlace?: (pos: string, fraction: number) => void
 }) {
   const frameRef = useRef<HTMLIFrameElement>(null)
   const [html, setHtml] = useState<{ head: string; body: string } | null>(null)
@@ -78,6 +81,8 @@ export default function DocReader({
   const [prefs, setPrefs] = useState<Prefs>(loadPrefs)
   const [toc, setToc] = useState<Heading[]>([])
   const [cur, setCur] = useState(-1)
+  const placeCb = useRef(onPlace)
+  placeCb.current = onPlace
   const [pct, setPct] = useState(0)
   const [sel, setSel] = useState('')
   const tocRef = useRef<Heading[]>([])
@@ -135,6 +140,7 @@ export default function DocReader({
       setCur(idx)
       try {
         localStorage.setItem(posKey(fileId), String(f))
+        placeCb.current?.(String(f), f)
       } catch {
         /* bỏ qua */
       }

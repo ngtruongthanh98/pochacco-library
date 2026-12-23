@@ -1,7 +1,7 @@
 import { applyCategoryReview, parseCategoryReview } from './categoryReview'
 import { withPrintCopyIds } from './printCopies'
 import type { Book } from '../types/book'
-import { clearCatalogCache, readCachedShards, readLastListing, writeCachedShards, type ShardRef } from './catalogCache'
+import { clearCatalogCache, readCachedShards, readLastListing, readSavedAt, writeCachedShards, type ShardRef } from './catalogCache'
 import { mergeBook, sameBook } from './mergeBook'
 
 export type StoreConfig = {
@@ -171,13 +171,16 @@ export const fetchCatalog = async (cfg: StoreConfig, onSource?: (s: CatalogSourc
   let listing: ShardRef[]
   let offline = false
   try {
-    const dir = await fetch(`${API}/repos/${cfg.owner}/${cfg.repo}/contents/catalog?ref=${ref}`, { headers: headers(cfg), cache: 'no-store' })
+    // Mạng yếu có thể treo rất lâu: đã có bản lưu trên máy thì chỉ chờ 10 giây.
+    const wait = useCache && (await readLastListing(scope)) ? { signal: AbortSignal.timeout(10_000) } : {}
+    const dir = await fetch(`${API}/repos/${cfg.owner}/${cfg.repo}/contents/catalog?ref=${ref}`, { headers: headers(cfg), cache: 'no-store', ...wait })
     if (!dir.ok) throw readError('thư mục catalog', dir)
     listing = ((await dir.json()) as DirEntry[]).filter(isShard).map(({ path, sha }) => ({ path, sha }))
   } catch (error) {
-    // fetch ném TypeError khi mất mạng; các lỗi khác (token, quyền) phải báo cho người dùng.
-    const last = error instanceof TypeError && useCache ? await readLastListing(scope) : null
-    if (!last) throw error instanceof TypeError ? new Error('Không kết nối được GitHub. Kiểm tra mạng rồi thử lại.') : error
+    // fetch ném TypeError khi mất mạng, TimeoutError khi chờ quá lâu; các lỗi khác (token, quyền) phải báo cho người dùng.
+    const noNet = error instanceof TypeError || (error as Error).name === 'TimeoutError'
+    const last = noNet && useCache ? await readLastListing(scope) : null
+    if (!last) throw noNet ? new Error('Không kết nối được GitHub. Kiểm tra mạng rồi thử lại.') : error
     listing = last
     offline = true
   }
@@ -185,7 +188,7 @@ export const fetchCatalog = async (cfg: StoreConfig, onSource?: (s: CatalogSourc
   const missing = listing.filter((x) => !cached.has(x.sha))
   if (offline && missing.length) throw new Error('Không kết nối được GitHub và bản lưu trên máy chưa đủ. Kiểm tra mạng rồi thử lại.')
   const [review, fresh] = await Promise.all([
-    fetchCategoryReview(cfg, ref),
+    offline ? new Map() : fetchCategoryReview(cfg, ref),
     pool(missing, 16, async ({ path, sha }) => {
       // Đọc theo sha của tệp (blob) nên nội dung luôn khớp với danh sách vừa lấy, kể cả khi có người vừa đẩy bản mới.
       const res = await fetch(`${API}/repos/${cfg.owner}/${cfg.repo}/git/blobs/${sha}`, { headers: headers(cfg, 'application/vnd.github.raw+json'), cache: 'no-store' })
@@ -204,6 +207,17 @@ export const fetchCatalog = async (cfg: StoreConfig, onSource?: (s: CatalogSourc
     remember(path, books)
     return books.map(toView)
   })
+}
+
+/** Danh mục đã lưu trên máy, đọc ngay không chờ mạng. Chưa có hoặc thiếu tệp thì trả null. */
+export const savedCatalog = async (cfg: StoreConfig): Promise<{ books: Book[]; at: string | null } | null> => {
+  if (!isRemembered()) return null
+  const scope = `${cfg.owner}/${cfg.repo}@${cfg.branch ?? 'main'}`
+  const listing = await readLastListing(scope)
+  if (!listing?.length) return null
+  const shards = await readCachedShards(listing.map((x) => x.sha))
+  if (listing.some((x) => !shards.has(x.sha))) return null
+  return { books: listing.flatMap((x) => shards.get(x.sha)!), at: await readSavedAt(scope) }
 }
 
 export const forgetCatalog = () => {

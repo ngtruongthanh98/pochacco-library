@@ -1203,3 +1203,54 @@ picture { display: contents; }
 .text-add-list li span { min-width: 0; overflow-wrap: anywhere; }
 .text-add > .small-btn { margin-top: 10px; }
 .text-link { margin: 8px 0 0 6px; }
+
+/* ---------- Đọc tiếp, trạng thái đọc ---------- */
+.cont { margin: 14px 0 4px; }
+.cont-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+.cont-head h2 { margin: 0; font-size: 1.1rem; color: var(--red-dark); }
+.cont-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 10px; }
+.cont-card { display: flex; gap: 12px; padding: 12px; background: var(--paper); border: 1.5px solid var(--line); border-radius: 12px; min-width: 0; }
+button.cont-cover { flex: none; padding: 0; background: none; border-radius: 6px; align-self: flex-start; }
+.cont-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+button.cont-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; line-height: 1.35; }
+.cont-bar { height: 5px; border-radius: 3px; background: #f3dfcf; overflow: hidden; }
+.cont-bar span { display: block; height: 100%; background: var(--olive); }
+.cont-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: auto; }
+.cont-acts .link { min-height: 36px; font-size: 0.88rem; }
+.tag.read-reading { background: #2f5d62; color: #fff; }
+.tag.read-done { background: #e4ead2; color: #474419; }
+.tag.read-want { background: transparent; color: var(--red-dark); box-shadow: inset 0 0 0 1.5px #e0b9a9; }
+.read-box { display: grid; gap: 6px; justify-items: start; }
+.read-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.read-pills .fmt-pill { min-height: 38px; }
+.read-pills .fmt-pill.active:hover { background: var(--red-dark); color: var(--cream); }
+.read-page { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.read-page label { display: flex; align-items: center; gap: 8px; }
+.read-page input { width: 76px; padding: 7px 10px; }
+
+/* ---------- Kiểm tra khi mua ---------- */
+.buy-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.buy-head p { margin: 4px 0 0; }
+.buy-input { display: flex; gap: 8px; }
+.buy-input input { flex: 1; min-width: 0; font-size: 1.05rem; }
+.buy-input button { flex: none; }
+.buy h3 { margin: 12px 0 6px; font-size: 1rem; color: var(--red-dark); }
+.buy-verdict { display: grid; gap: 3px; justify-items: start; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--cream); }
+.buy-verdict > b { font-size: 1.2rem; }
+.buy-verdict.v-have { background: #eef3e4; border-color: #c9d6a8; } .buy-verdict.v-have > b { color: #474419; }
+.buy-verdict.v-part { background: #fdf0d9; border-color: var(--gold); }
+.buy-verdict.v-new > b { color: var(--red-dark); }
+.buy-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+button.buy-row { width: 100%; display: flex; gap: 12px; padding: 10px; text-align: left; font-weight: 400; color: var(--ink); background: var(--paper); border: 1.5px solid var(--line); }
+button.buy-row:where(:hover) { background: #fdf3ea; }
+button.buy-row:disabled { opacity: 1; cursor: default; }
+.buy-text { min-width: 0; display: grid; gap: 2px; justify-items: start; align-content: start; }
+.buy-have { font-size: 0.82rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+.h-print { background: #e4ead2; color: #474419; } .h-ebook { background: #dcebec; color: #24494d; } .h-wish { background: #fbe3b6; color: #5d3c05; } .h-lost { background: #f3dfcf; color: var(--red-dark); }
+.buy-more { margin-top: 10px; } .buy-more summary { cursor: pointer; padding: 8px 0; color: var(--red); }
+.buy-acts { flex-wrap: wrap; justify-content: flex-start; margin-top: 8px; }
+.buy-later { list-style: none; margin: 0; padding: 0; }
+.buy-later li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 14px; padding: 8px 0; border-top: 1px solid var(--line); }
+.buy-later-acts { display: flex; gap: 16px; } .buy-later-acts .link { min-height: 36px; }
+.buy-foot { margin: 0; }
+@media (max-width: 480px) { .buy-input { flex-wrap: wrap; } .buy-input input { flex-basis: 100%; } .buy-input button { width: 100%; } }

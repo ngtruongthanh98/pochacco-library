@@ -4,6 +4,10 @@ import './index.css'
 import App from './App.tsx'
 import { ErrorBoundary } from './components/ErrorBoundary.tsx'
 
+// Giữ sẵn vỏ ứng dụng trên máy để mở được khi mất mạng (kiểm tra sách lúc đi mua).
+if (import.meta.env.PROD && 'serviceWorker' in navigator)
+  window.addEventListener('load', () => void navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => undefined))
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ErrorBoundary>

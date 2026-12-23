@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { createReadStream, readdirSync, statSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
@@ -39,9 +40,44 @@ const pdfjsAssets = (): Plugin => ({
   },
 })
 
+/**
+ * Tạo sw.js kèm danh sách tệp của đúng bản build này: vỏ ứng dụng, trang Kiểm tra khi mua và bộ đọc mã vạch.
+ * Các trang khác và mục Học Phật không được giữ sẵn, vẫn tải từ mạng như trước.
+ */
+const OFFLINE_ENTRIES = ['src/components/BuyCheck.tsx', '@zxing/browser', '@zxing/library']
+const OFFLINE_PUBLIC = ['library-nav.js', 'library-nav.css', 'manifest.webmanifest', 'favicon-48.png', 'icon-192.png', 'assets/wordmark.webp', 'assets/anim-read.webp', 'assets/anim-walk.webp', 'assets/cover/']
+const offlineShell = (): Plugin => ({
+  name: 'offline-shell',
+  apply: 'build',
+  async generateBundle(_, bundle) {
+    const files = new Set<string>()
+    const add = (name: string) => {
+      const c = bundle[name]
+      if (!c || files.has(name)) return
+      files.add(name)
+      if (c.type !== 'chunk') return
+      c.imports.forEach(add)
+      c.viteMetadata?.importedCss.forEach((x) => files.add(x))
+    }
+    for (const c of Object.values(bundle))
+      if (c.type === 'chunk' && (c.isEntry || OFFLINE_ENTRIES.some((e) => c.facadeModuleId?.includes(e)))) add(c.fileName)
+    const root = join(import.meta.dirname, 'public')
+    for (const p of OFFLINE_PUBLIC)
+      if (p.endsWith('/')) readdirSync(join(root, p)).forEach((f) => files.add(p + f))
+      else files.add(p)
+    const hash = createHash('sha256')
+    for (const f of [...files].sort()) hash.update(f).update(f in bundle ? '' : await readFile(join(root, f)))
+    hash.update(await readFile(join(import.meta.dirname, 'index.html')))
+    const source = (await readFile(join(import.meta.dirname, 'src/sw.js'), 'utf8'))
+      .replace('__VERSION__', hash.digest('hex').slice(0, 12))
+      .replace('[/* __FILES__ */]', JSON.stringify([...files].sort()))
+    this.emitFile({ type: 'asset', fileName: 'sw.js', source })
+  },
+})
+
 // GitHub Pages phục vụ tại https://<user>.github.io/pochacco-library/
 export default defineConfig({
   base: BASE,
-  plugins: [react(), pdfjsAssets()],
+  plugins: [react(), pdfjsAssets(), offlineShell()],
   test: { include: ['src/tests/**/*.test.ts'] },
 })

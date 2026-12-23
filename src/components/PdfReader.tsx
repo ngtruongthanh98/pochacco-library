@@ -115,6 +115,7 @@ export default function PdfReader({
   offset,
   onFallback,
   onQuote,
+  onPlace,
 }: {
   url: string
   /** Header phụ khi tải tệp (khóa tài nguyên của tệp Drive cũ) */
@@ -124,8 +125,12 @@ export default function PdfReader({
   offset: number
   onFallback: () => void
   onQuote?: (text: string, pdfPage: number) => void
+  /** Đang ở trang nào, trên tổng số trang của tệp */
+  onPlace?: (page: number, total: number) => void
 }) {
   const [doc, setDoc] = useState<PDFDocumentProxy | null>(null)
+  const placeCb = useRef(onPlace)
+  placeCb.current = onPlace
   const [base, setBase] = useState<{ w: number; h: number } | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [progress, setProgress] = useState<{ loaded: number; total: number } | null>(null)
@@ -291,6 +296,7 @@ export default function PdfReader({
     } catch {
       /* bỏ qua */
     }
+    if (doc) placeCb.current?.(page, doc.numPages)
   }, [page, fileId, doc])
 
   const go = useCallback((p: number) => n && scrollToPage(Math.min(Math.max(1, p), n)), [n, scrollToPage])

@@ -30,6 +30,9 @@ Mỗi lần push lên nhánh `main`, workflow `.github/workflows/deploy.yml` bui
 - `src/search/`: tìm kiếm (không dấu, ISBN, tên phiên âm), bộ lọc, thống kê
 - `src/search/topicFinder.ts`, `src/search/themes.ts`: tìm sách theo đề tài; thêm khái niệm hoặc từ đồng nghĩa mới vào `themes.ts`
 - `src/search/textSearch.ts`, `src/data/pdfText.ts`, `src/data/textStore.ts`: tìm trong nội dung sách; chữ bóc từ PDF nằm ở `texts/` của repo dữ liệu
+- `src/data/reading.ts`, `src/data/useReading.ts`: trạng thái đọc và chỗ đang đọc, lưu ở `config/reading.json` của repo dữ liệu; hai máy cùng sửa thì gộp, mất mạng thì giữ trên máy rồi ghi sau
+- `src/components/BuyCheck.tsx`, `src/search/buyCheck.ts`: kiểm tra khi mua (`#/quet`), tìm theo ISBN rồi theo nhan đề
+- `src/sw.js`: service worker giữ vỏ ứng dụng để mở được khi mất mạng; danh sách tệp do `vite.config.ts` điền lúc build
 - `public/hoc-phat/`: trang Học Phật (Theravāda), script thuần. `review-data.js`: lịch ôn, câu hỏi 24 duyên, gộp dữ liệu giữa các máy; `sync.js`: đồng bộ qua `study/hoc-phat.json` của repo dữ liệu, chỉ chạy khi người dùng bật; `library-ui.js`: nối với sách mục Phật giáo Nguyên thủy
 - `public/hoc-phat/guide-data.js`: tên quen gọi của các bài kinh cho ô tìm, lộ trình 30 bài và số mục từng bộ. Thêm bài hoặc đổi mục lục thì chạy `npm test`, bài thử sẽ báo nếu mã sai hoặc số lệch.
 - `tools/hoc-phat/`: nguồn tóm tắt và sơ đồ Tam tạng. Sửa `tom-tat/*.txt` rồi chạy `node tools/hoc-phat/dung-tom-tat.mjs` để dựng lại `public/hoc-phat/tom-tat/`; lệnh này tự kiểm tra mã và cú pháp sơ đồ. Lời giới thiệu tiếng Anh lấy từ SuttaCentral (CC0). Thanh Tịnh Đạo và Đại Phật Sử: nguồn ở `vism.txt`, `dps.txt`; mục lục và chánh văn Pāli dựng bằng `node tools/hoc-phat/dung-bo-moi.mjs [thư mục romn]`. Chánh văn Pāli Visuddhimagga của Vipassana Research Institute, dùng phi thương mại, giữ ghi nguồn. Số tập, trang của Đại Phật Sử chỉ dẫn tới sách trong thư viện riêng, không chép chữ của sách vào repo.

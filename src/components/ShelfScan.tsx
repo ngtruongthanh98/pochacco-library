@@ -4,7 +4,7 @@ import { lookupIsbn } from '../data/lookup'
 import { ulid } from '../data/ulid'
 import { nameToString, type Book } from '../types/book'
 import Cover from './Cover'
-import { findByIsbn } from './ScanOne'
+import { findByIsbn } from '../search/buyCheck'
 import Scanner from './Scanner'
 
 const asset = (name: string) => `${import.meta.env.BASE_URL}assets/${name}`

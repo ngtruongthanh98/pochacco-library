@@ -1,8 +1,10 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { drivePreviewUrl, driveViewUrl } from '../data/drive'
 import type { Book, EbookHolding } from '../types/book'
 import { docKind, driveFileMeta, driveHeaders, driveMediaUrl, readerKind, type DriveMeta } from '../data/configStore'
 import type { Excerpt } from '../types/excerpt'
+import { openedAtPage, writePlace, type PlaceKind } from '../data/lastPage'
+import type { Place } from '../data/reading'
 import { QuoteForm, type ExcerptActions } from './Quotes'
 
 const PdfReader = lazy(() => import('./PdfReader'))
@@ -21,6 +23,8 @@ export default function EbookReader({
   allTopics = [],
   excerptActions,
   onOpenSettings,
+  resume,
+  onPlace,
 }: {
   book: Book
   holding: EbookHolding
@@ -29,7 +33,36 @@ export default function EbookReader({
   allTopics?: string[]
   excerptActions?: ExcerptActions
   onOpenSettings?: () => void
+  /** Chỗ đang đọc lấy từ máy khác, nếu mới hơn máy này */
+  resume?: Place
+  /** Báo chỗ đang đọc khi đóng sách hoặc rời ứng dụng */
+  onPlace?: (p: Place) => void
 }) {
+  // Mở thẳng tới một trang để xem câu trích thì không tính là chỗ đang đọc.
+  const [tracked] = useState(() => {
+    if (openedAtPage(holding.fileId!)) return false
+    if (resume && resume.kind !== 'print' && resume.fileId === holding.fileId) writePlace(resume.kind, resume.fileId!, resume.pos)
+    return true
+  })
+  const place = useRef<Place | null>(null)
+  const placeCb = useRef(onPlace)
+  placeCb.current = onPlace
+  const note = (kind: PlaceKind, pos: string, label: string, percent: number) => {
+    if (tracked) place.current = { kind, fileId: holding.fileId, pos, label, percent: Math.round(percent * 1000) / 1000, at: new Date().toISOString() }
+  }
+  useEffect(() => {
+    const report = () => {
+      if (place.current) placeCb.current?.(place.current)
+      place.current = null
+    }
+    const onHide = () => document.visibilityState === 'hidden' && report()
+    document.addEventListener('visibilitychange', onHide)
+    return () => {
+      document.removeEventListener('visibilitychange', onHide)
+      report()
+    }
+  }, [])
+
   const hasKey = !!holding.fileId && !!driveApiKey
   const ownReader = holding.format === 'epub' || holding.format === 'mobi'
   // Có khóa API: hỏi Drive tên/kiểu tệp thật rồi chọn trình đọc (định dạng khai báo có thể sai).
@@ -152,6 +185,7 @@ export default function EbookReader({
               headers={driveHeaders(id, rk)}
               fileId={id}
               fileName={meta.name}
+              onPlace={(cfi, f) => note('book', cfi, `${Math.round(f * 100)}%`, f)}
               onQuote={
                 excerptActions
                   ? (text, where) =>
@@ -171,6 +205,7 @@ export default function EbookReader({
             <DocReader
               fileId={id}
               kind={docKind(meta)!}
+              onPlace={(pos, f) => note('doc', pos, `${Math.round(f * 100)}%`, f)}
               apiKey={driveApiKey}
               headers={driveHeaders(id, rk)}
               onQuote={
@@ -190,6 +225,9 @@ export default function EbookReader({
               fileId={id}
               offset={offset}
               onFallback={() => setMode('drive')}
+              onPlace={(p, total) =>
+                note('pdf', String(p), holding.pageOffset !== undefined && p > offset ? `trang ${p - offset}` : `trang ${p}/${total} của tệp`, p / total)
+              }
               onQuote={
                 excerptActions
                   ? (text, pdfPage) =>

@@ -14,6 +14,7 @@ import { isAddedFilter } from './search/added'
 import { CATEGORY_GROUPS } from './data/categories'
 import { isSortKey, type SortKey } from './search/sortBooks'
 import { FORMAT_OPTIONS, type FormatFilter } from './data/format'
+import { READING_OPTIONS, type ReadingStatus } from './data/reading'
 import { CATALOG_FILTERS, readCatalogFilters, writeCatalogFilters, type CatalogFilters } from './search/catalogFilters'
 
 export type ScanMode = 'one' | 'shelf' | 'ebooks'
@@ -32,6 +33,8 @@ export type Route = {
   /** Lọc theo dạng: chỉ ebook, chỉ sách giấy, có cả hai */
   fmt: FormatFilter
   filters: CatalogFilters
+  /** Lọc theo trạng thái đọc (config/reading.json) */
+  readSt: ReadingStatus | null
   table: boolean
   /** Chủ đề đang xem ở trang Trích dẫn */
   topic: string | null
@@ -63,6 +66,7 @@ export const EMPTY_ROUTE: Route = {
   sort: null,
   fmt: null,
   filters: {},
+  readSt: null,
   table: false,
   topic: null,
   added: null,
@@ -102,6 +106,7 @@ export function formatRoute(r: Route): string {
   if (r.sort) params.set('xep', r.sort)
   if (r.fmt) params.set('ban', FORMAT_OPTIONS.find((o) => o.key === r.fmt)!.slug)
   if (r.added) params.set('nhap', r.added)
+  if (r.readSt) params.set('doc', READING_OPTIONS.find((o) => o.key === r.readSt)!.slug)
   if (r.table) params.set('xem', 'bang')
   writeCatalogFilters(params, r.filters)
   if (r.pg > 1) params.set('trang', String(r.pg))
@@ -149,6 +154,7 @@ export function parseRoute(hash: string): Route {
   const xep = params.get('xep')
   if (isSortKey(xep)) r.sort = xep
   r.fmt = FORMAT_OPTIONS.find((o) => o.slug === params.get('ban'))?.key ?? null
+  r.readSt = READING_OPTIONS.find((o) => o.slug === params.get('doc'))?.key ?? null
   const nhap = params.get('nhap')
   r.added = isAddedFilter(nhap) ? nhap : null
   const trang = Number(params.get('trang'))
@@ -171,7 +177,7 @@ export function parseRoute(hash: string): Route {
 export function onlyQueryChanged(a: Route, b: Route): boolean {
   const list = (r: Route) => !r.openId && r.page === 'library' && !r.scanMode && !r.adding
   return list(a) && list(b) && a.group === b.group && a.cat === b.cat
-    && a.fmt === b.fmt && a.added === b.added && a.table === b.table
+    && a.fmt === b.fmt && a.added === b.added && a.table === b.table && a.readSt === b.readSt
     && CATALOG_FILTERS.every(({ key }) => a.filters[key] === b.filters[key])
     && (a.q !== b.q || a.sort !== b.sort)
 }

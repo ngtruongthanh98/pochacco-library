@@ -64,6 +64,16 @@ export const readLastListing = async (scope: string): Promise<ShardRef[] | null>
   }
 }
 
+/** Lần gần nhất danh mục được đối chiếu với GitHub trên máy này. */
+export const readSavedAt = async (scope: string): Promise<string | null> => {
+  try {
+    const req = await run('readonly', (tx) => tx.objectStore(META).get(`${scope}:at`))
+    return typeof req.result === 'string' ? req.result : null
+  } catch {
+    return null
+  }
+}
+
 /** Ghi các tệp mới tải và bỏ những bản không còn dùng. */
 export const writeCachedShards = async (scope: string, listing: ShardRef[], fresh: Map<string, Book[]>): Promise<void> => {
   try {
@@ -76,6 +86,7 @@ export const writeCachedShards = async (scope: string, listing: ShardRef[], fres
         for (const k of keys.result) if (!keep.has(String(k))) store.delete(k)
       }
       tx.objectStore(META).put(listing, scope)
+      tx.objectStore(META).put(new Date().toISOString(), `${scope}:at`)
     })
   } catch {
     /* không lưu được thì lần sau tải lại */

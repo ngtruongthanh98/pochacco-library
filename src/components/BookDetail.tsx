@@ -121,7 +121,10 @@ export default function BookDetail({
   onRead,
   onSearchText,
   driveApiKey,
+  readingBox,
 }: {
+  /** Ô trạng thái đọc, đặt dưới nút Đọc */
+  readingBox?: React.ReactNode
   driveApiKey?: string
   cfg: StoreConfig
   book: Book
@@ -317,6 +320,7 @@ export default function BookDetail({
               </button>
             ) : null
           })()}
+          {readingBox}
           {book.status === 'wishlist' && onBought && (
             <button className="read-now bought-btn" onClick={onBought}>
               ✓ Đã mua cuốn này
