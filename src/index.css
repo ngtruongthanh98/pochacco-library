@@ -1473,3 +1473,34 @@ main:has(.kn) { max-width: 1040px; }
   .kn-region text .n { font-size: 22px; }
 }
 .kn-region svg.chua text { opacity: 0.55; }
+/* Bản đồ địa lý: cỡ chữ và chấm theo khung đang xem, nên phóng to vẫn đọc được */
+.kn-geo path, .kn-geo use { stroke-width: calc(var(--u) * 0.13); }
+.kn-geo path:hover { stroke-width: calc(var(--u) * 0.3); }
+.kn-geo path:focus-visible, .kn-geo .ring { stroke: var(--red-dark); stroke-width: calc(var(--u) * 0.5); }
+.kn-geo .ring { pointer-events: none; }
+.kn-geo path.sea { fill: #eef4f6; stroke: var(--line); pointer-events: none; }
+.kn-geo path.grid { fill: none; stroke: var(--red); stroke-width: calc(var(--u) * 0.18); stroke-dasharray: calc(var(--u) * 0.8) calc(var(--u) * 0.6); pointer-events: none; }
+.kn-geo text { font-size: calc(var(--u) * 2.1); stroke-width: calc(var(--u) * 0.4); }
+.kn-geo text .n { font-size: calc(var(--u) * 2); }
+.kn-geo text.soft { font-weight: 500; font-size: calc(var(--u) * 1.9); }
+.kn-geo text.start { text-anchor: start; font-size: calc(var(--u) * 1.6); fill: var(--red-dark); pointer-events: auto; cursor: pointer; }
+.kn-geo text.sea-name { font-style: italic; font-size: calc(var(--u) * 3); fill: #2f6f86; pointer-events: auto; cursor: pointer; }
+.kn-geo path.isles { stroke: var(--red-dark); stroke-width: calc(var(--u) * 0.2); }
+.kn-geo circle.isle { fill: var(--red-dark); }
+.kn-geo .pin circle { stroke-width: calc(var(--u) * 0.25); }
+.kn-geo .inset { cursor: pointer; }
+.kn-geo .inset rect { fill: #fffdf8; stroke: #8a7a68; stroke-width: 12; }
+.kn-geo .inset rect.frame { fill: none; stroke: var(--red); stroke-width: 18; }
+.kn-geo .inset use { pointer-events: none; }
+.kn-geo .inset text { font-size: 150px; stroke-width: 24px; }
+.kn-legend { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; font-size: 0.92rem; line-height: 1.45; }
+.kn-legend li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; }
+.kn-legend i { width: 16px; height: 16px; border-radius: 4px; border: 1px solid #8a7a68; margin-top: 3px; }
+@media (max-width: 700px) {
+  .kn-geo text { font-size: calc(var(--u) * 3.1); stroke-width: calc(var(--u) * 0.6); }
+  .kn-geo text .n, .kn-geo text.soft { font-size: calc(var(--u) * 2.8); }
+  .kn-geo text.start { font-size: calc(var(--u) * 2.2); }
+  .kn-geo text.sea-name { font-size: calc(var(--u) * 4); }
+  .kn-geo .inset text { font-size: 170px; }
+}
+

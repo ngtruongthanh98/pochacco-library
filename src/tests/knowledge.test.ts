@@ -6,6 +6,9 @@ import { MARXISM } from '../knowledge/marxism'
 import { KHMER, NAM_BO, SHORT, STAGES, UNITS } from '../knowledge/namBo'
 import { POINTS, SHAPES } from '../knowledge/namBoShapes'
 import { CULTURE } from '../knowledge/culture'
+import { GEO_VN, VN_UNITS } from '../knowledge/geoVietnam'
+import { TG_MAP, VN_MAP } from '../knowledge/maps'
+import { VN_SHAPES } from '../knowledge/vietnamShapes'
 import { layout } from '../knowledge/layout'
 import { PHILOSOPHY } from '../knowledge/philosophy'
 import { QIDS } from '../knowledge/qids'
@@ -90,7 +93,7 @@ test('gộp tiến độ học: lần đổi sau thắng', () => {
   expect(mergeLearned({ a: { on: true, at: '1' }, b: { on: true, at: '3' } }, { a: { on: false, at: '2' }, b: { on: false, at: '2' } })).toEqual({ a: { on: false, at: '2' }, b: { on: true, at: '3' } })
 })
 test('địa chỉ chuyên trang', () => {
-  for (const h of ['#/triet-hoc', '#/triet-hoc/kant', '#/lich-su/mach/giu-nuoc', '#/lich-su/on', '#/van-hoa/mach/khmer', '#/mac-lenin/hang-hoa', '#/chuyen-trang', '#/dat-nam-bo/chua-doi']) expect(formatRoute(parseRoute(h))).toBe(h)
+  for (const h of ['#/triet-hoc', '#/triet-hoc/kant', '#/lich-su/mach/giu-nuoc', '#/lich-su/on', '#/van-hoa/mach/khmer', '#/mac-lenin/hang-hoa', '#/chuyen-trang', '#/dat-nam-bo/chua-doi', '#/dia-ly-viet-nam/vn-hoang-sa', '#/dia-ly-the-gioi/mach/cua-ngo']) expect(formatRoute(parseRoute(h))).toBe(h)
 })
 
 test('mỗi chuỗi khái niệm chính đi theo mục có thật; hai khái niệm liền nhau đều có trong sơ đồ', () => {
@@ -115,4 +118,25 @@ test('bản đồ Nam Bộ: mỗi vùng thuộc đúng một đơn vị mới, m
   expect(Object.keys(SHORT).sort()).toEqual(ids)
   expect([...ids, ...STAGES.map((s) => s.item), ...Object.keys(POINTS)].filter((id) => !items.has(id))).toEqual([])
   expect(Object.keys(KHMER).filter((id) => !ids.includes(id))).toEqual([])
+})
+
+describe('bản đồ địa lý', () => {
+  test('Việt Nam: đủ 34 tỉnh, thành, chín thành phố, và có hai quần đảo', () => {
+    const units = Object.keys(VN_UNITS)
+    expect(units).toHaveLength(34)
+    expect(Object.values(VN_UNITS).filter((u) => u.city)).toHaveLength(9)
+    expect(Object.keys(VN_SHAPES).sort()).toEqual([...units, 'vn-hoang-sa', 'vn-truong-sa'].sort())
+    expect(VN_MAP.always).toEqual(['vn-hoang-sa', 'vn-truong-sa'])
+    expect([GEO_VN.items.find((i) => i.id === 'vn-hoang-sa')!.when, GEO_VN.items.find((i) => i.id === 'vn-truong-sa')!.when]).toEqual(['đặc khu Hoàng Sa, thành phố Đà Nẵng', 'đặc khu Trường Sa, tỉnh Khánh Hòa'])
+  })
+  test('thế giới: có Hoàng Sa, Trường Sa của Việt Nam', () => {
+    expect(TG_MAP.notes.map((n) => n.full)).toEqual(['Quần đảo Hoàng Sa (Việt Nam)', 'Quần đảo Trường Sa (Việt Nam)'])
+  })
+  test.each([VN_MAP, TG_MAP])('$label: vùng và điểm đều có trang và nằm trong bản đồ', (m) => {
+    const ids = new Set(m.page.items.map((i) => i.id))
+    const [, , w, h] = m.views[0].box
+    for (const [id, s] of Object.entries(m.shapes)) expect(ids.has(id) && !!m.names[id] && s.x > 0 && s.x < w && s.y > 0 && s.y < h && s.d.length > 10, id).toBe(true)
+    for (const l of m.layers) for (const p of l.points ?? []) expect(!!m.points[p] && ids.has(m.pointItem?.[p]?.item ?? p), `${l.id}: ${p}`).toBe(true)
+    for (const n of m.notes) if (n.item) expect(n.item.includes('/') ? GEO_VN.items.some((i) => i.id === n.item!.split('/')[1]) : ids.has(n.item), n.text).toBe(true)
+  })
 })

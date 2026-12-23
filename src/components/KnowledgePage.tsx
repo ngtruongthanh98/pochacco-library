@@ -16,6 +16,7 @@ import type { Excerpt } from '../types/excerpt'
 import Cover from './Cover'
 
 const RegionMap = lazy(() => import('./RegionMap'))
+const GeoMap = lazy(() => import('./GeoMap'))
 
 type Props = {
   cfg: StoreConfig
@@ -161,6 +162,24 @@ function Overview(s: Shared) {
         </>
       )}
 
+      {(k.key === 'dia-ly-viet-nam' || k.key === 'dia-ly-the-gioi') && (
+        <>
+          <h3>Bản đồ</h3>
+          <Suspense fallback={<p className="muted">Đang mở bản đồ…</p>}>
+            <GeoMap
+              key={k.key}
+              page={k.key}
+              counts={counts}
+              onItem={(ref) => {
+                const [page, id] = ref.includes('/') ? ref.split('/') : [k.key, ref]
+                if (page === k.key) go(id)
+                else s.onPage(page as Knowledge['key'], id)
+              }}
+            />
+          </Suspense>
+        </>
+      )}
+
       <h3>Học theo mạch</h3>
       <ul className="kn-threads">
         {k.threads.map((t) => {
@@ -199,7 +218,7 @@ function Overview(s: Shared) {
 
       <h3>Tra theo tên</h3>
       <div className="kn-find">
-        <input className="search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={{ 'triet-hoc': 'Tên, tác phẩm, khái niệm…', 'lich-su': 'Tên, sự kiện, nhân vật…', 'van-hoa': 'Tộc người, lễ hội, phong tục…', 'mac-lenin': 'Khái niệm, tác giả, tác phẩm…', 'dat-nam-bo': 'Tỉnh, chùa, nhân vật…' }[k.key]} aria-label="Tìm trong chuyên trang" />
+        <input className="search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={{ 'triet-hoc': 'Tên, tác phẩm, khái niệm…', 'lich-su': 'Tên, sự kiện, nhân vật…', 'van-hoa': 'Tộc người, lễ hội, phong tục…', 'mac-lenin': 'Khái niệm, tác giả, tác phẩm…', 'dat-nam-bo': 'Tỉnh, chùa, nhân vật…', 'dia-ly-viet-nam': 'Tỉnh, đảo, núi, sông…', 'dia-ly-the-gioi': 'Khu vực, đại dương, tác giả…' }[k.key]} aria-label="Tìm trong chuyên trang" />
         <div className="topic-cloud" role="group" aria-label="Nhóm">
           <button type="button" className={`fmt-pill${lane ? '' : ' active'}`} onClick={() => setLane('')}>
             Tất cả
@@ -501,7 +520,7 @@ function ItemView({ onPage, onRead, k, item, byId, go, has, toggle, books, excer
       )}
 
       <section>
-        <h3>{{ 'triet-hoc': 'Tiếp nối và đối thoại', 'lich-su': 'Trước và sau', 'van-hoa': 'Nối với', 'mac-lenin': 'Từ đâu tới, dẫn tới đâu', 'dat-nam-bo': 'Nối với' }[k.key]}</h3>
+        <h3>{{ 'triet-hoc': 'Tiếp nối và đối thoại', 'lich-su': 'Trước và sau', 'van-hoa': 'Nối với', 'mac-lenin': 'Từ đâu tới, dẫn tới đâu', 'dat-nam-bo': 'Nối với', 'dia-ly-viet-nam': 'Nối với', 'dia-ly-the-gioi': 'Nối với' }[k.key]}</h3>
         <div className="kn-ego">
           <div className="side in">{before.length ? before.map(([a, , y]) => card(a, y)) : <p className="muted small">{timed ? 'Mở đầu một nhánh trong sơ đồ' : 'Điểm bắt đầu của một nhánh'}</p>}</div>
           <div className="mid">{item.name}</div>
