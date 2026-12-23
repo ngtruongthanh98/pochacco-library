@@ -811,9 +811,9 @@ export default function BookForm({
                 Lớp chữ
                 <select value={e.textLayer ?? ''} onChange={(ev) => patchEbook(i, { textLayer: (ev.target.value || undefined) as EbookHolding['textLayer'] })}>
                   <option value="">Chưa rõ</option>
-                  <option value="native">Có sẵn (tìm được chữ)</option>
-                  <option value="ocr">Đã OCR</option>
-                  <option value="none">Ảnh scan, chưa có chữ</option>
+                  <option value="native">Bản gõ chữ, không phải ảnh sách gốc</option>
+                  <option value="ocr">Ảnh quét sách gốc, đã tách chữ (sách số hóa)</option>
+                  <option value="none">Ảnh quét sách gốc, chưa tách chữ</option>
                 </select>
               </label>
             </div>

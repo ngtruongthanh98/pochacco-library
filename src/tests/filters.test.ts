@@ -14,6 +14,8 @@ test('lọc sách chưa có ảnh bìa, giữ được trong địa chỉ trang'
 test('lọc sách đã số hóa, giữ được trong địa chỉ trang', () => {
   const b = (id: string) => ({ id, title: id, holdings: [] }) as unknown as Book
   const route = parseRoute('#/?ban=da-so-hoa')
-  expect([b('a'), b('b')].map((x) => matchFormat(x, route.fmt, new Set(['a'])))).toEqual([true, false])
+  const pdf = (textLayer?: string) => ({ ...b('c'), holdings: [{ kind: 'ebook', format: 'pdf', textLayer }] }) as unknown as Book
+  const books = [b('a'), b('b'), pdf('ocr'), pdf('native'), pdf('none'), pdf()]
+  expect(books.map((x) => matchFormat(x, route.fmt, new Set(['a'])))).toEqual([true, false, true, false, false, false])
   expect(formatRoute(route)).toBe('#/?ban=da-so-hoa')
 })

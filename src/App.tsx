@@ -65,7 +65,7 @@ const bindingTags = (b: Book): Binding[] => {
   return all.length > 1 ? all : all.filter((x) => x !== 'paperback')
 }
 import { scannedBooks } from './data/scan'
-import { FORMAT_OPTIONS, isEbookOnly, matchFormat, type FormatFilter } from './data/format'
+import { FORMAT_OPTIONS, isDigitized, isEbookOnly, matchFormat, type FormatFilter } from './data/format'
 import { ConfirmDialog } from './components/ConfirmDialog'
 import { ScrollTop } from './components/ScrollTop'
 import { loadPageSize, PAGE_SIZES, Pager, savePageSize, sizeLabel, type PageSize } from './components/Pager'
@@ -2101,7 +2101,7 @@ export default function App() {
                     b={b}
                     cfg={cfg}
                     readSt={shelf.books[b.id]?.status}
-                    scanned={scanned.has(b.id)}
+                    scanned={isDigitized(b, scanned)}
                     index={i}
                     selecting={selecting}
                     picked={workingIds.includes(b.id)}

@@ -12,10 +12,17 @@ export const formatOf = (b: Book): Format => {
 }
 export const isEbookOnly = (b: Book) => formatOf(b) === 'ebook'
 
-/** Sách có khớp bộ lọc dạng sách không. `scanned`: mã các cuốn có bản số hóa, lấy từ thư mục scans của kho dữ liệu. "Có sách giấy" gồm cả sách giấy có thêm ebook; "Có ebook" tương tự. */
-export const matchFormat = (b: Book, k: FormatFilter, scanned: ReadonlySet<string>) => {
+/**
+ * Sách số hóa: chữ được tách ra từ sách giấy thật (ảnh chụp từng trang, `scans` là mã các cuốn đó)
+ * hoặc từ tệp PDF ảnh quét sách gốc. PDF gõ lại hay dàn trang sẵn thì không tính, vì không phải trang sách gốc.
+ */
+export const isDigitized = (b: Book, scans: ReadonlySet<string>) =>
+  scans.has(b.id) || b.holdings.some((h) => h.kind === 'ebook' && h.textLayer === 'ocr')
+
+/** Sách có khớp bộ lọc dạng sách không. `scans`: mã các cuốn có ảnh chụp từng trang. "Có sách giấy" gồm cả sách giấy có thêm ebook; "Có ebook" tương tự. */
+export const matchFormat = (b: Book, k: FormatFilter, scans: ReadonlySet<string>) => {
   if (!k) return true
-  if (k === 'scanned') return scanned.has(b.id)
+  if (k === 'scanned') return isDigitized(b, scans)
   const f = formatOf(b)
   if (k === 'hasPrint') return f === 'print' || f === 'both'
   if (k === 'hasEbook') return f === 'ebook' || f === 'both'

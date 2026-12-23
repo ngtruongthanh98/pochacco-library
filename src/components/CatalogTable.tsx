@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { categoryLabel } from '../data/categories'
-import { formatOf } from '../data/format'
+import { formatOf, isDigitized } from '../data/format'
 import { languageLabel, shelfLocations } from '../search/catalogFilters'
 import { STATUS_LABEL } from '../search/stats'
 import { nameToString, type Book } from '../types/book'
@@ -80,7 +80,7 @@ export default function CatalogTable({ books, scanned, picked, onPick, onOpen }:
                 {picked && <td><input type="checkbox" aria-label={`Chọn ${book.title}`} checked={picked.has(book.id)} onChange={() => onPick(book.id)} /></td>}
                 <th scope="row">
                   <button type="button" className="link" onClick={() => onOpen(book)}>{book.title}</button>
-                  {scanned.has(book.id) && <span className="tag scanned">Đã số hóa</span>}
+                  {isDigitized(book, scanned) && <span className="tag scanned">Đã số hóa</span>}
                   {book.subtitle && <span className="muted small">{book.subtitle}</span>}
                 </th>
                 {shown.map((col) => <td key={col.key}>{col.cell(book) || '—'}</td>)}
