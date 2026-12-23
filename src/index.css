@@ -1415,6 +1415,7 @@ main:has(.kn) { max-width: 1040px; }
 .kn-ego .in button::after { right: -26px; } .kn-ego .out button::before { left: -26px; }
 .kn-ego .mid { padding: 14px 18px; border-radius: 12px; background: var(--red); color: #fff; font-weight: 700; text-align: center; max-width: 170px; }
 .kn-works { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 4px; }
+.kn-works li > button { text-align: left; vertical-align: top; }
 .kn-item > section > .small-btn, .kn-item > section > .link { display: block; width: fit-content; margin-top: 12px; }
 .kn a { color: var(--red); }
 .kn-answer { padding: 12px 14px; border-radius: 12px; background: #eef3e4; line-height: 1.6; }
