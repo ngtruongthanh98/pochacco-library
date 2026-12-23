@@ -41,6 +41,8 @@ export type Route = {
   table: boolean
   /** Chủ đề đang xem ở trang Trích dẫn */
   topic: string | null
+  /** Trích dẫn dùng cho một bài viết (id danh mục tài liệu tham khảo) */
+  paper: string | null
   /** Lọc theo ngày nhập (xem search/added.ts) */
   added: string | null
   /** Trang thứ mấy của danh sách (từ 1) */
@@ -73,6 +75,7 @@ export const EMPTY_ROUTE: Route = {
   readSt: null,
   table: false,
   topic: null,
+  paper: null,
   added: null,
   pg: 1,
   refList: null,
@@ -102,7 +105,10 @@ export function formatRoute(r: Route): string {
   if (r.page === 'texts') return r.textScope ? `#/tim-trong-sach?${new URLSearchParams({ trong: r.textScope })}` : '#/tim-trong-sach'
   if (r.page === 'people') return r.person ? `#/tac-gia/${encodeURIComponent(r.person)}` : '#/tac-gia'
   if (r.page === 'refs') return r.refList ? `#/tai-lieu-tham-khao/${encodeURIComponent(r.refList)}` : '#/tai-lieu-tham-khao'
-  if (r.page === 'quotes') return r.topic ? `#/trich-dan?${new URLSearchParams({ 'chu-de': r.topic })}` : '#/trich-dan'
+  if (r.page === 'quotes') {
+    const qs = new URLSearchParams({ ...(r.topic ? { 'chu-de': r.topic } : {}), ...(r.paper ? { bai: r.paper } : {}) }).toString()
+    return qs ? `#/trich-dan?${qs}` : '#/trich-dan'
+  }
   if (r.scanMode) return `#/${SCAN_PATH[r.scanMode]}`
   const params = new URLSearchParams()
   if (r.q.trim()) params.set('q', r.q)
@@ -149,7 +155,7 @@ export function parseRoute(hash: string): Route {
   if (parts[0] === 'tim-trong-sach') return { ...r, page: 'texts', textScope: new URLSearchParams(qs).get('trong'), ...(new URLSearchParams(qs).get('tu') ? { textQuery: new URLSearchParams(qs).get('tu')! } : {}) }
   if (parts[0] === 'tac-gia') return { ...r, page: 'people', person: parts[1] ?? null }
   if (parts[0] === 'tai-lieu-tham-khao') return { ...r, page: 'refs', refList: parts[1] ?? null }
-  if (parts[0] === 'trich-dan') return { ...r, page: 'quotes', topic: new URLSearchParams(qs).get('chu-de') }
+  if (parts[0] === 'trich-dan') return { ...r, page: 'quotes', topic: new URLSearchParams(qs).get('chu-de'), paper: new URLSearchParams(qs).get('bai') }
   if (parts[0] === 'them') return { ...r, adding: true }
   const scan = (Object.keys(SCAN_PATH) as ScanMode[]).find((k) => SCAN_PATH[k] === parts[0])
   if (scan) return { ...r, scanMode: scan }

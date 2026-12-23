@@ -201,6 +201,19 @@ export function searchApprox(book: BookText, q: string, min = 0.4, limit = 3): T
   return { total: best.length, hits: best.slice(0, limit).map((f) => hitAt(book, starts, f.from, f.to, f.score)) }
 }
 
+/** Chỗ đầu tiên có đúng dãy chữ này, liền nhau, đúng cả dấu (không xét dấu câu, chữ hoa). Cụm quá ngắn thì không tính. */
+export function wordsAt(book: BookText, words: string[]): TextHit | null {
+  const want = words.map((w) => w.normalize('NFC').toLowerCase())
+  if (want.join('').length < 4) return null
+  const seen: { w: string; from: number; to: number }[] = []
+  for (const m of book.text.matchAll(WORDS)) {
+    seen.push({ w: m[0].normalize('NFC').toLowerCase(), from: m.index, to: m.index + m[0].length })
+    if (seen.length > want.length) seen.shift()
+    if (seen.length === want.length && seen[want.length - 1].w === want[want.length - 1] && seen.every((x, i) => x.w === want[i])) return hitAt(book, pageStarts(book.text), seen[0].from, seen[want.length - 1].to)
+  }
+  return null
+}
+
 /** "tr. 45", "tr. 45–46", hoặc theo trang PDF khi không đọc được số trang in. */
 export const hitPage = (h: Pick<TextHit, 'pdf' | 'printed' | 'pdfEnd' | 'printedEnd' | 'label' | 'labelEnd'>): { page: string; source: 'print' | 'ebook' } => {
   if (h.label !== undefined) return { page: h.label && h.labelEnd && h.labelEnd !== h.label ? `${h.label}-${h.labelEnd}` : h.label, source: 'print' }

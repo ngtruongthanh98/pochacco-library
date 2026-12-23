@@ -186,7 +186,7 @@ export async function buildBackup(cfg: StoreConfig, opts: { covers: boolean }, p
   let books = 0
   let excerpts = 0
   let covers = 0
-  const dirs = ['catalog', 'excerpts', 'config', 'schema', 'vocab', ...(opts.covers ? ['covers'] : [])]
+  const dirs = ['catalog', 'excerpts', 'config', 'scans', 'schema', 'vocab', ...(opts.covers ? ['covers'] : [])]
   for (const d of dirs) {
     progress?.(`Đang đọc ${d}…`)
     const stack = [d]

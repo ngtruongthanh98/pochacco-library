@@ -271,7 +271,7 @@ export default function TextSearch({
         {quoting === id && (
           <QuoteForm
             book={g.book}
-            prefill={{ text: h.quote, page: p.page, pageSource: p.source }}
+            prefill={{ text: h.quote, page: p.page, pageSource: p.source, ...(g.at >= 0 ? { source: { fileId: g.fileId, pdf: h.pdf } } : {}) }}
             allTopics={allTopics}
             onCancel={() => setQuoting(null)}
             onSave={async (ex) => {

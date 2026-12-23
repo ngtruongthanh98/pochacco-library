@@ -314,7 +314,7 @@ export default function ScanBook({ cfg, book, at, allTopics, excerptActions, onA
                     <QuoteForm
                       key={quote}
                       book={book}
-                      prefill={{ text: quote, page: cite, pageSource: 'print' }}
+                      prefill={{ text: quote, page: cite, pageSource: 'print', source: { scan: cur.id } }}
                       allTopics={allTopics}
                       onCancel={() => setQuote(null)}
                       onSave={async (ex) => {

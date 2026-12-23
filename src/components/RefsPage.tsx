@@ -298,6 +298,8 @@ export default function RefsPage({
   onEditBook,
   onBulk,
   onFind,
+  quoteCount,
+  onQuotes,
 }: {
   view: string | null
   lists: RefList[]
@@ -315,6 +317,9 @@ export default function RefsPage({
   onBulk: (books: Book[]) => void
   /** Mở trang tìm sách theo đề tài, kèm danh mục nhận sách nếu có */
   onFind: (list?: RefList) => void
+  /** Số trích dẫn đã gắn cho bài, và mở chúng */
+  quoteCount: (id: string) => number
+  onQuotes: (id: string) => void
 }) {
   const [tempStyle, setTempStyle] = useState<StyleId>(loadStyle)
   const [tempNum, setTempNum] = useState(() => localStorage.getItem(NUM_KEY) !== '0')
@@ -476,6 +481,11 @@ export default function RefsPage({
             <button className="secondary small-btn" onClick={() => onFind(l)}>
               Tìm theo đề tài
             </button>
+            {quoteCount(l.id) > 0 && (
+              <button className="secondary small-btn" onClick={() => onQuotes(l.id)}>
+                Xem {quoteCount(l.id)} trích dẫn của bài
+              </button>
+            )}
             {renaming === null && (
               <button className="link" onClick={() => setRenaming(l.name)}>
                 Đổi tên

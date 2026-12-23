@@ -36,6 +36,8 @@ import { QuotesPage, type ExcerptActions } from './components/Quotes'
 import { fetchExcerpts, saveExcerpts } from './data/excerptStore'
 import { topicCounts } from './data/cite'
 import type { Excerpt } from './types/excerpt'
+import { QuoteToolsContext, type QuoteTools } from './data/quoteContext'
+import { openAtPage } from './data/lastPage'
 import { buildIndex } from './search/searchIndex'
 import { duplicateDraft, editionDraft } from './data/duplicate'
 import RefsPage from './components/RefsPage'
@@ -421,6 +423,7 @@ export default function App() {
   const [catalogFilters, setCatalogFilters] = useState<CatalogFilters>(initial.filters)
   const [table, setTable] = useState(initial.table)
   const [topic, setTopic] = useState<string | null>(initial.topic)
+  const [quotePaper, setQuotePaper] = useState<string | null>(initial.paper)
   const [added, setAdded] = useState<string | null>(initial.added)
   const [rangeOpen, setRangeOpen] = useState(false)
   const searchRef = useRef<HTMLInputElement>(null)
@@ -457,7 +460,7 @@ export default function App() {
   const [taxSha, setTaxSha] = useState<string | null>(null)
 
   // --- Đồng bộ trang đang xem với địa chỉ web (nút Quay lại, chia sẻ link) ---
-  const route: Route = { page, openId, editing, reading, scan: openId ? scan : null, scanMode, adding, q, group, cat, sort, fmt, filters: catalogFilters, readSt, table, topic, added, pg: pgState.pg, refList: page === 'refs' ? refView : null, person: page === 'people' ? person : null, series: page === 'series' ? series : null, textScope: page === 'texts' ? textScope : null }
+  const route: Route = { page, openId, editing, reading, scan: openId ? scan : null, scanMode, adding, q, group, cat, sort, fmt, filters: catalogFilters, readSt, table, topic, paper: quotePaper, added, pg: pgState.pg, refList: page === 'refs' ? refView : null, person: page === 'people' ? person : null, series: page === 'series' ? series : null, textScope: page === 'texts' ? textScope : null }
   const routeHash = formatRoute(route)
   const navMode = useRef<'push' | 'replace'>('replace')
   const lastRoute = useRef(route)
@@ -493,6 +496,7 @@ export default function App() {
       setTable(r.table)
       setAdded(r.added)
       setTopic(r.topic)
+      setQuotePaper(r.paper)
       setRefView(r.refList)
       setPerson(r.person)
       setSeries(r.series)
@@ -574,10 +578,14 @@ export default function App() {
   const now = () => new Date().toISOString()
   const patchList = (id: string, patch: Partial<Pick<RefList, 'books' | 'style' | 'numbered' | 'name'>>) =>
     changeLists((ls) => ls.map((l) => (l.id === id ? { ...l, ...patch, updatedAt: now() } : l)), `Danh mục tài liệu: ${refListsRef.current.find((l) => l.id === id)?.name ?? ''}`)
-  const createList = (name: string, ids: string[]) => {
+  const addList = (name: string, ids: string[]) => {
     const id = newListId()
     const t = now()
     changeLists((ls) => [...ls, { id, name, style: (localStorage.getItem('pochacco-library:cite-style') as RefList['style']) || 'vn', numbered: true, books: ids, createdAt: t, updatedAt: t }], `Tạo danh mục tài liệu: ${name}`)
+    return id
+  }
+  const createList = (name: string, ids: string[]) => {
+    const id = addList(name, ids)
     setPickTarget(id)
     setRefView(id)
     window.scrollTo(0, 0)
@@ -717,12 +725,27 @@ export default function App() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const index = useMemo(() => buildIndex(books), [books, taxVer])
   const allTopics = useMemo(() => topicCounts(excerpts).map((t) => t.topic), [excerpts])
+  /** Sách của trích dẫn dùng cho bài nào thì có trong danh mục tài liệu tham khảo của bài đó. */
+  const addToPapers = (ex: Excerpt) => {
+    const old = excerpts.find((e) => e.id === ex.id)?.papers ?? []
+    for (const id of ex.papers ?? []) {
+      const l = refListsRef.current.find((x) => x.id === id)
+      if (l && !old.includes(id) && !l.books.includes(ex.bookId)) patchList(id, { books: [...l.books, ex.bookId] })
+    }
+  }
   const excerptActions: ExcerptActions = {
+    onSaveMany: async (list, message) => {
+      if (!cfg || !list.length) return
+      await saveExcerpts(cfg, { upserts: list }, message)
+      const m = new Map(list.map((e) => [e.id, e]))
+      setExcerpts((prev) => prev.map((e) => m.get(e.id) ?? e))
+    },
     onSave: async (ex) => {
       if (!cfg) return
       const isNew = !excerpts.some((e) => e.id === ex.id)
       const b = books.find((x) => x.id === ex.bookId)
       await saveExcerpts(cfg, { upserts: [ex] }, `${isNew ? 'Thêm' : 'Sửa'} trích dẫn: ${b?.title ?? ex.bookId}${ex.page ? `, tr. ${ex.page}` : ''}`)
+      addToPapers(ex)
       setExcerpts((prev) => (isNew ? [...prev, ex] : prev.map((e) => (e.id === ex.id ? ex : e))))
     },
     onDelete: async (ex) => {
@@ -744,6 +767,28 @@ export default function App() {
     window.scrollTo(0, 0)
   }
   const byId = useMemo(() => new Map(books.map((b) => [b.id, b])), [books])
+  const quoteTools: QuoteTools = {
+    cfg,
+    papers: refLists,
+    newPaper: (name) => addList(name, []),
+    openSource: (b, at) => {
+      const go = () => {
+        setPage('library')
+        setOpenId(b.id)
+        window.scrollTo(0, 0)
+      }
+      if ('scan' in at) {
+        go()
+        setScan(at.scan)
+        return
+      }
+      const i = b.holdings.findIndex((h) => h.kind === 'ebook' && h.fileId === at.fileId)
+      if (i < 0) return
+      openAtPage(at.fileId, at.pdf)
+      go()
+      setReading(i)
+    },
+  }
   const backupDue =
     !!cfg && !loading && books.length > 0 &&
     (!lastBackup || Date.now() - new Date(lastBackup).getTime() > 7 * 86_400_000) &&
@@ -834,7 +879,7 @@ export default function App() {
   }
 
   return (
-    <>
+    <QuoteToolsContext.Provider value={quoteTools}>
       <header className="hero">
         <div className="hero-art" aria-hidden="true" />
         <Anim name="walk" className="hero-walker" />
@@ -1039,6 +1084,12 @@ export default function App() {
             }}
             onCreate={createList}
             onRename={(id, name) => patchList(id, { name })}
+            quoteCount={(id) => excerpts.filter((e) => e.papers?.includes(id)).length}
+            onQuotes={(id) => {
+              setTopic(null)
+              setQuotePaper(id)
+              goTab('quotes')
+            }}
             onDelete={(id) => {
               changeLists((ls) => ls.filter((l) => l.id !== id), 'Xóa danh mục tài liệu')
               if (pickTarget === id) setPickTarget('tam')
@@ -1089,7 +1140,12 @@ export default function App() {
               books={byId}
               topic={topic}
               onTopic={setTopic}
-              onFindInBooks={() => void openTexts(null)}
+              paper={quotePaper}
+              onPaper={setQuotePaper}
+              onFindInBooks={(t) => {
+                setTextQuery(t ?? '')
+                void openTexts(null, t)
+              }}
               actions={excerptActions}
               onOpenBook={(b) => {
                 setPage('library')
@@ -2010,6 +2066,6 @@ export default function App() {
           }}
         />
       )}
-    </>
+    </QuoteToolsContext.Provider>
   )
 }

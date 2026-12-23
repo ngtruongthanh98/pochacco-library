@@ -71,7 +71,7 @@ export default function EbookReader({
   )
   const [meta, setMeta] = useState<DriveMeta | null>(null)
   const [metaError, setMetaError] = useState<string | null>(null)
-  const [quote, setQuote] = useState<Pick<Excerpt, 'text' | 'page' | 'pageSource' | 'note'> | null>(null)
+  const [quote, setQuote] = useState<Pick<Excerpt, 'text' | 'page' | 'pageSource' | 'note' | 'source'> | null>(null)
   const [savedMsg, setSavedMsg] = useState<string | null>(null)
   const [printPage, setPrintPage] = useState('')
   const [loaded, setLoaded] = useState(false)
@@ -233,8 +233,8 @@ export default function EbookReader({
                   ? (text, pdfPage) =>
                       setQuote(
                         holding.pageOffset !== undefined
-                          ? { text, page: String(pdfPage - offset), pageSource: 'print' }
-                          : { text, page: String(pdfPage), pageSource: 'ebook' },
+                          ? { text, page: String(pdfPage - offset), pageSource: 'print', source: { fileId: id, pdf: pdfPage } }
+                          : { text, page: String(pdfPage), pageSource: 'ebook', source: { fileId: id, pdf: pdfPage } },
                       )
                   : undefined
               }

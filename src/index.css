@@ -522,6 +522,36 @@ a.drive-link { margin-left: 6px; font-size: 0.85rem; font-weight: 600; color: va
 .quote-group .ref { margin: 4px 0 0; font-size: 0.85rem; }
 .current-topic { color: var(--red-dark); }
 .quote-actions .icon-btn { font-size: 0.85rem; height: 30px; }
+.quote-role { font-size: 0.8rem; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.quote-papers, .quote-ok { margin: 8px 0 0; }
+.quote-ok { color: var(--olive); }
+.quote-check { margin: 8px 0 0; padding: 8px 12px; border-radius: 10px; background: var(--cream); overflow-wrap: anywhere; }
+.quote-check p { margin: 0; }
+.quote-check ul { margin: 4px 0 0; padding-left: 20px; }
+.quote-check.bad { background: #fdf3ec; }
+.quote-check del { color: var(--red); }
+.quote-check ins { font-weight: 700; text-decoration: none; }
+.paper-new { display: inline-flex; gap: 6px; align-items: center; min-width: 0; }
+.paper-new input { width: 200px; min-width: 0; }
+.quote-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0; }
+.quote-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 10px; }
+.quote-filters select { width: 100%; min-width: 0; }
+.quote-problems, .quote-export-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 10px 0; }
+.quote-start { padding-left: 20px; display: grid; gap: 6px; }
+.quote-insights { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; margin-top: 14px; }
+.quote-insights h3, .quote-insights p { margin: 0; }
+.qi-scroll { overflow-x: auto; margin-top: 8px; }
+.qi-matrix { border-collapse: collapse; font-size: 0.9rem; }
+.qi-matrix th { text-align: left; font-weight: 600; padding: 6px 8px; vertical-align: bottom; min-width: 110px; max-width: 170px; }
+.qi-matrix tbody th { position: sticky; left: 0; background: var(--cream); vertical-align: middle; }
+.qi-matrix tbody tr { border-top: 1px solid var(--line); }
+.qi-matrix td { padding: 3px; }
+.qi-matrix td button { width: 100%; min-height: 36px; border: 0; border-radius: 6px; color: var(--ink); font-weight: 700; cursor: pointer; }
+.qi-near, .qi-thin { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 12px; }
+.qi-near li { padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--paper); display: grid; gap: 8px; }
+.qi-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.qi-quote { font-family: var(--book-font); overflow-wrap: anywhere; }
+.qi-thin li { display: flex; gap: 10px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
 .page-tab { display: inline-flex; align-items: center; gap: 6px; }
 
 /* Trình đọc PDF */
