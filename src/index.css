@@ -1449,3 +1449,27 @@ main:has(.kn) { max-width: 1040px; }
   .kn-src li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .kn-src li > :last-child { grid-column: 1; grid-row: auto; justify-self: start; }
 }
+.kn-region { margin-top: 10px; }
+.kn-region > .topic-cloud { margin: 0 0 8px; }
+.kn-region-body { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.kn-region svg { width: 100%; height: auto; display: block; background: var(--paper); border: 1.5px solid var(--line); border-radius: 14px; }
+.kn-region path { stroke: #8a7a68; stroke-width: 1.5; cursor: pointer; outline: none; }
+.kn-region path:hover { stroke-width: 3; }
+.kn-region path:focus-visible { stroke: var(--red); stroke-width: 5; }
+.kn-region path.ring { fill: none; stroke: var(--red-dark); stroke-width: 5; pointer-events: none; }
+.kn-region text { font-size: 20px; font-weight: 650; fill: var(--ink); text-anchor: middle; pointer-events: none; paint-order: stroke; stroke: #fffdf8; stroke-width: 4px; stroke-linejoin: round; }
+.kn-region text .n { font-size: 18px; font-weight: 500; }
+.kn-region .pin { cursor: pointer; outline: none; }
+.kn-region .pin circle { fill: var(--red); stroke: #fff; stroke-width: 3; }
+.kn-region .pin .hit { fill: transparent; stroke: none; }
+.kn-region .pin.on circle:last-child, .kn-region .pin:focus-visible circle:last-child { fill: var(--gold, #e9a93b); stroke: var(--red-dark); }
+.kn-region-side h4 { margin: 0 0 4px; font-size: 1.15rem; color: var(--red-dark); }
+.kn-region-side p { margin: 6px 0; line-height: 1.55; }
+.kn-temples { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; }
+.kn-temples [aria-pressed='true'] { font-weight: 700; }
+@media (max-width: 700px) {
+  .kn-region-body { grid-template-columns: minmax(0, 1fr); }
+  .kn-region text { font-size: 25px; }
+  .kn-region text .n { font-size: 22px; }
+}
+.kn-region svg.chua text { opacity: 0.55; }

@@ -3,6 +3,8 @@ import { mergeLearned } from '../data/learning'
 import { PAGES, pageOf, seeAlso } from '../knowledge'
 import { sourcesOf, volumeTitle } from '../knowledge/sources'
 import { MARXISM } from '../knowledge/marxism'
+import { KHMER, NAM_BO, SHORT, STAGES, UNITS } from '../knowledge/namBo'
+import { POINTS, SHAPES } from '../knowledge/namBoShapes'
 import { CULTURE } from '../knowledge/culture'
 import { layout } from '../knowledge/layout'
 import { PHILOSOPHY } from '../knowledge/philosophy'
@@ -77,7 +79,7 @@ test('mục có bài Wikipedia thì có mã Wikidata, và mã mục không trùn
 test('dẫn sang chuyên trang khác trỏ tới mục có thật và xem được từ cả hai phía', () => {
   for (const k of PAGES) for (const i of k.items) for (const r of i.see ?? []) expect(pageOf(r.split('/')[0])?.items.some((x) => x.id === r.split('/')[1]), `${i.id} → ${r}`).toBe(true)
   expect(seeAlso('lich-su', 'champa').map((r) => r.item.id)).toContain('nguoi-cham')
-  expect(seeAlso('van-hoa', 'nguoi-cham').map((r) => r.item.id)).toEqual(['champa'])
+  expect(seeAlso('van-hoa', 'nguoi-cham').map((r) => r.item.id)).toEqual(expect.arrayContaining(['champa', 'cham-nam-bo']))
 })
 test.each([260, 330, 700, 1000])('sơ đồ theo mảng vừa bề ngang %i', (w) => {
   const { placed } = layout(CULTURE, w)
@@ -88,7 +90,7 @@ test('gộp tiến độ học: lần đổi sau thắng', () => {
   expect(mergeLearned({ a: { on: true, at: '1' }, b: { on: true, at: '3' } }, { a: { on: false, at: '2' }, b: { on: false, at: '2' } })).toEqual({ a: { on: false, at: '2' }, b: { on: true, at: '3' } })
 })
 test('địa chỉ chuyên trang', () => {
-  for (const h of ['#/triet-hoc', '#/triet-hoc/kant', '#/lich-su/mach/giu-nuoc', '#/lich-su/on', '#/van-hoa/mach/khmer', '#/mac-lenin/hang-hoa', '#/chuyen-trang']) expect(formatRoute(parseRoute(h))).toBe(h)
+  for (const h of ['#/triet-hoc', '#/triet-hoc/kant', '#/lich-su/mach/giu-nuoc', '#/lich-su/on', '#/van-hoa/mach/khmer', '#/mac-lenin/hang-hoa', '#/chuyen-trang', '#/dat-nam-bo/chua-doi']) expect(formatRoute(parseRoute(h))).toBe(h)
 })
 
 test('mỗi chuỗi khái niệm chính đi theo mục có thật; hai khái niệm liền nhau đều có trong sơ đồ', () => {
@@ -102,4 +104,15 @@ test('chỗ dẫn tác phẩm gốc: tên tập, trang và tệp để mở', ()
   const book = { id: 'x', title: volumeTitle('M23'), status: 'owned', holdings: [{ kind: 'print' }, { kind: 'ebook', format: 'pdf', storage: 'gdrive', fileId: 'f' }] } as never
   const [a, b] = sourcesOf([['M23', 'c', '71-80', 41], ['M24', 'c', '45', 19]], [book])
   expect([a.at, a.fileId, a.shifted, b.book, b.at]).toEqual([1, 'f', true, undefined, -1])
+})
+
+test('bản đồ Nam Bộ: mỗi vùng thuộc đúng một đơn vị mới, một chặng khai phá và có trang riêng', () => {
+  const ids = Object.keys(SHAPES).sort()
+  const items = new Set(NAM_BO.items.map((i) => i.id))
+  expect(ids).toHaveLength(19)
+  expect(UNITS.flatMap((u) => u.parts).sort()).toEqual(ids)
+  expect(STAGES.flatMap((s) => s.add).sort()).toEqual(ids)
+  expect(Object.keys(SHORT).sort()).toEqual(ids)
+  expect([...ids, ...STAGES.map((s) => s.item), ...Object.keys(POINTS)].filter((id) => !items.has(id))).toEqual([])
+  expect(Object.keys(KHMER).filter((id) => !ids.includes(id))).toEqual([])
 })
