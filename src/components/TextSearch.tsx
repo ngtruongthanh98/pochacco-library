@@ -487,6 +487,8 @@ function AddTexts({
       } catch (e) {
         if ((e as Error).name === 'AbortError') break
         setLog((l) => [...l.filter((x) => x.id !== b.id), { id: b.id, title: b.title, error: (e as Error).message }])
+        // Google đang chặn: đi tiếp chỉ làm bị chặn lâu hơn.
+        if ((e as Error).name === 'DriveBlocked') break
       }
     }
     setState(null)

@@ -2,6 +2,7 @@ import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 
 import { TextLayer, type PDFDocumentProxy, type RenderTask } from 'pdfjs-dist'
 import './pdf-textlayer.css'
 import { driveErrorText } from '../data/configStore'
+import { DriveBlocked, driveFetch } from '../data/driveFetch'
 import { openPdf } from '../data/pdfjs'
 import { lastPageKey } from '../data/lastPage'
 
@@ -114,6 +115,7 @@ export default function PdfReader({
   fileId,
   offset,
   onFallback,
+  onBlocked,
   onQuote,
   onPlace,
 }: {
@@ -124,6 +126,8 @@ export default function PdfReader({
   /** Trang PDF = trang in + offset */
   offset: number
   onFallback: () => void
+  /** Google đang chặn tải tệp từ mạng này */
+  onBlocked: () => void
   onQuote?: (text: string, pdfPage: number) => void
   /** Đang ở trang nào, trên tổng số trang của tệp */
   onPlace?: (page: number, total: number) => void
@@ -182,6 +186,9 @@ export default function PdfReader({
   }, [chromeHidden])
   const pendingJump = useRef<number | null>(page)
 
+  const onBlockedRef = useRef(onBlocked)
+  onBlockedRef.current = onBlocked
+
   // --- Mở tài liệu ---
   // attempt tăng khi bấm "Thử lại"; mỗi lần mở dùng một tham số chống bộ nhớ đệm riêng,
   // vì trình duyệt (nhất là Safari trên iPhone) đôi khi trả lại các đoạn tải dở từ lần trước, làm PDF.js báo "Invalid PDF structure".
@@ -193,7 +200,7 @@ export default function PdfReader({
       const open = async (bust: boolean) => {
         const u = bust ? `${url}${url.includes('?') ? '&' : '?'}nocache=${Date.now()}` : url
         // Thử đọc vài byte đầu để báo lỗi quyền truy cập rõ ràng thay vì lỗi chung của PDF.js.
-        const probe = await fetch(u, { headers: { ...headers, Range: 'bytes=0-1023' }, cache: 'no-store' })
+        const probe = await driveFetch(u, { headers: { ...headers, Range: 'bytes=0-1023' }, cache: 'no-store' })
         if (!probe.ok) throw Object.assign(new Error(await driveErrorText(probe)), { drive: true })
         const head = new Uint8Array(await probe.arrayBuffer())
         if (!/%PDF-/.test(String.fromCharCode(...head.slice(0, 1024))))
@@ -209,7 +216,7 @@ export default function PdfReader({
         try {
           d = await open(attempt > 0)
         } catch (e) {
-          if ((e as { drive?: boolean }).drive || cancelled) throw e
+          if ((e as { drive?: boolean }).drive || /^Drive/.test((e as Error).name) || cancelled) throw e
           // Lỗi cấu trúc PDF: thử lại một lần với địa chỉ mới, bỏ qua bộ nhớ đệm.
           void t.task?.destroy()
           d = await open(true)
@@ -227,8 +234,9 @@ export default function PdfReader({
         })
       } catch (e) {
         if (cancelled) return
+        if (e instanceof DriveBlocked) return onBlockedRef.current()
         const msg = (e as Error).message
-        setError((e as { drive?: boolean }).drive ? msg : /fetch|network|load failed/i.test(msg) ? 'Không kết nối được tới Google Drive. Kiểm tra mạng rồi thử lại.' : `Không mở được tệp PDF: ${msg}`)
+        setError((e as { drive?: boolean }).drive || (e as Error).name === 'DriveOffline' ? msg : /fetch|network|load failed/i.test(msg) ? 'Không kết nối được tới Google Drive. Kiểm tra mạng rồi thử lại.' : `Không mở được tệp PDF: ${msg}`)
       }
     })()
     return () => {

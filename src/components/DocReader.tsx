@@ -1,3 +1,4 @@
+import { driveFetch } from '../data/driveFetch'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { driveErrorText, driveExportUrl, driveMediaUrl, type DocKind } from '../data/configStore'
 import { placeKey } from '../data/lastPage'
@@ -97,7 +98,7 @@ export default function DocReader({
     ;(async () => {
       try {
         const url = kind === 'gdoc' ? driveExportUrl(fileId, apiKey) : driveMediaUrl(fileId, apiKey)
-        const res = await fetch(url, { headers: JSON.parse(headerKey) as Record<string, string> })
+        const res = await driveFetch(url, { headers: JSON.parse(headerKey) as Record<string, string> })
         if (!res.ok) throw new Error(await driveErrorText(res))
         let out: string
         if (kind === 'docx') {

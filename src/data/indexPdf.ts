@@ -1,3 +1,4 @@
+import { driveFetch } from './driveFetch'
 import { driveErrorText, driveHeaders, driveMediaUrl } from './configStore'
 import { extractPdfText, type BookText } from './pdfText'
 import { openPdf } from './pdfjs'
@@ -11,7 +12,7 @@ export async function readPdfText(
 ): Promise<BookText> {
   const url = driveMediaUrl(file.fileId, key)
   const headers = driveHeaders(file.fileId, file.resourceKey)
-  const probe = await fetch(url, { headers: { ...headers, Range: 'bytes=0-1023' }, cache: 'no-store' })
+  const probe = await driveFetch(url, { headers: { ...headers, Range: 'bytes=0-1023' }, cache: 'no-store' })
   if (!probe.ok) throw new Error(await driveErrorText(probe))
   await probe.body?.cancel()
   const task = openPdf(url, headers)

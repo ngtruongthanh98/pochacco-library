@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { drivePreviewUrl, driveViewUrl } from '../data/drive'
 import type { Book, EbookHolding } from '../types/book'
+import { recentlyBlocked, setBlocked } from '../data/driveFetch'
 import { docKind, driveFileMeta, driveHeaders, driveMediaUrl, readerKind, type DriveMeta } from '../data/configStore'
 import type { Excerpt } from '../types/excerpt'
 import { openedAtPage, writePlace, type PlaceKind } from '../data/lastPage'
@@ -76,6 +77,17 @@ export default function EbookReader({
   const [printPage, setPrintPage] = useState('')
   const [loaded, setLoaded] = useState(false)
   const [slow, setSlow] = useState(false)
+  /** Đang xem tạm bằng Drive vì Google chặn tải tệp */
+  const [blocked, setBlockedNote] = useState(false)
+  const showBlocked = () => {
+    setBlockedNote(true)
+    setMode('drive')
+  }
+  const openOwn = () => {
+    setBlocked(false)
+    setBlockedNote(false)
+    setMode(({ pdf: 'pdfjs', book: 'book', doc: 'doc' } as const)[readerKind(meta!)!])
+  }
   const id = holding.fileId!
   const rk = holding.resourceKey
   const offset = holding.pageOffset ?? 0
@@ -89,6 +101,8 @@ export default function EbookReader({
         if (cancelled) return
         setMeta(m)
         const k = readerKind(m)
+        // EPUB, MOBI thì Drive không xem được, nên vẫn để trình đọc của ứng dụng thử và báo rõ.
+        if (k === 'pdf' && recentlyBlocked()) return showBlocked()
         setMode(k === 'pdf' ? 'pdfjs' : k === 'book' ? 'book' : k === 'doc' ? 'doc' : 'drive')
       })
       .catch((e: Error) => {
@@ -131,7 +145,7 @@ export default function EbookReader({
           </div>
         </div>
         {hasKey && meta && readerKind(meta) && (
-          <button className="link reader-switch" onClick={() => setMode(mode === 'drive' ? ({ pdf: 'pdfjs', book: 'book', doc: 'doc' } as const)[readerKind(meta)!] : 'drive')}>
+          <button className="link reader-switch" onClick={() => (mode === 'drive' ? openOwn() : setMode('drive'))}>
             {mode === 'drive' ? 'Xem bằng trình đọc của ứng dụng' : 'Xem bằng Google Drive'}
           </button>
         )}
@@ -147,6 +161,14 @@ export default function EbookReader({
         </a>
       </header>
 
+      {blocked && mode === 'drive' && (
+        <p className="reader-note reader-blocked" role="status">
+          Google đang tạm chặn tải tệp từ mạng này vì có quá nhiều lượt tải, nên sách mở bằng trình xem Google Drive. Tệp không hỏng; thường tự hết sau một thời gian.{' '}
+          <button type="button" className="link" onClick={openOwn}>
+            Thử lại trình đọc của ứng dụng
+          </button>
+        </p>
+      )}
       {mode === 'detect' ? (
         <div className="reader-frame pdfjs">
           <div className="reader-loading">Đang kiểm tra tệp trên Google Drive…</div>
@@ -225,6 +247,7 @@ export default function EbookReader({
               fileId={id}
               offset={offset}
               onFallback={() => setMode('drive')}
+              onBlocked={showBlocked}
               onPlace={(p, total) =>
                 note('pdf', String(p), holding.pageOffset !== undefined && p > offset ? `trang ${p - offset}` : `trang ${p}/${total} của tệp`, p / total)
               }

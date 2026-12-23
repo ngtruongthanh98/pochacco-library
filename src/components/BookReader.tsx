@@ -1,3 +1,4 @@
+import { driveFetch } from '../data/driveFetch'
 import { useEffect, useRef, useState } from 'react'
 import 'foliate-js/view.js'
 import { driveErrorText } from '../data/configStore'
@@ -85,7 +86,7 @@ export default function BookReader({
     ;(async () => {
       let blob: Blob
       try {
-        const res = await fetch(url, { headers })
+        const res = await driveFetch(url, { headers })
         if (!res.ok) throw new Error(await driveErrorText(res))
         const total = Number(res.headers.get('content-length')) || 0
         if (res.body) {
