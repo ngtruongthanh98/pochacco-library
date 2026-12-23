@@ -1682,7 +1682,7 @@ export default function App() {
               </button>
               <button onClick={() => { setSaved(null); setNotice(null); setPrefill(null); setAdding(true) }}>+ Thêm sách</button>
               <button className={selecting ? '' : 'secondary'} onClick={() => setSelecting(!selecting)} aria-pressed={selecting}>
-                {selecting ? 'Xong, thôi chọn' : 'Chọn sách để trích dẫn'}
+                {selecting ? 'Xong, thôi chọn' : 'Chọn để trích dẫn'}
               </button>
             </div>
             {selecting && (

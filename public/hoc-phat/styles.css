@@ -387,3 +387,8 @@ main{padding:18px 14px 55px}.intro-grid,.reader-grid,.research-grid{grid-templat
 @media(max-width:600px){.canon-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .canon-cards a{min-width:0;overflow-wrap:anywhere}
 @media(max-width:359px){#section-nav a{font-size:.6875rem;letter-spacing:-.03em;padding-inline:0}}
+
+/* Safari iPhone tự phóng to trang khi chạm ô nhập có chữ dưới 16px */
+@supports (-webkit-touch-callout: none) {
+  input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea { font-size: max(16px, 1em) !important; }
+}

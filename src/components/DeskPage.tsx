@@ -486,7 +486,7 @@ function Writer({ desk, list, books, excerpts, actions, onPatch, onOpenBook, upd
               update((d) => ({ ...d, sections: xs }))
               setActive(xs[0].id)
             }}>
-              Mẫu {t.name.toLowerCase()}
+              Mẫu {t.name[0].toLowerCase() + t.name.slice(1)}
             </button>
           ))}
           <button className="secondary small-btn" onClick={() => setPaste('')}>

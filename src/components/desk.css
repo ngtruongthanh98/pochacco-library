@@ -103,7 +103,9 @@ label.desk-lab:has(textarea) { display: grid; gap: 4px; }
   .desk-secs > li.on { margin-left: 0; }
   .desk-edit { padding: 10px; }
   .desk-count { margin-left: 0; }
-  .desk-new > button { width: 100%; }
+  .desk-new { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .desk-new > .grow, .desk-new > button { grid-column: 1 / -1; }
+  .desk-meta > .grow { grid-column: 1 / -1; }
 }
 .desk-lab textarea { font-weight: 400; color: var(--ink); font-size: 0.95rem; }
 .desk .back { justify-self: start; }
@@ -113,9 +115,10 @@ label.desk-lab:has(select) { display: flex; flex-wrap: wrap; gap: 6px; align-ite
 label.desk-lab select { font-weight: 400; color: var(--ink); width: auto; }
 .desk .desk-h { flex-basis: 120px; }
 @media (max-width: 640px) {
-  .desk-meta { display: grid; grid-template-columns: 1fr 1fr; align-items: end; }
+  .desk-meta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; }
   .desk-info .desk-meta input[type="number"] { width: 100%; }
   .desk-tabs button { padding: 9px 9px; flex: 1 0 auto; }
   .desk-picker .desk-row > .grow { flex-basis: 140px; }
 }
 @media (max-width: 640px) { .desk-tabs button { padding: 9px 7px; font-size: 0.93rem; } }
+.desk-new :is(input, select, button), .desk-meta :is(input, select) { height: 46px; }

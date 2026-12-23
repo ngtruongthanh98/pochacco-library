@@ -309,8 +309,9 @@ export function Settings({
                 {open.has(g.id) ? '▾' : '▸'}
               </button>
               {nameCell(g.id, g.label, 'tax-name group')}
-              <span className="tax-count">{g.items.length} mục · </span>
-              <span className="tax-count">{countOf(g.items.map((c) => c.id))} sách</span>
+              <span className="tax-count">
+                {g.items.length} mục · {countOf(g.items.map((c) => c.id))} sách
+              </span>
               <div className="tax-tools">
                 <button className="icon-btn" aria-label="Chuyển nhóm lên" disabled={gi === 0} onClick={() => setDraft((d) => move(d, gi, -1))}>↑</button>
                 <button className="icon-btn" aria-label="Chuyển nhóm xuống" disabled={gi === draft.length - 1} onClick={() => setDraft((d) => move(d, gi, 1))}>↓</button>

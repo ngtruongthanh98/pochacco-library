@@ -197,6 +197,7 @@ label.button.file input { display: none; }
 
 /* Quét mã vạch */
 .toolbar { gap: 8px; flex-wrap: wrap; }
+@media (min-width: 601px) { .toolbar button { padding-left: 12px; padding-right: 12px; font-size: 0.9rem; } }
 .scanner { display: grid; gap: 10px; }
 .viewfinder { position: relative; aspect-ratio: 4 / 3; max-height: 46vh; width: 100%; margin: 0 auto; border-radius: 14px; overflow: hidden; background: #2a1d17; }
 .viewfinder video { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -411,7 +412,7 @@ a.drive-link { margin-left: 6px; font-size: 0.85rem; font-weight: 600; color: va
   .toolbar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .toolbar button { width: 100%; padding-left: 8px; padding-right: 8px; }
   .toolbar button:not(.secondary) { grid-column: 1 / -1; order: -1; }
-  .toolbar button:nth-child(3) { grid-column: 1 / -1; }
+  .toolbar button { font-size: 0.92rem; }
 }
 
 .list-controls { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
@@ -692,6 +693,7 @@ picture { display: contents; }
 /* Chọn sách để trích dẫn */
 .book { position: relative; }
 .book.selecting { cursor: copy; }
+.book.selecting .title { padding-right: 32px; }
 .book.picked { outline: 2.5px solid var(--olive); outline-offset: -2px; background: #f4f6e8; }
 .pick-box { position: absolute; top: 8px; right: 8px; z-index: 2; width: 28px; height: 28px; padding: 0; border-radius: 8px; background: #fff; border: 2px solid var(--line); color: #fff; font-weight: 800; font-size: 1rem; line-height: 1; }
 .pick-box.on { background: var(--olive); border-color: var(--olive); }
@@ -706,7 +708,8 @@ picture { display: contents; }
 .refs { display: grid; gap: 12px; }
 .refs h2 { margin: 0; }
 .refs-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-.refs-head-actions { display: flex; gap: 12px; align-items: center; }
+.refs-head-actions { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.refs-head-actions button { white-space: nowrap; }
 .refs-styles { flex-wrap: wrap; }
 .refs-note, .refs-opt { margin: 0; }
 .refs-warn { padding: 10px 14px; border-radius: 14px; background: #fff6dc; border: 1.5px solid var(--gold); }
@@ -1523,6 +1526,23 @@ main:has(.kn) { max-width: 1040px; }
 .tq-groups { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; }
 .tq-groups li { display: flex; justify-content: space-between; gap: 12px; }
 .tq-skip { margin-top: 6px; overflow-wrap: anywhere; }
-.tq-chip { position: fixed; left: 12px; bottom: 14px; z-index: 40; padding: 8px 14px; border-radius: 999px; font-size: 0.86rem; background: var(--olive); color: var(--cream); box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+.tq-chip { position: fixed; left: 12px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 40; padding: 8px 14px; border-radius: 999px; font-size: 0.86rem; background: var(--olive); color: var(--cream); box-shadow: 0 4px 14px rgba(0,0,0,.2); }
 .tq-chip:hover { background: #4a4820; }
 .tq-chip.paused { background: var(--gold); color: var(--ink); }
+
+/* Chữ gợi ý dài thì kết bằng dấu ba chấm thay vì bị cắt ngang chữ */
+input:placeholder-shown { text-overflow: ellipsis; }
+/* Ô ngày: trình duyệt nào cũng cao bằng các ô bên cạnh và không rộng hơn chỗ của nó */
+input[type="date"] { min-width: 0; max-width: 100%; }
+label > input[type="date"], label > select { min-height: 44px; box-sizing: border-box; }
+
+/* Chỉ Safari trên iPhone, iPad */
+@supports (-webkit-touch-callout: none) {
+  /* Safari giữ bề rộng riêng cho ô ngày nên đè lên ô bên cạnh; bỏ dáng mặc định thì theo đúng khung. */
+  input[type="date"] { -webkit-appearance: none; appearance: none; position: relative; }
+  input[type="date"]::-webkit-date-and-time-value { text-align: left; margin: 0; min-height: 1.4em; }
+  /* Ô ngày trống không hiện chữ gì, nên nhắc để biết đó là ô ngày. */
+  input[type="date"][value=""]:not([name])::before { content: "Chọn ngày"; color: #a3948a; position: absolute; left: 12px; top: 50%; transform: translateY(-50%); }
+  /* Ô nhập chữ dưới 16px thì Safari tự phóng to cả trang khi chạm vào. */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea { font-size: max(16px, 1em) !important; }
+}
