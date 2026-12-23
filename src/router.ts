@@ -22,7 +22,7 @@ import { CATALOG_FILTERS, readCatalogFilters, writeCatalogFilters, type CatalogF
 export type ScanMode = 'one' | 'shelf' | 'ebooks'
 
 export type Route = {
-  page: 'library' | 'stats' | 'settings' | 'quotes' | 'games' | 'refs' | 'people' | 'suggest' | 'shelves' | 'series' | 'texts' | 'philosophy' | 'history' | 'culture' | 'marxism' | 'southern' | 'vietnam' | 'world' | 'topics'
+  page: 'library' | 'stats' | 'settings' | 'quotes' | 'games' | 'refs' | 'people' | 'suggest' | 'shelves' | 'series' | 'texts' | 'philosophy' | 'history' | 'culture' | 'marxism' | 'southern' | 'vietnam' | 'world' | 'politics' | 'ai' | 'topics'
   openId: string | null
   editing: boolean
   reading: number | null
@@ -89,7 +89,7 @@ export const EMPTY_ROUTE: Route = {
 }
 
 /** Các chuyên trang và địa chỉ của chúng */
-export const KNOWLEDGE_SLUG = { philosophy: 'triet-hoc', history: 'lich-su', culture: 'van-hoa', marxism: 'mac-lenin', southern: 'dat-nam-bo', vietnam: 'dia-ly-viet-nam', world: 'dia-ly-the-gioi' } as const
+export const KNOWLEDGE_SLUG = { philosophy: 'triet-hoc', history: 'lich-su', culture: 'van-hoa', marxism: 'mac-lenin', southern: 'dat-nam-bo', vietnam: 'dia-ly-viet-nam', world: 'dia-ly-the-gioi', politics: 'chinh-tri', ai: 'ai-cong-nghe' } as const
 export type KnowledgePageId = keyof typeof KNOWLEDGE_SLUG
 export const isKnowledgePage = (p: string): p is KnowledgePageId => p in KNOWLEDGE_SLUG
 

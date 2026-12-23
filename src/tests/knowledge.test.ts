@@ -93,12 +93,14 @@ test('gộp tiến độ học: lần đổi sau thắng', () => {
   expect(mergeLearned({ a: { on: true, at: '1' }, b: { on: true, at: '3' } }, { a: { on: false, at: '2' }, b: { on: false, at: '2' } })).toEqual({ a: { on: false, at: '2' }, b: { on: true, at: '3' } })
 })
 test('địa chỉ chuyên trang', () => {
-  for (const h of ['#/triet-hoc', '#/triet-hoc/kant', '#/lich-su/mach/giu-nuoc', '#/lich-su/on', '#/van-hoa/mach/khmer', '#/mac-lenin/hang-hoa', '#/chuyen-trang', '#/dat-nam-bo/chua-doi', '#/dia-ly-viet-nam/vn-hoang-sa', '#/dia-ly-the-gioi/mach/cua-ngo']) expect(formatRoute(parseRoute(h))).toBe(h)
+  for (const h of ['#/triet-hoc', '#/triet-hoc/kant', '#/lich-su/mach/giu-nuoc', '#/lich-su/on', '#/van-hoa/mach/khmer', '#/mac-lenin/hang-hoa', '#/chuyen-trang', '#/dat-nam-bo/chua-doi', '#/dia-ly-viet-nam/vn-hoang-sa', '#/dia-ly-the-gioi/mach/cua-ngo', '#/chinh-tri/ct-asean', '#/ai-cong-nghe/mach/marx-feenberg']) expect(formatRoute(parseRoute(h))).toBe(h)
 })
 
 test('mỗi chuỗi khái niệm chính đi theo mục có thật; hai khái niệm liền nhau đều có trong sơ đồ', () => {
-  const ids = new Set(MARXISM.items.map((i) => i.id))
-  for (const s of MARXISM.spines!) for (const id of s.ids) expect(ids.has(id), id).toBe(true)
+  for (const k of PAGES) {
+    const ids = new Set(k.items.map((i) => i.id))
+    for (const s of k.spines ?? []) for (const id of s.ids) expect(ids.has(id), id).toBe(true)
+  }
 })
 test('chỗ dẫn tác phẩm gốc: tên tập, trang và tệp để mở', () => {
   expect(volumeTitle('M25 I')).toBe('C. Mác và Ph. Ăngghen Toàn tập - Tập 25 - Phần I')
