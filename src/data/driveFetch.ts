@@ -1,5 +1,6 @@
 // Tải nội dung tệp Drive. Khi một mạng tải nhiều, Google chặn tạm và trả trang "We're sorry" thiếu header CORS:
 // trình duyệt chỉ báo "Failed to fetch", giống hệt mất mạng. Phân biệt bằng cách hỏi thử thông tin tệp, thứ không bị chặn.
+import { googleToken, setToken, withAccount } from './googleAuth'
 
 export class DriveBlocked extends Error {
   constructor() {
@@ -51,6 +52,21 @@ export async function explainDriveFailure(url: string, headers: Record<string, s
 }
 
 export async function driveFetch(url: string, init: { headers?: Record<string, string>; cache?: RequestCache } = {}): Promise<Response> {
+  // Đã đăng nhập Google: tải bằng tài khoản. Không được thì thử lại bằng khóa API như cũ.
+  const mine = googleToken()
+  if (mine) {
+    try {
+      const res = await fetch(withAccount(url, {}, mine).url, { ...init, headers: withAccount(url, init.headers ?? {}, mine).headers })
+      if (res.ok) {
+        setBlocked(false)
+        return res
+      }
+      if (res.status === 401 && googleToken() === mine) setToken(null)
+      await res.body?.cancel()
+    } catch {
+      /* bị chặn hoặc mất mạng: phần dưới sẽ phân biệt */
+    }
+  }
   let res: Response
   try {
     res = await fetch(url, init)

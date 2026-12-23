@@ -3,6 +3,8 @@ import { drivePreviewUrl, driveViewUrl } from '../data/drive'
 import type { Book, EbookHolding } from '../types/book'
 import { recentlyBlocked, setBlocked } from '../data/driveFetch'
 import { docKind, driveFileMeta, driveHeaders, driveMediaUrl, readerKind, type DriveMeta } from '../data/configStore'
+import { googleToken, useGoogle } from '../data/googleAuth'
+import { GoogleSignIn } from './GoogleSignIn'
 import type { Excerpt } from '../types/excerpt'
 import { openedAtPage, writePlace, type PlaceKind } from '../data/lastPage'
 import type { Place } from '../data/reading'
@@ -21,6 +23,7 @@ export default function EbookReader({
   holding,
   onClose,
   driveApiKey,
+  googleClientId,
   allTopics = [],
   excerptActions,
   onOpenSettings,
@@ -31,6 +34,8 @@ export default function EbookReader({
   holding: EbookHolding
   onClose: () => void
   driveApiKey?: string
+  /** Có thì mời đăng nhập Google khi bị chặn tải */
+  googleClientId?: string
   allTopics?: string[]
   excerptActions?: ExcerptActions
   onOpenSettings?: () => void
@@ -88,6 +93,7 @@ export default function EbookReader({
     setBlockedNote(false)
     setMode(({ pdf: 'pdfjs', book: 'book', doc: 'doc' } as const)[readerKind(meta!)!])
   }
+  const signedIn = useGoogle() !== null
   const id = holding.fileId!
   const rk = holding.resourceKey
   const offset = holding.pageOffset ?? 0
@@ -102,7 +108,7 @@ export default function EbookReader({
         setMeta(m)
         const k = readerKind(m)
         // EPUB, MOBI thì Drive không xem được, nên vẫn để trình đọc của ứng dụng thử và báo rõ.
-        if (k === 'pdf' && recentlyBlocked()) return showBlocked()
+        if (k === 'pdf' && recentlyBlocked() && !googleToken()) return showBlocked()
         setMode(k === 'pdf' ? 'pdfjs' : k === 'book' ? 'book' : k === 'doc' ? 'doc' : 'drive')
       })
       .catch((e: Error) => {
@@ -164,8 +170,14 @@ export default function EbookReader({
       {blocked && mode === 'drive' && (
         <p className="reader-note reader-blocked" role="status">
           Google đang tạm chặn tải tệp từ mạng này vì có quá nhiều lượt tải, nên sách mở bằng trình xem Google Drive. Tệp không hỏng; thường tự hết sau một thời gian.{' '}
+          {googleClientId && !signedIn && (
+            <>
+              <GoogleSignIn clientId={googleClientId} className="link" label="Đăng nhập Google để đọc bằng tài khoản của bạn" onDone={openOwn} />{' '}
+              hoặc{' '}
+            </>
+          )}
           <button type="button" className="link" onClick={openOwn}>
-            Thử lại trình đọc của ứng dụng
+            {googleClientId && !signedIn ? 'thử lại trình đọc của ứng dụng' : 'Thử lại trình đọc của ứng dụng'}
           </button>
         </p>
       )}
@@ -245,6 +257,7 @@ export default function EbookReader({
               url={driveMediaUrl(id, driveApiKey)}
               headers={driveHeaders(id, rk)}
               fileId={id}
+              bytes={meta?.size}
               offset={offset}
               onFallback={() => setMode('drive')}
               onBlocked={showBlocked}

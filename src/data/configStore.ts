@@ -29,7 +29,8 @@ export async function writeConfigFile(cfg: StoreConfig, name: string, data: unkn
   return ((await res.json()) as { content: { sha: string } }).content.sha
 }
 
-export type ReaderConfig = { driveApiKey?: string }
+/** googleClientId: mã ứng dụng (công khai) để đăng nhập Google khi tải sách */
+export type ReaderConfig = { driveApiKey?: string; googleClientId?: string }
 
 /** Địa chỉ tải nội dung tệp Drive qua API (hỗ trợ CORS và tải từng đoạn). Tệp phải chia sẻ "Bất kỳ ai có đường liên kết". */
 export const driveMediaUrl = (fileId: string, key: string) =>

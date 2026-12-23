@@ -42,6 +42,7 @@ import type { Excerpt } from './types/excerpt'
 import { QuoteToolsContext, type QuoteTools } from './data/quoteContext'
 import { openAtPage } from './data/lastPage'
 import { forgetLearning } from './data/learning'
+import { googleSignOut } from './data/googleAuth'
 import { forgetDesks } from './data/deskStore'
 import { buildIndex } from './search/searchIndex'
 import { duplicateDraft, editionDraft } from './data/duplicate'
@@ -529,6 +530,7 @@ export default function App() {
     forgetReading()
     forgetLearning()
     forgetDesks()
+    googleSignOut()
     forgetRefLists()
     replaceNext()
     setConfirmLogout(false)
@@ -1019,6 +1021,7 @@ export default function App() {
                 onStarted={() => setTextQuery('')}
                 onScope={setTextScope}
                 driveApiKey={readerCfg.driveApiKey}
+                googleClientId={readerCfg.googleClientId}
                 allTopics={allTopics}
                 excerptActions={excerptActions}
                 onOpenBook={(b) => {
@@ -2186,6 +2189,7 @@ export default function App() {
           resume={shelf.books[openBook.id]?.status === 'reading' ? shelf.books[openBook.id].place : undefined}
           onPlace={(p) => shelf.setPlace(openBook.id, openBook.title, p)}
           driveApiKey={readerCfg.driveApiKey}
+          googleClientId={readerCfg.googleClientId}
           allTopics={allTopics}
           excerptActions={excerptActions}
           onOpenSettings={() => {

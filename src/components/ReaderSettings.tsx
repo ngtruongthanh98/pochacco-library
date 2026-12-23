@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { testDriveKey, writeConfigFile, type ReaderConfig } from '../data/configStore'
 import type { StoreConfig } from '../data/githubStore'
+import { GoogleAccount } from './GoogleSignIn'
 import type { Book } from '../types/book'
 
 export function ReaderSettings({
@@ -40,7 +41,8 @@ export function ReaderSettings({
           warn = ` Lưu ý: tệp “${sample.b.title}” chưa chia sẻ bằng đường liên kết nên chưa đọc được.`
         }
       }
-      const next: ReaderConfig = k ? { driveApiKey: k } : {}
+      const { driveApiKey: _old, ...rest } = config
+      const next: ReaderConfig = k ? { ...rest, driveApiKey: k } : rest
       const newSha = await writeConfigFile(cfg, 'reader', next, sha, k ? 'Cập nhật khóa Google Drive API cho trình đọc' : 'Gỡ khóa Google Drive API')
       onSaved(next, newSha)
       setMsg({ ok: true, text: k ? (warn ? `Đã lưu khóa.${warn}` : sample ? `Đã lưu. Khóa đọc được tệp “${sample.b.title}”.` : 'Đã lưu khóa.') : 'Đã gỡ khóa. Trình đọc quay về dùng Google Drive.' })
@@ -77,6 +79,7 @@ export function ReaderSettings({
           </button>
         </div>
       </label>
+      {config.googleClientId && <GoogleAccount clientId={config.googleClientId} />}
       {msg && <p className={msg.ok ? 'ok-text' : 'error'}>{msg.text}</p>}
       <details className="howto">
         <summary>Cách tạo khóa (miễn phí, khoảng 5 phút)</summary>

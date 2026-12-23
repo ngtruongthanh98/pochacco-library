@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { CATEGORY_GROUPS } from '../data/categories'
 import { quoteWithCite } from '../data/cite'
+import { useGoogle } from '../data/googleAuth'
+import { GoogleSignIn } from './GoogleSignIn'
 import type { StoreConfig } from '../data/githubStore'
 import { openAtPage } from '../data/lastPage'
 import { bookSeries, compareSeriesEntries } from '../data/series'
@@ -41,6 +43,7 @@ export default function TextSearch({
   startQuery,
   onStarted,
   driveApiKey,
+  googleClientId,
   allTopics,
   excerptActions,
   onOpenBook,
@@ -55,6 +58,7 @@ export default function TextSearch({
   startQuery: string
   onStarted: () => void
   driveApiKey?: string
+  googleClientId?: string
   allTopics: string[]
   excerptActions: ExcerptActions
   onOpenBook: (b: Book) => void
@@ -416,6 +420,7 @@ export default function TextSearch({
           only={only}
           entries={entries}
           driveApiKey={driveApiKey}
+          googleClientId={googleClientId}
           onSettings={onSettings}
           onAdded={(e) => {
             setEntries((m) => new Map(m).set(e.fileId, e))
@@ -434,6 +439,7 @@ function AddTexts({
   only,
   entries,
   driveApiKey,
+  googleClientId,
   onSettings,
   onAdded,
 }: {
@@ -442,9 +448,11 @@ function AddTexts({
   only?: Book
   entries: Map<string, TextEntry>
   driveApiKey?: string
+  googleClientId?: string
   onSettings: () => void
   onAdded: (e: TextEntry) => void
 }) {
+  const signedIn = useGoogle() !== null
   const [filter, setFilter] = useState('')
   const [state, setState] = useState<{ i: number; n: number; title: string; page: number; pages: number } | null>(null)
   const [log, setLog] = useState<{ id: string; title: string; error?: string }[]>([])
@@ -521,6 +529,11 @@ function AddTexts({
         </div>
       ) : (
         <>
+          {googleClientId && !signedIn && (
+            <p className="small">
+              Thêm nhiều cuốn một lúc dễ bị Google chặn. <GoogleSignIn clientId={googleClientId} className="link" label="Đăng nhập Google" /> để tải bằng tài khoản của bạn.
+            </p>
+          )}
           {!only && (
             <input type="search" value={filter} onChange={(e) => setFilter(e.target.value)} placeholder={`Tìm trong ${vi(left.length)} cuốn PDF chưa thêm: nhan đề, bộ sách, tác giả…`} aria-label="Lọc sách chưa thêm" />
           )}

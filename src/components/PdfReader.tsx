@@ -3,7 +3,8 @@ import { TextLayer, type PDFDocumentProxy, type RenderTask } from 'pdfjs-dist'
 import './pdf-textlayer.css'
 import { driveErrorText } from '../data/configStore'
 import { DriveBlocked, driveFetch } from '../data/driveFetch'
-import { openPdf } from '../data/pdfjs'
+import { googleToken } from '../data/googleAuth'
+import { openPdf, openPdfByAccount } from '../data/pdfjs'
 import { lastPageKey } from '../data/lastPage'
 
 const MB = 1024 * 1024
@@ -113,6 +114,7 @@ export default function PdfReader({
   url,
   headers,
   fileId,
+  bytes,
   offset,
   onFallback,
   onBlocked,
@@ -124,6 +126,8 @@ export default function PdfReader({
   headers?: Record<string, string>
   fileId: string
   /** Trang PDF = trang in + offset */
+  /** Dung lượng tệp, để tải từng đoạn bằng tài khoản Google */
+  bytes?: number
   offset: number
   onFallback: () => void
   /** Google đang chặn tải tệp từ mạng này */
@@ -196,6 +200,12 @@ export default function PdfReader({
   useEffect(() => {
     let cancelled = false
     const t: { task: ReturnType<typeof openPdf> | null } = { task: null }
+    // Mất kết nối khi đang đọc dở (chỉ khi tải bằng tài khoản; đường kia PDF.js tự báo).
+    const broken = (e: Error) => {
+      if (cancelled) return
+      if (e instanceof DriveBlocked) onBlockedRef.current()
+      else setError(e.message)
+    }
     ;(async () => {
       const open = async (bust: boolean) => {
         const u = bust ? `${url}${url.includes('?') ? '&' : '?'}nocache=${Date.now()}` : url
@@ -206,7 +216,7 @@ export default function PdfReader({
         if (!/%PDF-/.test(String.fromCharCode(...head.slice(0, 1024))))
           throw Object.assign(new Error('Google Drive không trả về nội dung PDF (có thể tệp vượt hạn mức tải hoặc cần xác nhận quét virus).'), { drive: true })
         if (cancelled) return null
-        const task = openPdf(u, headers)
+        const task = googleToken() && bytes ? openPdfByAccount(u, bytes, headers, broken) : openPdf(u, headers)
         t.task = task
         task.onProgress = (pr: { loaded: number; total: number }) => !cancelled && setProgress(pr)
         return task.promise
