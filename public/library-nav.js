@@ -23,7 +23,7 @@
   // Mục hiện kèm biểu tượng ngay cả trên máy tính (như thiết kế cũ).
   const deskIcon = new Set(['games', 'settings'])
   // Các trang con của mục Chuyên trang.
-  const topicPages = new Set(['philosophy', 'marxism', 'history', 'culture', 'southern', 'vietnam', 'world', 'politics', 'ai'])
+  const topicPages = new Set(['philosophy', 'marxism', 'history', 'culture', 'southern', 'vietnam', 'world', 'politics', 'ai', 'labor'])
   const DOTS = 'M5 12h.01m7 0h.01m7 0h.01'
   const svg = 'http://www.w3.org/2000/svg'
 

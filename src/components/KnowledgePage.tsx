@@ -14,6 +14,7 @@ import { foldVi } from '../search/normalizeVi'
 import { nameToString, type Book } from '../types/book'
 import type { Excerpt } from '../types/excerpt'
 import Cover from './Cover'
+import { AddToPaper, Gaps, Need, Stances } from './KnowledgeExtras'
 
 const RegionMap = lazy(() => import('./RegionMap'))
 const GeoMap = lazy(() => import('./GeoMap'))
@@ -40,7 +41,7 @@ const hitsOf = (k: Knowledge, item: KnowledgeItem, books: Book[]) => {
   let m = hitCache.get(books)
   if (!m) hitCache.set(books, (m = new Map()))
   let h = m.get(item.id)
-  if (!h) m.set(item.id, (h = booksFor(item, books, k.group)))
+  if (!h) m.set(item.id, (h = booksFor(item, books, k.group, k.also)))
   return h
 }
 
@@ -213,12 +214,16 @@ function Overview(s: Shared) {
         </div>
       ))}
 
+      {k.stances && <Stances k={k} onItem={go} />}
+
       <h3>Sơ đồ</h3>
       <TimeMap {...s} counts={counts} />
 
+      {k.items.some((i) => i.need) && <Gaps k={k} books={books} counts={counts} onItem={go} />}
+
       <h3>Tra theo tên</h3>
       <div className="kn-find">
-        <input className="search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={{ 'triet-hoc': 'Tên, tác phẩm, khái niệm…', 'lich-su': 'Tên, sự kiện, nhân vật…', 'van-hoa': 'Tộc người, lễ hội, phong tục…', 'mac-lenin': 'Khái niệm, tác giả, tác phẩm…', 'dat-nam-bo': 'Tỉnh, chùa, nhân vật…', 'dia-ly-viet-nam': 'Tỉnh, đảo, núi, sông…', 'dia-ly-the-gioi': 'Khu vực, đại dương, tác giả…', 'chinh-tri': 'Thuyết, hiệp định, tổ chức…', 'ai-cong-nghe': 'Khái niệm, tác giả, tác phẩm…' }[k.key]} aria-label="Tìm trong chuyên trang" />
+        <input className="search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={{ 'triet-hoc': 'Tên, tác phẩm, khái niệm…', 'lich-su': 'Tên, sự kiện, nhân vật…', 'van-hoa': 'Tộc người, lễ hội, phong tục…', 'mac-lenin': 'Khái niệm, tác giả, tác phẩm…', 'dat-nam-bo': 'Tỉnh, chùa, nhân vật…', 'dia-ly-viet-nam': 'Tỉnh, đảo, núi, sông…', 'dia-ly-the-gioi': 'Khu vực, đại dương, tác giả…', 'chinh-tri': 'Thuyết, hiệp định, tổ chức…', 'ai-cong-nghe': 'Khái niệm, tác giả, tác phẩm…', 'lao-dong-ngon-ngu': 'Tên, tác phẩm, khái niệm…' }[k.key]} aria-label="Tìm trong chuyên trang" />
         <div className="topic-cloud" role="group" aria-label="Nhóm">
           <button type="button" className={`fmt-pill${lane ? '' : ' active'}`} onClick={() => setLane('')}>
             Tất cả
@@ -408,7 +413,7 @@ function ItemView({ onPage, onRead, k, item, byId, go, has, toggle, books, excer
   const w = useWiki(item.id)
   const hits = useMemo(() => hitsOf(k, item, books), [k, item, books])
   const lane = k.lanes.find((l) => l.id === item.lane)!
-  const base = useMemo(() => (hits.length < 5 ? backgroundBooks(lane.words, books, k.group, hits) : []), [hits, lane, books, k])
+  const base = useMemo(() => (hits.length < 5 ? backgroundBooks(lane.words, books, k.group, hits, k.also) : []), [hits, lane, books, k])
   const timed = k.ticks.length > 0
   const others = seeAlso(k.key, item.id)
   const [answer, setAnswer] = useState(false)
@@ -520,7 +525,7 @@ function ItemView({ onPage, onRead, k, item, byId, go, has, toggle, books, excer
       )}
 
       <section>
-        <h3>{{ 'triet-hoc': 'Tiếp nối và đối thoại', 'lich-su': 'Trước và sau', 'van-hoa': 'Nối với', 'mac-lenin': 'Từ đâu tới, dẫn tới đâu', 'dat-nam-bo': 'Nối với', 'dia-ly-viet-nam': 'Nối với', 'dia-ly-the-gioi': 'Nối với', 'chinh-tri': 'Từ đâu tới, dẫn tới đâu', 'ai-cong-nghe': 'Từ đâu tới, dẫn tới đâu' }[k.key]}</h3>
+        <h3>{{ 'triet-hoc': 'Tiếp nối và đối thoại', 'lich-su': 'Trước và sau', 'van-hoa': 'Nối với', 'mac-lenin': 'Từ đâu tới, dẫn tới đâu', 'dat-nam-bo': 'Nối với', 'dia-ly-viet-nam': 'Nối với', 'dia-ly-the-gioi': 'Nối với', 'chinh-tri': 'Từ đâu tới, dẫn tới đâu', 'ai-cong-nghe': 'Từ đâu tới, dẫn tới đâu', 'lao-dong-ngon-ngu': 'Tiếp nối và tranh luận' }[k.key]}</h3>
         <div className="kn-ego">
           <div className="side in">{before.length ? before.map(([a, , y]) => card(a, y)) : <p className="muted small">{timed ? 'Mở đầu một nhánh trong sơ đồ' : 'Điểm bắt đầu của một nhánh'}</p>}</div>
           <div className="mid">{item.name}</div>
@@ -576,6 +581,8 @@ function ItemView({ onPage, onRead, k, item, byId, go, has, toggle, books, excer
         <Shelf title="Sách liên quan" list={hits.filter((h) => !h.own)} cfg={cfg} onOpen={onOpenBook} />
         {hits.length === 0 && <p className="muted">Chưa thấy cuốn nào có tên này trong nhan đề hoặc chủ đề.</p>}
         <Shelf title="Sách nền để đọc trước" list={base} cfg={cfg} onOpen={onOpenBook} />
+        <Need item={item} books={books} />
+        <AddToPaper books={[...works.flatMap((w) => (w.book ? [w.book] : [])), ...hits.map((h) => h.book)]} />
         <button type="button" className="secondary small-btn" onClick={() => onSearchText(item.words?.[0] ?? item.people?.[0] ?? item.name)}>
           Tìm trong nội dung sách
         </button>

@@ -2,7 +2,6 @@ import { describe, expect, test } from 'vitest'
 import { mergeLearned } from '../data/learning'
 import { PAGES, pageOf, seeAlso } from '../knowledge'
 import { sourcesOf, volumeTitle } from '../knowledge/sources'
-import { MARXISM } from '../knowledge/marxism'
 import { KHMER, NAM_BO, SHORT, STAGES, UNITS } from '../knowledge/namBo'
 import { POINTS, SHAPES } from '../knowledge/namBoShapes'
 import { CULTURE } from '../knowledge/culture'
@@ -14,6 +13,7 @@ import { PHILOSOPHY } from '../knowledge/philosophy'
 import { QIDS } from '../knowledge/qids'
 import { formatRoute, parseRoute } from '../router'
 import { booksFor, findWork } from '../search/knowledgeBooks'
+import { missing } from '../components/KnowledgeExtras'
 import type { Book } from '../types/book'
 
 describe.each(PAGES)('dữ liệu chuyên trang $title', (k) => {
@@ -93,7 +93,7 @@ test('gộp tiến độ học: lần đổi sau thắng', () => {
   expect(mergeLearned({ a: { on: true, at: '1' }, b: { on: true, at: '3' } }, { a: { on: false, at: '2' }, b: { on: false, at: '2' } })).toEqual({ a: { on: false, at: '2' }, b: { on: true, at: '3' } })
 })
 test('địa chỉ chuyên trang', () => {
-  for (const h of ['#/triet-hoc', '#/triet-hoc/kant', '#/lich-su/mach/giu-nuoc', '#/lich-su/on', '#/van-hoa/mach/khmer', '#/mac-lenin/hang-hoa', '#/chuyen-trang', '#/dat-nam-bo/chua-doi', '#/dia-ly-viet-nam/vn-hoang-sa', '#/dia-ly-the-gioi/mach/cua-ngo', '#/chinh-tri/ct-asean', '#/ai-cong-nghe/mach/marx-feenberg']) expect(formatRoute(parseRoute(h))).toBe(h)
+  for (const h of ['#/triet-hoc', '#/triet-hoc/kant', '#/lich-su/mach/giu-nuoc', '#/lich-su/on', '#/van-hoa/mach/khmer', '#/mac-lenin/hang-hoa', '#/chuyen-trang', '#/dat-nam-bo/chua-doi', '#/dia-ly-viet-nam/vn-hoang-sa', '#/dia-ly-the-gioi/mach/cua-ngo', '#/chinh-tri/ct-asean', '#/ai-cong-nghe/mach/marx-feenberg', '#/lao-dong-ngon-ngu/ll-chi-dan', '#/lao-dong-ngon-ngu/mach/hoi-ai']) expect(formatRoute(parseRoute(h))).toBe(h)
 })
 
 test('mỗi chuỗi khái niệm chính đi theo mục có thật; hai khái niệm liền nhau đều có trong sơ đồ', () => {
@@ -105,7 +105,7 @@ test('mỗi chuỗi khái niệm chính đi theo mục có thật; hai khái ni�
 test('chỗ dẫn tác phẩm gốc: tên tập, trang và tệp để mở', () => {
   expect(volumeTitle('M25 I')).toBe('C. Mác và Ph. Ăngghen Toàn tập - Tập 25 - Phần I')
   expect(volumeTitle('L27')).toBe('V.I. Lênin Toàn tập - Tập 27')
-  for (const i of MARXISM.items) for (const [v, , pages, pdf] of i.src ?? []) expect(/^[ML]\d+( II?)?$/.test(v) && /^\d+(-\d+)?$/.test(pages) && pdf > 0, `${i.id} ${v}`).toBe(true)
+  for (const i of PAGES.flatMap((k) => k.items)) for (const [v, , pages, pdf] of i.src ?? []) expect(/^[ML]\d+( II?)?$/.test(v) && /^\d+(-\d+)?$/.test(pages) && pdf > 0, `${i.id} ${v}`).toBe(true)
   const book = { id: 'x', title: volumeTitle('M23'), status: 'owned', holdings: [{ kind: 'print' }, { kind: 'ebook', format: 'pdf', storage: 'gdrive', fileId: 'f' }] } as never
   const [a, b] = sourcesOf([['M23', 'c', '71-80', 41], ['M24', 'c', '45', 19]], [book])
   expect([a.at, a.fileId, a.shifted, b.book, b.at]).toEqual([1, 'f', true, undefined, -1])
@@ -141,4 +141,19 @@ describe('bản đồ địa lý', () => {
     for (const l of m.layers) for (const p of l.points ?? []) expect(!!m.points[p] && ids.has(m.pointItem?.[p]?.item ?? p), `${l.id}: ${p}`).toBe(true)
     for (const n of m.notes) if (n.item) expect(n.item.includes('/') ? GEO_VN.items.some((i) => i.id === n.item!.split('/')[1]) : ids.has(n.item), n.text).toBe(true)
   })
+})
+
+test('bảng lập trường: mỗi hàng là một mục có thật, đủ ô', () => {
+  for (const k of PAGES) {
+    const ids = new Set(k.items.map((i) => i.id))
+    for (const [id, ...cells] of k.stances?.rows ?? []) {
+      expect(ids.has(id), id).toBe(true)
+      expect(cells.length, id).toBe(k.stances!.heads.length)
+    }
+  }
+})
+test('tài liệu còn thiếu tự ẩn khi thư viện đã có', () => {
+  const item = PAGES.find((k) => k.key === 'lao-dong-ngon-ngu')!.items.find((i) => i.id === 'll-tomasello')!
+  expect(missing(item, [])).toHaveLength(1)
+  expect(missing(item, [{ id: 'x', title: 'Origins of Human Communication', holdings: [], categories: [] } as unknown as Book])).toHaveLength(0)
 })

@@ -11,8 +11,10 @@ export type QuoteTools = {
   papers: RefList[]
   /** Tạo bài viết mới, trả về id */
   newPaper: (name: string) => string
+  /** Thêm sách vào danh mục tài liệu của một bài */
+  addBooks: (paper: string, books: string[]) => void
   /** Mở sách đúng chỗ của trích dẫn */
   openSource: (book: Book, at: NonNullable<Excerpt['source']>) => void
 }
-export const QuoteToolsContext = createContext<QuoteTools>({ cfg: null, papers: [], newPaper: () => '', openSource: () => {} })
+export const QuoteToolsContext = createContext<QuoteTools>({ cfg: null, papers: [], newPaper: () => '', addBooks: () => {}, openSource: () => {} })
 export const useQuoteTools = () => useContext(QuoteToolsContext)

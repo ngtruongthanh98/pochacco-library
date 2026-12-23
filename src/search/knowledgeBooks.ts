@@ -51,13 +51,13 @@ const prepare = (books: Book[]) => {
 }
 
 /** `main` là nhóm chính của chuyên trang: sách thuộc nhóm này được xếp trước. */
-export function booksFor(item: KnowledgeItem, books: Book[], main: string): Hit[] {
+export function booksFor(item: KnowledgeItem, books: Book[], main: string, also: string[] = []): Hit[] {
   const who = keys(item.people ?? [])
   const what = pattern([...(item.people ?? []), ...(item.words ?? [])])
   const found: { h: Hit; group: string; order: number }[] = []
   for (const { row, authors, groups } of prepare(books)) {
     const own = who.length > 0 && authors.some((a) => isAuthor(a, who))
-    const field = own ? 'tác giả' : what && [...groups].some((g) => g === main || GROUPS.has(g)) ? (what.test(row.key.title) ? 'nhan đề' : what.test(row.key.subjects) ? 'chủ đề' : null) : null
+    const field = own ? 'tác giả' : what && [...groups].some((g) => g === main || GROUPS.has(g) || also.includes(g)) ? (what.test(row.key.title) ? 'nhan đề' : what.test(row.key.subjects) ? 'chủ đề' : null) : null
     if (!field) continue
     const score = (field === 'tác giả' ? 6 : field === 'nhan đề' ? 5 : 2) + (groups.has(main) ? 2 : 0) + (row.book.holdings.length ? 0.5 : 0)
     found.push({ h: { book: row.book, own, where: field, score, more: [] }, group: row.group, order: row.order })
@@ -80,7 +80,7 @@ export function findWork(title: string, books: Book[], hits: Hit[]): Book | unde
 }
 
 /** Sách nền của cả dòng, dùng khi mục có ít sách riêng. */
-export const backgroundBooks = (words: string[], books: Book[], main: string, skip: Hit[]): Hit[] => {
+export const backgroundBooks = (words: string[], books: Book[], main: string, skip: Hit[], also: string[] = []): Hit[] => {
   const seen = new Set(skip.flatMap((h) => [h.book.id, ...h.more.map((b) => b.id)]))
-  return booksFor({ id: '', name: '', lane: '', from: 0, line: '', wiki: '', words }, books, main).filter((h) => !seen.has(h.book.id)).slice(0, 8)
+  return booksFor({ id: '', name: '', lane: '', from: 0, line: '', wiki: '', words }, books, main, also).filter((h) => !seen.has(h.book.id)).slice(0, 8)
 }

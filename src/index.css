@@ -1350,7 +1350,7 @@ button.scan-chip.on { background: var(--red); border-color: var(--red); color: v
 main:has(.kn) { max-width: 1040px; }
 .kn { grid-template-columns: minmax(0, 1fr); --t0: #2f6f86; --t1: #b3261e; --t2: #9a6a00; --t3: #4f7326; --t4: #8a4a7a; }
 .kn h2, .kn h3, .kn h4 { margin: 0; }
-.kn > h3, .kn-item > section { margin-top: 26px; }
+.kn > h3, .kn > section, .kn-item > section { margin-top: 26px; }
 .kn h3 { color: var(--red-dark); }
 .kn h4 { margin-top: 14px; }
 .kn .tone-0 { --tone: var(--t0); } .kn .tone-1 { --tone: var(--t1); } .kn .tone-2 { --tone: var(--t2); } .kn .tone-3 { --tone: var(--t3); } .kn .tone-4 { --tone: var(--t4); }
@@ -1545,4 +1545,31 @@ label > input[type="date"], label > select { min-height: 44px; box-sizing: borde
   input[type="date"][value=""]:not([name])::before { content: "Chọn ngày"; color: #a3948a; position: absolute; left: 12px; top: 50%; transform: translateY(-50%); }
   /* Ô nhập chữ dưới 16px thì Safari tự phóng to cả trang khi chạm vào. */
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea { font-size: max(16px, 1em) !important; }
+}
+.kn { --t5: #6b5b4d; }
+.kn .tone-5 { --tone: var(--t5); }
+.kn-stances { overflow-x: auto; border: 1.5px solid var(--line); border-radius: 12px; background: var(--paper); margin-top: 8px; }
+.kn-stances table { border-collapse: collapse; width: 100%; min-width: 820px; font-size: 0.92rem; line-height: 1.45; }
+.kn-stances :is(th, td) { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.kn-stances tbody tr:last-child > * { border-bottom: 0; }
+.kn-stances thead th { background: #fbf0e0; color: var(--red-dark); }
+.kn-stances tbody th { width: 19%; font-weight: 650; }
+.kn-stances td:last-child, .kn-stances thead th:last-child { background: #f7f3ea; }
+.kn-need { margin: 8px 0; padding-left: 20px; display: grid; gap: 8px; }
+.kn-need .link { font-size: 0.9rem; }
+.kn-add { margin: 12px 0; padding: 10px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff8ec; }
+.kn-add summary { cursor: pointer; font-weight: 650; color: var(--red-dark); }
+.kn-add ul { list-style: none; margin: 10px 0; padding: 0; display: grid; gap: 6px; }
+.kn-add .check { margin: 0; }
+.kn-add-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 10px; margin-top: 10px; }
+.kn-add-row label { display: grid; gap: 4px; font-size: 0.85rem; font-weight: 650; color: var(--muted); }
+.kn-add-row :is(input, select) { width: 100%; box-sizing: border-box; color: var(--ink); font-weight: 400; }
+@media (max-width: 720px) {
+  .kn-stances { border: 0; background: none; overflow: visible; }
+  .kn-stances table { min-width: 0; display: block; }
+  .kn-stances thead { display: none; }
+  .kn-stances tbody { display: grid; gap: 10px; }
+  .kn-stances tr { display: grid; border: 1.5px solid var(--line); border-radius: 12px; background: var(--paper); overflow: hidden; }
+  .kn-stances :is(tbody th, td) { width: auto; border: 0; padding: 8px 14px; }
+  .kn-stances td::before { content: attr(data-head); display: block; font-size: 0.8rem; font-weight: 650; color: var(--muted); }
 }
