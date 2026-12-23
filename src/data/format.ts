@@ -1,4 +1,5 @@
 import type { Book } from '../types/book'
+import { scanTextId } from './textId'
 
 /** Dạng sở hữu, tính từ holdings nên tự cập nhật: thêm bản giấy là cuốn sách rời khỏi "Ebook only". */
 export type Format = 'both' | 'print' | 'ebook' | 'none'
@@ -13,16 +14,17 @@ export const formatOf = (b: Book): Format => {
 export const isEbookOnly = (b: Book) => formatOf(b) === 'ebook'
 
 /**
- * Sách số hóa: chữ được tách ra từ sách giấy thật (ảnh chụp từng trang, `scans` là mã các cuốn đó)
- * hoặc từ tệp PDF ảnh quét sách gốc. PDF gõ lại hay dàn trang sẵn thì không tính, vì không phải trang sách gốc.
+ * Sách số hóa: chữ được nhận diện theo từng trang, từ sách giấy thật hoặc từ tệp PDF ảnh quét sách gốc.
+ * `texts` là mã các tệp trong kho chữ: `scan-<mã sách>` cho ảnh chụp, mã tệp Drive cho PDF. Có ảnh mà chưa có chữ,
+ * PDF ghi "đã OCR" mà chưa bóc chữ theo trang, hay PDF gõ lại đều chưa tính.
  */
-export const isDigitized = (b: Book, scans: ReadonlySet<string>) =>
-  scans.has(b.id) || b.holdings.some((h) => h.kind === 'ebook' && h.textLayer === 'ocr')
+export const isDigitized = (b: Book, texts: ReadonlySet<string>) =>
+  texts.has(scanTextId(b.id)) || b.holdings.some((h) => h.kind === 'ebook' && h.textLayer === 'ocr' && !!h.fileId && texts.has(h.fileId))
 
-/** Sách có khớp bộ lọc dạng sách không. `scans`: mã các cuốn có ảnh chụp từng trang. "Có sách giấy" gồm cả sách giấy có thêm ebook; "Có ebook" tương tự. */
-export const matchFormat = (b: Book, k: FormatFilter, scans: ReadonlySet<string>) => {
+/** Sách có khớp bộ lọc dạng sách không. `texts`: mã các tệp đã có chữ từng trang. "Có sách giấy" gồm cả sách giấy có thêm ebook; "Có ebook" tương tự. */
+export const matchFormat = (b: Book, k: FormatFilter, texts: ReadonlySet<string>) => {
   if (!k) return true
-  if (k === 'scanned') return isDigitized(b, scans)
+  if (k === 'scanned') return isDigitized(b, texts)
   const f = formatOf(b)
   if (k === 'hasPrint') return f === 'print' || f === 'both'
   if (k === 'hasEbook') return f === 'ebook' || f === 'both'

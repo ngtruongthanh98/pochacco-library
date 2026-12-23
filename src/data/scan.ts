@@ -3,6 +3,7 @@
 // Thứ tự trang và tệp chữ dựng ra phải khớp tools/so_hoa.py của repo dữ liệu.
 import { gzipSync, strToU8 } from 'fflate'
 import { API, headers, loadImageUrl, utf8ToB64, type StoreConfig } from './githubStore'
+import { scanTextId } from './textId'
 import { missingRepos, noAccess, sideRepo } from './sideRepos'
 import { PAGE_BREAK, type BookText } from './pdfText'
 
@@ -144,7 +145,7 @@ export function scanText(pages: ScanPage[]): BookText & { labels: string[] } {
     labels: list.map((p) => p.label ?? ''),
   }
 }
-export const scanTextId = (bookId: string) => `scan-${bookId}`
+export { scanTextId }
 
 export const exportText = (title: string, pages: ScanPage[]) =>
   `${title}\n\n${inOrder(pages)

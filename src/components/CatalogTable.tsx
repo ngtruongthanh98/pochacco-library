@@ -33,9 +33,9 @@ const loadColumns = (): Column[] => {
   return defaultColumns
 }
 
-export default function CatalogTable({ books, scanned, picked, onPick, onOpen }: {
+export default function CatalogTable({ books, pageTexts, picked, onPick, onOpen }: {
   books: Book[]
-  scanned: ReadonlySet<string>
+  pageTexts: ReadonlySet<string>
   picked?: ReadonlySet<string>
   onPick: (id: string) => void
   onOpen: (book: Book) => void
@@ -80,7 +80,7 @@ export default function CatalogTable({ books, scanned, picked, onPick, onOpen }:
                 {picked && <td><input type="checkbox" aria-label={`Chọn ${book.title}`} checked={picked.has(book.id)} onChange={() => onPick(book.id)} /></td>}
                 <th scope="row">
                   <button type="button" className="link" onClick={() => onOpen(book)}>{book.title}</button>
-                  {isDigitized(book, scanned) && <span className="tag scanned">Đã số hóa</span>}
+                  {isDigitized(book, pageTexts) && <span className="tag scanned">Đã số hóa</span>}
                   {book.subtitle && <span className="muted small">{book.subtitle}</span>}
                 </th>
                 {shown.map((col) => <td key={col.key}>{col.cell(book) || '—'}</td>)}

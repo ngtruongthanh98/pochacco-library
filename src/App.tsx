@@ -64,7 +64,7 @@ const bindingTags = (b: Book): Binding[] => {
   const all = [...new Set(b.holdings.flatMap((h) => (h.kind === 'print' && h.binding ? [h.binding] : [])))]
   return all.length > 1 ? all : all.filter((x) => x !== 'paperback')
 }
-import { scannedBooks } from './data/scan'
+import { listTexts } from './data/textStore'
 import { FORMAT_OPTIONS, isDigitized, isEbookOnly, matchFormat, type FormatFilter } from './data/format'
 import { ConfirmDialog } from './components/ConfirmDialog'
 import { ScrollTop } from './components/ScrollTop'
@@ -356,7 +356,7 @@ function BookRow({ b, cfg, readSt, scanned = false, onOpen, index = 0, selecting
   )
 }
 
-const NO_SCANS: ReadonlySet<string> = new Set()
+const NO_TEXTS: ReadonlySet<string> = new Set()
 
 export default function App() {
   const [cfg, setCfg] = useState<StoreConfig | null>(() => loadConfig())
@@ -370,7 +370,7 @@ export default function App() {
   const [editing, setEditing] = useState(initial.editing)
   const [scanMode, setScanMode] = useState<ScanMode | null>(initial.scanMode)
   const [scan, setScan] = useState<string | null>(initial.scan)
-  const [scanned, setScanned] = useState<ReadonlySet<string>>(NO_SCANS)
+  const [pageTexts, setPageTexts] = useState<ReadonlySet<string>>(NO_TEXTS)
   const [prefill, setPrefill] = useState<Partial<Book> | null>(null)
   const [dupFrom, setDupFrom] = useState<Book | null>(null)
   const [dupMode, setDupMode] = useState<'copy' | 'edition'>('copy')
@@ -844,16 +844,16 @@ export default function App() {
     (!lastBackup || Date.now() - new Date(lastBackup).getTime() > 7 * 86_400_000) &&
     (!snooze || Date.now() > new Date(snooze).getTime())
   const openBook = openId ? byId.get(openId) : undefined
-  // Hỏi lại khi rời bản số hóa, để cuốn vừa chụp có nhãn ngay. Không tải được thì chỉ thiếu nhãn.
-  const inScan = scan !== null
+  // Nhãn "Đã số hóa": hỏi lại khi rời bản số hóa hoặc trang Tìm chữ, để cuốn vừa làm có nhãn ngay. Không tải được thì chỉ thiếu nhãn.
+  const makingText = scan !== null || page === 'texts'
   useEffect(() => {
-    if (!cfg || inScan) return
+    if (!cfg || makingText) return
     let live = true
-    scannedBooks(cfg).then((ids) => live && setScanned(new Set(ids)), () => undefined)
+    listTexts(cfg).then((l) => live && setPageTexts(new Set(l.map((e) => e.fileId))), () => undefined)
     return () => {
       live = false
     }
-  }, [cfg, inScan])
+  }, [cfg, makingText])
   // Rời trang sách thì thoát bản số hóa, để mở cuốn khác không vào nhầm.
   useEffect(() => {
     if (!openId) setScan(null)
@@ -883,8 +883,8 @@ export default function App() {
   }, [shelf.books, byId])
   const inAllCategories = useMemo(() => {
     const ok = addedMatcher(added)
-    return added || fmt ? matched.filter((b) => ok(b) && matchFormat(b, fmt, scanned)) : matched
-  }, [matched, added, fmt, scanned])
+    return added || fmt ? matched.filter((b) => ok(b) && matchFormat(b, fmt, pageTexts)) : matched
+  }, [matched, added, fmt, pageTexts])
   // Đếm một lượt cho mọi nhóm và mục con, thay vì duyệt lại cả thư viện cho từng mục.
   const counts = useMemo(() => {
     const groupOf = new Map(CATEGORY_GROUPS.flatMap((g, i) => g.items.map((c) => [c.id, i] as const)))
@@ -914,8 +914,8 @@ export default function App() {
   }, [matched, cat, group, taxVer])
   const inAdded = useMemo(() => (added ? inCats.filter(addedMatcher(added)) : inCats), [inCats, added])
   const addedCount = (f: string) => inCats.filter(addedMatcher(f)).length
-  const fmtCount = (k: FormatFilter) => (k ? inAdded.filter((b) => matchFormat(b, k, scanned)).length : inAdded.length)
-  const filtered = useMemo(() => (fmt ? inAdded.filter((b) => matchFormat(b, fmt, scanned)) : inAdded), [inAdded, fmt, scanned])
+  const fmtCount = (k: FormatFilter) => (k ? inAdded.filter((b) => matchFormat(b, k, pageTexts)).length : inAdded.length)
+  const filtered = useMemo(() => (fmt ? inAdded.filter((b) => matchFormat(b, fmt, pageTexts)) : inAdded), [inAdded, fmt, pageTexts])
   const filtering = searching || group >= 0 || advCount > 0
   // Đang tìm thì mặc định xếp theo độ phù hợp; không tìm thì theo lựa chọn đã nhớ.
   const sortKey: SortKey = sort ?? (searching ? 'phu-hop' : sortPref)
@@ -2087,7 +2087,7 @@ export default function App() {
               results.length > 0 && (
                 <CatalogTable
                   books={results}
-                  scanned={scanned}
+                  pageTexts={pageTexts}
                   picked={selecting ? new Set(workingIds) : undefined}
                   onPick={togglePick}
                   onOpen={(book) => { setNotice(null); setOpenId(book.id); window.scrollTo(0, 0) }}
@@ -2101,7 +2101,7 @@ export default function App() {
                     b={b}
                     cfg={cfg}
                     readSt={shelf.books[b.id]?.status}
-                    scanned={isDigitized(b, scanned)}
+                    scanned={isDigitized(b, pageTexts)}
                     index={i}
                     selecting={selecting}
                     picked={workingIds.includes(b.id)}
