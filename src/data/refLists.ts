@@ -59,3 +59,28 @@ export async function saveRefLists(cfg: StoreConfig, lists: RefList[], base: { s
 }
 
 export const newListId = () => `dm-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`
+
+// Bản danh mục lần đọc hoặc ghi gần nhất trên máy này: dùng khi mất mạng, và làm gốc để gộp khi có mạng lại.
+const CACHE = 'pochacco-library:reflists'
+export const cacheRefLists = (cfg: StoreConfig, lists: RefList[]) => {
+  try {
+    localStorage.setItem(CACHE, JSON.stringify({ scope: `${cfg.owner}/${cfg.repo}`, lists }))
+  } catch {
+    /* bộ nhớ trình duyệt bị chặn */
+  }
+}
+export const cachedRefLists = (cfg: StoreConfig): RefList[] | null => {
+  try {
+    const c = JSON.parse(localStorage.getItem(CACHE) ?? 'null') as { scope: string; lists: RefList[] } | null
+    return c?.scope === `${cfg.owner}/${cfg.repo}` && Array.isArray(c.lists) ? c.lists : null
+  } catch {
+    return null
+  }
+}
+export const forgetRefLists = () => {
+  try {
+    localStorage.removeItem(CACHE)
+  } catch {
+    /* bỏ qua */
+  }
+}

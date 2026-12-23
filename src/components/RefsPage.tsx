@@ -300,6 +300,7 @@ export default function RefsPage({
   onFind,
   quoteCount,
   onQuotes,
+  onDesk,
 }: {
   view: string | null
   lists: RefList[]
@@ -320,6 +321,8 @@ export default function RefsPage({
   /** Số trích dẫn đã gắn cho bài, và mở chúng */
   quoteCount: (id: string) => number
   onQuotes: (id: string) => void
+  /** Mở bài ở Bàn viết */
+  onDesk: (id: string) => void
 }) {
   const [tempStyle, setTempStyle] = useState<StyleId>(loadStyle)
   const [tempNum, setTempNum] = useState(() => localStorage.getItem(NUM_KEY) !== '0')
@@ -478,6 +481,9 @@ export default function RefsPage({
         onBulk={onBulk}
         headActions={
           <>
+            <button className="secondary small-btn" onClick={() => onDesk(l.id)}>
+              Mở ở Bàn viết
+            </button>
             <button className="secondary small-btn" onClick={() => onFind(l)}>
               Tìm theo đề tài
             </button>

@@ -11,6 +11,7 @@ import { isAddedFilter } from './search/added'
 //   #/sach/<id>/so-hoa[/<trang>] bản số hóa sách giấy
 //   #/tim-trong-sach            tìm một cụm từ trong nội dung sách; ?trong=… phạm vi
 //   #/triet-hoc, #/lich-su, #/van-hoa, #/mac-lenin  chuyên trang; #/chuyen-trang là trang chung; /<mục>, /mach/<mạch>, /on (tự kiểm tra)
+//   #/ban-viet, #/ban-viet/<mã bài>  bàn viết: dàn ý, phần viết, sách, trích dẫn, hạn nộp của từng bài
 //   #/xep-ke                    gợi ý xếp sách lên kệ
 //   #/them  #/quet  #/quet-ke  #/nhap-ebook
 import { CATEGORY_GROUPS } from './data/categories'
@@ -22,7 +23,7 @@ import { CATALOG_FILTERS, readCatalogFilters, writeCatalogFilters, type CatalogF
 export type ScanMode = 'one' | 'shelf' | 'ebooks'
 
 export type Route = {
-  page: 'library' | 'stats' | 'settings' | 'quotes' | 'games' | 'refs' | 'people' | 'suggest' | 'shelves' | 'series' | 'texts' | 'philosophy' | 'history' | 'culture' | 'marxism' | 'southern' | 'vietnam' | 'world' | 'politics' | 'ai' | 'topics'
+  page: 'library' | 'stats' | 'settings' | 'quotes' | 'games' | 'refs' | 'people' | 'suggest' | 'shelves' | 'series' | 'texts' | 'philosophy' | 'history' | 'culture' | 'marxism' | 'southern' | 'vietnam' | 'world' | 'politics' | 'ai' | 'topics' | 'desk'
   openId: string | null
   editing: boolean
   reading: number | null
@@ -50,6 +51,8 @@ export type Route = {
   pg: number
   /** Trang Tài liệu tham khảo: null là trang tổng, 'tam' là danh sách tạm, còn lại là id danh mục */
   refList: string | null
+  /** Bàn viết: null là trang chung, còn lại là mã bài (trùng mã danh mục tài liệu) */
+  desk: string | null
   /** Trang tác giả, nhân vật: null là danh sách chung */
   person: string | null
   series: string | null
@@ -82,6 +85,7 @@ export const EMPTY_ROUTE: Route = {
   added: null,
   pg: 1,
   refList: null,
+  desk: null,
   person: null,
   series: null,
   learn: null,
@@ -116,6 +120,7 @@ export function formatRoute(r: Route): string {
   const topicPage = r.page in KNOWLEDGE_SLUG ? KNOWLEDGE_SLUG[r.page as KnowledgePageId] : null
   if (topicPage) return `#/${topicPage}${r.learn ? `/${r.learn}` : ''}`
   if (r.page === 'people') return r.person ? `#/tac-gia/${encodeURIComponent(r.person)}` : '#/tac-gia'
+  if (r.page === 'desk') return r.desk ? `#/ban-viet/${encodeURIComponent(r.desk)}` : '#/ban-viet'
   if (r.page === 'refs') return r.refList ? `#/tai-lieu-tham-khao/${encodeURIComponent(r.refList)}` : '#/tai-lieu-tham-khao'
   if (r.page === 'quotes') {
     const qs = new URLSearchParams({ ...(r.topic ? { 'chu-de': r.topic } : {}), ...(r.paper ? { bai: r.paper } : {}) }).toString()
@@ -170,6 +175,7 @@ export function parseRoute(hash: string): Route {
   if (topicPage) return { ...r, page: topicPage, learn: parts.slice(1).join('/') || null }
   if (parts[0] === 'tac-gia') return { ...r, page: 'people', person: parts[1] ?? null }
   if (parts[0] === 'tai-lieu-tham-khao') return { ...r, page: 'refs', refList: parts[1] ?? null }
+  if (parts[0] === 'ban-viet') return { ...r, page: 'desk', desk: parts[1] ?? null }
   if (parts[0] === 'trich-dan') return { ...r, page: 'quotes', topic: new URLSearchParams(qs).get('chu-de'), paper: new URLSearchParams(qs).get('bai') }
   if (parts[0] === 'them') return { ...r, adding: true }
   const scan = (Object.keys(SCAN_PATH) as ScanMode[]).find((k) => SCAN_PATH[k] === parts[0])

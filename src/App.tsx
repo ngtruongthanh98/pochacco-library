@@ -26,6 +26,7 @@ import { clearConfig, forgetCatalog, fetchCatalog, fetchTaxonomy, loadConfig, sa
 import { Settings } from './components/Settings'
 // Trò chơi: gói riêng ở repo pochacco-library-game, nhúng qua git submodule tại game/
 const TopicFinder = lazy(() => import('./components/TopicFinder'))
+const DeskPage = lazy(() => import('./components/DeskPage'))
 const BuyCheck = lazy(() => import('./components/BuyCheck'))
 const ScanBook = lazy(() => import('./components/ScanBook'))
 const TextSearch = lazy(() => import('./components/TextSearch'))
@@ -41,13 +42,14 @@ import type { Excerpt } from './types/excerpt'
 import { QuoteToolsContext, type QuoteTools } from './data/quoteContext'
 import { openAtPage } from './data/lastPage'
 import { forgetLearning } from './data/learning'
+import { forgetDesks } from './data/deskStore'
 import { buildIndex } from './search/searchIndex'
 import { duplicateDraft, editionDraft } from './data/duplicate'
 import RefsPage from './components/RefsPage'
 import { prepareTopicFinder } from './data/topicFinderState'
 import BulkEdit from './components/BulkEdit'
 import BackupPanel, { downloadBackup, LAST_BACKUP_KEY } from './components/BackupPanel'
-import { loadRefLists, newListId, saveRefLists, type RefList } from './data/refLists'
+import { cacheRefLists, cachedRefLists, forgetRefLists, loadRefLists, newListId, saveRefLists, type RefList } from './data/refLists'
 import { bindingLabel, type Binding } from './types/book'
 
 const PICK_KEY = 'pochacco-library:cite-picks'
@@ -394,6 +396,9 @@ export default function App() {
   const refListsRef = useRef(refLists)
   refListsRef.current = refLists
   const [refView, setRefView] = useState<string | null>(initial.refList)
+  const [refReady, setRefReady] = useState<boolean | 'fail'>(false)
+  /** Bài đang mở ở Bàn viết */
+  const [deskView, setDeskView] = useState<string | null>(initial.desk)
   /** Nơi nhận các cuốn được chọn: 'tam' (danh sách tạm) hoặc id danh mục. */
   const [pickTarget, setPickTargetState] = useState<string>(() => localStorage.getItem(TARGET_KEY) ?? 'tam')
   const setPickTarget = (t: string) => {
@@ -464,7 +469,7 @@ export default function App() {
   const [taxSha, setTaxSha] = useState<string | null>(null)
 
   // --- Đồng bộ trang đang xem với địa chỉ web (nút Quay lại, chia sẻ link) ---
-  const route: Route = { page, openId, editing, reading, scan: openId ? scan : null, scanMode, adding, q, group, cat, sort, fmt, filters: catalogFilters, readSt, table, topic, paper: quotePaper, added, pg: pgState.pg, refList: page === 'refs' ? refView : null, person: page === 'people' ? person : null, series: page === 'series' ? series : null, learn: isKnowledgePage(page) ? learn : null, textScope: page === 'texts' ? textScope : null }
+  const route: Route = { page, openId, editing, reading, scan: openId ? scan : null, scanMode, adding, q, group, cat, sort, fmt, filters: catalogFilters, readSt, table, topic, paper: quotePaper, added, pg: pgState.pg, refList: page === 'refs' ? refView : null, desk: page === 'desk' ? deskView : null, person: page === 'people' ? person : null, series: page === 'series' ? series : null, learn: isKnowledgePage(page) ? learn : null, textScope: page === 'texts' ? textScope : null }
   const routeHash = formatRoute(route)
   const navMode = useRef<'push' | 'replace'>('replace')
   const lastRoute = useRef(route)
@@ -502,6 +507,7 @@ export default function App() {
       setTopic(r.topic)
       setQuotePaper(r.paper)
       setRefView(r.refList)
+      setDeskView(r.desk)
       setPerson(r.person)
       setSeries(r.series)
       setLearn(r.learn)
@@ -522,6 +528,8 @@ export default function App() {
     void forgetTexts()
     forgetReading()
     forgetLearning()
+    forgetDesks()
+    forgetRefLists()
     replaceNext()
     setConfirmLogout(false)
     setCfg(null)
@@ -557,6 +565,7 @@ export default function App() {
       try {
         const saved = await saveRefLists(cfg, sent, refBase.current, message)
         refBase.current = saved
+        cacheRefLists(cfg, saved.lists)
         // Có danh mục từ máy khác được gộp vào, và người dùng chưa sửa gì thêm trong lúc ghi.
         if (saved.lists !== sent && refListsRef.current === sent) setRefLists(saved.lists)
       } catch (e) {
@@ -627,6 +636,7 @@ export default function App() {
     if (destination === 'people') openPerson(null)
     else if (destination === 'series') openSeries(null)
     else if (destination === 'refs') openRefs(null)
+    else if (destination === 'desk') openDesk(null)
     else if (isKnowledgePage(destination)) {
       setLearn(null)
       goTab(destination)
@@ -636,6 +646,11 @@ export default function App() {
       goTab(destination)
     } else return false
     return true
+  }
+
+  const openDesk = (id: string | null) => {
+    setDeskView(id)
+    goTab('desk')
   }
 
   const openSeries = (key: string | null) => {
@@ -716,8 +731,18 @@ export default function App() {
       .then((r) => {
         refBase.current = r
         setRefLists(r.lists)
+        cacheRefLists(cfg, r.lists)
+        setRefReady(true)
       })
-      .catch(() => undefined)
+      .catch(() => {
+        // Mất mạng: dùng bản đã giữ trên máy; lần ghi sau sẽ gộp với bản trong kho.
+        const old = cachedRefLists(cfg)
+        if (old) {
+          refBase.current = { sha: null, lists: old }
+          setRefLists(old)
+        }
+        setRefReady(old ? true : 'fail')
+      })
     Promise.all([fetchCatalog(cfg, (src) => setOffline(src.offline)).then(setBooks), tax, ex, rc])
       .catch((e: Error) => setError(e.message))
       .finally(() => {
@@ -815,7 +840,7 @@ export default function App() {
 
   useEffect(() => {
     const base = 'Pochacco Library'
-    document.title = openBook ? `${openBook.title} · ${base}` : page === 'stats' ? `Thống kê · ${base}` : page === 'settings' ? `Cài đặt · ${base}` : page === 'quotes' ? `Trích dẫn · ${base}` : page === 'games' ? `Trò chơi · ${base}` : page === 'refs' ? `Tài liệu tham khảo · ${base}` : page === 'people' ? `${person ?? 'Tác giả'} · ${base}` : page === 'series' ? `Bộ sách · ${base}` : page === 'suggest' ? `Gợi ý bổ sung · ${base}` : page === 'shelves' ? `Xếp kệ · ${base}` : page === 'texts' ? `Tìm trong sách · ${base}` : page === 'philosophy' ? `Triết học · ${base}` : page === 'history' ? `Lịch sử · ${base}` : page === 'culture' ? `Văn hóa · ${base}` : page === 'marxism' ? `Mác - Lênin · ${base}` : page === 'southern' ? `Nam Bộ · ${base}` : page === 'vietnam' ? `Địa lý Việt Nam · ${base}` : page === 'world' ? `Địa lý thế giới · ${base}` : page === 'politics' ? `Chính trị, quốc tế · ${base}` : page === 'ai' ? `AI và triết học công nghệ · ${base}` : page === 'topics' ? `Chuyên trang · ${base}` : base
+    document.title = openBook ? `${openBook.title} · ${base}` : page === 'stats' ? `Thống kê · ${base}` : page === 'settings' ? `Cài đặt · ${base}` : page === 'quotes' ? `Trích dẫn · ${base}` : page === 'games' ? `Trò chơi · ${base}` : page === 'refs' ? `Tài liệu tham khảo · ${base}` : page === 'desk' ? `Bàn viết · ${base}` : page === 'people' ? `${person ?? 'Tác giả'} · ${base}` : page === 'series' ? `Bộ sách · ${base}` : page === 'suggest' ? `Gợi ý bổ sung · ${base}` : page === 'shelves' ? `Xếp kệ · ${base}` : page === 'texts' ? `Tìm trong sách · ${base}` : page === 'philosophy' ? `Triết học · ${base}` : page === 'history' ? `Lịch sử · ${base}` : page === 'culture' ? `Văn hóa · ${base}` : page === 'marxism' ? `Mác - Lênin · ${base}` : page === 'southern' ? `Nam Bộ · ${base}` : page === 'vietnam' ? `Địa lý Việt Nam · ${base}` : page === 'world' ? `Địa lý thế giới · ${base}` : page === 'politics' ? `Chính trị, quốc tế · ${base}` : page === 'ai' ? `AI và triết học công nghệ · ${base}` : page === 'topics' ? `Chuyên trang · ${base}` : base
   }, [openBook, page, person])
   const facets = useMemo(() => catalogFacets(books), [books])
   // Gõ tìm kiếm: ô nhập phản hồi ngay, danh sách tính lại sau một nhịp.
@@ -1100,6 +1125,7 @@ export default function App() {
               setQuotePaper(id)
               goTab('quotes')
             }}
+            onDesk={openDesk}
             onDelete={(id) => {
               changeLists((ls) => ls.filter((l) => l.id !== id), 'Xóa danh mục tài liệu')
               if (pickTarget === id) setPickTarget('tam')
@@ -1126,6 +1152,54 @@ export default function App() {
             }}
             onBulk={(bs) => setBulk(bs)}
           />
+        ) : page === 'desk' && !openId && !adding && cfg ? (
+          refReady === 'fail' ? (
+            <State img="anim-sleepy" title="Không tải được danh mục bài viết" text="Kiểm tra mạng rồi tải lại trang." />
+          ) : loading || !refReady ? (
+            <State img="anim-read" title="Pochacco đang dọn bàn viết..." />
+          ) : (
+            <Suspense fallback={<State img="anim-read" title="Pochacco đang dọn bàn viết..." />}>
+              <DeskPage
+                cfg={cfg}
+                view={deskView}
+                lists={refLists}
+                excerpts={excerpts}
+                books={byId}
+                reading={shelf.books}
+                allTopics={allTopics}
+                actions={excerptActions}
+                onView={openDesk}
+                onCreate={(name) => addList(name, [])}
+                onRestore={(id, name, ids) => {
+                  const t = now()
+                  changeLists((ls) => [...ls, { id, name, style: 'vn', numbered: true, books: ids, createdAt: t, updatedAt: t }], `Lập lại danh mục tài liệu: ${name}`)
+                }}
+                onPatch={patchList}
+                onStatus={(b, st) => shelf.setStatus(b.id, b.title, st)}
+                onOpenBook={(b) => {
+                  setPage('library')
+                  setOpenId(b.id)
+                  window.scrollTo(0, 0)
+                }}
+                onRead={(b, i) => {
+                  setPage('library')
+                  setOpenId(b.id)
+                  setReading(i)
+                }}
+                onPickMore={(id) => {
+                  setPickTarget(id)
+                  setPage('library')
+                  setSelecting(true)
+                  window.scrollTo(0, 0)
+                }}
+                onFind={(l) => {
+                  prepareTopicFinder(l)
+                  openRefs('tim')
+                }}
+                onRefs={(id) => openRefs(id)}
+              />
+            </Suspense>
+          )
         ) : page === 'topics' && !openId && !adding && cfg ? (
           <Suspense fallback={<State img="anim-read" title="Pochacco đang mở chuyên trang..." />}>
             <KnowledgeHub
