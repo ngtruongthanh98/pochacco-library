@@ -10,7 +10,9 @@ const GROUPS = new Set(['triet-hoc', 'kinh-dien-mac-lenin', 'ton-giao', 'lich-su
 
 export type Hit = { book: Book; own: boolean; where: 'tác giả' | 'nhan đề' | 'chủ đề'; score: number; /** Các tập, các bản in khác của cùng cuốn */ more: Book[] }
 
-const keys = (forms: string[]) => [...new Set(forms.flatMap((f) => [f, ...aliasesIn(f)]).map((f) => viKey(f).trim()).filter(Boolean))]
+// "truyện" và "chuyện" là từ thường, không phải tên: "truyện cổ" không được mở rộng thành mọi cuốn có chữ "chuyện".
+const COMMON = new Set(['truyện', 'chuyện'])
+const keys = (forms: string[]) => [...new Set(forms.flatMap((f) => [f, ...aliasesIn(f).filter((x) => !COMMON.has(x))]).map((f) => viKey(f).trim()).filter(Boolean))]
 const pattern = (forms: string[]) => {
   const ks = keys(forms)
   // Dùng nhìn trước, nhìn sau cho dấu cách để hai cụm liền nhau vẫn bắt được.
@@ -37,7 +39,7 @@ const prepare = (books: Book[]) => {
   if (!p) {
     p = buildTopicIndex(books).rows.map((row) => ({
       row,
-      authors: (row.book.authors ?? []).map((n) => viKey(nameToString(n))),
+      authors: [...(row.book.authors ?? []), ...(row.book.editors ?? [])].map((n) => viKey(nameToString(n))),
       groups: new Set((row.book.categories ?? []).flatMap((c) => CATEGORY_GROUPS.filter((g) => g.items.some((i) => i.id === c)).map((g) => g.id))),
     }))
     prepared.set(books, p)

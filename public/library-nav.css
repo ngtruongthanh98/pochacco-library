@@ -73,7 +73,7 @@ pochacco-nav {
 @media (max-width: 1400px) {
   .library-menu .library-menu-tab { padding: 10px 10px; }
 }
-@media (max-width: 1180px) {
+@media (max-width: 1270px) {
   .library-menu { overflow-x: auto; scrollbar-width: none; padding: 0 8px; }
   .library-menu .library-menu-tab { padding: 10px 8px; font-size: .9rem; }
 }

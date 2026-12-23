@@ -10,7 +10,7 @@ import { isAddedFilter } from './search/added'
 //   #/sach/<id>/doc/<i>         đọc bản điện tử thứ i
 //   #/sach/<id>/so-hoa[/<trang>] bản số hóa sách giấy
 //   #/tim-trong-sach            tìm một cụm từ trong nội dung sách; ?trong=… phạm vi
-//   #/triet-hoc, #/lich-su      chuyên trang; /<mục>, /mach/<mạch>, /on (tự kiểm tra)
+//   #/triet-hoc, #/lich-su, #/van-hoa  chuyên trang; /<mục>, /mach/<mạch>, /on (tự kiểm tra)
 //   #/xep-ke                    gợi ý xếp sách lên kệ
 //   #/them  #/quet  #/quet-ke  #/nhap-ebook
 import { CATEGORY_GROUPS } from './data/categories'
@@ -22,7 +22,7 @@ import { CATALOG_FILTERS, readCatalogFilters, writeCatalogFilters, type CatalogF
 export type ScanMode = 'one' | 'shelf' | 'ebooks'
 
 export type Route = {
-  page: 'library' | 'stats' | 'settings' | 'quotes' | 'games' | 'refs' | 'people' | 'suggest' | 'shelves' | 'series' | 'texts' | 'philosophy' | 'history'
+  page: 'library' | 'stats' | 'settings' | 'quotes' | 'games' | 'refs' | 'people' | 'suggest' | 'shelves' | 'series' | 'texts' | 'philosophy' | 'history' | 'culture'
   openId: string | null
   editing: boolean
   reading: number | null
@@ -53,7 +53,7 @@ export type Route = {
   /** Trang tác giả, nhân vật: null là danh sách chung */
   person: string | null
   series: string | null
-  /** Chuyên trang Triết học, Lịch sử: null là trang chung, '<mục>', 'mach/<mạch>' hoặc 'on' (tự kiểm tra) */
+  /** Chuyên trang Triết học, Lịch sử, Văn hóa: null là trang chung, '<mục>', 'mach/<mạch>' hoặc 'on' (tự kiểm tra) */
   learn: string | null
   /** Trang Tìm trong sách: null là mọi cuốn, 'bo:<mã bộ>', 'loai:<mã chủ đề>' hoặc 'sach:<id>' */
   textScope: string | null
@@ -88,6 +88,11 @@ export const EMPTY_ROUTE: Route = {
   textScope: null,
 }
 
+/** Các chuyên trang và địa chỉ của chúng */
+export const KNOWLEDGE_SLUG = { philosophy: 'triet-hoc', history: 'lich-su', culture: 'van-hoa' } as const
+export type KnowledgePageId = keyof typeof KNOWLEDGE_SLUG
+export const isKnowledgePage = (p: string): p is KnowledgePageId => p in KNOWLEDGE_SLUG
+
 const groupSlug = (i: number) => CATEGORY_GROUPS[i].id
 
 const SCAN_PATH: Record<ScanMode, string> = { one: 'quet', shelf: 'quet-ke', ebooks: 'nhap-ebook' }
@@ -107,7 +112,8 @@ export function formatRoute(r: Route): string {
   if (r.page === 'shelves') return '#/xep-ke'
   if (r.page === 'series') return r.series ? `#/bo-sach/${encodeURIComponent(r.series)}` : '#/bo-sach'
   if (r.page === 'texts') return r.textScope ? `#/tim-trong-sach?${new URLSearchParams({ trong: r.textScope })}` : '#/tim-trong-sach'
-  if (r.page === 'philosophy' || r.page === 'history') return `#/${r.page === 'philosophy' ? 'triet-hoc' : 'lich-su'}${r.learn ? `/${r.learn}` : ''}`
+  const topicPage = r.page in KNOWLEDGE_SLUG ? KNOWLEDGE_SLUG[r.page as KnowledgePageId] : null
+  if (topicPage) return `#/${topicPage}${r.learn ? `/${r.learn}` : ''}`
   if (r.page === 'people') return r.person ? `#/tac-gia/${encodeURIComponent(r.person)}` : '#/tac-gia'
   if (r.page === 'refs') return r.refList ? `#/tai-lieu-tham-khao/${encodeURIComponent(r.refList)}` : '#/tai-lieu-tham-khao'
   if (r.page === 'quotes') {
@@ -158,7 +164,8 @@ export function parseRoute(hash: string): Route {
   if (parts[0] === 'xep-ke') return { ...r, page: 'shelves' }
   if (parts[0] === 'bo-sach') return { ...r, page: 'series', series: parts[1] ?? null }
   if (parts[0] === 'tim-trong-sach') return { ...r, page: 'texts', textScope: new URLSearchParams(qs).get('trong'), ...(new URLSearchParams(qs).get('tu') ? { textQuery: new URLSearchParams(qs).get('tu')! } : {}) }
-  if (parts[0] === 'triet-hoc' || parts[0] === 'lich-su') return { ...r, page: parts[0] === 'triet-hoc' ? 'philosophy' : 'history', learn: parts.slice(1).join('/') || null }
+  const topicPage = (Object.keys(KNOWLEDGE_SLUG) as KnowledgePageId[]).find((k) => KNOWLEDGE_SLUG[k] === parts[0])
+  if (topicPage) return { ...r, page: topicPage, learn: parts.slice(1).join('/') || null }
   if (parts[0] === 'tac-gia') return { ...r, page: 'people', person: parts[1] ?? null }
   if (parts[0] === 'tai-lieu-tham-khao') return { ...r, page: 'refs', refList: parts[1] ?? null }
   if (parts[0] === 'trich-dan') return { ...r, page: 'quotes', topic: new URLSearchParams(qs).get('chu-de'), paper: new URLSearchParams(qs).get('bai') }

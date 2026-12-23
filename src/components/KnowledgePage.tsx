@@ -3,9 +3,8 @@ import { quoteWithCite, sameTopic } from '../data/cite'
 import type { StoreConfig } from '../data/githubStore'
 import { useLearning } from '../data/learning'
 import { loadPerson, type WikiPerson } from '../data/wiki'
-import { HISTORY } from '../knowledge/history'
+import { PAGES, pageOf, seeAlso } from '../knowledge'
 import { layout, spanText, STEP, xOf, yearText } from '../knowledge/layout'
-import { PHILOSOPHY } from '../knowledge/philosophy'
 import { QIDS } from '../knowledge/qids'
 import type { Knowledge, KnowledgeItem, Thread } from '../knowledge/types'
 import { backgroundBooks, booksFor, findWork, type Hit } from '../search/knowledgeBooks'
@@ -16,12 +15,15 @@ import Cover from './Cover'
 
 type Props = {
   cfg: StoreConfig
-  kind: 'philosophy' | 'history'
+  /** Chuyên trang: 'triet-hoc', 'lich-su', 'van-hoa' */
+  page: Knowledge['key']
   /** null: trang chung; '<mã mục>'; 'mach/<mã mạch>'; 'on' là tự kiểm tra */
   at: string | null
   books: Book[]
   excerpts: Excerpt[]
   onAt: (at: string | null) => void
+  /** Sang chuyên trang khác */
+  onPage: (page: Knowledge['key'], at: string | null) => void
   onOpenBook: (b: Book) => void
   onSearchText: (text: string) => void
 }
@@ -39,7 +41,9 @@ function useWiki(id: string) {
   const [w, setW] = useState<{ id: string; v: WikiPerson | null } | null>(null)
   useEffect(() => {
     let live = true
-    loadPerson(QIDS[id]).then(
+    const qid = QIDS[id]
+    if (!qid) return
+    loadPerson(qid).then(
       (v) => live && setW({ id, v }),
       () => live && setW({ id, v: null }),
     )
@@ -47,7 +51,7 @@ function useWiki(id: string) {
       live = false
     }
   }, [id])
-  return w?.id === id ? w.v : undefined
+  return QIDS[id] ? (w?.id === id ? w.v : undefined) : null
 }
 
 function Portrait({ item, size }: { item: KnowledgeItem; size: 'lg' | 'sm' }) {
@@ -56,13 +60,13 @@ function Portrait({ item, size }: { item: KnowledgeItem; size: 'lg' | 'sm' }) {
   if (w?.thumb && !bad) return <img className={`kn-img ${size}`} src={w.thumb} alt={size === 'lg' ? item.name : ''} loading="lazy" onError={() => setBad(true)} />
   return (
     <span className={`kn-img kn-blank ${size}`} aria-hidden="true">
-      {item.name.replace(/^(Nhà|Văn hóa|Chủ nghĩa|Trường phái) /, '').slice(0, 1)}
+      {item.name.replace(/^(Nhà|Văn hóa|Chủ nghĩa|Trường phái|Người|Thờ cúng|Đạo|Lễ|Ảnh hưởng) /, '').slice(0, 1)}
     </span>
   )
 }
 
 export default function KnowledgePage(p: Props) {
-  const k = p.kind === 'philosophy' ? PHILOSOPHY : HISTORY
+  const k = pageOf(p.page)!
   const learned = useLearning(p.cfg)
   const byId = useMemo(() => new Map(k.items.map((i) => [i.id, i])), [k])
   const key = (id: string) => `${k.key}/${id}`
@@ -75,6 +79,13 @@ export default function KnowledgePage(p: Props) {
   const shared = { ...p, k, byId, go, has: (id: string) => learned.has(key(id)), toggle: (id: string) => learned.toggle(key(id)) }
   return (
     <section className="card kn">
+      <nav className="kn-pages" aria-label="Các chuyên trang">
+        {PAGES.map((x) => (
+          <button type="button" key={x.key} className={`fmt-pill${x.key === k.key ? ' active' : ''}`} aria-current={x.key === k.key ? 'page' : undefined} onClick={() => (x.key === k.key ? go(null) : p.onPage(x.key, null))}>
+            {x.title}
+          </button>
+        ))}
+      </nav>
       {learned.failed && <p className="warn-text small">Chưa ghi được tiến độ học lên kho, máy này vẫn giữ và sẽ thử lại.</p>}
       {item ? <ItemView key={item.id} {...shared} item={item} /> : thread ? <ThreadView key={thread.id} {...shared} thread={thread} /> : p.at === 'on' ? <Review {...shared} /> : <Overview {...shared} />}
     </section>
@@ -131,7 +142,7 @@ function Overview(s: Shared) {
 
       <h3>Tra theo tên</h3>
       <div className="kn-find">
-        <input className="search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={k.key === 'triet-hoc' ? 'Tên, tác phẩm, khái niệm…' : 'Tên, sự kiện, nhân vật…'} aria-label="Tìm trong chuyên trang" />
+        <input className="search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={{ 'triet-hoc': 'Tên, tác phẩm, khái niệm…', 'lich-su': 'Tên, sự kiện, nhân vật…', 'van-hoa': 'Tộc người, lễ hội, phong tục…' }[k.key]} aria-label="Tìm trong chuyên trang" />
         <div className="topic-cloud" role="group" aria-label="Nhóm">
           <button type="button" className={`fmt-pill${lane ? '' : ' active'}`} onClick={() => setLane('')}>
             Tất cả
@@ -172,9 +183,21 @@ const Source = () => (
 // ---------------- Sơ đồ thời gian ----------------
 
 function TimeMap({ k, byId, go, has, counts }: Shared & { counts: Map<string, number> }) {
-  const L = useMemo(() => layout(k), [k])
+  const timed = k.ticks.length > 0
+  const [width, setWidth] = useState(960)
+  const L = useMemo(() => layout(k, width), [k, width])
   const [pick, setPick] = useState<string | null>(null)
   const box = useRef<HTMLDivElement>(null)
+  // Sơ đồ theo mảng tự xếp lại theo bề ngang màn hình.
+  useEffect(() => {
+    const el = box.current
+    if (timed || !el) return
+    const fit = () => setWidth(Math.max(260, el.clientWidth))
+    fit()
+    const ro = new ResizeObserver(fit)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [timed])
   const at = useMemo(() => new Map(L.placed.map((x) => [x.item.id, x])), [L])
   const cur = pick ? byId.get(pick) : undefined
   const near = new Set(pick ? k.links.flatMap(([a, b]) => (a === pick ? [b] : b === pick ? [a] : [])) : [])
@@ -182,15 +205,15 @@ function TimeMap({ k, byId, go, has, counts }: Shared & { counts: Map<string, nu
   const eras: [string, number][] = k.key === 'triet-hoc' ? [['Cổ đại', -800], ['Trung đại', 0], ['Cận đại', 1500], ['Thế kỷ 19', 1800], ['Thế kỷ 20', 1900]] : [['Cổ đại', -3500], ['Trung đại', 900], ['Cận đại', 1600], ['1858–1945', 1850], ['Từ 1945', 1945]]
   return (
     <div className="kn-map">
-      <div className="topic-cloud" role="group" aria-label="Tới thời kỳ">
+      {timed && <div className="topic-cloud" role="group" aria-label="Tới thời kỳ">
         {eras.map(([n, y]) => (
           <button type="button" key={n} className="fmt-pill" onClick={() => jump(y)}>
             {n}
           </button>
         ))}
-      </div>
-      <p className="muted small">Bấm một mục để thấy nó nối với những mục nào. Các mốc năm cách đều nhau trên hình nhưng không cách đều về thời gian.</p>
-      <div className="kn-scroll" ref={box} tabIndex={0} role="region" aria-label={`Sơ đồ ${k.title.toLowerCase()} theo thời gian`}>
+      </div>}
+      <p className="muted small">Bấm một mục để thấy nó nối với những mục nào, bấm lần nữa để mở.{timed && ' Các mốc năm cách đều nhau trên hình nhưng không cách đều về thời gian.'}</p>
+      <div className="kn-scroll" ref={box} tabIndex={0} role="region" aria-label={`Sơ đồ ${k.title.toLowerCase()}`}>
         <div className="kn-canvas" style={{ width: L.width, height: L.height }}>
           {k.ticks.map((t, i) => (
             <span key={t} className="kn-tick" style={{ left: 16 + i * STEP, height: L.height }}>
@@ -223,7 +246,7 @@ function TimeMap({ k, byId, go, has, counts }: Shared & { counts: Map<string, nu
               className={`kn-node tone-${k.lanes.find((l) => l.id === i.lane)!.tone}${pick === i.id ? ' on' : near.has(i.id) ? ' near' : pick ? ' dim' : ''}${has(i.id) ? ' done' : ''}`}
               style={{ left: x, top: y, width: w }}
               aria-pressed={pick === i.id}
-              title={`${i.name}, ${spanText(i)}`}
+              title={[i.name, spanText(i)].filter(Boolean).join(', ')}
               onClick={() => (pick === i.id ? go(i.id) : setPick(i.id))}
             >
               {i.name}
@@ -236,7 +259,7 @@ function TimeMap({ k, byId, go, has, counts }: Shared & { counts: Map<string, nu
         {cur ? (
           <>
             <p>
-              <b>{cur.name}</b> <span className="muted">({spanText(cur)})</span>. {cur.line}
+              <b>{cur.name}</b>{spanText(cur) && <span className="muted"> ({spanText(cur)})</span>}. {cur.line}
             </p>
             <p className="small">
               {k.links.filter(([, b]) => b === cur.id).map(([a, , why]) => (
@@ -305,11 +328,13 @@ function Shelf({ title, list, ...r }: { title: string; list: Hit[]; cfg: StoreCo
   )
 }
 
-function ItemView({ k, item, byId, go, has, toggle, books, excerpts, cfg, onOpenBook, onSearchText }: Shared & { item: KnowledgeItem }) {
+function ItemView({ onPage, k, item, byId, go, has, toggle, books, excerpts, cfg, onOpenBook, onSearchText }: Shared & { item: KnowledgeItem }) {
   const w = useWiki(item.id)
   const hits = useMemo(() => hitsOf(k, item, books), [k, item, books])
   const lane = k.lanes.find((l) => l.id === item.lane)!
   const base = useMemo(() => (hits.length < 5 ? backgroundBooks(lane.words, books, k.group, hits) : []), [hits, lane, books, k])
+  const timed = k.ticks.length > 0
+  const others = seeAlso(k.key, item.id)
   const [answer, setAnswer] = useState(false)
   const before = k.links.filter(([, b]) => b === item.id)
   const after = k.links.filter(([a]) => a === item.id)
@@ -347,7 +372,7 @@ function ItemView({ k, item, byId, go, has, toggle, books, excerpts, cfg, onOpen
         <div>
           <h2>{item.name}</h2>
           <p className="muted">
-            {spanText(item)} · {k.lanes.find((l) => l.id === item.lane)!.name}
+            {[spanText(item), lane.name].filter(Boolean).join(' · ')}
           </p>
           <p className="kn-line">{item.line}</p>
           <button type="button" className={has(item.id) ? 'secondary small-btn' : 'small-btn'} aria-pressed={has(item.id)} onClick={() => toggle(item.id)}>
@@ -381,11 +406,11 @@ function ItemView({ k, item, byId, go, has, toggle, books, excerpts, cfg, onOpen
       )}
 
       <section>
-        <h3>{k.key === 'triet-hoc' ? 'Tiếp nối và đối thoại' : 'Trước và sau'}</h3>
+        <h3>{{ 'triet-hoc': 'Tiếp nối và đối thoại', 'lich-su': 'Trước và sau', 'van-hoa': 'Nối với' }[k.key]}</h3>
         <div className="kn-ego">
-          <div className="side in">{before.length ? before.map(([a, , y]) => card(a, y)) : <p className="muted small">Mở đầu một nhánh trong sơ đồ</p>}</div>
+          <div className="side in">{before.length ? before.map(([a, , y]) => card(a, y)) : <p className="muted small">{timed ? 'Mở đầu một nhánh trong sơ đồ' : 'Điểm bắt đầu của một nhánh'}</p>}</div>
           <div className="mid">{item.name}</div>
-          <div className="side out">{after.length ? after.map(([, b, y]) => card(b, y)) : <p className="muted small">Chưa có mục nối tiếp trong sơ đồ</p>}</div>
+          <div className="side out">{after.length ? after.map(([, b, y]) => card(b, y)) : <p className="muted small">{timed ? 'Chưa có mục nối tiếp trong sơ đồ' : 'Chưa dẫn sang mục nào khác'}</p>}</div>
         </div>
       </section>
 
@@ -395,6 +420,17 @@ function ItemView({ k, item, byId, go, has, toggle, books, excerpts, cfg, onOpen
           {inThreads.map((t) => (
             <button type="button" className="fmt-pill" key={t.id} onClick={() => go(`mach/${t.id}`)}>
               {t.name}
+            </button>
+          ))}
+        </p>
+      )}
+
+      {others.length > 0 && (
+        <p>
+          Xem ở chuyên trang khác:{' '}
+          {others.map((o) => (
+            <button type="button" className="fmt-pill" key={`${o.page.key}/${o.item.id}`} onClick={() => onPage(o.page.key, o.item.id)}>
+              {o.page.title}: {o.item.name}
             </button>
           ))}
         </p>
@@ -422,14 +458,14 @@ function ItemView({ k, item, byId, go, has, toggle, books, excerpts, cfg, onOpen
             </ul>
           </>
         )}
-        <Shelf title={k.key === 'triet-hoc' ? `Sách của ${item.name}` : 'Sách của tác giả liên quan'} list={hits.filter((h) => h.own)} cfg={cfg} onOpen={onOpenBook} />
+        <Shelf title={item.people?.some((x) => x === item.name) || k.key === 'triet-hoc' ? `Sách của ${item.name}` : 'Sách của tác giả liên quan'} list={hits.filter((h) => h.own)} cfg={cfg} onOpen={onOpenBook} />
         <Shelf title="Sách liên quan" list={hits.filter((h) => !h.own)} cfg={cfg} onOpen={onOpenBook} />
         {hits.length === 0 && <p className="muted">Chưa thấy cuốn nào có tên này trong nhan đề hoặc chủ đề.</p>}
         <Shelf title="Sách nền để đọc trước" list={base} cfg={cfg} onOpen={onOpenBook} />
         <button type="button" className="secondary small-btn" onClick={() => onSearchText(item.words?.[0] ?? item.people?.[0] ?? item.name)}>
           Tìm trong nội dung sách
         </button>
-        {(item.id === 'phat' || item.id === 'abhidhamma') && (
+        {['phat', 'abhidhamma', 'nam-tong-khmer'].includes(item.id) && (
           <p>
             <a href="hoc-phat/index.html">Học kỹ hơn ở mục Học Phật</a>
           </p>

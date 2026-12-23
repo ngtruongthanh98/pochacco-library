@@ -1433,3 +1433,5 @@ main:has(.kn) { max-width: 1040px; }
   .kn-ego .mid::before { top: -27px; } .kn-ego .mid::after { bottom: -27px; }
   .kn-ego .in button::after, .kn-ego .out button::before { content: none; }
 }
+.kn-pages { display: flex; gap: 6px; flex-wrap: wrap; }
+.kn-item > p { margin: 14px 0 0; }

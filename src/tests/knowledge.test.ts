@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import { mergeLearned } from '../data/learning'
-import { HISTORY } from '../knowledge/history'
+import { PAGES, pageOf, seeAlso } from '../knowledge'
+import { CULTURE } from '../knowledge/culture'
 import { layout } from '../knowledge/layout'
 import { PHILOSOPHY } from '../knowledge/philosophy'
 import { QIDS } from '../knowledge/qids'
@@ -8,7 +9,7 @@ import { formatRoute, parseRoute } from '../router'
 import { booksFor, findWork } from '../search/knowledgeBooks'
 import type { Book } from '../types/book'
 
-describe.each([PHILOSOPHY, HISTORY])('dữ liệu chuyên trang $title', (k) => {
+describe.each(PAGES)('dữ liệu chuyên trang $title', (k) => {
   const ids = new Set(k.items.map((i) => i.id))
   test('mã không trùng, dòng có thật, năm hợp lý', () => {
     expect(ids.size).toBe(k.items.length)
@@ -16,7 +17,7 @@ describe.each([PHILOSOPHY, HISTORY])('dữ liệu chuyên trang $title', (k) => 
     for (const i of k.items) {
       expect(lanes.has(i.lane), i.id).toBe(true)
       expect((i.to ?? i.from) >= i.from, i.id).toBe(true)
-      expect(i.from >= k.ticks[0] && (i.to ?? i.from) <= 2030, i.id).toBe(true)
+      if (k.ticks.length) expect(i.from >= k.ticks[0] && (i.to ?? i.from) <= 2030, i.id).toBe(true)
       expect(!!i.people?.length || !!i.words?.length, `${i.id} không có cách tìm sách`).toBe(true)
       expect(!!i.ideas?.length || (!!i.why?.length && !!i.how?.length && !!i.then?.length), i.id).toBe(true)
     }
@@ -61,15 +62,29 @@ describe('ghép sách với mục', () => {
   })
 })
 
-test.each([PHILOSOPHY, HISTORY])('sơ đồ $title: không ô nào đè ô nào', (k) => {
+test.each(PAGES)('sơ đồ $title: không ô nào đè ô nào', (k) => {
   const { placed } = layout(k)
   expect(placed).toHaveLength(k.items.length)
   for (const a of placed) for (const b of placed) if (a !== b && a.y === b.y) expect(a.x + a.w <= b.x || b.x + b.w <= a.x, `${a.item.id} / ${b.item.id}`).toBe(true)
 })
-test('mục nào cũng có mã Wikidata', () => expect([...PHILOSOPHY.items, ...HISTORY.items].filter((i) => !/^Q\d+$/.test(QIDS[i.id] ?? ''))).toEqual([]))
+test('mục có bài Wikipedia thì có mã Wikidata, và mã mục không trùng giữa các chuyên trang', () => {
+  const all = PAGES.flatMap((k) => k.items)
+  expect(all.filter((i) => !!i.wiki !== /^Q\d+$/.test(QIDS[i.id] ?? '')).map((i) => i.id)).toEqual([])
+  expect(new Set(all.map((i) => i.id)).size).toBe(all.length)
+})
+test('dẫn sang chuyên trang khác trỏ tới mục có thật và xem được từ cả hai phía', () => {
+  for (const k of PAGES) for (const i of k.items) for (const r of i.see ?? []) expect(pageOf(r.split('/')[0])?.items.some((x) => x.id === r.split('/')[1]), `${i.id} → ${r}`).toBe(true)
+  expect(seeAlso('lich-su', 'champa').map((r) => r.item.id)).toContain('nguoi-cham')
+  expect(seeAlso('van-hoa', 'nguoi-cham').map((r) => r.item.id)).toEqual(['champa'])
+})
+test.each([260, 330, 700, 1000])('sơ đồ theo mảng vừa bề ngang %i', (w) => {
+  const { placed } = layout(CULTURE, w)
+  expect(placed.filter((p) => p.x + p.w > w - 11).map((p) => p.item.id)).toEqual([])
+  for (const a of placed) for (const b of placed) if (a !== b && a.y === b.y) expect(a.x + a.w <= b.x || b.x + b.w <= a.x).toBe(true)
+})
 test('gộp tiến độ học: lần đổi sau thắng', () => {
   expect(mergeLearned({ a: { on: true, at: '1' }, b: { on: true, at: '3' } }, { a: { on: false, at: '2' }, b: { on: false, at: '2' } })).toEqual({ a: { on: false, at: '2' }, b: { on: true, at: '3' } })
 })
 test('địa chỉ chuyên trang', () => {
-  for (const h of ['#/triet-hoc', '#/triet-hoc/kant', '#/lich-su/mach/giu-nuoc', '#/lich-su/on']) expect(formatRoute(parseRoute(h))).toBe(h)
+  for (const h of ['#/triet-hoc', '#/triet-hoc/kant', '#/lich-su/mach/giu-nuoc', '#/lich-su/on', '#/van-hoa/mach/khmer']) expect(formatRoute(parseRoute(h))).toBe(h)
 })

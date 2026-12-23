@@ -64,7 +64,7 @@ import { ScrollTop } from './components/ScrollTop'
 import { loadPageSize, PAGE_SIZES, Pager, savePageSize, sizeLabel, type PageSize } from './components/Pager'
 import { ADDED_PRESETS, addedLabel, addedMatcher, batches, dayKey, fmtDay } from './search/added'
 import { loadSortPref, saveSortPref, sortBooks, SORT_OPTIONS, type SortKey } from './search/sortBooks'
-import { EMPTY_ROUTE, formatRoute, historyDepth, onlyQueryChanged, parseRoute, savedScroll, writeHistory, type Route, type ScanMode } from './router'
+import { EMPTY_ROUTE, formatRoute, historyDepth, onlyQueryChanged, parseRoute, savedScroll, writeHistory, type Route, type ScanMode, isKnowledgePage, KNOWLEDGE_SLUG, type KnowledgePageId } from './router'
 import { nameToString, type Book, type EbookHolding } from './types/book'
 
 const asset = (name: string) => `${import.meta.env.BASE_URL}assets/${name}`
@@ -463,7 +463,7 @@ export default function App() {
   const [taxSha, setTaxSha] = useState<string | null>(null)
 
   // --- Đồng bộ trang đang xem với địa chỉ web (nút Quay lại, chia sẻ link) ---
-  const route: Route = { page, openId, editing, reading, scan: openId ? scan : null, scanMode, adding, q, group, cat, sort, fmt, filters: catalogFilters, readSt, table, topic, paper: quotePaper, added, pg: pgState.pg, refList: page === 'refs' ? refView : null, person: page === 'people' ? person : null, series: page === 'series' ? series : null, learn: page === 'philosophy' || page === 'history' ? learn : null, textScope: page === 'texts' ? textScope : null }
+  const route: Route = { page, openId, editing, reading, scan: openId ? scan : null, scanMode, adding, q, group, cat, sort, fmt, filters: catalogFilters, readSt, table, topic, paper: quotePaper, added, pg: pgState.pg, refList: page === 'refs' ? refView : null, person: page === 'people' ? person : null, series: page === 'series' ? series : null, learn: isKnowledgePage(page) ? learn : null, textScope: page === 'texts' ? textScope : null }
   const routeHash = formatRoute(route)
   const navMode = useRef<'push' | 'replace'>('replace')
   const lastRoute = useRef(route)
@@ -626,7 +626,7 @@ export default function App() {
     if (destination === 'people') openPerson(null)
     else if (destination === 'series') openSeries(null)
     else if (destination === 'refs') openRefs(null)
-    else if (destination === 'philosophy' || destination === 'history') {
+    else if (isKnowledgePage(destination)) {
       setLearn(null)
       goTab(destination)
     }
@@ -814,7 +814,7 @@ export default function App() {
 
   useEffect(() => {
     const base = 'Pochacco Library'
-    document.title = openBook ? `${openBook.title} · ${base}` : page === 'stats' ? `Thống kê · ${base}` : page === 'settings' ? `Cài đặt · ${base}` : page === 'quotes' ? `Trích dẫn · ${base}` : page === 'games' ? `Trò chơi · ${base}` : page === 'refs' ? `Tài liệu tham khảo · ${base}` : page === 'people' ? `${person ?? 'Tác giả'} · ${base}` : page === 'series' ? `Bộ sách · ${base}` : page === 'suggest' ? `Gợi ý bổ sung · ${base}` : page === 'shelves' ? `Xếp kệ · ${base}` : page === 'texts' ? `Tìm trong sách · ${base}` : page === 'philosophy' ? `Triết học · ${base}` : page === 'history' ? `Lịch sử · ${base}` : base
+    document.title = openBook ? `${openBook.title} · ${base}` : page === 'stats' ? `Thống kê · ${base}` : page === 'settings' ? `Cài đặt · ${base}` : page === 'quotes' ? `Trích dẫn · ${base}` : page === 'games' ? `Trò chơi · ${base}` : page === 'refs' ? `Tài liệu tham khảo · ${base}` : page === 'people' ? `${person ?? 'Tác giả'} · ${base}` : page === 'series' ? `Bộ sách · ${base}` : page === 'suggest' ? `Gợi ý bổ sung · ${base}` : page === 'shelves' ? `Xếp kệ · ${base}` : page === 'texts' ? `Tìm trong sách · ${base}` : page === 'philosophy' ? `Triết học · ${base}` : page === 'history' ? `Lịch sử · ${base}` : page === 'culture' ? `Văn hóa · ${base}` : base
   }, [openBook, page, person])
   const facets = useMemo(() => catalogFacets(books), [books])
   // Gõ tìm kiếm: ô nhập phản hồi ngay, danh sách tính lại sau một nhịp.
@@ -1125,7 +1125,7 @@ export default function App() {
             }}
             onBulk={(bs) => setBulk(bs)}
           />
-        ) : (page === 'philosophy' || page === 'history') && !openId && !adding ? (
+        ) : isKnowledgePage(page) && !openId && !adding ? (
           loading ? (
             <State img="anim-read" title="Pochacco đang xem tủ sách..." />
           ) : (
@@ -1133,11 +1133,16 @@ export default function App() {
               <KnowledgePage
                 key={page}
                 cfg={cfg}
-                kind={page}
+                page={KNOWLEDGE_SLUG[page]}
                 at={learn}
                 books={books}
                 excerpts={excerpts}
                 onAt={setLearn}
+                onPage={(slug, at) => {
+                  setPage((Object.keys(KNOWLEDGE_SLUG) as KnowledgePageId[]).find((x) => KNOWLEDGE_SLUG[x] === slug)!)
+                  setLearn(at)
+                  window.scrollTo(0, 0)
+                }}
                 onOpenBook={(b) => {
                   setPage('library')
                   setOpenId(b.id)

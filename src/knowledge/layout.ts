@@ -16,7 +16,35 @@ export const xOf = (ticks: number[], year: number) => {
   return PAD + (i + Math.min(1.35, Math.max(0, (year - a) / (b - a)))) * STEP
 }
 
-export function layout(k: Knowledge) {
+const labelWidth = (name: string) => Math.round(name.length * 7.6 + 26)
+
+/** Sơ đồ theo mảng: các ô nối nhau trong dòng, hết chỗ thì xuống hàng. */
+function flowLayout(k: Knowledge, width: number) {
+  const lanes: LaneBox[] = []
+  const placed: Placed[] = []
+  let top = 0
+  for (const l of k.lanes) {
+    let x = 12
+    let y = top + 32
+    for (const item of k.items.filter((i) => i.lane === l.id)) {
+      const w = Math.min(labelWidth(item.name), width - 24)
+      if (x > 12 && x + w > width - 12) {
+        x = 12
+        y += ROW + 6
+      }
+      placed.push({ item, x, y, w, span: 0 })
+      x += w + 14
+    }
+    const h = y + ROW + 4 - top
+    lanes.push({ ...l, y: top, h })
+    top += h + 14
+  }
+  return { lanes, placed, width, height: top - 14 }
+}
+
+/** `room`: bề ngang đang có, chỉ dùng cho sơ đồ theo mảng. */
+export function layout(k: Knowledge, room = 960) {
+  if (!k.ticks.length) return flowLayout(k, room)
   const lanes: LaneBox[] = []
   const placed: Placed[] = []
   let top = 40
@@ -26,7 +54,7 @@ export function layout(k: Knowledge) {
     for (const item of items) {
       const x = xOf(k.ticks, item.from)
       const span = Math.max(0, xOf(k.ticks, item.to ?? item.from) - x)
-      const w = Math.round(item.name.length * 7.6 + 26)
+      const w = labelWidth(item.name)
       let r = ends.findIndex((e) => e + 10 <= x)
       if (r < 0) r = ends.push(0) - 1
       ends[r] = x + Math.max(w, span)
@@ -41,7 +69,9 @@ export function layout(k: Knowledge) {
 }
 
 export const yearText = (y: number) => (y < 0 ? `${-y} TCN` : `${y}`)
-export const spanText = (i: Pick<KnowledgeItem, 'from' | 'to' | 'ca'>) => {
+export const spanText = (i: Pick<KnowledgeItem, 'from' | 'to' | 'ca' | 'when'>) => {
+  if (i.when) return i.when
+  if (i.from === 0 && i.to === undefined) return ''
   const s = i.to === undefined ? yearText(i.from) : i.from < 0 && i.to < 0 ? `${-i.from}–${-i.to} TCN` : `${yearText(i.from)}–${yearText(i.to)}`
   return i.ca ? `khoảng ${s}` : s
 }
