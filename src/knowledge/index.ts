@@ -3,6 +3,7 @@ import { CULTURE } from './culture'
 import { GEO_VN } from './geoVietnam'
 import { GEO_WORLD } from './geoWorld'
 import { HISTORY } from './history'
+import { AESTHETICS } from './aesthetics'
 import { LABOR } from './labor'
 import { MARXISM } from './marxism'
 import { NAM_BO } from './namBo'
@@ -10,7 +11,7 @@ import { PHILOSOPHY } from './philosophy'
 import { POLITICS } from './politics'
 import type { Knowledge, KnowledgeItem } from './types'
 
-export const PAGES: Knowledge[] = [PHILOSOPHY, MARXISM, LABOR, AI_TECH, HISTORY, POLITICS, CULTURE, GEO_VN, NAM_BO, GEO_WORLD]
+export const PAGES: Knowledge[] = [PHILOSOPHY, MARXISM, LABOR, AESTHETICS, AI_TECH, HISTORY, POLITICS, CULTURE, GEO_VN, NAM_BO, GEO_WORLD]
 export const pageOf = (key: string) => PAGES.find((k) => k.key === key)
 
 export type Ref = { page: Knowledge; item: KnowledgeItem }

@@ -93,7 +93,7 @@ test('gộp tiến độ học: lần đổi sau thắng', () => {
   expect(mergeLearned({ a: { on: true, at: '1' }, b: { on: true, at: '3' } }, { a: { on: false, at: '2' }, b: { on: false, at: '2' } })).toEqual({ a: { on: false, at: '2' }, b: { on: true, at: '3' } })
 })
 test('địa chỉ chuyên trang', () => {
-  for (const h of ['#/triet-hoc', '#/triet-hoc/kant', '#/lich-su/mach/giu-nuoc', '#/lich-su/on', '#/van-hoa/mach/khmer', '#/mac-lenin/hang-hoa', '#/chuyen-trang', '#/dat-nam-bo/chua-doi', '#/dia-ly-viet-nam/vn-hoang-sa', '#/dia-ly-the-gioi/mach/cua-ngo', '#/chinh-tri/ct-asean', '#/ai-cong-nghe/mach/marx-feenberg', '#/lao-dong-ngon-ngu/ll-chi-dan', '#/lao-dong-ngon-ngu/mach/hoi-ai']) expect(formatRoute(parseRoute(h))).toBe(h)
+  for (const h of ['#/triet-hoc', '#/triet-hoc/kant', '#/lich-su/mach/giu-nuoc', '#/lich-su/on', '#/van-hoa/mach/khmer', '#/mac-lenin/hang-hoa', '#/chuyen-trang', '#/dat-nam-bo/chua-doi', '#/dia-ly-viet-nam/vn-hoang-sa', '#/dia-ly-the-gioi/mach/cua-ngo', '#/chinh-tri/ct-asean', '#/ai-cong-nghe/mach/marx-feenberg', '#/lao-dong-ngon-ngu/ll-chi-dan', '#/my-hoc/mh-kant', '#/my-hoc/mach/may-ve', '#/lao-dong-ngon-ngu/mach/hoi-ai']) expect(formatRoute(parseRoute(h))).toBe(h)
 })
 
 test('mỗi chuỗi khái niệm chính đi theo mục có thật; hai khái niệm liền nhau đều có trong sơ đồ', () => {
@@ -156,4 +156,11 @@ test('tài liệu còn thiếu tự ẩn khi thư viện đã có', () => {
   const item = PAGES.find((k) => k.key === 'lao-dong-ngon-ngu')!.items.find((i) => i.id === 'll-tomasello')!
   expect(missing(item, [])).toHaveLength(1)
   expect(missing(item, [{ id: 'x', title: 'Origins of Human Communication', holdings: [], categories: [] } as unknown as Book])).toHaveLength(0)
+})
+
+test('cùng tủ sách nhưng khác nhan đề thì không gộp, các tập của một nhan đề thì gộp', () => {
+  const b = (id: string, title: string) => ({ id, title, series: 'Đại Tạng Kinh', holdings: [], categories: ['triet-phuong-tay'] }) as unknown as Book
+  const item = { id: '', name: '', lane: '', from: 0, line: '', wiki: '', words: ['Kinh Tăng Chi Bộ', 'Kinh Tương Ưng Bộ'] }
+  const hits = booksFor(item, [b('1', 'Kinh Tăng Chi Bộ, Tập I'), b('2', 'Kinh Tăng Chi Bộ, Tập II'), b('3', 'Kinh Tương Ưng Bộ, Tập I')], 'triet-hoc')
+  expect(hits.map((h) => [h.book.id, h.more.length])).toEqual([['1', 1], ['3', 0]])
 })
