@@ -13,9 +13,10 @@ import { MARXISM } from './marxism'
 import { NAM_BO } from './namBo'
 import { PHILOSOPHY } from './philosophy'
 import { POLITICS } from './politics'
+import { RELIGION } from './religion'
 import type { Knowledge, KnowledgeItem } from './types'
 
-export const PAGES: Knowledge[] = [PHILOSOPHY, EASTERN, MARXISM, HCM_PARTY, ECONOMICS, LABOR, AESTHETICS, LITERATURE, AI_TECH, HISTORY, POLITICS, CULTURE, GEO_VN, NAM_BO, GEO_WORLD]
+export const PAGES: Knowledge[] = [PHILOSOPHY, EASTERN, MARXISM, HCM_PARTY, ECONOMICS, LABOR, AESTHETICS, LITERATURE, AI_TECH, HISTORY, POLITICS, CULTURE, RELIGION, GEO_VN, NAM_BO, GEO_WORLD]
 export const pageOf = (key: string) => PAGES.find((k) => k.key === key)
 
 export type Ref = { page: Knowledge; item: KnowledgeItem }

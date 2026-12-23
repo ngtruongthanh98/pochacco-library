@@ -41,7 +41,7 @@ export type SourceRef = [string, string, string, number]
 export type KnowledgeLink = [string, string, string]
 export type Thread = { id: string; name: string; intro: string; steps: [string, string][] }
 export type Knowledge = {
-  key: 'triet-hoc' | 'lich-su' | 'van-hoa' | 'mac-lenin' | 'dat-nam-bo' | 'dia-ly-viet-nam' | 'dia-ly-the-gioi' | 'chinh-tri' | 'ai-cong-nghe' | 'lao-dong-ngon-ngu' | 'my-hoc' | 'van-hoc' | 'ho-chi-minh-va-dang' | 'kinh-te-hoc' | 'tu-tuong-phuong-dong'
+  key: 'triet-hoc' | 'lich-su' | 'van-hoa' | 'mac-lenin' | 'dat-nam-bo' | 'dia-ly-viet-nam' | 'dia-ly-the-gioi' | 'chinh-tri' | 'ai-cong-nghe' | 'lao-dong-ngon-ngu' | 'my-hoc' | 'van-hoc' | 'ho-chi-minh-va-dang' | 'kinh-te-hoc' | 'tu-tuong-phuong-dong' | 'ton-giao'
   title: string
   /** Tên ngắn cho nút chuyển trang */
   short?: string
