@@ -1,6 +1,7 @@
-import { describe, expect, test } from 'vitest'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
+import { b64ToUtf8 } from '../data/githubStore'
 import { fillLabels } from '../components/ScanAdd'
-import { findGaps, gapText, inOrder, labelPlace, mergePages, nextLabel, repeated, romanToInt, scanText, toRoman, type ScanPage } from '../data/scan'
+import { findGaps, gapText, inOrder, labelPlace, mergePages, nextLabel, photoRepoProblem, repeated, romanToInt, saveScan, scanText, toRoman, type ScanPage } from '../data/scan'
 import { cleanOcr, type OcrLine } from '../data/scanOcr'
 import { compileQuery, hitPage, searchText } from '../search/textSearch'
 import { formatRoute, parseRoute } from '../router'
@@ -73,4 +74,56 @@ test('lọc chữ máy đọc: bỏ trang bên, lấy số trang và dòng đầ
   expect(r.label).toBe('93')
   expect(r.head).toContain('Vấn Đáp')
   expect(r.text).toBe('dòng thứ nhất của đoạn đầu tiên dòng thứ hai của đoạn đầu tiên\n\nĐoạn mới mở đầu bằng thụt dòng dòng tiếp theo của đoạn thứ hai')
+})
+
+describe('ghi vào hai kho', () => {
+  const cfg = { owner: 'o', repo: 'pochacco-library-data', token: 't' }
+  type Repo = { files: Map<string, string>; head: number; blobs: string[]; trees: { path: string; sha: string | null }[][] }
+  let repos: Record<string, Repo>
+  let order: string[]
+  beforeEach(() => {
+    const mk = (): Repo => ({ files: new Map(), head: 0, blobs: [], trees: [] })
+    repos = { 'pochacco-library-data': mk(), 'pochacco-library-photos': mk() }
+    order = []
+    vi.stubGlobal('fetch', async (url: string, init?: RequestInit) => {
+      const [, name, path] = /repos\/o\/([^/?]+)\/?([^?]*)/.exec(url)!
+      const r = repos[name]
+      const J = (x: unknown, status = 200) => new Response(JSON.stringify(x), { status })
+      if (!r) return J({}, 404)
+      const body = init?.body ? JSON.parse(String(init.body)) : null
+      if (path === 'git/blobs') return J({ sha: String(r.blobs.push(body.content) - 1) })
+      if (path.startsWith('git/ref/')) return J({ object: { sha: `h${r.head}` } })
+      if (path === 'git/trees') return J({ sha: String(r.trees.push(body.tree) - 1) })
+      if (path === 'git/commits') return J({ sha: body.tree })
+      if (path.startsWith('git/commits/')) return J({ tree: { sha: 't' } })
+      if (path.startsWith('git/refs/')) {
+        for (const f of r.trees[Number(body.sha)]) if (f.sha === null) r.files.delete(f.path)
+          else r.files.set(f.path, r.blobs[Number(f.sha)])
+        r.head++
+        order.push(name)
+        return J({})
+      }
+      const file = path.replace('contents/', '')
+      if (r.files.has(file)) return new Response(b64ToUtf8(r.files.get(file)!))
+      const kids = [...r.files.keys()].filter((k) => k.startsWith(`${file}/`))
+      return kids.length ? J(kids.map((k) => ({ name: k.slice(file.length + 1), type: 'file' }))) : J({}, 404)
+    })
+  })
+  afterEach(() => vi.unstubAllGlobals())
+  const names = (r: string) => [...repos[r].files.keys()].sort()
+
+  test('ảnh vào kho ảnh trước, chữ vào kho dữ liệu; xóa trang thì xóa ảnh', async () => {
+    await saveScan(cfg, 'B', [pg('a', { label: '5', text: 'chữ' })], new Map([['a.jpg', new Blob(['ảnh'])]]), 'thêm')
+    expect(order).toEqual(['pochacco-library-photos', 'pochacco-library-data'])
+    expect(names('pochacco-library-photos')).toEqual(['scans/B/a.jpg'])
+    expect(names('pochacco-library-data')).toEqual(['scans/B/index.json', 'texts/scan-B.json.gz'])
+    await saveScan(cfg, 'B', [pg('a', { at: '2', gone: true })], new Map(), 'xóa')
+    expect(names('pochacco-library-photos')).toEqual([])
+  })
+  test('token chưa có quyền với kho ảnh thì báo rõ và không ghi gì', async () => {
+    delete repos['pochacco-library-photos']
+    expect(await photoRepoProblem(cfg)).toContain('pochacco-library-photos')
+    await expect(saveScan(cfg, 'B', [pg('a')], new Map([['a.jpg', new Blob(['x'])]]), 'thêm')).rejects.toThrow('pochacco-library-photos')
+    expect(names('pochacco-library-data')).toEqual([])
+  })
 })

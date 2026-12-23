@@ -1,7 +1,7 @@
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { quoteWithCite } from '../data/cite'
-import { loadCoverUrl, type StoreConfig } from '../data/githubStore'
-import { exportText, findGaps, gapText, inOrder, labelPlace, loadScan, pageName, repeated, saveScan, SCAN_KINDS, scanText, type ScanKind, type ScanPage } from '../data/scan'
+import type { StoreConfig } from '../data/githubStore'
+import { exportText, findGaps, gapText, inOrder, labelPlace, loadPhotoUrl, loadScan, pageName, repeated, saveScan, SCAN_KINDS, scanText, type ScanKind, type ScanPage } from '../data/scan'
 import { compileQuery, searchText } from '../search/textSearch'
 import type { Book } from '../types/book'
 import { ConfirmDialog } from './ConfirmDialog'
@@ -106,7 +106,7 @@ export default function ScanBook({ cfg, book, at, allTopics, excerptActions, onA
     if (!curId || !curImg) return
     let live = true
     setImg({ id: curId, url: null })
-    loadCoverUrl(cfg, `scans/${book.id}/${curImg}`).then(
+    loadPhotoUrl(cfg, book.id, curImg).then(
       (url) => live && setImg({ id: curId, url }),
       () => live && setImg({ id: curId, url: null, error: true }),
     )

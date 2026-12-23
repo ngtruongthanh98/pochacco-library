@@ -1,7 +1,8 @@
-// Bản số hóa sách giấy: scans/<mã sách>/index.json giữ từng trang, mỗi ảnh chụp là một tệp .jpg bên cạnh.
+// Bản số hóa sách giấy: scans/<mã sách>/index.json của repo dữ liệu giữ thông tin và chữ từng trang;
+// ảnh chụp nằm ở scans/<mã sách>/<mã ảnh>.jpg của repo ảnh, vì ảnh nặng hơn chữ rất nhiều.
 // Thứ tự trang và tệp chữ dựng ra phải khớp tools/so_hoa.py của repo dữ liệu.
 import { gzipSync, strToU8 } from 'fflate'
-import { API, headers, utf8ToB64, type StoreConfig } from './githubStore'
+import { API, headers, loadCoverUrl, utf8ToB64, type StoreConfig } from './githubStore'
 import { PAGE_BREAK, type BookText } from './pdfText'
 
 export const SCAN_KINDS = [
@@ -162,14 +163,57 @@ export function mergePages(theirs: ScanPage[], mine: ScanPage[]): ScanPage[] {
 }
 
 const repo = (cfg: StoreConfig) => `${API}/repos/${cfg.owner}/${cfg.repo}`
+export const photoRepoOf = (cfg: StoreConfig) => cfg.photoRepo || `${cfg.repo.replace(/-data$/, '')}-photos`
+/** Cùng tài khoản, nhưng trỏ vào repo ảnh. */
+const photosOf = (cfg: StoreConfig): StoreConfig => ({ ...cfg, repo: photoRepoOf(cfg), branch: 'main' })
+const noAccess = (name: string) =>
+  `Token của app chưa có quyền ghi vào kho ${name}. Vào GitHub, mục Settings > Developer settings > Personal access tokens, mở đúng token đang dùng, thêm kho này với quyền Contents: Read and write.`
+
 const call = async <T>(cfg: StoreConfig, path: string, init?: { method: string; body: unknown }): Promise<T> => {
   const res = await fetch(`${repo(cfg)}/${path}`, {
     headers: { ...headers(cfg), ...(init ? { 'Content-Type': 'application/json' } : {}) },
     cache: 'no-store',
     ...(init ? { method: init.method, body: JSON.stringify(init.body) } : {}),
   })
-  if (!res.ok) throw Object.assign(new Error(res.status === 403 || res.status === 404 ? 'Token không có quyền ghi vào repo dữ liệu.' : `Không lưu được bản số hóa (HTTP ${res.status})`), { status: res.status })
+  if (!res.ok) throw Object.assign(new Error(res.status === 403 || res.status === 404 ? noAccess(cfg.repo) : `Không lưu được bản số hóa (HTTP ${res.status}).`), { status: res.status })
   return (await res.json()) as T
+}
+
+/** Token có thấy kho ảnh không; trả câu hướng dẫn nếu không. Lỗi mạng thì bỏ qua, lúc lưu sẽ báo. */
+export const photoRepoProblem = async (cfg: StoreConfig): Promise<string | null> => {
+  const res = await fetch(repo(photosOf(cfg)), { headers: headers(cfg), cache: 'no-store' }).catch(() => null)
+  return res && (res.status === 404 || res.status === 403) ? noAccess(photoRepoOf(cfg)) : null
+}
+
+/** Ảnh một trang. Các cuốn số hóa trước khi tách kho có ảnh nằm ở repo dữ liệu. */
+export const loadPhotoUrl = (cfg: StoreConfig, bookId: string, img: string) => {
+  const path = `scans/${bookId}/${img}`
+  return loadCoverUrl(photosOf(cfg), path).catch(() => loadCoverUrl(cfg, path))
+}
+
+type TreeFile = { path: string; mode: '100644'; type: 'blob'; sha: string | null }
+const treeFile = (path: string, sha: string | null): TreeFile => ({ path, mode: '100644', type: 'blob', sha })
+const putBlob = async (cfg: StoreConfig, content: string) => (await call<{ sha: string }>(cfg, 'git/blobs', { method: 'POST', body: { content, encoding: 'base64' } })).sha
+
+/** Ghi nhiều tệp trong một commit. Có người ghi chen vào thì gọi lại `build` trên bản mới nhất rồi thử tiếp. */
+async function commitTree<T>(cfg: StoreConfig, message: string, build: (head: string) => Promise<{ files: TreeFile[]; result: T }>): Promise<T> {
+  const branch = cfg.branch ?? 'main'
+  for (let attempt = 0; ; attempt++) {
+    const head = (await call<{ object: { sha: string } }>(cfg, `git/ref/heads/${branch}`)).object.sha
+    const base = (await call<{ tree: { sha: string } }>(cfg, `git/commits/${head}`)).tree.sha
+    const { files, result } = await build(head)
+    if (!files.length) return result
+    const tree = await call<{ sha: string }>(cfg, 'git/trees', { method: 'POST', body: { base_tree: base, tree: files } })
+    const commit = await call<{ sha: string }>(cfg, 'git/commits', { method: 'POST', body: { message, tree: tree.sha, parents: [head] } })
+    try {
+      await call(cfg, `git/refs/heads/${branch}`, { method: 'PATCH', body: { sha: commit.sha, force: false } })
+      return result
+    } catch (e) {
+      const s = (e as { status?: number }).status
+      if ((s !== 422 && s !== 409) || attempt >= 4) throw e
+      await new Promise((ok) => setTimeout(ok, 400 * (attempt + 1)))
+    }
+  }
 }
 
 let known: { cfg: StoreConfig; ids: Promise<Set<string>> } | null = null
@@ -202,49 +246,45 @@ const toB64 = (bytes: Uint8Array) => {
   return btoa(bin)
 }
 
+/** Các ảnh của cuốn này đang có trong một repo. */
+const photosIn = async (cfg: StoreConfig, bookId: string, ref: string): Promise<Set<string>> => {
+  const res = await fetch(`${repo(cfg)}/contents/scans/${bookId}?ref=${ref}`, { headers: headers(cfg), cache: 'no-store' })
+  if (!res.ok) return new Set()
+  return new Set(((await res.json()) as { name: string }[]).map((x) => x.name))
+}
+
 /**
- * Ghi các trang vừa đổi (kèm ảnh mới nếu có) trong một commit duy nhất: ảnh, index.json và tệp chữ để tìm luôn khớp nhau.
- * Có người ghi chen vào thì đọc lại bản mới, gộp rồi thử tiếp. Trả về mọi trang của cuốn sau khi ghi.
+ * Ghi các trang vừa đổi. Ảnh mới vào kho ảnh trước, rồi index.json và tệp chữ để tìm vào kho dữ liệu trong cùng một commit;
+ * nhờ thứ tự đó, trang đã có trong index thì chắc chắn có ảnh. Trả về mọi trang của cuốn sau khi ghi.
  */
 export async function saveScan(cfg: StoreConfig, bookId: string, changed: ScanPage[], images: Map<string, Blob>, message: string): Promise<ScanPage[]> {
-  const branch = cfg.branch ?? 'main'
-  const blob = async (content: string) => (await call<{ sha: string }>(cfg, 'git/blobs', { method: 'POST', body: { content, encoding: 'base64' } })).sha
-  const photos: { path: string; sha: string }[] = []
-  for (const [img, b] of images) photos.push({ path: `scans/${bookId}/${img}`, sha: await blob(toB64(new Uint8Array(await b.arrayBuffer()))) })
-  for (let attempt = 0; ; attempt++) {
-    const head = (await call<{ object: { sha: string } }>(cfg, `git/ref/heads/${branch}`)).object.sha
-    const base = (await call<{ tree: { sha: string } }>(cfg, `git/commits/${head}`)).tree.sha
-    const old = await readIndex(cfg, bookId, head)
-    const pages = mergePages(old, changed)
-    const here = new Set(old.filter((p) => !p.gone).map((p) => p.img))
-    const file = (path: string, sha: string | null) => ({ path, mode: '100644', type: 'blob', sha })
-    const text = gzipSync(strToU8(JSON.stringify(scanText(pages))), { level: 9, mtime: 0 })
-    const tree = await call<{ sha: string }>(cfg, 'git/trees', {
-      method: 'POST',
-      body: {
-        base_tree: base,
-        tree: [
-          ...photos.map((p) => file(p.path, p.sha)),
-          ...pages.filter((p) => p.gone && here.has(p.img)).map((p) => file(`scans/${bookId}/${p.img}`, null)),
-          file(`scans/${bookId}/index.json`, await blob(utf8ToB64(JSON.stringify({ v: 1, pages } satisfies ScanFile, null, 1)))),
-          file(`texts/${scanTextId(bookId)}.json.gz`, await blob(toB64(text))),
-        ],
-      },
-    })
-    const commit = await call<{ sha: string }>(cfg, 'git/commits', { method: 'POST', body: { message, tree: tree.sha, parents: [head] } })
-    try {
-      await call(cfg, `git/refs/heads/${branch}`, { method: 'PATCH', body: { sha: commit.sha, force: false } })
-    } catch (e) {
-      const s = (e as { status?: number }).status
-      if ((s === 422 || s === 409) && attempt < 4) {
-        await new Promise((ok) => setTimeout(ok, 400 * (attempt + 1)))
-        continue
-      }
-      throw e
-    }
-    void scannedBooks(cfg).then((ids) => ids.add(bookId), () => undefined)
-    return pages
+  const store = photosOf(cfg)
+  if (images.size) {
+    const files: TreeFile[] = []
+    for (const [img, b] of images) files.push(treeFile(`scans/${bookId}/${img}`, await putBlob(store, toB64(new Uint8Array(await b.arrayBuffer())))))
+    await commitTree(store, message, async () => ({ files, result: null }))
   }
+  const pages = await commitTree(cfg, message, async (head) => {
+    const all = mergePages(await readIndex(cfg, bookId, head), changed)
+    const text = gzipSync(strToU8(JSON.stringify(scanText(all))), { level: 9, mtime: 0 })
+    return {
+      result: all,
+      files: [
+        treeFile(`scans/${bookId}/index.json`, await putBlob(cfg, utf8ToB64(JSON.stringify({ v: 1, pages: all } satisfies ScanFile, null, 1)))),
+        treeFile(`texts/${scanTextId(bookId)}.json.gz`, await putBlob(cfg, toB64(text))),
+      ],
+    }
+  })
+  // Trang đã xóa thì xóa luôn ảnh, ở cả hai kho; không xóa được cũng không sao vì trang đã ra khỏi index.
+  const gone = changed.filter((p) => p.gone && pages.find((x) => x.id === p.id)?.gone).map((p) => p.img)
+  if (gone.length)
+    for (const c of [store, cfg])
+      await commitTree(c, message, async (head) => {
+        const have = await photosIn(c, bookId, head)
+        return { files: gone.filter((x) => have.has(x)).map((x) => treeFile(`scans/${bookId}/${x}`, null)), result: null }
+      }).catch(() => undefined)
+  void scannedBooks(cfg).then((ids) => ids.add(bookId), () => undefined)
+  return pages
 }
 
 // ---------- Ảnh ----------

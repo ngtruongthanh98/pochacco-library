@@ -11,6 +11,8 @@ export type StoreConfig = {
   branch?: string
   /** Repo lưu tiến trình game; mặc định <repo bỏ -data>-game-data. */
   gameRepo?: string
+  /** Repo giữ ảnh chụp trang sách; mặc định <repo bỏ -data>-photos. */
+  photoRepo?: string
 }
 
 export const API = 'https://api.github.com'

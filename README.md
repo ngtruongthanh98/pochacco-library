@@ -32,7 +32,7 @@ Mỗi lần push lên nhánh `main`, workflow `.github/workflows/deploy.yml` bui
 - `src/search/textSearch.ts`, `src/data/pdfText.ts`, `src/data/textStore.ts`: tìm trong nội dung sách; chữ bóc từ PDF nằm ở `texts/` của repo dữ liệu
 - `src/data/reading.ts`, `src/data/useReading.ts`: trạng thái đọc và chỗ đang đọc, lưu ở `config/reading.json` của repo dữ liệu; hai máy cùng sửa thì gộp, mất mạng thì giữ trên máy rồi ghi sau
 - `src/components/BuyCheck.tsx`, `src/search/buyCheck.ts`: kiểm tra khi mua (`#/quet`), tìm theo ISBN rồi theo nhan đề
-- `src/data/scan.ts`, `src/components/ScanBook.tsx`, `ScanAdd.tsx`: bản số hóa sách giấy (`#/sach/<id>/so-hoa`): ảnh từng trang, chữ, xếp trang, trang thiếu. Thứ tự trang và tệp chữ phải khớp `tools/so_hoa.py` của repo dữ liệu
+- `src/data/scan.ts`, `src/components/ScanBook.tsx`, `ScanAdd.tsx`: bản số hóa sách giấy (`#/sach/<id>/so-hoa`): ảnh từng trang (ở repo riêng `pochacco-library-photos`, token phải có quyền ghi), chữ, xếp trang, trang thiếu. Thứ tự trang và tệp chữ phải khớp `tools/so_hoa.py` của repo dữ liệu
 - `src/data/scanOcr.ts`: máy đọc nháp chữ trên ảnh bằng Tesseract, chạy trong trình duyệt; tệp của Tesseract do `vite.config.ts` chép vào `ocr/`
 - `src/sw.js`: service worker giữ vỏ ứng dụng để mở được khi mất mạng; danh sách tệp do `vite.config.ts` điền lúc build
 - `public/hoc-phat/`: trang Học Phật (Theravāda), script thuần. `review-data.js`: lịch ôn, câu hỏi 24 duyên, gộp dữ liệu giữa các máy; `sync.js`: đồng bộ qua `study/hoc-phat.json` của repo dữ liệu, chỉ chạy khi người dùng bật; `library-ui.js`: nối với sách mục Phật giáo Nguyên thủy

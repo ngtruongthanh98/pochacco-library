@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { StoreConfig } from '../data/githubStore'
-import { inOrder, kindLabel, labelPlace, nextLabel, photoId, saveScan, SCAN_KINDS, shrinkPhoto, type ScanKind, type ScanPage } from '../data/scan'
+import { inOrder, kindLabel, labelPlace, nextLabel, photoId, photoRepoProblem, saveScan, SCAN_KINDS, shrinkPhoto, type ScanKind, type ScanPage } from '../data/scan'
 import type { Book } from '../types/book'
 
 type Item = {
@@ -42,6 +42,14 @@ export default function ScanAdd({ cfg, book, pages, onSaved, onClose, onDirty }:
   const [ocr, setOcr] = useState(() => localStorage.getItem(OCR_KEY) !== '0')
   const [msg, setMsg] = useState('')
   const [error, setError] = useState<string | null>(null)
+  const [blocked, setBlocked] = useState<string | null>(null)
+  useEffect(() => {
+    let live = true
+    void photoRepoProblem(cfg).then((p) => live && setBlocked(p))
+    return () => {
+      live = false
+    }
+  }, [cfg])
   const [saving, setSaving] = useState<{ done: number; total: number } | null>(null)
   const list = useRef(items)
   list.current = items
@@ -153,6 +161,7 @@ export default function ScanAdd({ cfg, book, pages, onSaved, onClose, onDirty }:
     <section className="scan-add">
       <h3>Thêm ảnh trang sách</h3>
       <p className="muted small">Mỗi ảnh chụp một trang, đủ sáng, thấy rõ số trang. Không cần chụp đủ hay đúng thứ tự: trang sẽ tự về đúng chỗ theo số.</p>
+      {blocked && <p className="error" role="alert">{blocked}</p>}
       <div className="scan-add-top">
         <label className="button file">
           Chọn hoặc chụp ảnh
@@ -215,7 +224,7 @@ export default function ScanAdd({ cfg, book, pages, onSaved, onClose, onDirty }:
       {saving && <progress max={saving.total} value={saving.done} aria-label="Tiến độ lưu ảnh" />}
       <div className="actions">
         <button type="button" className="secondary" disabled={!!saving} onClick={() => onClose(false)}>{items.length ? 'Hủy' : 'Đóng'}</button>
-        <button type="button" disabled={!items.length || !!saving || bad.length > 0} onClick={() => void save()}>
+        <button type="button" disabled={!items.length || !!saving || !!blocked || bad.length > 0} onClick={() => void save()}>
           {saving ? `Đang lưu ${saving.done}/${saving.total}…` : waiting ? `Lưu ${items.length} ảnh, không chờ đọc hết` : `Lưu ${items.length} ảnh`}
         </button>
       </div>
