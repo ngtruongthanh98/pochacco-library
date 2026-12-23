@@ -4,6 +4,7 @@ import {
 } from '../data/backup'
 import { saveExcerpts } from '../data/excerptStore'
 import { saveBatch, type StoreConfig } from '../data/githubStore'
+import { canSee, sideRepoName, type SideRepo } from '../data/sideRepos'
 import type { Book } from '../types/book'
 import type { Excerpt } from '../types/excerpt'
 
@@ -27,6 +28,13 @@ type Restore = {
   diff: ReturnType<typeof diffBackup>
 }
 
+const SIDE: { kind: SideRepo; holds: string }[] = [
+  { kind: 'covers', holds: 'ảnh bìa' },
+  { kind: 'texts', holds: 'chữ trong sách' },
+  { kind: 'photos', holds: 'ảnh chụp trang sách giấy' },
+  { kind: 'backups', holds: 'bản sao lưu hằng tuần' },
+]
+
 /** Mục Sao lưu và xuất dữ liệu trong trang Cài đặt. */
 export default function BackupPanel({
   cfg,
@@ -45,11 +53,20 @@ export default function BackupPanel({
   const [last, setLast] = useState(() => localStorage.getItem(LAST_BACKUP_KEY))
   const [cloud, setCloud] = useState<{ name: string; date: string; url: string; size: number }[] | null>(null)
   const [restore, setRestore] = useState<Restore | null>(null)
+  /** Kho phụ nào token đang dùng thấy được; null là đang hỏi */
+  const [repos, setRepos] = useState<Record<string, boolean | undefined> | null>(null)
   const [opt, setOpt] = useState({ missing: true, changed: false, excerpts: true })
 
   useEffect(() => {
     listCloudBackups(cfg).then(setCloud).catch(() => setCloud([]))
+    void checkRepos()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cfg])
+
+  const checkRepos = async () => {
+    setRepos(null)
+    setRepos(Object.fromEntries(await Promise.all(SIDE.map(async (r) => [r.kind, await canSee(cfg, r.kind, true).catch(() => undefined)] as const))))
+  }
 
   const run = async (label: string, fn: () => Promise<void>) => {
     setBusy(label)
@@ -101,6 +118,36 @@ export default function BackupPanel({
       <h2>Sao lưu và xuất dữ liệu</h2>
 
       <div className="backup-block">
+        <h3>Các kho dữ liệu</h3>
+        {repos === null ? (
+          <p className="muted small">Đang kiểm tra quyền của token…</p>
+        ) : (
+          <>
+            <ul className="backup-cloud">
+              {SIDE.map((r) => (
+                <li key={r.kind}>
+                  <span>
+                    <code>{sideRepoName(cfg, r.kind)}</code>: {r.holds}
+                  </span>
+                  <span className={repos[r.kind] === false ? 'error' : 'muted'}>{repos[r.kind] ? 'Token mở được' : repos[r.kind] === false ? 'Token chưa có quyền' : 'Chưa kiểm tra được'}</span>
+                </li>
+              ))}
+            </ul>
+            {SIDE.some((r) => repos[r.kind] === false) && (
+              <p className="small">
+                Vào GitHub, mục Settings &gt; Developer settings &gt; Personal access tokens, mở đúng token đang dùng, thêm các kho còn thiếu với quyền Contents: Read and write.
+              </p>
+            )}
+            <div className="backup-actions">
+              <button type="button" className="secondary small-btn" onClick={() => void checkRepos()}>
+                Kiểm tra lại
+              </button>
+            </div>
+          </>
+        )}
+      </div>
+
+      <div className="backup-block">
         <h3>Xuất danh mục</h3>
         <p className="muted small">Toàn bộ {books.length} cuốn (và {excerpts.length} trích dẫn ở trang thứ hai của tệp Excel), mỗi cuốn một dòng, đủ các cột thông tin.</p>
         <div className="backup-actions">
@@ -132,7 +179,7 @@ export default function BackupPanel({
       <div className="backup-block">
         <h3>Sao lưu tự động hằng tuần</h3>
         <p className="muted small">
-          Mỗi Chủ nhật, repo dữ liệu tự nén toàn bộ dữ liệu thành một bản phát hành (GitHub Release) có tên <code>backup-năm-tháng-ngày</code>, giữ 12 bản gần nhất. Các bản này nằm tách khỏi lịch sử tệp nên không mất khi lỡ xóa hay ghi đè dữ liệu.
+          Mỗi Chủ nhật, dữ liệu được nén thành một bản phát hành (GitHub Release) có tên <code>backup-năm-tháng-ngày</code>, giữ 12 bản gần nhất. Các bản này nằm tách khỏi lịch sử tệp nên không mất khi lỡ xóa hay ghi đè dữ liệu.
         </p>
         {cloud === null ? (
           <p className="muted small">Đang xem các bản sao lưu…</p>
@@ -150,7 +197,7 @@ export default function BackupPanel({
             ))}
           </ul>
         ) : (
-          <p className="muted small">Chưa có bản sao lưu tự động nào. Bản đầu tiên sẽ được tạo vào Chủ nhật tới (hoặc chạy tay trong mục Actions của repo dữ liệu).</p>
+          <p className="muted small">Chưa có bản sao lưu tự động nào. Bản đầu tiên sẽ được tạo vào Chủ nhật tới (hoặc chạy tay trong mục Actions của kho sao lưu).</p>
         )}
       </div>
 

@@ -3,6 +3,7 @@ import { withPrintCopyIds } from './printCopies'
 import type { Book } from '../types/book'
 import { clearCatalogCache, readCachedShards, readLastListing, readSavedAt, writeCachedShards, type ShardRef } from './catalogCache'
 import { mergeBook, sameBook } from './mergeBook'
+import { canSee, noAccess, sideRepo } from './sideRepos'
 
 export type StoreConfig = {
   owner: string
@@ -414,12 +415,12 @@ export const updateBook = async (cfg: StoreConfig, book: Book): Promise<Book> =>
 export const deleteBook = (cfg: StoreConfig, book: Book) =>
   modifyBook(cfg, book.id, () => null, `Xóa sách: ${book.title}`)
 
-// ---------- Ảnh bìa (lưu trong repo dữ liệu riêng tư) ----------
+// ---------- Ảnh bìa (kho pochacco-library-covers, riêng tư) ----------
 
 const coverCache = new Map<string, Promise<string>>()
 
-/** Tải ảnh bìa từ repo riêng tư bằng token, trả về object URL (có bộ nhớ đệm trong phiên). */
-export const loadCoverUrl = (cfg: StoreConfig, path: string): Promise<string> => {
+/** Tải một ảnh từ repo riêng tư bằng token, trả về object URL (có bộ nhớ đệm trong phiên). */
+export const loadImageUrl = (cfg: StoreConfig, path: string): Promise<string> => {
   const key = `${cfg.owner}/${cfg.repo}/${path}`
   let p = coverCache.get(key)
   if (!p) {
@@ -436,6 +437,18 @@ export const loadCoverUrl = (cfg: StoreConfig, path: string): Promise<string> =>
   return p
 }
 
+/** Ảnh bìa: đọc ở kho ảnh bìa; token chưa thấy kho đó, hoặc ảnh chưa có ở đó, thì đọc ở kho dữ liệu như trước. */
+export const loadCoverUrl = async (cfg: StoreConfig, path: string): Promise<string> => {
+  if (await canSee(cfg, 'covers').catch(() => true)) {
+    try {
+      return await loadImageUrl(sideRepo(cfg, 'covers'), path)
+    } catch (e) {
+      if ((e as Error).message !== 'HTTP 404') throw e
+    }
+  }
+  return loadImageUrl(cfg, path)
+}
+
 const blobToB64 = (blob: Blob) =>
   new Promise<string>((resolve, reject) => {
     const r = new FileReader()
@@ -444,8 +457,9 @@ const blobToB64 = (blob: Blob) =>
     r.readAsDataURL(blob)
   })
 
-/** Ghi (hoặc thay) ảnh bìa vào repo dữ liệu, trả về giá trị cho trường `cover`. */
-export const uploadCover = async (cfg: StoreConfig, bookId: string, blob: Blob, title: string) => {
+/** Ghi (hoặc thay) ảnh bìa vào kho ảnh bìa, trả về giá trị cho trường `cover`. */
+export const uploadCover = async (data: StoreConfig, bookId: string, blob: Blob, title: string) => {
+  const cfg = sideRepo(data, 'covers')
   const ref = cfg.branch ?? 'main'
   const path = `covers/${bookId}.jpg`
   const url = `${API}/repos/${cfg.owner}/${cfg.repo}/contents/${path}`
@@ -456,6 +470,7 @@ export const uploadCover = async (cfg: StoreConfig, bookId: string, blob: Blob, 
     headers: { ...headers(cfg), 'Content-Type': 'application/json' },
     body: JSON.stringify({ message: `Ảnh bìa: ${title}`, branch: ref, content: await blobToB64(blob), ...(sha ? { sha } : {}) }),
   })
+  if (res.status === 403 || res.status === 404) throw new Error(noAccess(cfg.repo))
   if (!res.ok) throw new Error(`Không tải được ảnh bìa lên (HTTP ${res.status})`)
   // Dùng ngay ảnh vừa chọn: tải lại từ GitHub có thể vẫn nhận ảnh cũ trong bộ nhớ đệm HTTP (60 giây).
   coverCache.set(`${cfg.owner}/${cfg.repo}/${path}`, Promise.resolve(URL.createObjectURL(blob)))

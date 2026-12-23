@@ -2,6 +2,7 @@
 import { strToU8, unzipSync, zipSync, type Zippable } from 'fflate'
 import { categoryLabel } from './categories'
 import { API, headers, SHARD_SIZE, type StoreConfig } from './githubStore'
+import { noAccess, sideRepo } from './sideRepos'
 import { bindingLabel, nameToString, type Book, type Name } from '../types/book'
 import type { Excerpt } from '../types/excerpt'
 
@@ -175,6 +176,13 @@ const readRaw = async (cfg: StoreConfig, path: string): Promise<Uint8Array> => {
   return new Uint8Array(await res.arrayBuffer())
 }
 
+/** Đường dẫn các ảnh bìa ở kho ảnh bìa; đọc theo cây git vì danh sách kiểu contents chỉ trả tối đa 1.000 tệp. */
+const listCovers = async (cfg: StoreConfig): Promise<string[]> => {
+  const res = await fetch(`${API}/repos/${cfg.owner}/${cfg.repo}/git/trees/${encodeURIComponent('main:covers')}`, { headers: headers(cfg), cache: 'no-store' })
+  if (!res.ok) throw new Error(res.status === 404 || res.status === 403 ? noAccess(cfg.repo) : `Không đọc được danh sách ảnh bìa (HTTP ${res.status})`)
+  return ((await res.json()) as { tree: { path: string; type: string }[] }).tree.filter((x) => x.type === 'blob').map((x) => `covers/${x.path}`)
+}
+
 export type BackupManifest = { app: 'pochacco-library'; kind: 'backup'; createdAt: string; books: number; excerpts: number; covers: number; files: number }
 
 /**
@@ -186,7 +194,7 @@ export async function buildBackup(cfg: StoreConfig, opts: { covers: boolean }, p
   let books = 0
   let excerpts = 0
   let covers = 0
-  const dirs = ['catalog', 'excerpts', 'config', 'scans', 'schema', 'vocab', ...(opts.covers ? ['covers'] : [])]
+  const dirs = ['catalog', 'excerpts', 'config', 'scans', 'schema', 'vocab']
   for (const d of dirs) {
     progress?.(`Đang đọc ${d}…`)
     const stack = [d]
@@ -196,13 +204,26 @@ export async function buildBackup(cfg: StoreConfig, opts: { covers: boolean }, p
         if (e.type === 'dir') stack.push(e.path)
         else if (e.type === 'file') {
           const data = await readRaw(cfg, e.path)
-          files[e.path] = d === 'covers' ? [data, { level: 0 }] : data
+          files[e.path] = data
           if (d === 'catalog' && e.name.endsWith('.json')) books += (JSON.parse(new TextDecoder().decode(data)) as unknown[]).length
           if (d === 'excerpts' && e.name.endsWith('.json')) excerpts += (JSON.parse(new TextDecoder().decode(data)) as unknown[]).length
-          if (d === 'covers') covers++
         }
       }
     }
+  }
+  if (opts.covers) {
+    const store = sideRepo(cfg, 'covers')
+    const list = await listCovers(store)
+    // GitHub cho 5.000 lượt đọc mỗi giờ, nên tải song song vừa phải và báo tiến độ.
+    const next = list.values()
+    await Promise.all(
+      Array.from({ length: 6 }, async () => {
+        for (const path of next) {
+          files[path] = [await readRaw(store, path), { level: 0 }]
+          if (++covers % 50 === 0) progress?.(`Đang tải ảnh bìa ${covers}/${list.length}…`)
+        }
+      }),
+    )
   }
   const manifest: BackupManifest = { app: 'pochacco-library', kind: 'backup', createdAt: new Date().toISOString(), books, excerpts, covers, files: Object.keys(files).length }
   files['backup-info.json'] = strToU8(JSON.stringify(manifest, null, 2))
@@ -245,12 +266,17 @@ export function diffBackup(current: Book[], backup: Book[], curEx: Excerpt[], ba
 
 export const SHARD = SHARD_SIZE
 
-/** Đọc danh sách các bản sao lưu tự động hằng tuần (GitHub Releases của repo dữ liệu). */
-export async function listCloudBackups(cfg: StoreConfig): Promise<{ name: string; date: string; url: string; size: number }[]> {
+type CloudBackup = { name: string; date: string; url: string; size: number }
+const releasesOf = async (cfg: StoreConfig): Promise<CloudBackup[]> => {
   const res = await fetch(`${API}/repos/${cfg.owner}/${cfg.repo}/releases?per_page=20`, { headers: headers(cfg), cache: 'no-store' })
   if (!res.ok) return []
   const rel = (await res.json()) as { tag_name: string; name: string; created_at: string; html_url: string; assets: { size: number }[] }[]
   return rel
     .filter((r) => r.tag_name.startsWith('backup-'))
     .map((r) => ({ name: r.name || r.tag_name, date: r.created_at, url: r.html_url, size: r.assets.reduce((n, a) => n + a.size, 0) }))
+}
+/** Các bản sao lưu tự động (GitHub Releases): ở kho sao lưu, và các bản trước đây còn ở kho dữ liệu. */
+export async function listCloudBackups(cfg: StoreConfig): Promise<CloudBackup[]> {
+  const all = await Promise.all([sideRepo(cfg, 'backups'), cfg].map((c) => releasesOf(c).catch(() => [])))
+  return all.flat().sort((a, b) => b.date.localeCompare(a.date))
 }

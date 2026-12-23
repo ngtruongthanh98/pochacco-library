@@ -76,14 +76,14 @@ test('lọc chữ máy đọc: bỏ trang bên, lấy số trang và dòng đầ
   expect(r.text).toBe('dòng thứ nhất của đoạn đầu tiên dòng thứ hai của đoạn đầu tiên\n\nĐoạn mới mở đầu bằng thụt dòng dòng tiếp theo của đoạn thứ hai')
 })
 
-describe('ghi vào hai kho', () => {
+describe('ghi vào các kho', () => {
   const cfg = { owner: 'o', repo: 'pochacco-library-data', token: 't' }
   type Repo = { files: Map<string, string>; head: number; blobs: string[]; trees: { path: string; sha: string | null }[][] }
   let repos: Record<string, Repo>
   let order: string[]
   beforeEach(() => {
     const mk = (): Repo => ({ files: new Map(), head: 0, blobs: [], trees: [] })
-    repos = { 'pochacco-library-data': mk(), 'pochacco-library-photos': mk() }
+    repos = { 'pochacco-library-data': mk(), 'pochacco-library-photos': mk(), 'pochacco-library-texts': mk() }
     order = []
     vi.stubGlobal('fetch', async (url: string, init?: RequestInit) => {
       const [, name, path] = /repos\/o\/([^/?]+)\/?([^?]*)/.exec(url)!
@@ -91,6 +91,7 @@ describe('ghi vào hai kho', () => {
       const J = (x: unknown, status = 200) => new Response(JSON.stringify(x), { status })
       if (!r) return J({}, 404)
       const body = init?.body ? JSON.parse(String(init.body)) : null
+      if (!path) return J({})
       if (path === 'git/blobs') return J({ sha: String(r.blobs.push(body.content) - 1) })
       if (path.startsWith('git/ref/')) return J({ object: { sha: `h${r.head}` } })
       if (path === 'git/trees') return J({ sha: String(r.trees.push(body.tree) - 1) })
@@ -112,11 +113,12 @@ describe('ghi vào hai kho', () => {
   afterEach(() => vi.unstubAllGlobals())
   const names = (r: string) => [...repos[r].files.keys()].sort()
 
-  test('ảnh vào kho ảnh trước, chữ vào kho dữ liệu; xóa trang thì xóa ảnh', async () => {
+  test('ảnh vào kho ảnh trước, thông tin vào kho dữ liệu, chữ vào kho chữ; xóa trang thì xóa ảnh', async () => {
     await saveScan(cfg, 'B', [pg('a', { label: '5', text: 'chữ' })], new Map([['a.jpg', new Blob(['ảnh'])]]), 'thêm')
-    expect(order).toEqual(['pochacco-library-photos', 'pochacco-library-data'])
+    expect(order).toEqual(['pochacco-library-photos', 'pochacco-library-data', 'pochacco-library-texts'])
     expect(names('pochacco-library-photos')).toEqual(['scans/B/a.jpg'])
-    expect(names('pochacco-library-data')).toEqual(['scans/B/index.json', 'texts/scan-B.json.gz'])
+    expect(names('pochacco-library-data')).toEqual(['scans/B/index.json'])
+    expect(names('pochacco-library-texts')).toEqual(['texts/scan-B.json.gz'])
     await saveScan(cfg, 'B', [pg('a', { at: '2', gone: true })], new Map(), 'xóa')
     expect(names('pochacco-library-photos')).toEqual([])
   })

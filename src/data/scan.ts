@@ -2,7 +2,8 @@
 // ảnh chụp nằm ở scans/<mã sách>/<mã ảnh>.jpg của repo ảnh, vì ảnh nặng hơn chữ rất nhiều.
 // Thứ tự trang và tệp chữ dựng ra phải khớp tools/so_hoa.py của repo dữ liệu.
 import { gzipSync, strToU8 } from 'fflate'
-import { API, headers, loadCoverUrl, utf8ToB64, type StoreConfig } from './githubStore'
+import { API, headers, loadImageUrl, utf8ToB64, type StoreConfig } from './githubStore'
+import { missingRepos, noAccess, sideRepo } from './sideRepos'
 import { PAGE_BREAK, type BookText } from './pdfText'
 
 export const SCAN_KINDS = [
@@ -163,11 +164,8 @@ export function mergePages(theirs: ScanPage[], mine: ScanPage[]): ScanPage[] {
 }
 
 const repo = (cfg: StoreConfig) => `${API}/repos/${cfg.owner}/${cfg.repo}`
-export const photoRepoOf = (cfg: StoreConfig) => cfg.photoRepo || `${cfg.repo.replace(/-data$/, '')}-photos`
 /** Cùng tài khoản, nhưng trỏ vào repo ảnh. */
-const photosOf = (cfg: StoreConfig): StoreConfig => ({ ...cfg, repo: photoRepoOf(cfg), branch: 'main' })
-const noAccess = (name: string) =>
-  `Token của app chưa có quyền ghi vào kho ${name}. Vào GitHub, mục Settings > Developer settings > Personal access tokens, mở đúng token đang dùng, thêm kho này với quyền Contents: Read and write.`
+const photosOf = (cfg: StoreConfig) => sideRepo(cfg, 'photos')
 
 const call = async <T>(cfg: StoreConfig, path: string, init?: { method: string; body: unknown }): Promise<T> => {
   const res = await fetch(`${repo(cfg)}/${path}`, {
@@ -179,16 +177,16 @@ const call = async <T>(cfg: StoreConfig, path: string, init?: { method: string; 
   return (await res.json()) as T
 }
 
-/** Token có thấy kho ảnh không; trả câu hướng dẫn nếu không. Lỗi mạng thì bỏ qua, lúc lưu sẽ báo. */
+/** Token có thấy kho ảnh và kho chữ không; trả câu hướng dẫn nếu không. Lỗi mạng thì bỏ qua, lúc lưu sẽ báo. */
 export const photoRepoProblem = async (cfg: StoreConfig): Promise<string | null> => {
-  const res = await fetch(repo(photosOf(cfg)), { headers: headers(cfg), cache: 'no-store' }).catch(() => null)
-  return res && (res.status === 404 || res.status === 403) ? noAccess(photoRepoOf(cfg)) : null
+  const none = await missingRepos(cfg, ['photos', 'texts'])
+  return none.length ? noAccess(none.join(' và ')) : null
 }
 
 /** Ảnh một trang. Các cuốn số hóa trước khi tách kho có ảnh nằm ở repo dữ liệu. */
 export const loadPhotoUrl = (cfg: StoreConfig, bookId: string, img: string) => {
   const path = `scans/${bookId}/${img}`
-  return loadCoverUrl(photosOf(cfg), path).catch(() => loadCoverUrl(cfg, path))
+  return loadImageUrl(photosOf(cfg), path).catch(() => loadImageUrl(cfg, path))
 }
 
 type TreeFile = { path: string; mode: '100644'; type: 'blob'; sha: string | null }
@@ -254,8 +252,8 @@ const photosIn = async (cfg: StoreConfig, bookId: string, ref: string): Promise<
 }
 
 /**
- * Ghi các trang vừa đổi. Ảnh mới vào kho ảnh trước, rồi index.json và tệp chữ để tìm vào kho dữ liệu trong cùng một commit;
- * nhờ thứ tự đó, trang đã có trong index thì chắc chắn có ảnh. Trả về mọi trang của cuốn sau khi ghi.
+ * Ghi các trang vừa đổi: ảnh mới vào kho ảnh, rồi index.json vào kho dữ liệu, sau cùng là tệp chữ để tìm vào kho chữ.
+ * Nhờ thứ tự đó, trang đã có trong index thì chắc chắn có ảnh; tệp chữ dựng lại được từ index. Trả về mọi trang của cuốn sau khi ghi.
  */
 export async function saveScan(cfg: StoreConfig, bookId: string, changed: ScanPage[], images: Map<string, Blob>, message: string): Promise<ScanPage[]> {
   const store = photosOf(cfg)
@@ -266,14 +264,18 @@ export async function saveScan(cfg: StoreConfig, bookId: string, changed: ScanPa
   }
   const pages = await commitTree(cfg, message, async (head) => {
     const all = mergePages(await readIndex(cfg, bookId, head), changed)
-    const text = gzipSync(strToU8(JSON.stringify(scanText(all))), { level: 9, mtime: 0 })
     return {
       result: all,
       files: [
         treeFile(`scans/${bookId}/index.json`, await putBlob(cfg, utf8ToB64(JSON.stringify({ v: 1, pages: all } satisfies ScanFile, null, 1)))),
-        treeFile(`texts/${scanTextId(bookId)}.json.gz`, await putBlob(cfg, toB64(text))),
       ],
     }
+  })
+  const texts = sideRepo(cfg, 'texts')
+  await commitTree(texts, message, async () => {
+    // Đọc lại index mỗi lần thử, để máy khác vừa lưu xong thì chữ vẫn đủ.
+    const text = gzipSync(strToU8(JSON.stringify(scanText(await loadScan(cfg, bookId)))), { level: 9, mtime: 0 })
+    return { files: [treeFile(`texts/${scanTextId(bookId)}.json.gz`, await putBlob(texts, toB64(text)))], result: null }
   })
   // Trang đã xóa thì xóa luôn ảnh, ở cả hai kho; không xóa được cũng không sao vì trang đã ra khỏi index.
   const gone = changed.filter((p) => p.gone && pages.find((x) => x.id === p.id)?.gone).map((p) => p.img)
