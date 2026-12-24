@@ -1,0 +1,1 @@
+var e=e=>e.toLowerCase().normalize(`NFD`).replace(/[̀-ͯ]/g,``).replace(/đ/g,`d`),t=e=>e.replace(/[^0-9Xx]/g,``).toUpperCase();export{t as n,e as t};
