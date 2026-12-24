@@ -1,11 +1,13 @@
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { quoteWithCite } from '../data/cite'
 import type { StoreConfig } from '../data/githubStore'
-import { exportText, findGaps, gapText, inOrder, labelPlace, loadPhotoUrl, loadScan, pageName, repeated, saveScan, SCAN_KINDS, scanText, type ScanKind, type ScanPage } from '../data/scan'
+import { exportText, findGaps, gapText, inOrder, labelPlace, loadPhotoUrl, loadScan, pageName, repeated, saveScan, SCAN_KINDS, scanText, type Gap, type ScanKind, type ScanPage } from '../data/scan'
+import { noteKey, pieces, splitNotes, stripMarks } from '../data/scanNotes'
 import { compileQuery, searchText } from '../search/textSearch'
 import type { Book } from '../types/book'
 import { ConfirmDialog } from './ConfirmDialog'
 import { CopyBtn, QuoteForm, type ExcerptActions } from './Quotes'
+import PhotoView from './PhotoView'
 import ScanAdd from './ScanAdd'
 
 const STATE = (p: ScanPage): { label: string; cls: string } =>
@@ -19,21 +21,140 @@ const STATE = (p: ScanPage): { label: string; cls: string } =>
           ? { label: 'Claude đọc từ ảnh, chưa soát', cls: 'read' }
           : { label: 'Đã gõ tay', cls: 'read' }
 
-/** Chữ của trang, tô các chỗ khớp với cụm từ đang tìm. */
-function PageText({ text, find }: { text: string; find: RegExp | null }) {
+/** Tô các chỗ khớp với cụm từ đang tìm. */
+function Marked({ text, find }: { text: string; find: RegExp | null }) {
+  if (!find) return <>{text}</>
+  const parts: React.ReactNode[] = []
+  let from = 0
+  for (const m of text.matchAll(find)) {
+    parts.push(text.slice(from, m.index), <mark key={m.index}>{m[0]}</mark>)
+    from = m.index + m[0].length
+  }
+  return <>{parts.map((x, j) => <Fragment key={j}>{x}</Fragment>)}{text.slice(from)}</>
+}
+
+/** Chữ của trang: lời văn, rồi vạch ngang và chú thích cuối trang chữ nhỏ, như trên sách. */
+function PageText({ page, find }: { page: ScanPage; find: RegExp | null }) {
+  const { body, notes } = useMemo(() => splitNotes(page), [page])
+  const [lit, setLit] = useState<string | null>(null)
+  const box = useRef<HTMLDivElement>(null)
+  const byKey = new Map(notes.map((n) => [noteKey(n), n]))
+  const show = (key: string) => {
+    setLit(key)
+    box.current?.querySelector(`[data-note="${CSS.escape(key)}"]`)?.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  }
+  const para = (text: string) =>
+    pieces(text).map((x, i) => {
+      if (!x.mark) return <Marked key={i} text={x.text} find={find} />
+      const note = byKey.get(x.mark)
+      return note ? (
+        <sup key={i} className="fn-mark"><button type="button" title={note.length > 300 ? `${note.slice(0, 300)}…` : note} aria-label={`Xem chú thích ${x.mark}`} onClick={() => show(x.mark!)}>{x.mark}</button></sup>
+      ) : (
+        <sup key={i} className="fn-mark">{x.mark}</sup>
+      )
+    })
   return (
-    <>
-      {text.split(/\n{2,}/).map((para, i) => {
-        if (!find) return <p key={i}>{para}</p>
-        const parts: React.ReactNode[] = []
-        let from = 0
-        for (const m of para.matchAll(find)) {
-          parts.push(para.slice(from, m.index), <mark key={m.index}>{m[0]}</mark>)
-          from = m.index + m[0].length
-        }
-        return <p key={i}>{parts.map((x, j) => <Fragment key={j}>{x}</Fragment>)}{para.slice(from)}</p>
-      })}
-    </>
+    <div ref={box}>
+      {body.map((p, i) => <p key={i}>{para(p)}</p>)}
+      {notes.length > 0 && (
+        <aside className="page-notes" aria-label="Chú thích cuối trang">
+          {notes.map((n, i) => {
+            const key = noteKey(n)
+            return (
+              <p key={i} data-note={key ?? undefined} className={key && key === lit ? 'lit' : undefined}>
+                {key ? <><b>{key}</b>{para(n.slice(key.length))}</> : <>{i === 0 && <span className="note-cont">(tiếp trang trước) </span>}{para(n)}</>}
+              </p>
+            )
+          })}
+        </aside>
+      )}
+    </div>
+  )
+}
+
+/** Đoạn đang bôi đen, bỏ số chú thích trên dòng. */
+const selectedText = (s: Selection) => {
+  const frag = s.getRangeAt(0).cloneContents()
+  frag.querySelectorAll('.fn-mark, .note-cont').forEach((x) => {
+    const before = x.previousSibling
+    if (before?.nodeType === Node.TEXT_NODE) before.textContent = before.textContent!.trimEnd()
+    x.remove()
+  })
+  const paras = [...frag.querySelectorAll('p')]
+  return (paras.length ? paras.map((p) => p.textContent ?? '').join('\n\n') : (frag.textContent ?? '')).trim()
+}
+
+/** Bảng các trang: gom trang liền nhau thành khoảng, chỉ mở khoảng đang xem. */
+function PageMap({ list, cur, before, tail, dup, onOpen }: { list: ScanPage[]; cur: ScanPage | null; before: Map<string, Gap>; tail: Gap | null; dup: Set<string>; onOpen: (id: string) => void }) {
+  const runs = useMemo(() => {
+    const out: { gap?: Gap; pages: ScanPage[] }[] = []
+    for (const p of list) {
+      const last = out.at(-1)
+      const gap = before.get(p.id)
+      if (!last || gap || (last.pages[0].kind === 'page') !== (p.kind === 'page')) out.push({ ...(gap ? { gap } : {}), pages: [p] })
+      else last.pages.push(p)
+    }
+    return out
+  }, [list, before])
+  const [pick, setPick] = useState<string | null>(null)
+  const [bad, setBad] = useState('')
+  const jump = useRef<HTMLInputElement>(null)
+  const small = list.length <= 60
+  const at = runs.findIndex((r) => cur && r.pages.includes(cur))
+  const strip = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    setPick(null)
+    // Đưa số trang đang xem vào khung, không động tới cuộn của cả trang web.
+    const id = requestAnimationFrame(() => {
+      const box = strip.current
+      const on = box?.querySelector<HTMLElement>('.on')
+      if (box && on) box.scrollTop += on.getBoundingClientRect().top - box.getBoundingClientRect().top - box.clientHeight / 2 + on.offsetHeight / 2
+    })
+    return () => cancelAnimationFrame(id)
+  }, [cur])
+  const openAt = pick === null ? at : runs.findIndex((r) => r.pages[0].id === pick)
+  const chip = (p: ScanPage) => {
+    const s = STATE(p)
+    return (
+      <button key={p.id} type="button" className={`scan-chip s-${s.cls}${p === cur ? ' on' : ''}`} aria-current={p === cur ? 'page' : undefined} title={`${pageName(p)}. ${s.label}`} onClick={() => onOpen(p.id)}>
+        {p.kind === 'page' && p.label ? p.label : pageName(p)}
+        {p.label && p.kind === 'page' && dup.has(p.label.toLowerCase()) && <span className="scan-dup"> trùng</span>}
+      </button>
+    )
+  }
+  const name = (r: { pages: ScanPage[] }) => {
+    const [a, z] = [r.pages[0], r.pages.at(-1)!]
+    return a.kind === 'page' && a.label ? `${a.label}–${z.label ?? z.after ?? ''}` : 'Ngoài số trang'
+  }
+  const go = () => {
+    const v = jump.current!.value.trim().toLowerCase()
+    if (!v) return
+    const p = list.find((x) => x.kind === 'page' && x.label?.toLowerCase() === v)
+    setBad(p ? '' : `Trang ${v} chưa có trong bản số hóa.`)
+    if (p) onOpen(p.id)
+  }
+  return (
+    <nav className="scan-nav" aria-label="Các trang">
+      <form className="scan-jump" onSubmit={(e) => { e.preventDefault(); go() }}>
+        <label>Tới trang <input ref={jump} inputMode="text" autoComplete="off" onChange={() => setBad('')} /></label>
+        <button type="submit" className="secondary small-btn">Mở</button>
+        {bad && <span className="small" role="status">{bad}</span>}
+      </form>
+      <div className="scan-map">
+        {runs.map((r, i) => (
+          <Fragment key={r.pages[0].id}>
+            {r.gap && small && <span className="scan-gap">{gapText(r.gap)}</span>}
+            {small || r.pages.length <= 2 ? r.pages.map(chip) : (
+              <>
+                <button type="button" className={`scan-run${i === at ? ' here' : ''}`} aria-expanded={i === openAt} onClick={() => setPick(i === openAt ? '' : r.pages[0].id)}>{name(r)} <span className="n">{r.pages.length}</span></button>
+                {i === openAt && <div className="scan-chips" ref={strip}>{r.pages.map(chip)}</div>}
+              </>
+            )}
+          </Fragment>
+        ))}
+        {tail && small && <span className="scan-gap">{gapText(tail)}</span>}
+      </div>
+    </nav>
   )
 }
 
@@ -54,7 +175,7 @@ export default function ScanBook({ cfg, book, at, allTopics, excerptActions, onA
   const [adding, setAdding] = useState(false)
   const [q, setQ] = useState('')
   const [img, setImg] = useState<{ id: string; url: string | null; error?: boolean } | null>(null)
-  const [zoom, setZoom] = useState(false)
+  const [full, setFull] = useState(false)
   const [side, setSide] = useState<'text' | 'photo'>('text')
   const [draft, setDraft] = useState<ScanPage | null>(null)
   const [quote, setQuote] = useState<string | null>(null)
@@ -86,6 +207,15 @@ export default function ScanBook({ cfg, book, at, allTopics, excerptActions, onA
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [at, cur])
 
+  // Mở thẳng một trang (từ trích dẫn, kết quả tìm) thì đưa tới trang đó, khỏi phải cuộn qua bảng số trang.
+  const landed = useRef(false)
+  useEffect(() => {
+    if (!pages || landed.current) return
+    landed.current = true
+    if (at) requestAnimationFrame(() => viewer.current?.scrollIntoView({ block: 'start' }))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pages])
+
   const gaps = useMemo(() => findGaps(list, book.pages), [list, book.pages])
   const dup = useMemo(() => repeated(list), [list])
   const find = useMemo(() => compileQuery(q), [q])
@@ -95,9 +225,11 @@ export default function ScanBook({ cfg, book, at, allTopics, excerptActions, onA
     if (draft) return setMsg('Bạn đang sửa dở trang này. Lưu hoặc hủy rồi hãy sang trang khác.')
     setQuote(null)
     setMsg('')
-    setZoom(false)
     onAt(id)
-    requestAnimationFrame(() => viewer.current?.scrollIntoView({ block: 'start' }))
+    requestAnimationFrame(() => {
+      if (full) viewer.current?.querySelector('.scan-text')?.scrollTo(0, 0)
+      else viewer.current?.scrollIntoView({ block: 'start' })
+    })
   }
 
   const curId = cur?.id
@@ -120,7 +252,7 @@ export default function ScanBook({ cfg, book, at, allTopics, excerptActions, onA
     picked.current = ''
     const onSel = () => {
       const s = document.getSelection()
-      if (s && !s.isCollapsed && textBox.current?.contains(s.anchorNode) && textBox.current.contains(s.focusNode)) picked.current = s.toString().trim()
+      if (s && !s.isCollapsed && textBox.current?.contains(s.anchorNode) && textBox.current.contains(s.focusNode)) picked.current = selectedText(s)
     }
     document.addEventListener('selectionchange', onSel)
     return () => document.removeEventListener('selectionchange', onSel)
@@ -130,6 +262,31 @@ export default function ScanBook({ cfg, book, at, allTopics, excerptActions, onA
     return () => onDirty(false)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [!!draft])
+
+  // Toàn màn hình: khóa cuộn trang phía sau, Esc để thoát, mũi tên trái phải để sang trang.
+  const step = useRef<(d: number) => void>(() => undefined)
+  step.current = (d) => {
+    const to = list[pos + d]
+    if (to) open(to.id)
+  }
+  useEffect(() => {
+    if (!full) return
+    const old = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    viewer.current?.querySelector<HTMLElement>('.scan-full')?.focus()
+    const onKey = (e: KeyboardEvent) => {
+      if (document.querySelector('.dialog')) return
+      const typing = (e.target as HTMLElement).closest('input, textarea, select, .photo-view')
+      if (e.key === 'Escape') setFull(false)
+      else if (!typing && e.key === 'ArrowLeft') step.current(-1)
+      else if (!typing && e.key === 'ArrowRight') step.current(1)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = old
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [full])
 
   const save = async (next: ScanPage, what: string) => {
     setBusy(what)
@@ -224,33 +381,19 @@ export default function ScanBook({ cfg, book, at, allTopics, excerptActions, onA
             </div>
           )}
 
-          <nav className="scan-map" aria-label="Các trang">
-            {list.map((p) => {
-              const g = gaps.before.get(p.id)
-              const s = STATE(p)
-              return (
-                <Fragment key={p.id}>
-                  {g && <span className="scan-gap">{gapText(g)}</span>}
-                  <button type="button" className={`scan-chip s-${s.cls}${p === cur ? ' on' : ''}`} aria-current={p === cur ? 'page' : undefined} title={`${pageName(p)}. ${s.label}`} onClick={() => open(p.id)}>
-                    {p.kind === 'page' && p.label ? p.label : pageName(p)}
-                    {p.label && p.kind === 'page' && dup.has(p.label.toLowerCase()) && <span className="scan-dup"> trùng</span>}
-                  </button>
-                </Fragment>
-              )
-            })}
-            {gaps.tail && <span className="scan-gap">{gapText(gaps.tail)}</span>}
-          </nav>
+          <PageMap list={list} cur={cur} before={gaps.before} tail={gaps.tail} dup={dup} onOpen={open} />
           {!cur && <p className="muted">Chọn một trang để xem ảnh và chữ.</p>}
         </>
       )}
 
       {cur && !adding && (
-        <section className="scan-view" ref={viewer}>
+        <section className={`scan-view${full ? ' full' : ''}`} ref={viewer} {...(full ? { role: 'dialog', 'aria-modal': true, 'aria-label': `${pageName(cur)}, toàn màn hình` } : {})}>
           <div className="scan-bar">
             <button type="button" className="secondary small-btn" disabled={pos <= 0} onClick={() => open(list[pos - 1].id)}>← Trước</button>
             <h3>{pageName(cur)}</h3>
             <button type="button" className="secondary small-btn" disabled={pos >= list.length - 1} onClick={() => open(list[pos + 1].id)}>Sau →</button>
           </div>
+          <div className="scan-head">
           <p className="small scan-state">
             <span className={`scan-dot s-${STATE(cur).cls}`} aria-hidden="true" /> {STATE(cur).label}
             {cur.kind === 'page' && cur.title ? ` · ${cur.title}` : ''}
@@ -259,10 +402,12 @@ export default function ScanBook({ cfg, book, at, allTopics, excerptActions, onA
             <button type="button" className={`fmt-pill${side === 'text' ? ' active' : ''}`} aria-pressed={side === 'text'} onClick={() => setSide('text')}>Chữ</button>
             <button type="button" className={`fmt-pill${side === 'photo' ? ' active' : ''}`} aria-pressed={side === 'photo'} onClick={() => setSide('photo')}>Ảnh chụp</button>
           </div>
+          <button type="button" className="secondary small-btn scan-full" aria-pressed={full} onClick={() => setFull(!full)}>{full ? 'Thoát toàn màn hình' : 'Xem toàn màn hình'}</button>
+          </div>
           <div className={`scan-pair show-${side}`}>
-            <div className={`scan-photo${zoom ? ' zoom' : ''}`}>
+            <div className="scan-photo">
               {img?.id === cur.id && img.url ? (
-                <button type="button" aria-label={zoom ? 'Thu nhỏ ảnh' : 'Phóng to ảnh'} onClick={() => setZoom(!zoom)}><img src={img.url} alt={`Ảnh chụp ${pageName(cur).toLowerCase()}`} /></button>
+                <PhotoView key={img.url} url={img.url} alt={`Ảnh chụp ${pageName(cur).toLowerCase()}`} full={full} />
               ) : (
                 <p className="muted">{img?.error ? 'Không tải được ảnh. Kiểm tra mạng rồi mở lại trang này.' : 'Đang tải ảnh…'}</p>
               )}
@@ -294,13 +439,13 @@ export default function ScanBook({ cfg, book, at, allTopics, excerptActions, onA
               ) : (
                 <>
                   <div className="scan-body" ref={textBox}>
-                    {cur.text ? <PageText text={cur.text} find={find} /> : <p className="muted">{cur.text === '' ? 'Trang này không có chữ.' : 'Chưa đọc chữ trang này.'}</p>}
+                    {cur.text ? <PageText key={cur.id} page={cur} find={find} /> : <p className="muted">{cur.text === '' ? 'Trang này không có chữ.' : 'Chưa đọc chữ trang này.'}</p>}
                   </div>
                   {cur.note && <p className="muted small">Ghi chú: {cur.note}</p>}
                   <div className="quote-actions">
                     {cur.text && (
                       <>
-                        <button type="button" className="icon-btn txt" onClick={() => setQuote(picked.current || cur.text!)}>Lưu trích dẫn</button>
+                        <button type="button" className="icon-btn txt" onClick={() => setQuote(picked.current || stripMarks(splitNotes(cur).body.join('\n\n')) || cur.text!)}>Lưu trích dẫn</button>
                         <CopyBtn text={quoteWithCite(book, { text: cur.text, page: cite } as never)} label="Chép cả trang kèm nguồn" />
                       </>
                     )}
@@ -309,7 +454,7 @@ export default function ScanBook({ cfg, book, at, allTopics, excerptActions, onA
                     {cur.text !== undefined && !cur.checked && <button type="button" className="icon-btn txt" disabled={!!busy} onClick={() => void save({ ...cur, checked: true }, 'Đang lưu…')}>Đánh dấu đã soát</button>}
                     <button type="button" className="icon-btn txt" disabled={!!busy} onClick={() => setAsking(true)}>Xóa trang</button>
                   </div>
-                  {cur.text && quote === null && <p className="muted small">Bôi đen một đoạn rồi bấm “Lưu trích dẫn” để chỉ lấy đoạn đó.</p>}
+                  {cur.text && quote === null && <p className="muted small">Bôi đen một đoạn rồi bấm “Lưu trích dẫn” để chỉ lấy đoạn đó. Số chú thích trong đoạn được bỏ tự động.</p>}
                   {quote !== null && (
                     <QuoteForm
                       key={quote}

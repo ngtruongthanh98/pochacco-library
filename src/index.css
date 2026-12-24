@@ -539,6 +539,10 @@ a.drive-link { margin-left: 6px; font-size: 0.85rem; font-weight: 600; color: va
 .paper-new input { width: 200px; min-width: 0; }
 .quote-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0; }
 .quote-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 10px; }
+@media (max-width: 720px) { .quote-filters:not(.open) { display: none; } }
+@media (min-width: 721px) { .quote-filter-btn { display: none; } }
+.quote-filter-btn { margin-top: 10px; }
+.quote-all { width: 100%; margin-top: 14px; }
 .quote-filters select { width: 100%; min-width: 0; }
 .quote-problems, .quote-export-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 10px 0; }
 .quote-start { padding-left: 20px; display: grid; gap: 6px; }
@@ -1308,7 +1312,15 @@ button.buy-row:disabled { opacity: 1; cursor: default; }
 .scan-book header p { margin: 4px 0 0; }
 .scan-title { font-weight: 650; }
 .scan-tools { display: flex; flex-wrap: wrap; gap: 8px; }
-.scan-map { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; max-height: 260px; overflow: auto; padding: 10px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--cream); }
+.scan-nav { display: grid; gap: 10px; }
+.scan-jump { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.scan-jump label { display: flex; align-items: center; gap: 8px; }
+.scan-jump input { width: 90px; }
+.scan-map, .scan-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.scan-chips { flex: 1 0 100%; max-height: 168px; overflow: auto; padding: 10px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--cream); }
+.scan-run { min-height: 40px; padding: 4px 12px; font-size: 0.88rem; font-weight: 650; border-radius: 8px; background: var(--paper); color: var(--ink); border: 1.5px solid var(--line); }
+.scan-run .n { color: var(--muted); font-weight: 500; }
+.scan-run:hover { background: #fbe9e4; } .scan-run[aria-expanded='true'] { border-color: var(--red); } .scan-run.here { background: #fbe9e4; color: var(--red-dark); }
 button.scan-chip { min-width: 44px; min-height: 40px; padding: 4px 10px; font-size: 0.86rem; font-weight: 600; border-radius: 8px; background: var(--paper); color: var(--ink); border: 1.5px solid var(--line); border-bottom-width: 4px; }
 button.scan-chip:where(:hover) { background: #fbe9e4; }
 button.scan-chip.s-ok { border-bottom-color: #7d8a3a; } button.scan-chip.s-read { border-bottom-color: #2f7178; } button.scan-chip.s-draft { border-bottom-color: var(--gold); } button.scan-chip.s-none { border-bottom-color: #c9b5a4; border-style: dashed; }
@@ -1325,14 +1337,28 @@ button.scan-chip.on { background: var(--red); border-color: var(--red); color: v
 .scan-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #c9b5a4; } .scan-dot.s-ok { background: #7d8a3a; } .scan-dot.s-read { background: #2f7178; } .scan-dot.s-draft { background: var(--gold); }
 .scan-sides { display: none; gap: 6px; justify-content: center; }
 .scan-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
-.scan-photo { border: 1.5px solid var(--line); border-radius: 10px; overflow: auto; background: #f6e7d6; max-height: 86vh; min-height: 200px; }
-.scan-photo button { display: block; width: 100%; padding: 0; border-radius: 0; background: none; cursor: zoom-in; }
-.scan-photo img { display: block; width: 100%; height: auto; }
-.scan-photo.zoom button { width: 220%; cursor: zoom-out; }
-.scan-photo p { padding: 16px; }
+.scan-photo { position: sticky; top: 76px; border: 1.5px solid var(--line); border-radius: 10px; overflow: hidden; background: #f6e7d6; }
+.scan-photo > p { padding: 16px; min-height: 200px; margin: 0; }
+.photo-view { position: relative; overflow: hidden; max-height: calc(100vh - 92px); max-height: calc(100dvh - 92px); touch-action: pan-y; cursor: zoom-in; user-select: none; -webkit-user-select: none; }
+.photo-view.zoomed { touch-action: none; cursor: grab; } .photo-view.moving { cursor: grabbing; }
+.photo-view:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+.photo-view img { position: absolute; left: 0; top: 0; max-width: none; display: block; pointer-events: none; }
+.photo-tools { position: absolute; right: 10px; bottom: 10px; display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 12px; background: rgba(255, 250, 242, 0.95); border: 1.5px solid var(--line); cursor: default; }
+.photo-tools button { min-width: 44px; height: 40px; padding: 0 10px; font-size: 1rem; font-weight: 700; background: none; color: var(--red-dark); border-radius: 8px; }
+.photo-tools button:hover:not(:disabled) { background: #fbe9e4; }
+.photo-tools span { min-width: 48px; text-align: center; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
 .scan-text { min-width: 0; display: grid; gap: 10px; }
 .scan-body { font-family: var(--book-font); line-height: 1.7; }
 .scan-body p { margin: 0 0 0.9em; white-space: pre-line; overflow-wrap: anywhere; }
+.fn-mark { font-size: 0.68em; line-height: 0; margin-left: 1px; user-select: none; -webkit-user-select: none; }
+.fn-mark button { display: inline; padding: 2px 3px; margin: -2px -1px; font: inherit; font-weight: 700; color: var(--red); background: none; border-radius: 4px; }
+.fn-mark button:hover { background: #fbe9e4; }
+.page-notes { margin-top: 1.5em; font-size: 0.86em; line-height: 1.6; color: #5d463c; }
+.page-notes::before { content: ''; display: block; width: 38%; border-top: 1.5px solid var(--ink); margin-bottom: 0.9em; }
+.page-notes p { margin-bottom: 0.6em; padding: 2px 6px; margin-left: -6px; border-radius: 6px; }
+.page-notes b { color: var(--red-dark); }
+.page-notes p.lit { background: #fdeecb; }
+.note-cont { color: var(--muted); font-style: italic; user-select: none; -webkit-user-select: none; }
 .scan-edit { display: grid; gap: 10px; }
 .scan-add { display: grid; gap: 10px; } .scan-add h3 { margin: 0; color: var(--red-dark); } .scan-add p { margin: 0; }
 .scan-add-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
@@ -1346,6 +1372,14 @@ button.scan-chip.on { background: var(--red); border-color: var(--red); color: v
 .scan-item-row input { width: 84px; padding: 9px 10px; }
 @media (min-width: 900px) { main:has(.scan-book) { max-width: 1120px; } }
 @media (max-width: 720px) { .scan-sides { display: flex; } .scan-pair { grid-template-columns: minmax(0, 1fr); } .scan-pair.show-text .scan-photo, .scan-pair.show-photo .scan-text { display: none; } }
+.scan-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; }
+@media (max-width: 720px) { .scan-head .scan-state { flex: 1 0 100%; } .full .scan-state { display: none; } }
+.scan-view.full { position: fixed; inset: 0; z-index: 80; margin: 0; padding: 10px 16px 12px; background: var(--paper); grid-template-rows: auto auto minmax(0, 1fr); }
+.full .scan-pair { height: 100%; min-height: 0; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); grid-template-rows: minmax(0, 1fr); align-items: stretch; }
+.full .scan-photo { position: static; }
+.full .photo-view { height: 100%; max-height: none; touch-action: none; }
+.full .scan-text { overflow: auto; align-content: start; padding-right: 6px; }
+@media (max-width: 720px) { .scan-photo { position: static; } .scan-view.full { padding: 8px 10px; } .full .scan-pair { grid-template-columns: minmax(0, 1fr); } .full .scan-bar h3 { font-size: 1rem; } }
 .scan-guess { color: #7a4d00; }
 
 /* ---------- Chuyên trang Triết học, Lịch sử ---------- */

@@ -5,7 +5,8 @@ import type { Book, EbookHolding } from '../types/book'
 import type { Excerpt } from '../types/excerpt'
 import type { StoreConfig } from './githubStore'
 import type { BookText } from './pdfText'
-import { scanTextId } from './scan'
+import { loadScan, scanTextId } from './scan'
+import { bodyText, stripMarks } from './scanNotes'
 import { listTexts, loadText, type TextEntry } from './textStore'
 
 export type Located =
@@ -87,6 +88,17 @@ const readText = async (cfg: StoreConfig, e: TextEntry) => {
   return t
 }
 
+let bodies: { id: string; at: number; text: Promise<BookText> } | null = null
+/** Lời văn của bản số hóa, đã bỏ chú thích và dấu gọi chú thích; giữ một phút để đối chiếu cả danh sách. */
+const readBody = (cfg: StoreConfig, bookId: string) => {
+  if (bodies?.id !== bookId || Date.now() - bodies.at > 60_000) {
+    const text = loadScan(cfg, bookId).then(bodyText)
+    bodies = { id: bookId, at: Date.now(), text }
+    text.catch(() => (bodies = null))
+  }
+  return bodies.text
+}
+
 /** Các bản chữ của một cuốn có trong kho: bản số hóa trước, rồi tới PDF. */
 export const textsOf = (book: Book, entries: Map<string, TextEntry>) => [
   ...(entries.has(scanTextId(book.id)) ? [{ where: 'scan' as const, entry: entries.get(scanTextId(book.id))!, draft: false }] : []),
@@ -101,7 +113,12 @@ export async function checkQuote(cfg: StoreConfig, book: Book, ex: Pick<Excerpt,
   if (!sources.length) return null
   let best: CheckResult = { state: 'none' }
   for (const s of sources) {
-    const r = locateQuote(await readText(cfg, s.entry), ex.text)
+    let r = locateQuote(await readText(cfg, s.entry), ex.text)
+    // Số chú thích dính vào chữ, hoặc chú thích cuối trang xen giữa câu, làm câu chép đúng vẫn bị coi là lệch.
+    if (s.where === 'scan' && r.state !== 'exact') {
+      const clean = await readBody(cfg, book.id).then((t) => locateQuote(t, stripMarks(ex.text)), () => r)
+      if (clean.state === 'exact' || (r.state === 'near' && clean.state === 'near' && clean.diff.length < r.diff.length)) r = clean
+    }
     const full: CheckResult = { ...r, where: s.where, ...(s.draft ? { draft: true } : {}), ...(s.where === 'pdf' ? { fileId: s.entry.fileId } : {}) }
     if (r.state === 'exact') return full
     if (r.state === 'near' && best.state === 'none') best = full

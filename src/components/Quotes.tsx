@@ -375,6 +375,7 @@ export function QuoteCard({
   const [checking, setChecking] = useState(false)
   const [editing, setEditing] = useState(false)
   const [confirm, setConfirm] = useState(false)
+  const [more, setMore] = useState(false)
   // Kết quả cũ không còn đúng khi chữ hoặc số trang đã đổi.
   const shown = [mine, result].find((r) => r && r.key === checkKey(ex))
   const used = papers.filter((p) => ex.papers?.includes(p.id))
@@ -472,7 +473,6 @@ export function QuoteCard({
       {shown && (shown.error || !ex.check) && <CheckNote ex={ex} c={shown} onFixPage={(r) => void fixPage(r)} />}
       <div className="quote-actions">
         <CopyBtn text={quoteWithCite(book, ex)} label="Chép trích dẫn" />
-        {book && <CopyBtn text={referenceOf(book)} label="Chép TLTK" />}
         {canOpen && (
           <button type="button" className="icon-btn txt" onClick={() => openSource(book!, source!)}>
             Mở trang gốc
@@ -488,14 +488,22 @@ export function QuoteCard({
             </button>
           </>
         )}
-        {book && (
-          <button type="button" className="icon-btn txt" onClick={() => setEditing(true)}>
-            Sửa
-          </button>
-        )}
-        <button type="button" className="icon-btn txt del" onClick={() => setConfirm(true)}>
-          Xóa
+        <button type="button" className="icon-btn txt" aria-expanded={more} onClick={() => setMore(!more)}>
+          {more ? 'Thu gọn' : 'Khác…'}
         </button>
+        {more && (
+          <>
+            {book && <CopyBtn text={referenceOf(book)} label="Chép TLTK" />}
+            {book && (
+              <button type="button" className="icon-btn txt" onClick={() => setEditing(true)}>
+                Sửa
+              </button>
+            )}
+            <button type="button" className="icon-btn txt del" onClick={() => setConfirm(true)}>
+              Xóa
+            </button>
+          </>
+        )}
       </div>
       {confirm && (
         <ConfirmDialog
@@ -517,18 +525,24 @@ export function QuoteCard({
 
 // ---------------- Phần trích dẫn trong trang sách ----------------
 
+/** Số trích dẫn hiện sẵn trong trang sách; nhiều hơn thì sang mục Trích dẫn. */
+const FEW = 5
+
 export function BookQuotes({
   book,
   excerpts,
   allTopics,
   actions,
   onTopic,
+  onAll,
 }: {
   book: Book
   excerpts: Excerpt[]
   allTopics: string[]
   actions: ExcerptActions
   onTopic: (t: string) => void
+  /** Mở mục Trích dẫn, chỉ xem cuốn này */
+  onAll: () => void
 }) {
   const [adding, setAdding] = useState(false)
   const mine = useMemo(
@@ -559,10 +573,15 @@ export function BookQuotes({
       {mine.length === 0 && !adding && <p className="muted">Chưa có trích dẫn. Ghi lại các đoạn đáng chú ý kèm số trang để dẫn nguồn khi viết bài.</p>}
       {mine.length > 0 && (
         <ul className="quote-list">
-          {mine.map((e) => (
+          {(mine.length > FEW + 2 ? mine.slice(0, FEW) : mine).map((e) => (
             <QuoteCard key={e.id} ex={e} book={book} allTopics={allTopics} actions={actions} onTopic={onTopic} />
           ))}
         </ul>
+      )}
+      {mine.length > FEW + 2 && (
+        <button type="button" className="secondary quote-all" onClick={onAll}>
+          Xem và lọc cả {mine.length} trích dẫn của sách này
+        </button>
       )}
       {mine.length > 1 && (
         <div className="quote-export">
@@ -580,6 +599,8 @@ export function BookQuotes({
 
 export const NO_TOPIC = '-'
 type GroupBy = 'book' | 'topic' | 'role' | 'none'
+const PAGE = 20
+const CHIPS = 10
 const STYLE_KEY = 'pochacco-library:cite-style'
 
 export function QuotesPage({
@@ -589,6 +610,7 @@ export function QuotesPage({
   onTopic,
   paper,
   onPaper,
+  startBook,
   actions,
   onOpenBook,
   onFindInBooks,
@@ -600,6 +622,8 @@ export function QuotesPage({
   /** Bài viết đang xem (id danh mục tài liệu tham khảo) */
   paper: string | null
   onPaper: (id: string | null) => void
+  /** Cuốn đang lọc khi đi từ trang sách sang */
+  startBook?: string
   actions: ExcerptActions
   onOpenBook: (b: Book) => void
   onFindInBooks: (text?: string) => void
@@ -608,7 +632,9 @@ export function QuotesPage({
   const [view, setView] = useState<'list' | 'links'>('list')
   const [q, setQ] = useState('')
   const [group, setGroup] = useState<GroupBy>('book')
-  const [bookId, setBookId] = useState('')
+  const [bookId, setBookId] = useState(startBook ?? '')
+  const [filtering, setFiltering] = useState(false)
+  const [allChips, setAllChips] = useState(false)
   const [role, setRole] = useState<ExcerptRole | ''>('')
   const [topic2, setTopic2] = useState<string | null>(null)
   const [problem, setProblem] = useState<Problem['key'] | null>(null)
@@ -621,7 +647,6 @@ export function QuotesPage({
   })
   const topics = useMemo(() => topicCounts(excerpts), [excerpts])
   const allTopics = topics.map((t) => t.topic)
-  const noTopic = excerpts.filter((e) => !e.topics?.length).length
   const cur = papers.find((p) => p.id === paper)
   const usedStyle = cur && cur.style !== 'bibtex' ? cur.style : style
 
@@ -668,6 +693,27 @@ export function QuotesPage({
     for (const e of [...shown].sort(byPlace)) m.set(e.bookId, [...(m.get(e.bookId) ?? []), e])
     return [...m].map(([id, list]) => make(id, title(list[0]), list, books.get(id)))
   }, [shown, books, group])
+
+  // Danh sách dài thì vẽ dần, để điện thoại không phải dựng hàng trăm thẻ một lúc.
+  const [page, setPage] = useState({ of: '', n: PAGE })
+  // Theo bộ lọc chứ không theo dữ liệu: sửa hay đối chiếu một thẻ ở xa thì danh sách không bị co lại.
+  const filterKey = JSON.stringify([topic, topic2, paper, bookId, role, q, problem, group])
+  const limit = page.of === filterKey ? page.n : PAGE
+  const total = groups.reduce((n, g) => n + g.list.length, 0)
+  const visible = useMemo(() => {
+    let left = limit
+    return groups.flatMap((g) => {
+      if (left <= 0) return []
+      const list = g.list.slice(0, left)
+      left -= list.length
+      return [{ ...g, list, all: g.list.length }]
+    })
+  }, [groups, limit])
+  // Chủ đề đếm theo những gì đang lọc; chủ đề đang chọn luôn hiện.
+  const cloud = useMemo(() => topicCounts(base), [base])
+  const chips = allChips || cloud.length <= CHIPS + 3 ? cloud : cloud.filter((t, i) => i < CHIPS || (topic !== null && sameTopic(topic, t.topic)))
+  const noTopic = base.filter((e) => !e.topics?.length).length
+  const nFilters = [paper, bookId, role].filter(Boolean).length
 
   const label = [cur && `Bài: ${cur.name}`, topic === null ? null : topic === NO_TOPIC ? 'Chưa gắn chủ đề' : `Chủ đề: ${topic}${topic2 ? ` + ${topic2}` : ''}`, bookId && books.get(bookId)?.title, role && roleLabel(role)].filter(Boolean).join(' · ')
   const filtered = !!(topic !== null || topic2 || paper || bookId || role || q.trim() || active)
@@ -780,7 +826,10 @@ export function QuotesPage({
         </button>
       </div>
       <input className="search" type="search" placeholder="Tìm trong nội dung trích dẫn, ghi chú, nhan đề sách…" aria-label="Tìm trong trích dẫn" value={q} onChange={(e) => setQ(e.target.value)} />
-      <div className="quote-filters">
+      <button type="button" className="secondary small-btn quote-filter-btn" aria-expanded={filtering} onClick={() => setFiltering(!filtering)}>
+        Lọc theo sách, bài viết, vai trò{nFilters ? ` (${nFilters})` : ''}
+      </button>
+      <div className={`quote-filters${filtering ? ' open' : ''}`}>
         <label>
           Bài viết
           <select value={paper ?? ''} onChange={(e) => onPaper(e.target.value || null)}>
@@ -845,9 +894,9 @@ export function QuotesPage({
         <>
           <div className="topic-cloud" role="group" aria-label="Chủ đề">
             <button className={`fmt-pill ${topic === null ? 'active' : ''}`} onClick={() => pickTopic(null)}>
-              Tất cả <span className="n">{excerpts.length}</span>
+              Tất cả <span className="n">{base.length}</span>
             </button>
-            {topics.map((t) => (
+            {chips.map((t) => (
               <button key={t.topic} className={`fmt-pill ${topic !== null && sameTopic(topic, t.topic) ? 'active' : ''}`} onClick={() => pickTopic(t.topic)}>
                 {t.topic} <span className="n">{t.n}</span>
               </button>
@@ -855,6 +904,11 @@ export function QuotesPage({
             {noTopic > 0 && (
               <button className={`fmt-pill ${topic === NO_TOPIC ? 'active' : ''}`} onClick={() => pickTopic(NO_TOPIC)}>
                 Chưa gắn chủ đề <span className="n">{noTopic}</span>
+              </button>
+            )}
+            {(allChips || chips.length < cloud.length) && cloud.length > CHIPS + 3 && (
+              <button type="button" className="link" aria-expanded={allChips} onClick={() => setAllChips(!allChips)}>
+                {allChips ? 'Thu gọn chủ đề' : `Thêm ${cloud.length - chips.length} chủ đề`}
               </button>
             )}
           </div>
@@ -932,7 +986,7 @@ export function QuotesPage({
             </p>
           )}
           {shown.length === 0 && <p className="muted">Không có trích dẫn nào khớp.</p>}
-          {groups.map((g) => (
+          {visible.map((g) => (
             <div key={g.key} className="quote-group">
               {group !== 'none' && (
                 <h3>
@@ -942,7 +996,8 @@ export function QuotesPage({
                     </button>
                   ) : (
                     g.title
-                  )}
+                  )}{' '}
+                  <span className="muted small">({g.all})</span>
                 </h3>
               )}
               {g.book && <p className="muted small ref">{referenceOf(g.book)}</p>}
@@ -953,6 +1008,11 @@ export function QuotesPage({
               </ul>
             </div>
           ))}
+          {total > limit && (
+            <button type="button" className="secondary quote-all" onClick={() => setPage({ of: filterKey, n: limit + PAGE })}>
+              Xem thêm {Math.min(PAGE, total - limit)} trích dẫn (còn {total - limit})
+            </button>
+          )}
         </>
       )}
     </section>

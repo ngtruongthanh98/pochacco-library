@@ -440,6 +440,7 @@ export default function App() {
   const [table, setTable] = useState(initial.table)
   const [topic, setTopic] = useState<string | null>(initial.topic)
   const [learn, setLearn] = useState<string | null>(initial.learn)
+  const [quoteBook, setQuoteBook] = useState('')
   const [quotePaper, setQuotePaper] = useState<string | null>(initial.paper)
   const [added, setAdded] = useState<string | null>(initial.added)
   const [rangeOpen, setRangeOpen] = useState(false)
@@ -623,7 +624,7 @@ export default function App() {
   }
   const [buyMode, setBuyMode] = useState(false)
   const goTab = (pg: typeof page) => {
-    setPage(pg); setOpenId(null); setAdding(false); setScanMode(null); setEditing(false); setReading(null); window.scrollTo(0, 0)
+    setQuoteBook(''); setPage(pg); setOpenId(null); setAdding(false); setScanMode(null); setEditing(false); setReading(null); window.scrollTo(0, 0)
   }
   const onLibraryMenuClick = (event: MouseEvent<HTMLElement>) => {
     if (event.defaultPrevented || !(event.target instanceof Element)) return
@@ -805,7 +806,9 @@ export default function App() {
       }
     },
   }
-  const openTopic = (t: string | null) => {
+  const openTopic = (t: string | null, book = '') => {
+    setQuoteBook(book)
+    if (book) setQuotePaper(null)
     setPage('quotes')
     setOpenId(null)
     setEditing(false)
@@ -1292,6 +1295,8 @@ export default function App() {
             <State img="anim-sleepy" title="Không tải được trích dẫn" text={exError} />
           ) : (
             <QuotesPage
+              key={quoteBook}
+              startBook={quoteBook}
               excerpts={excerpts}
               books={byId}
               topic={topic}
@@ -1435,6 +1440,7 @@ export default function App() {
               allTopics={allTopics}
               excerptActions={excerptActions}
               onTopic={(t) => openTopic(t)}
+              onBookQuotes={() => openTopic(null, openId ?? '')}
               onSearchText={() => void openTexts(`sach:${openId}`)}
               onScan={() => { setScan(''); window.scrollTo(0, 0) }}
               books={books}

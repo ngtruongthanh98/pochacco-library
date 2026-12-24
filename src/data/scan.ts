@@ -35,6 +35,8 @@ export type ScanPage = {
   by?: 'claude' | 'ocr' | 'manual'
   checked?: boolean
   note?: string
+  /** Phần chú thích bắt đầu từ đoạn thứ mấy (đếm từ 0); chỉ ghi khi máy không tự tách đúng được */
+  notesFrom?: number
   /** Lần sửa gần nhất, để gộp khi hai máy cùng sửa */
   at: string
   gone?: boolean

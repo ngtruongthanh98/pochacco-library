@@ -132,6 +132,7 @@ export default function BookDetail({
   allTopics,
   excerptActions,
   onTopic,
+  onBookQuotes,
   onOpen,
   onSearch,
   onSeries,
@@ -165,6 +166,8 @@ export default function BookDetail({
   allTopics: string[]
   excerptActions: ExcerptActions
   onTopic: (t: string) => void
+  /** Mở mục Trích dẫn, chỉ xem cuốn này */
+  onBookQuotes: () => void
   onOpen: (b: Book) => void
   onSearch: (q: string) => void
   onSeries: (name: string) => void
@@ -395,7 +398,7 @@ export default function BookDetail({
 
       <Description key={book.id} text={book.description} onEdit={onEdit} />
 
-      <BookQuotes key={`q-${book.id}`} book={book} excerpts={excerpts} allTopics={allTopics} actions={excerptActions} onTopic={onTopic} />
+      <BookQuotes key={`q-${book.id}`} book={book} excerpts={excerpts} allTopics={allTopics} actions={excerptActions} onTopic={onTopic} onAll={onBookQuotes} />
 
       <section>
         <h3>Thông tin xuất bản</h3>
