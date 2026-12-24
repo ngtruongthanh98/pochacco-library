@@ -23,6 +23,13 @@ export function topicMatrix(all: Excerpt[], maxTopics = 15, maxBooks = 10): Matr
   }
 }
 
+/** Chủ đề theo vai trò của trích dẫn: đã có định nghĩa, luận điểm, số liệu… chưa. */
+export function roleMatrix(all: Excerpt[], maxTopics = 15): { topics: string[]; count: (topic: string, role: ExcerptRole) => number } {
+  const cells = new Map<string, number>()
+  for (const e of all) if (e.role) for (const t of new Set((e.topics ?? []).map(key))) cells.set(`${t}|${e.role}`, (cells.get(`${t}|${e.role}`) ?? 0) + 1)
+  return { topics: topicCounts(all).slice(0, maxTopics).map((t) => t.topic), count: (t, r) => cells.get(`${key(t)}|${r}`) ?? 0 }
+}
+
 export type Pair = { a: string; b: string; n: number }
 /** Hai chủ đề cùng gắn trên một trích dẫn. */
 export function topicPairs(all: Excerpt[], limit = 12): Pair[] {

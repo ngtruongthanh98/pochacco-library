@@ -1,8 +1,8 @@
 import { useMemo } from 'react'
 import { inTextCite, topicCounts } from '../data/cite'
-import { relatedQuotes, thinTopics, topicMatrix, topicPairs } from '../search/quoteInsights'
+import { relatedQuotes, roleMatrix, thinTopics, topicMatrix, topicPairs } from '../search/quoteInsights'
 import type { Book } from '../types/book'
-import { roleLabel, type Excerpt } from '../types/excerpt'
+import { EXCERPT_ROLES, type Excerpt, type ExcerptRole } from '../types/excerpt'
 
 const cut = (s: string, n = 260) => (s.length > n ? `${s.slice(0, s.lastIndexOf(' ', n))}…` : s)
 
@@ -15,7 +15,7 @@ export default function QuoteInsights({
 }: {
   list: Excerpt[]
   books: Map<string, Book>
-  onPick: (f: { topic: string; book?: string; topic2?: string }) => void
+  onPick: (f: { topic: string; book?: string; topic2?: string; role?: ExcerptRole }) => void
   onSearch: (text: string) => void
 }) {
   const m = useMemo(() => topicMatrix(list), [list])
@@ -25,6 +25,17 @@ export default function QuoteInsights({
   const nTopics = useMemo(() => topicCounts(list).length, [list])
   const nBooks = useMemo(() => new Set(list.filter((e) => e.topics?.length).map((e) => e.bookId)).size, [list])
   if (!nTopics) return <p className="muted">Gắn chủ đề cho trích dẫn để xem chủ đề nào có ở sách nào và còn thiếu gì.</p>
+  const rm = roleMatrix(list)
+  const roles = EXCERPT_ROLES.filter((r) => rm.topics.some((t) => rm.count(t, r.key)))
+  const roleMax = Math.max(1, ...rm.topics.flatMap((t) => roles.map((r) => rm.count(t, r.key))))
+  const single = thin.filter((t) => t.books === 1)
+  const gaps = [
+    { label: 'Chưa có định nghĩa', of: thin.filter((t) => t.missing.includes('dinh-nghia')) },
+    { label: 'Chưa có ý kiến trái chiều', of: thin.filter((t) => t.missing.includes('phan-bien')) },
+    // Gần như chủ đề nào cũng từ một cuốn thì nói một câu là đủ.
+    { label: 'Mới dựa vào một cuốn', of: single.length > nTopics * 0.7 ? [] : single },
+  ].filter((g) => g.of.length)
+  const shade = (n: number, top: number) => ({ background: `color-mix(in srgb, var(--olive) ${Math.round(12 + (n / top) * 28)}%, transparent)` })
   const max = Math.max(1, ...m.topics.flatMap((t) => m.books.map((b) => m.count(t, b))))
   const one = (e: Excerpt) => (
     <div className="qi-quote">
@@ -34,7 +45,30 @@ export default function QuoteInsights({
   )
   return (
     <div className="quote-insights">
-      <section>
+      {roles.length > 0 && (
+        <section>
+          <h3>Mỗi chủ đề đã có gì</h3>
+          <p className="muted small">Số trong ô là số trích dẫn, ô trống là còn thiếu. Bấm vào ô để đọc.{nTopics > rm.topics.length && ` Bảng hiện ${rm.topics.length}/${nTopics} chủ đề có nhiều trích dẫn nhất.`}</p>
+          <div className="qi-scroll">
+            <table className="qi-matrix">
+              <thead><tr><th scope="col">Chủ đề</th>{roles.map((r) => <th scope="col" key={r.key}>{r.label}</th>)}</tr></thead>
+              <tbody>
+                {rm.topics.map((t) => (
+                  <tr key={t}>
+                    <th scope="row"><button type="button" className="linkish" onClick={() => onPick({ topic: t })}>{t}</button></th>
+                    {roles.map((r) => {
+                      const n = rm.count(t, r.key)
+                      return <td key={r.key}>{n > 0 && <button type="button" style={shade(n, roleMax)} aria-label={`${n} trích dẫn ${r.label.toLowerCase()} về ${t}`} onClick={() => onPick({ topic: t, role: r.key })}>{n}</button>}</td>
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
+      {nBooks > 2 && <section>
         <h3>Chủ đề nào có trong sách nào</h3>
         <p className="muted small">
           Số trong ô là số trích dẫn. Bấm vào ô để đọc.
@@ -57,7 +91,7 @@ export default function QuoteInsights({
                     return (
                       <td key={b}>
                         {n > 0 && (
-                          <button type="button" style={{ background: `color-mix(in srgb, var(--olive) ${Math.round(12 + (n / max) * 28)}%, transparent)` }} aria-label={`${n} trích dẫn về ${t} trong ${books.get(b)?.title ?? 'sách đã xóa'}`} onClick={() => onPick({ topic: t, book: b })}>{n}</button>
+                          <button type="button" style={shade(n, max)} aria-label={`${n} trích dẫn về ${t} trong ${books.get(b)?.title ?? 'sách đã xóa'}`} onClick={() => onPick({ topic: t, book: b })}>{n}</button>
                         )}
                       </td>
                     )
@@ -67,7 +101,7 @@ export default function QuoteInsights({
             </tbody>
           </table>
         </div>
-      </section>
+      </section>}
 
       {near.length > 0 && (
         <section>
@@ -95,17 +129,20 @@ export default function QuoteInsights({
         </section>
       )}
 
-      {thin.length > 0 && (
+      {(gaps.length > 0 || single.length > 0) && (
         <section>
-          <h3>Chủ đề còn mỏng</h3>
-          <ul className="qi-thin">
-            {thin.slice(0, 15).map((t) => (
-              <li key={t.topic}>
-                <span><b>{t.topic}</b>: {[t.books === 1 && `${t.n} trích dẫn, đều từ một cuốn`, ...t.missing.map((r) => `chưa có ${roleLabel(r).toLowerCase()}`)].filter(Boolean).join('; ')}</span>
-                <button type="button" className="secondary small-btn" onClick={() => onSearch(t.topic)}>Tìm thêm trong sách</button>
-              </li>
-            ))}
-          </ul>
+          <h3>Chỗ còn thiếu</h3>
+          {single.length > nTopics * 0.7 && <p className="muted small">{single.length}/{nTopics} chủ đề mới dựa vào một cuốn sách. Thêm trích dẫn từ cuốn khác để so sánh được các tác giả.</p>}
+          {gaps.length > 0 && <p className="muted small">Bấm vào chủ đề để tìm thêm trong nội dung sách.</p>}
+          {gaps.map((g) => (
+            <div key={g.label} className="qi-gap">
+              <b>{g.label}</b>
+              <div className="topic-cloud">
+                {g.of.slice(0, 15).map((t) => <button type="button" className="fmt-pill" key={t.topic} onClick={() => onSearch(t.topic)}>{t.topic} <span className="n">{t.n}</span></button>)}
+                {g.of.length > 15 && <span className="muted small">và {g.of.length - 15} chủ đề khác</span>}
+              </div>
+            </div>
+          ))}
         </section>
       )}
     </div>

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { CATEGORY_GROUPS } from '../data/categories'
-import { quoteWithCite } from '../data/cite'
+import { quoteLine } from '../data/quoteExport'
 import { useGoogle } from '../data/googleAuth'
 import { GoogleSignIn } from './GoogleSignIn'
 import type { StoreConfig } from '../data/githubStore'
@@ -277,7 +277,7 @@ export default function TextSearch({
           <button type="button" className="icon-btn txt" onClick={() => goTo(g, h)}>
             Mở trang này
           </button>
-          <CopyBtn text={quoteWithCite(g.book, { text: h.quote, page: p.page } as never)} label="Chép câu kèm nguồn" />
+          <CopyBtn text={quoteLine(g.book, { text: h.quote, page: p.page, pageSource: p.source })} label="Chép câu kèm nguồn" />
           <button type="button" className="icon-btn txt" disabled={saved.has(id)} onClick={() => setQuoting(quoting === id ? null : id)}>
             {saved.has(id) ? 'Đã lưu trích dẫn ✓' : 'Lưu trích dẫn'}
           </button>

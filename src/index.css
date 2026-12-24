@@ -527,7 +527,7 @@ a.drive-link { margin-left: 6px; font-size: 0.85rem; font-weight: 600; color: va
 .current-topic { color: var(--red-dark); }
 .quote-actions .icon-btn { font-size: 0.85rem; height: 30px; }
 .quote-role { font-size: 0.8rem; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
-.quote-papers, .quote-ok { margin: 8px 0 0; }
+.quote-papers { margin: 8px 0 0; }
 .quote-ok { color: var(--olive); }
 .quote-check { margin: 8px 0 0; padding: 8px 12px; border-radius: 10px; background: var(--cream); overflow-wrap: anywhere; }
 .quote-check p { margin: 0; }
@@ -537,14 +537,45 @@ a.drive-link { margin-left: 6px; font-size: 0.85rem; font-weight: 600; color: va
 .quote-check ins { font-weight: 700; text-decoration: none; }
 .paper-new { display: inline-flex; gap: 6px; align-items: center; min-width: 0; }
 .paper-new input { width: 200px; min-width: 0; }
-.quote-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0; }
-.quote-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 10px; }
-@media (max-width: 720px) { .quote-filters:not(.open) { display: none; } }
-@media (min-width: 721px) { .quote-filter-btn { display: none; } }
-.quote-filter-btn { margin-top: 10px; }
+main:has(.quotes-page) { max-width: 1120px; }
+.quote-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px 20px; }
+.quote-top p { margin: 0; }
+.quote-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.quote-layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 24px; align-items: start; margin-top: 16px; }
+.quote-main { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.quote-main > p, .quote-main .quote-group { margin: 0; } .quote-main .quote-group + .quote-group { margin-top: 14px; }
+.quote-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; position: sticky; top: 66px; max-height: calc(100vh - 80px); overflow: auto; padding: 2px 4px 2px 2px; }
+.quote-side select { width: 100%; min-width: 0; }
+.quote-side .topic-cloud { margin: 6px 0 0; gap: 2px; }
+.quote-search { display: flex; gap: 8px; } .quote-search input { flex: 1; min-width: 0; }
+.quote-active { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+.quote-active .topic-chip { min-height: 32px; }
+.quote-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .quote-bar b { margin-right: auto; }
+.quote-export-box { padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--cream); display: grid; gap: 10px; } .quote-export-box p { margin: 0; }
+.quote-problems, .quote-export-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .quote-all { width: 100%; margin-top: 14px; }
-.quote-filters select { width: 100%; min-width: 0; }
-.quote-problems, .quote-export-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 10px 0; }
+.quote-pick { display: flex; align-items: center; gap: 8px; margin: -4px 0 6px; font-weight: 600; font-size: 0.88rem; cursor: pointer; } .quote-pick input { width: 20px; height: 20px; }
+.quote.picked { border-color: var(--red); background: #fff3ec; }
+.quote-bulk { position: sticky; bottom: 10px; z-index: 6; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 12px 14px; border-radius: 14px; background: var(--cream); border: 1.5px solid var(--red); box-shadow: 0 8px 24px rgba(40, 22, 17, 0.2); } .quote-bulk p { margin: 0; }
+.quote-bulk-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .quote-bulk-row select { width: auto; max-width: 240px; } .quote-bulk-row input { flex: 1 1 180px; min-width: 0; } .quote-bulk-x { margin-left: auto; }
+body:has(.quote-bulk) .scroll-top { display: none; }
+.quote mark { background: #fbe3a0; color: inherit; border-radius: 3px; }
+@media (min-width: 821px) {
+  .quote-filter-btn, .quote-side-done { display: none; }
+  .quote-side .fmt-pill { width: 100%; display: flex; justify-content: space-between; gap: 8px; text-align: left; border-color: transparent; border-radius: 8px; padding: 6px 10px; }
+  .quote-side .fmt-pill.active { border-color: var(--red); }
+}
+@media (max-width: 820px) {
+  .quote-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  /* Bảng lọc mở ngay dưới ô tìm */
+  .quote-main { display: contents; } .quote-main > * { order: 2; } .quote-main > .quote-search { order: 0; } .quote-side { order: 1; }
+  .quote-side { position: static; max-height: none; padding: 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--cream); }
+  .quote-side:not(.open) { display: none; }
+  .quote-side .topic-cloud { gap: 6px; }
+  .quote-bar .sort span { display: none; }
+  .quote-bulk-row { gap: 6px; } .quote-bulk-row select { max-width: none; min-width: 0; flex: 1 1 100%; }
+}
+.qi-gap { margin-top: 12px; } .qi-gap .topic-cloud { margin: 6px 0 0; }
 .quote-start { padding-left: 20px; display: grid; gap: 6px; }
 .quote-insights { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; margin-top: 14px; }
 .quote-insights h3, .quote-insights p { margin: 0; }

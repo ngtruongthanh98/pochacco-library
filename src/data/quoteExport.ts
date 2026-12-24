@@ -2,7 +2,7 @@
 import type { Book } from '../types/book'
 import { roleLabel, type Excerpt } from '../types/excerpt'
 import { pageLabel } from './cite'
-import { buildReferences, checkBook, inText, type StyleId } from './references'
+import { buildReferences, checkBook, inText, STYLES, type StyleId } from './references'
 
 /** Dẫn trong bài có số trang: (Mác, 1995, tr. 45); APA (Marx, 1995, p. 45); Chicago (Marx 1995, 45); MLA (Marx 45). */
 export function inTextPage(book: Book, style: StyleId, ex: Pick<Excerpt, 'page' | 'pageSource'>, num?: number): string {
@@ -16,6 +16,30 @@ export function inTextPage(book: Book, style: StyleId, ex: Pick<Excerpt, 'page' 
     style === 'vn' ? `, ${pageLabel(p)}${pdf ? ' của tệp PDF' : ''}` : `${style === 'mla' ? ' ' : ', '}${style === 'chicago' || style === 'mla' ? '' : many ? 'pp. ' : 'p. '}${p}${pdf ? ' of the PDF' : ''}`
   return base.replace(/\)$/, `${where})`)
 }
+
+const STYLE_KEY = 'pochacco-library:cite-style'
+/** Kiểu dẫn nguồn đã chọn ở mục Trích dẫn, dùng cho mọi nút chép trong app. */
+export const savedStyle = (): StyleId => {
+  try {
+    const v = localStorage.getItem(STYLE_KEY) as StyleId | null
+    if (v && v !== 'bibtex' && STYLES.some((s) => s.id === v)) return v
+  } catch {
+    /* bộ nhớ trình duyệt bị chặn */
+  }
+  return 'vn'
+}
+export const keepStyle = (v: StyleId) => {
+  try {
+    localStorage.setItem(STYLE_KEY, v)
+  } catch {
+    /* chỉ giữ trong phiên này */
+  }
+}
+/** Nguyên văn trong ngoặc kép kèm dẫn nguồn theo kiểu đã chọn. */
+export const quoteLine = (book: Book | undefined, ex: Pick<Excerpt, 'text' | 'page' | 'pageSource'>, style: StyleId = savedStyle()) =>
+  `“${ex.text.trim()}” ${book ? inTextPage(book, style, ex) : pageLabel(ex.page) && `(${pageLabel(ex.page)})`}`.trim()
+/** Dòng tài liệu tham khảo của một cuốn theo kiểu đã chọn. */
+export const refLine = (book: Book, style: StyleId = savedStyle()) => buildReferences([book], style)[0]?.text ?? ''
 
 export type Problem = { key: 'page' | 'pdf' | 'check' | 'book'; label: string; ids: string[] }
 /** Những chỗ cần xử lý trước khi đưa vào bài. */

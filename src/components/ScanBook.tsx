@@ -1,5 +1,5 @@
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { quoteWithCite } from '../data/cite'
+import { quoteLine } from '../data/quoteExport'
 import type { StoreConfig } from '../data/githubStore'
 import { exportText, findGaps, gapText, inOrder, labelPlace, loadPhotoUrl, loadScan, pageName, repeated, saveScan, SCAN_KINDS, scanText, type Gap, type ScanKind, type ScanPage } from '../data/scan'
 import { noteKey, pieces, splitNotes, stripMarks } from '../data/scanNotes'
@@ -446,7 +446,7 @@ export default function ScanBook({ cfg, book, at, allTopics, excerptActions, onA
                     {cur.text && (
                       <>
                         <button type="button" className="icon-btn txt" onClick={() => setQuote(picked.current || stripMarks(splitNotes(cur).body.join('\n\n')) || cur.text!)}>Lưu trích dẫn</button>
-                        <CopyBtn text={quoteWithCite(book, { text: cur.text, page: cite } as never)} label="Chép cả trang kèm nguồn" />
+                        <CopyBtn text={quoteLine(book, { text: cur.text, page: cite })} label="Chép cả trang kèm nguồn" />
                       </>
                     )}
                     <button type="button" className="icon-btn txt" disabled={!!busy} onClick={() => setDraft(cur)}>Sửa</button>

@@ -35,7 +35,7 @@ const KnowledgeHub = lazy(() => import('./components/KnowledgePage').then((m) =>
 const GamesPage = lazy(() => import('../game/src/GamesPage'))
 import { ReaderSettings } from './components/ReaderSettings'
 import { readConfigFile, type ReaderConfig } from './data/configStore'
-import { QuotesPage, type ExcerptActions } from './components/Quotes'
+import { forgetQuotesView, QuotesPage, type ExcerptActions } from './components/Quotes'
 import { fetchExcerpts, saveExcerpts } from './data/excerptStore'
 import { topicCounts } from './data/cite'
 import type { Excerpt } from './types/excerpt'
@@ -624,6 +624,7 @@ export default function App() {
   }
   const [buyMode, setBuyMode] = useState(false)
   const goTab = (pg: typeof page) => {
+    forgetQuotesView()
     setQuoteBook(''); setPage(pg); setOpenId(null); setAdding(false); setScanMode(null); setEditing(false); setReading(null); window.scrollTo(0, 0)
   }
   const onLibraryMenuClick = (event: MouseEvent<HTMLElement>) => {
@@ -807,6 +808,7 @@ export default function App() {
     },
   }
   const openTopic = (t: string | null, book = '') => {
+    forgetQuotesView()
     setQuoteBook(book)
     if (book) setQuotePaper(null)
     setPage('quotes')
