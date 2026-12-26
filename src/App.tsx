@@ -371,6 +371,7 @@ export default function App() {
   const [scanMode, setScanMode] = useState<ScanMode | null>(initial.scanMode)
   const [scan, setScan] = useState<string | null>(initial.scan)
   const [pageTexts, setPageTexts] = useState<ReadonlySet<string>>(NO_TEXTS)
+  const [pageTextsReady, setPageTextsReady] = useState(false)
   const [prefill, setPrefill] = useState<Partial<Book> | null>(null)
   const [dupFrom, setDupFrom] = useState<Book | null>(null)
   const [dupMode, setDupMode] = useState<'copy' | 'edition'>('copy')
@@ -854,7 +855,8 @@ export default function App() {
   useEffect(() => {
     if (!cfg || makingText) return
     let live = true
-    listTexts(cfg).then((l) => live && setPageTexts(new Set(l.map((e) => e.fileId))), () => undefined)
+    setPageTextsReady(false)
+    listTexts(cfg).then((l) => { if (live) { setPageTexts(new Set(l.map((e) => e.fileId))); setPageTextsReady(true) } }, () => undefined)
     return () => {
       live = false
     }
@@ -1366,6 +1368,8 @@ export default function App() {
           ) : (
             <Stats
               books={books}
+              pageTexts={pageTexts}
+              pageTextsReady={pageTextsReady}
               onSearch={(text) => {
                 setPage('library'); setGroup(-1); setCat(null); setQ(text); window.scrollTo(0, 0)
               }}

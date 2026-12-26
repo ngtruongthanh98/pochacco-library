@@ -14,7 +14,7 @@ export const STATUS_LABEL: Record<Book['status'], string> = {
 }
 
 const copiesOf = (b: Book) =>
-  b.holdings.reduce((s, h) => s + (h.kind === 'print' ? (h.copies ?? 1) : 0), 0)
+  b.holdings.reduce((s, h) => s + (h.kind === 'print' ? printCount(h) : 0), 0)
 
 export function duplicatePrintBooks(books: Book[]) {
   const available = books.filter((book) =>
@@ -39,10 +39,8 @@ export function duplicatePrintBooks(books: Book[]) {
     .sort((a, b) => b.copies - a.copies || a.records[0].book.title.localeCompare(b.records[0].book.title, 'vi'))
 }
 
-const locOf = (b: Book) => {
-  const p = b.holdings.find((h) => h.kind === 'print')
-  return p?.kind === 'print' ? p.location : undefined
-}
+const hasPrint = (b: Book) => b.holdings.some((h) => h.kind === 'print')
+const hasLocations = (b: Book) => b.holdings.every((h) => h.kind !== 'print' || !!h.location?.trim())
 
 /** Đếm theo khóa; mỗi sách có thể rơi vào nhiều khóa (ví dụ nhiều tác giả). */
 const tally = (books: Book[], keys: (b: Book) => { key: string; label: string }[]): Row[] => {
@@ -85,7 +83,6 @@ const FIELDS: { key: string; label: string; has: (b: Book) => boolean }[] = [
   { key: 'year', label: 'Năm xuất bản', has: (b) => !!b.year },
   { key: 'pages', label: 'Số trang', has: (b) => !!b.pages },
   { key: 'isbn', label: 'ISBN', has: (b) => !!(b.isbn13 || b.isbn10) },
-  { key: 'location', label: 'Vị trí kệ', has: (b) => b.status === 'wishlist' || !!locOf(b) },
   { key: 'cover', label: 'Ảnh bìa riêng', has: (b) => !!b.cover },
 ]
 
@@ -134,10 +131,21 @@ export const computeStats = (all: Book[]) => {
   const partners = tally(books, (b) => (b.partner ? [{ key: foldVi(b.partner), label: b.partner }] : []))
   const series = tally(books, (b) => (b.series ? [{ key: foldVi(b.series), label: b.series }] : []))
 
-  const shelves = tally(books, (b) => [{ key: locOf(b) ?? '', label: locOf(b) ?? 'Chưa ghi kệ' }]).map((r) => ({
-    ...r,
-    extra: String(books.filter((b) => (locOf(b) ?? '') === r.key).reduce((s, b) => s + copiesOf(b), 0)),
-  }))
+  const printBooks = books.filter(hasPrint)
+  const shelfCopies = new Map<string, number>()
+  for (const b of printBooks) {
+    for (const h of b.holdings) {
+      if (h.kind !== 'print') continue
+      const key = h.location?.trim() ?? ''
+      shelfCopies.set(key, (shelfCopies.get(key) ?? 0) + printCount(h))
+    }
+  }
+  const shelves = tally(printBooks, (b) => b.holdings.flatMap((h) => {
+    if (h.kind !== 'print') return []
+    const key = h.location?.trim() ?? ''
+    return [{ key, label: key || 'Chưa ghi kệ' }]
+  })).map((r) => ({ ...r, extra: String(shelfCopies.get(r.key) ?? 0) }))
+  const shelfCoverage = { count: printBooks.filter(hasLocations).length, total: printBooks.length }
 
   const pageBins: Row[] = PAGE_BINS.map((bin) => ({
     key: bin.label,
@@ -170,7 +178,10 @@ export const computeStats = (all: Book[]) => {
     count: books.filter(f.has).length,
   }))
   // ISBN và ảnh bìa không bắt buộc (sách cũ thường không có ISBN), nên không tính là thiếu.
-  const missingScore = (b: Book) => FIELDS.filter((f) => f.key !== 'cover' && f.key !== 'isbn' && !f.has(b)).map((f) => f.label)
+  const missingScore = (b: Book) => [
+    ...FIELDS.filter((f) => f.key !== 'cover' && f.key !== 'isbn' && !f.has(b)).map((f) => f.label),
+    ...(hasPrint(b) && !hasLocations(b) ? ['Vị trí kệ'] : []),
+  ]
   const needsWork = books
     .map((b) => ({ book: b, missing: missingScore(b) }))
     .filter((x) => x.missing.length)
@@ -218,7 +229,7 @@ export const computeStats = (all: Book[]) => {
     insights.push(
       `Tổng cộng khoảng ${totals.pages.toLocaleString('vi-VN')} trang (tính trên ${totals.pagesKnown} cuốn có ghi số trang); đọc 30 trang mỗi ngày thì mất khoảng ${(Math.round((totals.pages / 30 / 365) * 10) / 10).toLocaleString('vi-VN')} năm.`,
     )
-  if (needsWork.length) insights.push(`${needsWork.length} cuốn còn thiếu thông tin; danh sách ở cuối trang giúp bổ sung dần.`)
+  if (needsWork.length) insights.push(`${needsWork.length} cuốn còn thiếu thông tin; xem mục Chất lượng dữ liệu để bổ sung dần.`)
 
   // Tăng trưởng thư viện: số đầu sách cộng dồn theo ngày nhập (không tính sách muốn mua).
   const dayCount = new Map<string, number>()
@@ -232,12 +243,12 @@ export const computeStats = (all: Book[]) => {
   // Hình thức: loại bìa của bản giấy, sách chỉ có bản điện tử.
   const bindingOf = (b: Book) => {
     const p = b.holdings.find((h) => h.kind === 'print')
-    if (!p || p.kind !== 'print') return 'ebook-only'
+    if (!p || p.kind !== 'print') return b.holdings.some((h) => h.kind === 'ebook') ? 'ebook-only' : 'no-format'
     return p.binding ?? 'unknown'
   }
   const FORMAT_LABEL: Record<string, string> = {
     paperback: 'Bìa mềm', hardcover: 'Bìa cứng', jacket: 'Bìa cứng có áo', special: 'Bản đặc biệt',
-    unknown: 'Bản giấy, chưa ghi bìa', 'ebook-only': 'Chỉ có bản điện tử',
+    unknown: 'Bản giấy, chưa ghi bìa', 'ebook-only': 'Chỉ có bản điện tử', 'no-format': 'Chưa có bản giấy/ebook',
   }
   const formats: Row[] = Object.keys(FORMAT_LABEL)
     .map((k) => ({ key: k, label: FORMAT_LABEL[k], count: books.filter((b) => bindingOf(b) === k).length }))
@@ -284,7 +295,7 @@ export const computeStats = (all: Book[]) => {
   return {
     growth, formats, pubProfiles, completenessByGroup, catTree,
     totals, groups, noCat, categories, categoryGroup, decades, languages, authors, translators, publishers,
-    partners, series, shelves, pageBins, longest, months, status, completeness, needsWork, insights,
+    partners, series, shelves, shelfCoverage, pageBins, longest, months, status, completeness, needsWork, insights,
   }
 }
 

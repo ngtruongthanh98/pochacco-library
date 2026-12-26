@@ -4,6 +4,8 @@ import { bindingLabel, nameToString, type Book } from '../types/book'
 import StatsDeep from './StatsDeep'
 import Spending from './Spending'
 import Intake from './Intake'
+import ResearchStats from './ResearchStats'
+import './stats-dashboard.css'
 import { BarList, Columns, DataTable, Donut, Growth, HeatGrid, OTHER, SERIES, StackBar, Tile, Treemap, foldOther, nf, pct } from './charts'
 import type { Stats as StatsData } from '../search/stats'
 import { formatOf } from '../data/format'
@@ -144,6 +146,7 @@ function PublisherTable({ rows, onPick }: { rows: StatsData['pubProfiles']; onPi
 
 const TABS = [
   { id: 'overview', label: 'Tổng quan' },
+  { id: 'research', label: 'Số hóa' },
   { id: 'duplicates', label: 'Bản trùng' },
   { id: 'relationships', label: 'Sơ đồ thư viện' },
   { id: 'topics', label: 'Thể loại' },
@@ -159,13 +162,13 @@ const TAB_KEY = 'pochacco.statsTab'
 const SCOPE_KEY = 'pochacco.statsScope'
 /** Phạm vi thống kê: cả thư viện, chỉ những cuốn có bản giấy, hoặc chỉ những cuốn có bản điện tử */
 const SCOPES = [
-  { id: 'print', label: 'Sách giấy', hint: 'Những cuốn có bản giấy trên kệ, kể cả cuốn có thêm bản điện tử.' },
-  { id: 'all', label: 'Cả thư viện', hint: 'Gộp sách giấy và sách chỉ có bản điện tử.' },
+  { id: 'print', label: 'Sách giấy', hint: 'Những biểu ghi có bản giấy, kể cả cuốn có thêm bản điện tử.' },
+  { id: 'all', label: 'Cả thư viện', hint: 'Tất cả biểu ghi, bao gồm sách chưa gắn bản giấy hoặc ebook.' },
   { id: 'ebook', label: 'Sách điện tử', hint: 'Những cuốn có bản điện tử, kể cả cuốn có thêm bản giấy.' },
 ] as const
 type Scope = (typeof SCOPES)[number]['id']
 const inScope = (sc: Scope) => (b: Book) => {
-  if (sc === 'all' || b.status === 'wishlist') return true
+  if (sc === 'all') return true
   const f = formatOf(b)
   return sc === 'print' ? f === 'print' || f === 'both' : f === 'ebook' || f === 'both'
 }
@@ -175,6 +178,8 @@ const FORMAT_COLORS: Record<string, string> = {
 
 export default function Stats({
   books: allBooks,
+  pageTexts,
+  pageTextsReady,
   onSearch,
   onGroup,
   onCategory,
@@ -183,6 +188,8 @@ export default function Stats({
   onAdded,
 }: {
   books: Book[]
+  pageTexts: ReadonlySet<string>
+  pageTextsReady: boolean
   onAdded: (filter: string) => void
   onPerson: (name: string) => void
   onSearch: (q: string) => void
@@ -193,22 +200,24 @@ export default function Stats({
   const [scope, setScopeState] = useState<Scope>(() => {
     try {
       const v = sessionStorage.getItem(SCOPE_KEY)
-      return (SCOPES.some((x) => x.id === v) ? v : 'print') as Scope
+      return (SCOPES.some((x) => x.id === v) ? v : 'all') as Scope
     } catch {
-      return 'print'
+      return 'all'
     }
   })
   const setScope = (v: Scope) => {
     setScopeState(v)
+    setMissingField('')
+    setShowAllMissing(false)
     try { sessionStorage.setItem(SCOPE_KEY, v) } catch { /* bỏ qua */ }
   }
   const mix = useMemo(() => {
-    const m = { print: 0, both: 0, ebook: 0, copies: 0 }
+    const m = { print: 0, both: 0, ebook: 0, none: 0, copies: 0 }
     for (const b of allBooks) {
       if (b.status === 'wishlist') continue
       const f = formatOf(b)
-      if (f === 'print' || f === 'both' || f === 'ebook') m[f]++
-      for (const h of b.holdings) if (h.kind === 'print') m.copies += h.copies ?? 1
+      m[f]++
+      for (const h of b.holdings) if (h.kind === 'print') m.copies += printCount(h)
     }
     return m
   }, [allBooks])
@@ -218,6 +227,9 @@ export default function Stats({
   const duplicates = useMemo(() => duplicatePrintBooks(books), [books])
   const extraCopies = duplicates.reduce((sum, group) => sum + group.copies - 1, 0)
   const [showAllMissing, setShowAllMissing] = useState(false)
+  const [missingField, setMissingField] = useState('')
+  const missingFields = Array.from(new Set(s.needsWork.flatMap((row) => row.missing)))
+  const missingRows = s.needsWork.filter((row) => !missingField || row.missing.includes(missingField))
   const [tab, setTabState] = useState<Tab>(() => {
     try {
       const v = sessionStorage.getItem(TAB_KEY)
@@ -267,23 +279,23 @@ export default function Stats({
               {SCOPES.map((x) => (
                 <button key={x.id} className={`subtab${scope === x.id ? ' active' : ''}`} aria-pressed={scope === x.id} onClick={() => setScope(x.id)} title={x.hint}>
                   {x.label}
-                  <span className="count">{nf(x.id === 'print' ? mix.print + mix.both : x.id === 'ebook' ? mix.ebook + mix.both : mix.print + mix.both + mix.ebook)}</span>
+                  <span className="count">{nf(x.id === 'print' ? mix.print + mix.both : x.id === 'ebook' ? mix.ebook + mix.both : mix.print + mix.both + mix.ebook + mix.none)}</span>
                 </button>
               ))}
             </nav>
-            <div className="scope-mix" role="img" aria-label={`${mix.print} cuốn chỉ có bản giấy, ${mix.both} cuốn có cả hai, ${mix.ebook} cuốn chỉ có bản điện tử`}>
-              {([['print', 'Chỉ bản giấy', SERIES[0]], ['both', 'Có cả hai', SERIES[2]], ['ebook', 'Chỉ bản điện tử', SERIES[3]]] as const).map(([k, label, c]) => (
-                <div key={k} className="scope-seg" style={{ flexGrow: mix[k] || 0.0001, background: c }} title={`${label}: ${nf(mix[k])} cuốn`} />
+            <div className="scope-mix" role="img" aria-label={`${mix.print} cuốn chỉ có bản giấy, ${mix.both} cuốn có cả hai, ${mix.ebook} cuốn chỉ có bản điện tử, ${mix.none} cuốn chưa có bản giấy/ebook`}>
+              {([['print', 'Chỉ bản giấy', SERIES[0]], ['both', 'Có cả hai', SERIES[2]], ['ebook', 'Chỉ bản điện tử', SERIES[3]], ['none', 'Chưa có bản giấy/ebook', OTHER]] as const).map(([k, label, c]) => (
+                <div key={k} className="scope-seg" style={{ flexGrow: mix[k], display: mix[k] ? undefined : 'none', background: c }} title={`${label}: ${nf(mix[k])} cuốn`} />
               ))}
             </div>
             <p className="muted small">
-              {nf(mix.print)} cuốn chỉ có bản giấy, {nf(mix.both)} cuốn có cả bản giấy và bản điện tử, {nf(mix.ebook)} cuốn chỉ có bản điện tử; tổng {nf(mix.copies)} bản giấy trên kệ.{' '}
-              {SCOPES.find((x) => x.id === scope)!.hint} Mọi số liệu bên dưới tính theo phạm vi này.
+              {nf(mix.print)} cuốn chỉ có bản giấy, {nf(mix.both)} cuốn có cả bản giấy và bản điện tử, {nf(mix.ebook)} cuốn chỉ có bản điện tử{mix.none ? `, ${nf(mix.none)} biểu ghi chưa có bản giấy/ebook` : ''}; tổng {nf(mix.copies)} bản giấy ghi trong danh mục.{' '}
+              {SCOPES.find((x) => x.id === scope)!.hint} Thống kê không tính sách muốn mua, trừ khi có ghi chú; sách thất lạc vẫn là biểu ghi trong danh mục.
             </p>
           </div>
-          <div className="tiles">
+          {tab === 'overview' && <div className="tiles stats-kpis">
             <Tile label="Đầu sách" value={nf(t.titles)} sub={scope === 'ebook' ? `${nf(mix.ebook)} cuốn chỉ có bản điện tử` : `${nf(t.copies)} bản giấy${extraCopies ? `, ${nf(extraCopies)} bản trùng` : ''}`} />
-            <Tile label="Tổng số trang" value={nf(t.pages)} sub={t.medianPages ? `trung vị ${t.medianPages} trang/cuốn` : undefined} />
+            <Tile label="Tổng số trang" value={nf(t.pages)} sub={`${nf(t.pagesKnown)}/${nf(t.titles)} cuốn có số trang${t.medianPages ? ` · trung vị ${nf(t.medianPages)}` : ''}`} />
             <Tile label="Tác giả, dịch giả" value={nf(t.people)} sub={`${nf(t.publishers)} nhà xuất bản`} />
             <Tile label="Sách dịch" value={pct(t.translated, t.titles)} sub={`${t.translated} cuốn`} ring={t.titles ? t.translated / t.titles : 0} />
             {scope === 'ebook' ? (
@@ -292,7 +304,7 @@ export default function Stats({
               <Tile label={scope === 'print' ? 'Có thêm bản điện tử' : 'Có bản điện tử'} value={nf(t.ebooks)} sub={pct(t.ebooks, t.titles)} ring={t.titles ? t.ebooks / t.titles : 0} />
             )}
             <Tile label="Đủ thông tin" value={pct(t.complete, t.titles)} sub={`${t.titles - t.complete} cuốn cần bổ sung`} ring={t.titles ? t.complete / t.titles : 0} />
-          </div>
+          </div>}
         </>}
         <nav className="subtabs stats-tabs" aria-label="Mục thống kê">
           {TABS.map((x) => (
@@ -310,6 +322,8 @@ export default function Stats({
         </Suspense>
       )}
 
+
+      {tab === 'research' && <ResearchStats books={books} texts={pageTexts} textsReady={pageTextsReady} onOpen={onOpen} />}
 
       {tab === 'duplicates' && (
         <section className="card">
@@ -369,6 +383,14 @@ export default function Stats({
 
       {tab === 'overview' && (
         <>
+          <section className="card stats-actions">
+            <h3>Việc cần làm</h3>
+            <div className="stats-action-grid">
+              <button className="stats-action" onClick={() => setTab('research')}><span>Số hóa & khai thác</span><b>{nf(t.ebooks)} ebook</b><small>Kiểm tra lớp chữ, chọn sách cần xử lý</small></button>
+              <button className="stats-action" onClick={() => setTab('data')}><span>Bổ sung thông tin</span><b>{nf(s.needsWork.length)} cuốn</b><small>Kiểm tra các trường còn thiếu</small></button>
+              <button className="stats-action" onClick={() => setTab('duplicates')}><span>Rà soát bản trùng</span><b>{nf(duplicates.length)} nhóm</b><small>{nf(extraCopies)} bản giấy ngoài bản đầu tiên</small></button>
+            </div>
+          </section>
           <div className="stats-grid">
             <section className="card">
               <h3>Cơ cấu theo nhóm</h3>
@@ -515,7 +537,7 @@ export default function Stats({
           <section className="card">
             <h3>Nhịp bổ sung 12 tháng qua</h3>
             <Columns rows={s.months} />
-            <p className="muted small">Số đầu sách được thêm vào ứng dụng mỗi tháng (nhãn là số tháng, kèm năm ở tháng đầu và tháng 1), tính cả sách muốn mua.</p>
+            <p className="muted small">Số biểu ghi được thêm mỗi tháng, tính cả sách muốn mua phù hợp phạm vi đã chọn.</p>
             <DataTable rows={s.months} total={s.months.reduce((a, r) => a + r.count, 0)} unit="cuốn" />
           </section>
         </>
@@ -558,17 +580,18 @@ export default function Stats({
                 total={books.length}
                 colors={(r) => ({ owned: '#4f7a2b', lent: '#d18a1c', lost: '#8f1f1b', wishlist: '#e9a93b' })[r.key] ?? OTHER}
               />
-              <p className="muted small">Sách "muốn mua" chưa nằm trên kệ nên không tính vào các số liệu khác của trang.</p>
+              <p className="muted small">Biểu ghi thuộc phạm vi đã chọn, bao gồm sách muốn mua nếu phù hợp; sách thất lạc vẫn được lưu trong danh mục.</p>
             </section>
           </div>
           <section className="card">
             <h3>Theo kệ</h3>
             <BarList
               rows={s.shelves.map((r) => ({ ...r, label: r.key ? `Kệ ${r.label}` : r.label }))}
-              total={t.titles}
+              total={s.shelfCoverage.total}
               onPick={(r) => r.key && onSearch(r.key)}
             />
-            <DataTable rows={s.shelves.map((r) => ({ ...r, label: r.key ? `Kệ ${r.label} (${r.extra} bản)` : r.label }))} total={t.titles} unit="đầu sách" />
+            <DataTable rows={s.shelves.map((r) => ({ ...r, label: r.key ? `Kệ ${r.label} (${r.extra} bản)` : r.label }))} total={s.shelfCoverage.total} unit="đầu sách" />
+            <p className="muted small">Chỉ tính sách có bản giấy; một đầu sách có thể ở nhiều kệ. Số bản được cộng theo từng vị trí.</p>
           </section>
         </>
       )}
@@ -585,6 +608,8 @@ export default function Stats({
               Tỷ lệ đầu sách đã có từng loại thông tin. Thông tin càng đủ thì tìm kiếm, gợi ý sách liên quan và trích dẫn càng chính xác.
             </p>
             <BarList rows={s.completeness} total={t.titles} max={t.titles} tone="olive" />
+            {s.shelfCoverage.total > 0 && <p className="muted small">Vị trí kệ (chỉ sách giấy): {nf(s.shelfCoverage.count)}/{nf(s.shelfCoverage.total)} cuốn ghi đủ vị trí ({pct(s.shelfCoverage.count, s.shelfCoverage.total)}).</p>}
+            <p className="muted small">ISBN và ảnh bìa là thông tin bổ sung, không dùng để đánh dấu thiếu dữ liệu bắt buộc.</p>
           </section>
           {s.completenessByGroup.rows.length > 0 && (
             <section className="card">
@@ -603,7 +628,9 @@ export default function Stats({
           )}
           {s.needsWork.length > 0 && (
             <section className="card">
-              <h3>Cần bổ sung ({s.needsWork.length} cuốn)</h3>
+              <h3>Cần bổ sung ({nf(missingRows.length)}/{nf(s.needsWork.length)} cuốn)</h3>
+              <label className="stats-filter">Lọc trường còn thiếu <select value={missingField} onChange={(e) => { setMissingField(e.target.value); setShowAllMissing(false) }}><option value="">Tất cả</option>{missingFields.map((f) => <option key={f} value={f}>{f}</option>)}</select></label>
+              {!missingRows.length && <p className="muted small">Không có sách thiếu trường này trong phạm vi đã chọn.</p>}
               <table className="needs">
                 <thead>
                   <tr>
@@ -612,10 +639,10 @@ export default function Stats({
                   </tr>
                 </thead>
                 <tbody>
-                  {(showAllMissing ? s.needsWork : s.needsWork.slice(0, 15)).map(({ book, missing }) => (
-                    <tr key={book.id} className="clickable" onClick={() => onOpen(book)}>
+                  {(showAllMissing ? missingRows : missingRows.slice(0, 15)).map(({ book, missing }) => (
+                    <tr key={book.id}>
                       <td>
-                        <b>{book.title}</b>
+                        <button className="linkish" onClick={() => onOpen(book)}>{book.title}</button>
                         <div className="muted small">{(book.authors ?? []).map(nameToString).join(', ')}</div>
                       </td>
                       <td>{missing.join(', ')}</td>
@@ -623,9 +650,9 @@ export default function Stats({
                   ))}
                 </tbody>
               </table>
-              {s.needsWork.length > 15 && (
+              {missingRows.length > 15 && (
                 <button className="link" onClick={() => setShowAllMissing(!showAllMissing)}>
-                  {showAllMissing ? 'Thu gọn' : `Xem cả ${s.needsWork.length} cuốn`}
+                  {showAllMissing ? 'Thu gọn' : `Xem cả ${missingRows.length} cuốn`}
                 </button>
               )}
             </section>
