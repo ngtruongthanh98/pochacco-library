@@ -1370,6 +1370,7 @@ export default function App() {
               books={books}
               pageTexts={pageTexts}
               pageTextsReady={pageTextsReady}
+              research={{ cfg, excerpts, excerptsReady: !exError, refLists, refsReady: refReady === true, onQuotes: (id) => { setQuotePaper(null); openTopic(null, id) }, onRefs: openRefs }}
               onSearch={(text) => {
                 setPage('library'); setGroup(-1); setCat(null); setQ(text); window.scrollTo(0, 0)
               }}

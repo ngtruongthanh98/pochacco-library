@@ -5,6 +5,7 @@ import StatsDeep from './StatsDeep'
 import Spending from './Spending'
 import Intake from './Intake'
 import ResearchStats from './ResearchStats'
+import ResearchReadiness, { type ResearchInputs } from './ResearchReadiness'
 import './stats-dashboard.css'
 import { BarList, Columns, DataTable, Donut, Growth, HeatGrid, OTHER, SERIES, StackBar, Tile, Treemap, foldOther, nf, pct } from './charts'
 import type { Stats as StatsData } from '../search/stats'
@@ -146,7 +147,7 @@ function PublisherTable({ rows, onPick }: { rows: StatsData['pubProfiles']; onPi
 
 const TABS = [
   { id: 'overview', label: 'Tổng quan' },
-  { id: 'research', label: 'Số hóa' },
+  { id: 'research', label: 'Nghiên cứu & số hóa' },
   { id: 'duplicates', label: 'Bản trùng' },
   { id: 'relationships', label: 'Sơ đồ thư viện' },
   { id: 'topics', label: 'Thể loại' },
@@ -180,6 +181,7 @@ export default function Stats({
   books: allBooks,
   pageTexts,
   pageTextsReady,
+  research,
   onSearch,
   onGroup,
   onCategory,
@@ -190,6 +192,7 @@ export default function Stats({
   books: Book[]
   pageTexts: ReadonlySet<string>
   pageTextsReady: boolean
+  research: ResearchInputs
   onAdded: (filter: string) => void
   onPerson: (name: string) => void
   onSearch: (q: string) => void
@@ -323,7 +326,10 @@ export default function Stats({
       )}
 
 
-      {tab === 'research' && <ResearchStats books={books} texts={pageTexts} textsReady={pageTextsReady} onOpen={onOpen} />}
+      {tab === 'research' && <>
+        <ResearchReadiness books={books} texts={pageTexts} textsReady={pageTextsReady} research={research} onOpen={onOpen} />
+        <ResearchStats books={books} texts={pageTexts} textsReady={pageTextsReady} onOpen={onOpen} />
+      </>}
 
       {tab === 'duplicates' && (
         <section className="card">
@@ -386,7 +392,7 @@ export default function Stats({
           <section className="card stats-actions">
             <h3>Việc cần làm</h3>
             <div className="stats-action-grid">
-              <button className="stats-action" onClick={() => setTab('research')}><span>Số hóa & khai thác</span><b>{nf(t.ebooks)} ebook</b><small>Kiểm tra lớp chữ, chọn sách cần xử lý</small></button>
+              <button className="stats-action" onClick={() => setTab('research')}><span>Nghiên cứu & số hóa</span><b>{nf(t.ebooks)} ebook</b><small>Tiến độ trích dẫn, đề tài và kho chữ</small></button>
               <button className="stats-action" onClick={() => setTab('data')}><span>Bổ sung thông tin</span><b>{nf(s.needsWork.length)} cuốn</b><small>Kiểm tra các trường còn thiếu</small></button>
               <button className="stats-action" onClick={() => setTab('duplicates')}><span>Rà soát bản trùng</span><b>{nf(duplicates.length)} nhóm</b><small>{nf(extraCopies)} bản giấy ngoài bản đầu tiên</small></button>
             </div>

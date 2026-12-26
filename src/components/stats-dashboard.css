@@ -46,3 +46,17 @@
   .stats .stats-kpis .tile { padding: 10px; }
   .research-row { padding: 10px; }
 }
+
+/* Dashboard nghiên cứu */
+.research-density { min-width: 620px; }
+.research-density td { vertical-align: middle; }
+.research-density td small { color: var(--muted); }
+.research-density tr.current { background: var(--cream); }
+.research-density tr.current td:first-child { border-left: 3px solid var(--red); }
+.research-density-track { display: block; height: 5px; border-radius: 4px; overflow: hidden; background: var(--line); margin-top: 4px; }
+.research-density-track > span { display: block; height: 100%; background: var(--olive); }
+.research-detail { display: grid; gap: 10px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; min-width: 0; }
+.research-detail input, .stats-filter input { min-width: 0; flex: 1; }
+.research-detail .research-list-head { gap: 10px; }
+.stats .seg { flex-wrap: wrap; }
+@media (max-width: 520px) { .research-detail { padding: 10px; } .stats-filter input { flex: 1 1 100%; } }
