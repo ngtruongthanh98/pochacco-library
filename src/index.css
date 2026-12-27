@@ -1467,6 +1467,19 @@ main:has(.kn) { max-width: 1040px; }
 .kn-ideas > div { padding: 12px 14px; border-radius: 12px; background: var(--paper); border: 1.5px solid var(--line); }
 .kn-ideas dt { font-weight: 700; color: var(--red-dark); }
 .kn-ideas dd { margin: 4px 0 0; line-height: 1.55; }
+.kn-names { margin: 10px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 0 24px; }
+.kn-names > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); align-content: start; }
+.kn-names dt { font-weight: 700; color: var(--red-dark); overflow-wrap: anywhere; }
+.kn-names dd { margin: 0; line-height: 1.5; }
+.kn-names dd > .small { display: block; margin-top: 2px; }
+.kn-names .tag { display: inline-block; margin-left: 6px; white-space: nowrap; background: transparent; color: var(--muted); border: 1px solid var(--line); }
+.kn-guess .fmt-pill:disabled { opacity: 1; cursor: default; }
+.kn-guess .right { background: var(--olive); border-color: var(--olive); color: #fff; }
+.kn-guess .wrong { border-color: var(--red); color: var(--red-dark); text-decoration: line-through; }
+.kn-find .fmt-pill:disabled { opacity: 0.45; }
+.kn-han { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 12px 18px; }
+.kn-han li { display: grid; gap: 1px; align-content: start; }
+.kn-han [lang] { font-size: 1.25rem; }
 .kn-flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; margin-top: 10px; }
 .kn-flow > div { position: relative; padding: 12px 14px; border-radius: 12px; background: var(--paper); border: 1.5px solid var(--line); }
 .kn-flow h4 { margin: 0; color: var(--red-dark); }

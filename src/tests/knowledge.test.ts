@@ -14,6 +14,9 @@ import { QIDS } from '../knowledge/qids'
 import { formatRoute, parseRoute } from '../router'
 import { booksFor, findWork } from '../search/knowledgeBooks'
 import { missing } from '../components/KnowledgeExtras'
+import { CONTINENTS, COUNTRY_NAMES, HAN_NAMES } from '../knowledge/countryNames'
+import { TG_REGIONS } from '../knowledge/geoWorld'
+import { guessable, nameQuestion, searchNames } from '../search/countryNames'
 import type { Book } from '../types/book'
 
 describe.each(PAGES)('dữ liệu chuyên trang $title', (k) => {
@@ -163,4 +166,32 @@ test('cùng tủ sách nhưng khác nhan đề thì không gộp, các tập c�
   const item = { id: '', name: '', lane: '', from: 0, line: '', wiki: '', words: ['Kinh Tăng Chi Bộ', 'Kinh Tương Ưng Bộ'] }
   const hits = booksFor(item, [b('1', 'Kinh Tăng Chi Bộ, Tập I'), b('2', 'Kinh Tăng Chi Bộ, Tập II'), b('3', 'Kinh Tương Ưng Bộ, Tập I')], 'triet-hoc')
   expect(hits.map((h) => [h.book.id, h.more.length])).toEqual([['1', 1], ['3', 0]])
+})
+
+describe('tên nước', () => {
+  test('đủ 195 nước và 4 nơi khác, không trùng, khu vực nào cũng có trên bản đồ', () => {
+    expect(COUNTRY_NAMES).toHaveLength(199)
+    expect(new Set(COUNTRY_NAMES.map((c) => c.name)).size).toBe(199)
+    const regions = CONTINENTS.flatMap(([, r]) => r)
+    expect([...new Set(COUNTRY_NAMES.map((c) => c.region))].sort()).toEqual([...regions].sort())
+    expect(Object.keys(TG_REGIONS).filter((r) => !regions.includes(r))).toEqual(['tg-nam-cuc'])
+    expect(COUNTRY_NAMES.filter((c) => c.kind === 'ro' && c.sure).map((c) => c.name)).toEqual([])
+    expect(HAN_NAMES.filter(([, han]) => !/^\p{Script=Han}+$/u.test(han))).toEqual([])
+  })
+  test('tìm không dấu theo tên và theo nghĩa', () => {
+    expect(searchNames(COUNTRY_NAMES, 'su tu').map((c) => c.name)).toEqual(['Singapore', 'Sierra Leone'])
+    expect(searchNames(COUNTRY_NAMES, 'viet nam', ['tg-dong-nam-a'])).toHaveLength(1)
+  })
+  test('câu đố: bốn lựa chọn khác nhau, có đáp án, nghĩa không để lộ tên', () => {
+    for (const [, regions] of [...CONTINENTS, ['', undefined] as const]) {
+      const list = searchNames(COUNTRY_NAMES, '', regions as string[] | undefined)
+      for (let i = 0; i < 40; i++) {
+        const q = nameQuestion(list)!
+        expect(new Set(q.options).size).toBe(4)
+        expect(q.options).toContain(q.answer.name)
+        expect(q.answer.sure).toBe(true)
+      }
+    }
+    expect(COUNTRY_NAMES.filter((c) => ['Thái Lan', 'Lào', 'Việt Nam', 'Vatican'].includes(c.name) && guessable(c))).toEqual([])
+  })
 })

@@ -4,6 +4,7 @@ import type { StoreConfig } from '../data/githubStore'
 import { useLearning } from '../data/learning'
 import { loadPerson, type WikiPerson } from '../data/wiki'
 import { PAGES, pageOf, seeAlso } from '../knowledge'
+import { TG_REGIONS } from '../knowledge/geoWorld'
 import { sourcesOf } from '../knowledge/sources'
 import { openAtPage } from '../data/lastPage'
 import { layout, spanText, STEP, xOf, yearText } from '../knowledge/layout'
@@ -18,6 +19,7 @@ import { AddToPaper, Gaps, Need, Stances } from './KnowledgeExtras'
 
 const RegionMap = lazy(() => import('./RegionMap'))
 const GeoMap = lazy(() => import('./GeoMap'))
+const CountryNames = lazy(() => import('./CountryNames'))
 
 type Props = {
   cfg: StoreConfig
@@ -179,6 +181,14 @@ function Overview(s: Shared) {
             />
           </Suspense>
         </>
+      )}
+
+      {k.key === 'dia-ly-the-gioi' && (
+        <p>
+          <button type="button" className="secondary small-btn" onClick={() => go('tg-ten-nuoc')}>
+            Tra nghĩa của tên các nước
+          </button>
+        </p>
       )}
 
       <h3>Học theo mạch</h3>
@@ -485,6 +495,12 @@ function ItemView({ onPage, onRead, k, item, byId, go, has, toggle, books, excer
             ))}
           </dl>
         </section>
+      )}
+
+      {k.key === 'dia-ly-the-gioi' && (item.id === 'tg-ten-nuoc' || (item.id in TG_REGIONS && item.id !== 'tg-nam-cuc')) && (
+        <Suspense fallback={<p className="muted">Đang mở bảng tên nước…</p>}>
+          <CountryNames region={item.id === 'tg-ten-nuoc' ? undefined : item.id} onAll={() => go('tg-ten-nuoc')} />
+        </Suspense>
       )}
 
       {sources.length > 0 && (
