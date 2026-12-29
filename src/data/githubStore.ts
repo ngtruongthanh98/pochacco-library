@@ -19,12 +19,22 @@ export type StoreConfig = {
 export const API = 'https://api.github.com'
 const SESSION_KEY = 'pochacco-library:session'
 
+/** Máy đã ghi nhớ mà bỏ không quá lâu thì phải đăng nhập lại, để máy cũ, máy cho mượn không mở mãi. */
+export const IDLE_DAYS = 30
+
 /** Phiên đăng nhập: mặc định chỉ sống trong tab (sessionStorage); "ghi nhớ" thì lưu localStorage. */
-export const loadConfig = (): StoreConfig | null => {
+export const loadConfig = (now = Date.now()): StoreConfig | null => {
   for (const store of [() => sessionStorage, () => localStorage]) {
     try {
       const raw = store().getItem(SESSION_KEY)
-      if (raw) return JSON.parse(raw) as StoreConfig
+      if (!raw) continue
+      const { seen, ...cfg } = JSON.parse(raw) as StoreConfig & { seen?: number }
+      if (seen && now - seen > IDLE_DAYS * 86_400_000) {
+        store().removeItem(SESSION_KEY)
+        continue
+      }
+      store().setItem(SESSION_KEY, JSON.stringify({ ...cfg, seen: now }))
+      return cfg
     } catch {
       /* bộ nhớ trình duyệt bị chặn */
     }
@@ -32,10 +42,10 @@ export const loadConfig = (): StoreConfig | null => {
   return null
 }
 
-export const saveConfig = (cfg: StoreConfig, remember = false) => {
+export const saveConfig = (cfg: StoreConfig, remember = false, now = Date.now()) => {
   clearConfig()
   try {
-    ;(remember ? localStorage : sessionStorage).setItem(SESSION_KEY, JSON.stringify(cfg))
+    ;(remember ? localStorage : sessionStorage).setItem(SESSION_KEY, JSON.stringify({ ...cfg, seen: now }))
   } catch {
     /* bộ nhớ trình duyệt bị chặn: phiên chỉ còn trong bộ nhớ tạm */
   }
@@ -447,6 +457,12 @@ export const loadCoverUrl = async (cfg: StoreConfig, path: string): Promise<stri
     }
   }
   return loadImageUrl(cfg, path)
+}
+
+/** Đăng xuất: bỏ các ảnh riêng tư còn giữ trong trang. */
+export const forgetImages = () => {
+  for (const p of coverCache.values()) void p.then(URL.revokeObjectURL, () => undefined)
+  coverCache.clear()
 }
 
 const blobToB64 = (blob: Blob) =>

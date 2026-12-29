@@ -20,9 +20,9 @@ import { seriesKeyOf } from './data/series'
 import ShelfPlan from './components/ShelfPlan'
 import BookForm from './components/BookForm'
 import { applyTaxonomy, DEFAULT_GROUPS, CATEGORY_GROUPS, categoryLabel, parseTaxonomy, type CategoryGroup } from './data/categories'
-import { buildAccountFile, isValidUsername, login, LoginError } from './auth/accounts'
+import { buildAccountFile, isValidUsername, login, LoginError, passwordProblem } from './auth/accounts'
 import { forgetTexts } from './data/textStore'
-import { clearConfig, forgetCatalog, fetchCatalog, fetchTaxonomy, loadConfig, saveConfig, type StoreConfig } from './data/githubStore'
+import { clearConfig, forgetCatalog, fetchCatalog, fetchTaxonomy, forgetImages, loadConfig, saveConfig, type StoreConfig } from './data/githubStore'
 import { Settings } from './components/Settings'
 // Trò chơi: gói riêng ở repo pochacco-library-game, nhúng qua git submodule tại game/
 const TopicFinder = lazy(() => import('./components/TopicFinder'))
@@ -46,6 +46,7 @@ import { resetRun } from './data/textQueue'
 import { TextQueueChip } from './components/TextQueue'
 import { googleSignOut } from './data/googleAuth'
 import { forgetDesks } from './data/deskStore'
+import { forgetQueries } from './data/forget'
 import { buildIndex } from './search/searchIndex'
 import { duplicateDraft, editionDraft } from './data/duplicate'
 import RefsPage from './components/RefsPage'
@@ -127,7 +128,7 @@ function State({ img, title, text }: { img: string; title: string; text?: string
   )
 }
 
-function Login({ onLogin, onCreate }: { onLogin: (c: StoreConfig) => void; onCreate: () => void }) {
+function Login({ onLogin, onCreate }: { onLogin: (c: StoreConfig, weak: boolean) => void; onCreate: () => void }) {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [remember, setRemember] = useState(false)
@@ -144,7 +145,7 @@ function Login({ onLogin, onCreate }: { onLogin: (c: StoreConfig) => void; onCre
         try {
           const cfg = await login(username, password)
           saveConfig(cfg, remember)
-          onLogin(cfg)
+          onLogin(cfg, !!passwordProblem(password, username))
         } catch (err) {
           setError(err instanceof LoginError ? err.message : 'Không đăng nhập được, thử lại sau.')
         } finally {
@@ -209,7 +210,8 @@ function CreateAccount({ onBack }: { onBack: () => void }) {
             <p className="muted">
               Tệp này chỉ chứa token đã mã hóa bằng mật khẩu, không chứa mật khẩu. Đưa tệp lên repo
               ứng dụng tại <code>public/accounts.json</code> (thay tệp cũ); sau khi trang cập nhật, đăng
-              nhập bằng tài khoản mới.
+              nhập bằng tài khoản mới. Bản cũ vẫn còn trong lịch sử repo, nên nếu đang đổi mật khẩu thì hãy thu
+              hồi token cũ trên GitHub.
             </p>
           </div>
         </div>
@@ -232,7 +234,8 @@ function CreateAccount({ onBack }: { onBack: () => void }) {
         setError(null)
         if (!isValidUsername(username))
           return setError('Tên đăng nhập 3 đến 32 ký tự: chữ thường không dấu, số, dấu chấm, gạch.')
-        if (password.length < 8) return setError('Mật khẩu cần ít nhất 8 ký tự.')
+        const weak = passwordProblem(password, username)
+        if (weak) return setError(weak)
         if (password !== password2) return setError('Hai lần nhập mật khẩu không khớp.')
         setBusy(true)
         try {
@@ -542,6 +545,9 @@ export default function App() {
     googleSignOut()
     resetRun()
     forgetRefLists()
+    forgetQueries()
+    forgetImages()
+    setPageTexts(NO_TEXTS)
     replaceNext()
     setConfirmLogout(false)
     setCfg(null)
@@ -977,7 +983,16 @@ export default function App() {
           creating ? (
             <CreateAccount onBack={() => setCreating(false)} />
           ) : (
-            <Login onLogin={setCfg} onCreate={() => setCreating(true)} />
+            <Login
+              onLogin={(c, weak) => {
+                setCfg(c)
+                if (weak)
+                  setNotice({
+                    title: 'Mật khẩu của bạn còn yếu',
+                    text: 'Tệp tài khoản nằm trên trang công khai nên người khác có thể tải về và thử mật khẩu nhiều lần. Hãy tạo một token GitHub mới, đăng xuất, bấm "Tạo tài khoản mới" với mật khẩu dài hơn (từ 12 ký tự), rồi thu hồi token cũ.',
+                  })
+              }}
+              onCreate={() => setCreating(true)} />
           )
         ) : queue && queue.ids.length && byId.get(queue.ids[0]) ? (
           <BookForm

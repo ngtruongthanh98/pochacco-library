@@ -1,5 +1,5 @@
 // Mã hóa bí mật (token GitHub) bằng mật khẩu, chạy hoàn toàn trong trình duyệt bằng Web Crypto.
-// Khóa: PBKDF2-SHA256 (600.000 vòng) từ mật khẩu + salt ngẫu nhiên. Mã hóa: AES-256-GCM.
+// Khóa: PBKDF2-SHA256 (1.000.000 vòng; tài khoản cũ giữ số vòng đã ghi trong tệp) từ mật khẩu + salt ngẫu nhiên. Mã hóa: AES-256-GCM.
 // Tên đăng nhập được gắn làm dữ liệu xác thực bổ sung (AAD), nên không thể đem bản mã của
 // tài khoản này gán sang tên khác.
 
@@ -11,7 +11,7 @@ export type Sealed = {
   data: string
 }
 
-export const ITERATIONS = 600_000
+export const ITERATIONS = 1_000_000
 
 const enc = new TextEncoder()
 const dec = new TextDecoder()

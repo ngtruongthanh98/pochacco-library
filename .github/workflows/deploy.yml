@@ -19,7 +19,10 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # Ghim đúng mã commit của từng action: nhãn v4 có thể bị trỏ sang mã khác.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
       # Trò chơi nằm ở repo private pochacco-library-game, nhúng qua submodule tại game/.
       # Cần secret GAME_REPO_TOKEN: token chỉ đọc (Contents: Read-only) của repo đó.
       - name: Tải mã trò chơi (submodule game/)
@@ -31,14 +34,14 @@ jobs:
             exit 1
           fi
           git -c url."https://x-access-token:${GAME_REPO_TOKEN}@github.com/".insteadOf="https://github.com/" submodule update --init --depth 1 game
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npm run build
       - run: touch dist/.nojekyll
-      - uses: peaceiris/actions-gh-pages@v4
+      - uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist

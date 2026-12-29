@@ -9,6 +9,21 @@ export const normalizeUsername = (u: string) => u.trim().toLowerCase()
 
 export const isValidUsername = (u: string) => /^[a-z0-9][a-z0-9._-]{2,31}$/.test(normalizeUsername(u))
 
+export const MIN_PASSWORD = 12
+/**
+ * Lý do mật khẩu chưa đủ mạnh, hoặc null. accounts.json nằm công khai nên ai cũng tải về thử mật khẩu
+ * bao nhiêu lần tùy thích; chỉ có độ dài và độ khó đoán mới chặn được.
+ */
+export const passwordProblem = (password: string, username = ''): string | null => {
+  const p = password.toLowerCase()
+  if (password.length < MIN_PASSWORD) return `Mật khẩu cần ít nhất ${MIN_PASSWORD} ký tự. Gợi ý: ghép bốn, năm từ không liên quan với nhau.`
+  const name = normalizeUsername(username)
+  if ((name.length >= 3 && p.includes(name)) || /pochacco|password|matkhau|thuvien|library/.test(p.replace(/[^a-z]/g, '')))
+    return 'Mật khẩu không nên chứa tên đăng nhập, tên ứng dụng hay từ dễ đoán.'
+  if (new Set(p).size < 7 || /^\d+$/.test(p)) return 'Mật khẩu này dễ đoán: hãy dùng nhiều ký tự khác nhau, không chỉ toàn số.'
+  return null
+}
+
 export const loadAccounts = async (): Promise<AccountFile> => {
   try {
     const res = await fetch(ACCOUNTS_URL, { cache: 'no-store' })

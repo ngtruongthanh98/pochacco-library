@@ -31,7 +31,7 @@ const textToHtml = (t: string) =>
 /** Bỏ mọi script và thuộc tính sự kiện; khung đọc vốn đã chặn script, đây là lớp bảo vệ thứ hai. */
 const clean = (html: string) => {
   const doc = new DOMParser().parseFromString(html, 'text/html')
-  doc.querySelectorAll('script, iframe, object, embed, meta[http-equiv], link[rel="import"]').forEach((n) => n.remove())
+  doc.querySelectorAll('script, iframe, object, embed, base, form, link, meta[http-equiv]').forEach((n) => n.remove())
   doc.querySelectorAll('*').forEach((el) => {
     for (const a of [...el.attributes]) {
       if (/^on/i.test(a.name) || (/^(href|src|xlink:href)$/i.test(a.name) && /^\s*javascript:/i.test(a.value))) el.removeAttribute(a.name)
@@ -39,6 +39,9 @@ const clean = (html: string) => {
   })
   return { head: doc.head.innerHTML, body: doc.body.innerHTML }
 }
+
+/** Khung đọc chỉ được hiện chữ, ảnh và định dạng có sẵn trong tệp; không tải mã hay bảng định dạng từ nơi khác. */
+const FRAME_CSP = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob: https:; style-src 'unsafe-inline'; font-src 'self' data:">`
 
 const frameCss = ({ size, spacing }: Prefs) => `
   @font-face { font-family: 'Noto Serif'; src: url('${new URL(`${import.meta.env.BASE_URL}hoc-phat/fonts/noto-serif-reader.woff2`, location.href).href}') format('woff2'); font-weight: 400 700; font-display: swap; }
@@ -185,7 +188,7 @@ export default function DocReader({
   const srcDoc = useMemo(
     () =>
       html
-        ? `<!doctype html><html><head><meta charset="utf-8"><base target="_blank">${html.head}<style id="pochacco-style">${frameCss(prefsRef.current)}</style></head><body>${html.body}</body></html>`
+        ? `<!doctype html><html><head><meta charset="utf-8">${FRAME_CSP}<base target="_blank">${html.head}<style id="pochacco-style">${frameCss(prefsRef.current)}</style></head><body>${html.body}</body></html>`
         : undefined,
     [html],
   )

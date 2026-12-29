@@ -89,7 +89,7 @@ const offlineShell = (): Plugin => ({
       else files.add(p)
     const hash = createHash('sha256')
     for (const f of [...files].sort()) hash.update(f).update(f in bundle ? '' : await readFile(join(root, f)))
-    hash.update(await readFile(join(import.meta.dirname, 'index.html')))
+    hash.update(await readFile(join(import.meta.dirname, 'index.html'))).update(CSP)
     const source = (await readFile(join(import.meta.dirname, 'src/sw.js'), 'utf8'))
       .replace('__VERSION__', hash.digest('hex').slice(0, 12))
       .replace('[/* __FILES__ */]', JSON.stringify([...files].sort()))
@@ -97,9 +97,35 @@ const offlineShell = (): Plugin => ({
   },
 })
 
+/**
+ * Chính sách nội dung (CSP), chèn vào index.html lúc build vì GitHub Pages không cho đặt header.
+ * Quan trọng nhất là script-src: sách EPUB có thể chứa mã, và khung đọc sách chạy cùng quyền với trang,
+ * nên thiếu dòng này thì mã trong sách đọc được token GitHub. Khung blob: và srcdoc thừa hưởng chính sách này.
+ * Gọi dịch vụ mới thì thêm địa chỉ của nó vào connect-src.
+ */
+export const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'wasm-unsafe-eval' https://accounts.google.com/gsi/client",
+  "style-src 'self' 'unsafe-inline' blob: https://accounts.google.com/gsi/style",
+  "img-src 'self' blob: data: https:",
+  "font-src 'self' blob: data:",
+  "media-src 'self' blob: https://*.googleapis.com https://*.googleusercontent.com",
+  "connect-src 'self' blob: data: https://api.github.com https://*.googleapis.com https://*.googleusercontent.com https://accounts.google.com https://openlibrary.org https://www.wikidata.org https://query.wikidata.org https://*.wikipedia.org",
+  "frame-src 'self' blob: https://drive.google.com https://accounts.google.com",
+  "worker-src 'self'",
+  "object-src 'none'",
+  "base-uri 'none'",
+  "form-action 'none'",
+].join('; ')
+const contentPolicy = (): Plugin => ({
+  name: 'content-policy',
+  apply: 'build',
+  transformIndexHtml: () => [{ tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: CSP }, injectTo: 'head-prepend' }],
+})
+
 // GitHub Pages phục vụ tại https://<user>.github.io/pochacco-library/
 export default defineConfig({
   base: BASE,
-  plugins: [react(), pdfjsAssets(), ocrAssets(), offlineShell()],
+  plugins: [react(), pdfjsAssets(), ocrAssets(), offlineShell(), contentPolicy()],
   test: { include: ['src/tests/**/*.test.ts'] },
 })
