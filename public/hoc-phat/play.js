@@ -90,7 +90,7 @@ const phatPlay = (() => {
     try{localStorage.setItem(key,JSON.stringify(records));saved=true;}catch{saved=false;}
   }
   const scene=kind=>'<div aria-hidden="true" class="hp-scene hp-'+kind+'"><i></i><b></b><span></span></div>';
-  const menu=()=>'<header class="page-head"><h1>Vừa học vừa chơi</h1><p>Thử sức với một lượt ngắn hoặc bước vào một câu chuyện.</p></header>'+
+  const menu=()=>'<header class="page-head"><h1>Vừa học vừa chơi</h1><p>Thử sức với một lượt ngắn hoặc bước vào một câu chuyện.</p></header>'+sutraJourney.promo()+
     '<div class="hp-grid"><section class="card">'+scene('sun')+'<h2>Năm câu qua cửa</h2><p>Chọn chủ đề và thử trả lời đúng 5 câu. Cuối lượt có thể chơi lại các câu đã nhầm.</p><div class="hp-actions">'+
     Object.entries(topics).map(([id,label])=>btn(label+(best(id)?' · '+best(id)+'/5':''),'quiz',id)).join('')+'</div></section>'+
     '<section class="card">'+scene('leaf')+'<h2>Đôi thẻ Pāli</h2><p>Chọn một từ Pāli rồi chạm vào nghĩa tiếng Việt. Ghép đủ 5 đôi với ít lần thử nhất.</p>'+btn('Chia thẻ','pairs','','primary')+(best('pairs')?'<p class="meta">Kỷ lục ghép đúng ngay lần đầu · '+best('pairs')+'/5</p>':'')+'</section></div>'+

@@ -86,7 +86,7 @@ function canonLanding() {
 function guidePage() {
   const next = guideNext();
   return '<div class="page-head"><h1>Lộ trình '+guideSteps.length+' bài</h1><p>Các bài kinh cốt lõi, đi từ đời sống hằng ngày tới giải thoát. Thứ tự do Claude đề xuất, bạn có thể đọc bài nào trước cũng được.</p></div>'+
-    '<section class="card guide-progress"><p><strong>'+guideDone()+'/'+guideSteps.length+'</strong> bài đã đọc</p>'+progressBar(guideDone(),guideSteps.length,'Tiến độ lộ trình')+
+    '<a class="text-button" href="#/thoi-duc-phat">Nhập vai theo 30 bài kinh →</a><section class="card guide-progress"><p><strong>'+guideDone()+'/'+guideSteps.length+'</strong> bài đã đọc</p>'+progressBar(guideDone(),guideSteps.length,'Tiến độ lộ trình')+
     (next?'<a class="btn" href="'+esc(textHref(next.id))+'">'+(guideDone()?'Đọc bài kế':'Bắt đầu')+'</a>':'')+'</section>'+
     guideStages.map(([stage,items],index)=>'<section><div class="section-head"><h2>'+(index+1)+'. '+stage+'</h2></div><ol class="guide-list">'+items.map(([id,title,why])=>
       '<li><a class="source-item guide-step'+(next?.id===id?' is-next':'')+'" href="'+esc(textHref(id))+'"><span class="status canon-code">'+esc(canonCodeLabel(id))+'</span><span><strong>'+esc(title)+'</strong><small>'+esc(why)+'</small></span>'+
@@ -98,7 +98,7 @@ function guideNeighbor(id) {
   const at = guideSteps.findIndex(step=>step.id === id);
   if (at < 0) return '';
   const next = guideSteps[at+1];
-  return '<div class="card row-link guide-link"><div><h3>Bài '+(at+1)+'/'+guideSteps.length+' trong lộ trình</h3><p>'+(next?'Kế tiếp: '+esc(next.title):'Đây là bài cuối của lộ trình.')+'</p></div>'+
+  return sutraJourney.entry(id)+'<div class="card row-link guide-link"><div><h3>Bài '+(at+1)+'/'+guideSteps.length+' trong lộ trình</h3><p>'+(next?'Kế tiếp: '+esc(next.title):'Đây là bài cuối của lộ trình.')+'</p></div>'+
     '<a class="btn secondary" href="'+(next?esc(textHref(next.id)):'#/lo-trinh')+'">'+(next?'Bài kế trong lộ trình':'Xem lộ trình')+'</a></div>';
 }
 
