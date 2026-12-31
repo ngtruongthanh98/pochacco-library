@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import patthanaData from '../../public/hoc-phat/patthana-data.js?raw'
 import patthanaUI from '../../public/hoc-phat/patthana-ui.js?raw'
-import patthanaCSS from '../../public/hoc-phat/patthana.css?raw'
-import sharedCSS from '../../public/hoc-phat/styles.css?raw'
+import { readFileSync } from 'node:fs'
 import reviewData from '../../public/hoc-phat/review-data.js?raw'
+
+const patthanaCSS = readFileSync(new URL('../../public/hoc-phat/patthana.css', import.meta.url), 'utf8')
+const sharedCSS = readFileSync(new URL('../../public/hoc-phat/styles.css', import.meta.url), 'utf8')
 
 // Trang Học Phật là các tệp script thuần, nên nạp thẳng để thử.
 /* eslint-disable @typescript-eslint/no-explicit-any */
