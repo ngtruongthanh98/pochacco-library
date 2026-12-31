@@ -162,10 +162,10 @@ const dhammaLessons = [
     "title": "Tâm và 89/121 loại tâm",
     "pali": "Citta",
     "goal": "Hiểu tâm như sự biết cảnh, các nhóm tâm và hai cách đếm.",
-    "body": "Citta là sự biết đối tượng trong hệ thống phân tích Abhidhamma. Tâm không phải linh hồn bất biến. Phân loại gồm dục giới, sắc giới, vô sắc giới và siêu thế. Hệ thống 89 tâm có 8 tâm siêu thế; cách triển khai 121 tâm phân mỗi tâm siêu thế theo năm chi tầng thiền thành 40. Những con số là loại tâm, không phải số tâm tồn tại đồng thời.",
+    "body": "Citta là sự biết đối tượng trong hệ thống phân tích Abhidhamma. Tâm không phải linh hồn bất biến. Phân loại gồm dục giới, sắc giới, vô sắc giới và siêu thế. Hệ thống 89 tâm có 8 tâm siêu thế; cách triển khai 121 tâm phân mỗi tâm siêu thế theo năm tầng thiền thành 40. Những con số là loại tâm, không phải số tâm tồn tại đồng thời.",
     "diagrams": [
       ": 89 tâm | Dục giới = 54 | Sắc giới = 15 | Vô sắc giới = 12 | Siêu thế = 8",
-      "> Từ 89 đến 121 | 81 tâm hiệp thế > 8 tâm siêu thế phân theo 5 tầng thiền = 40 > 81 + 40 = 121"
+      "vs Hai cách đếm | 89 tâm = 81 tâm hiệp thế + 8 tâm siêu thế | 121 tâm = 81 tâm hiệp thế + 40 tâm siêu thế (8 × 5 tầng thiền)"
     ],
     "example": "Thấy màu sắc không đồng nghĩa với phán đoán rằng vật đẹp; đây là những chức năng nhận thức khác nhau.",
     "question": "Vì sao có hai tổng số 89 và 121?",
@@ -221,7 +221,7 @@ const dhammaLessons = [
     "title": "Tác ý, nghiệp và trách nhiệm",
     "pali": "Cetanā · kamma",
     "goal": "Nắm vai trò của tư/tác ý và phân biệt với kết quả nghiệp.",
-    "body": "Tư (cetanā) là tâm sở phối hợp các pháp đi cùng trong hành động hướng đến cảnh. Trong kinh AN 6.63, nghiệp được gắn với tư. Không phải mọi tâm có cetanā đều tạo nghiệp theo cùng nghĩa: tâm quả và tâm duy tác không tạo nghiệp mới như tâm thiện hay bất thiện. Tác ý không phải một chủ thể độc lập đứng ngoài dòng tâm.",
+    "body": "Tư (cetanā, ý chí hay chủ ý; không đồng nhất với tâm sở tác ý, manasikāra) là tâm sở phối hợp các pháp đi cùng trong hành động hướng đến cảnh. Trong kinh AN 6.63, nghiệp được gắn với tư. Không phải mọi tâm có cetanā đều tạo nghiệp theo cùng nghĩa: tâm quả và tâm duy tác không tạo nghiệp mới như tâm thiện hay bất thiện. Tác ý không phải một chủ thể độc lập đứng ngoài dòng tâm.",
     "diagrams": [
       "> Phân tích hành động có chủ ý | Điều kiện và cảnh > Tâm cùng cetanā và các tâm sở > Hành động thân, khẩu hoặc ý > Quả khi hội đủ duyên"
     ],
