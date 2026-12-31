@@ -1,11 +1,11 @@
 .hp-play{display:grid;gap:16px;max-width:1000px;margin:auto}
 .hp-grid,.hp-pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .hp-grid .card,.hp-stage,.hp-pairs>div,.hp-options,.hp-links{display:grid;gap:12px;align-content:start;min-width:0}
-.hp-grid h3,.hp-stage h2{font:700 clamp(1.25rem,2.4vw,1.55rem)/1.4 var(--serif);color:var(--red-dark)}
+.hp-grid h3,.hp-stage h2{font:700 clamp(1.25rem,2.4vw,1.55rem)/1.5 var(--serif);color:var(--red-dark)}
 .hp-stage{width:min(100%,740px);margin:auto;gap:18px}
 .hp-top,.hp-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 .hp-top{justify-content:space-between}
-.hp-button{border:1.5px solid #d2b794;background:var(--white);color:var(--red-dark);padding:10px 14px;border-radius:12px;min-height:46px;font-weight:650;overflow-wrap:anywhere;line-height:1.4}
+.hp-button{border:1.5px solid #d2b794;background:var(--white);color:var(--red-dark);padding:10px 14px;border-radius:12px;min-height:46px;font-weight:700;overflow-wrap:break-word;line-height:1.5}
 .hp-button:hover:enabled,.hp-button.chosen,.hp-button.primary{background:var(--red-dark);color:white;border-color:var(--red-dark)}
 .hp-button.primary:hover{background:var(--red)}
 .hp-options button{text-align:left;padding:14px 18px}
@@ -27,3 +27,8 @@
 .hp-bell b{clip-path:polygon(45% 13%,55% 13%,57% 22%,70% 32%,76% 49%,78% 68%,90% 79%,10% 79%,22% 68%,24% 49%,30% 32%,43% 22%)}
 .hp-bell span{bottom:21px;background:var(--hill);border-radius:50%}
 @media(max-width:680px){.hp-grid{grid-template-columns:1fr}.hp-stage{padding:14px}.hp-pairs{gap:8px}.hp-pairs button{font-size:.9rem}.hp-top strong{font-size:.94rem}.hp-scene{height:98px}}
+
+.hp-play :is(h1,h2,h3){line-height:1.5;overflow-wrap:break-word}
+.hp-play .kicker{line-height:1.6}
+.hp-pairs>div{min-width:0}
+.hp-pairs .hp-button{min-width:0;overflow-wrap:anywhere}

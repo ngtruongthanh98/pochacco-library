@@ -1,4 +1,6 @@
-:root{color-scheme:light;--red:#bf2c27;--red-dark:#8f1f1b;--paper:#fef5e9;--white:#fffaf3;--ink:#281611;--muted:#7a6355;--olive:#615e29;--gold:#e9a93b;--line:#ecd9c4;--soft:#fbe9e4;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@font-face{font-family:"Noto Sans Học Phật";src:url("fonts/noto-sans-bold.woff") format("woff");font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:"Noto Sans Học Phật";src:url("fonts/noto-sans-regular.woff") format("woff");font-style:normal;font-weight:400;font-display:swap}
+:root{color-scheme:light;--red:#bf2c27;--red-dark:#8f1f1b;--paper:#fef5e9;--white:#fffaf3;--ink:#281611;--muted:#7a6355;--olive:#615e29;--gold:#e9a93b;--line:#ecd9c4;--soft:#fbe9e4;--serif:"Noto Serif",Georgia,"Times New Roman",serif;--sans:"Noto Sans Học Phật",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.55}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #947834;outline-offset:3px}h1,h2,h3,p{margin:0}h1,h2{font-weight:700;line-height:1.25}h1{font-size:clamp(1.65rem,3.5vw,2.2rem);color:var(--red-dark)}h2{font-size:clamp(1.15rem,2.1vw,1.4rem);color:var(--red-dark)}h3{line-height:1.35;font-size:1.04rem}svg{width:20px;height:20px;flex:none;vertical-align:middle}.skip{position:fixed;top:-80px;left:8px;z-index:20;background:var(--white);padding:8px}.skip:focus{top:8px}
 body{isolation:isolate}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;background:url("../assets/pattern.webp") 0 0 / 360px repeat}
@@ -150,7 +152,7 @@ main{padding:18px 14px 55px}.intro-grid,.reader-grid,.research-grid{grid-templat
   font-display: swap;
 }
 .canon-sheet .canon-segment [lang="vi"] {
-  font-family: "Noto Serif", var(--serif);
+  font-family: var(--serif);
 }
 
 .study-record { display:flex; justify-content:space-between; align-items:start; gap:12px }
@@ -346,7 +348,7 @@ main{padding:18px 14px 55px}.intro-grid,.reader-grid,.research-grid{grid-templat
 .canon-detail:not(:has(.canon-inline)) [data-action=canon-jump]{display:none}
 .reading-more{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:14px}
 .reading-more a{display:inline-flex;align-items:center;min-height:44px;font-weight:650;color:var(--red-dark)}
-.summary-text,.summary-english{font-family:"Noto Serif",var(--serif)}
+.summary-text,.summary-english{font-family:var(--serif)}
 /* Một bề rộng chung, vì đơn vị ch đổi theo cỡ chữ làm các dòng lệch nhau. */
 .canon-sheet :is(.canon-segments,.canon-text-credit,.canon-page-range,.canon-reader-pages),.canon-source{max-width:43rem}
 .area-tip>p{margin-bottom:2px}
