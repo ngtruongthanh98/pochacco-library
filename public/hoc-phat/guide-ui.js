@@ -72,7 +72,7 @@ function canonCards(areaIds) {
 }
 const canonUnitShort = area => area.id === 'tang-kinh' ? 'bài' : 'mục';
 function canonLanding() {
-  return '<div class="page-head"><h1>Tam tạng</h1><p>Mỗi bài có tóm tắt, sơ đồ và chánh văn. Chọn một bộ, hoặc gõ tên bài.</p></div>'+suttaFinder()+
+  return '<div class="page-head"><h1>Tam tạng</h1><p>Học kiến thức nền trước, hoặc tra từng văn bản và đọc sơ đồ cùng chánh văn.</p></div>'+dhammaCourseCards()+suttaFinder()+
     '<a class="card row-link guide-link" href="#/lo-trinh"><span class="icon-tile">'+icon('leaf')+'</span><div><h3>Chưa biết đọc từ đâu?</h3><p>Lộ trình '+guideSteps.length+' bài cốt lõi'+(guideDone()?', bạn đã đọc '+guideDone()+' bài':'')+'</p></div></a>'+
     ['tang-kinh','luan-su','tang-luat','vi-dieu-phap'].map(id=>{
       const area = areaById(id);

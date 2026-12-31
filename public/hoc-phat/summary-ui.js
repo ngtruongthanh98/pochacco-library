@@ -46,12 +46,13 @@ function diagramMarkup(line) {
       branch.items.length ? '<p>'+esc(branch.items[0])+'</p>' : '')+'</li>').join('')+'</ul></figure>';
 }
 function summaryBody([text,diagrams,terms],id) {
-  return '<p class="summary-text">'+esc(text)+'</p>'+diagrams.map(diagramMarkup).join('')+
+  const termMap = !diagrams.length && terms.length ? '<figure class="sd sd-tree"><figcaption>Thuật ngữ chính trong phần tóm tắt</figcaption><ul class="sd-branches">'+terms.map(([pali,meaning])=>'<li><strong lang="pi">'+esc(pali)+'</strong><p>'+esc(meaning)+'</p></li>').join('')+'</ul></figure>' : '';
+  return '<p class="summary-text">'+esc(text)+'</p>'+diagrams.map(diagramMarkup).join('')+termMap+
     (terms.length ? '<div class="summary-terms"><dl>'+terms.map(([pali,meaning])=>'<div><dt lang="pi">'+esc(pali)+'</dt><dd>'+esc(meaning)+'</dd></div>').join('')+'</dl>'+
       (id ? '<button type="button" class="text-button" data-action="summary-words" data-value="'+esc(id)+'">Đưa '+(terms.length > 1 ? terms.length+' thuật ngữ' : 'thuật ngữ')+' vào Ôn tập</button>' : '')+'</div>' : '');
 }
 const summaryGroup = (summaries,group) => summaries.group[group] ?? summaries.whole;
-const summaryNote = '<p class="meta summary-note">Tóm tắt do Claude soạn để học, có thể có chỗ chưa trọn. Khi trích dẫn, hãy đối chiếu với chính văn.</p>';
+const summaryNote = '<p class="meta summary-note">Tóm tắt biên soạn để học, có thể có chỗ chưa trọn. Khi trích dẫn, hãy đối chiếu với chính văn.</p>';
 
 function summaryPanel(summaries,entry,groupLabel) {
   const id = entry[entryAt.id];
@@ -62,7 +63,7 @@ function summaryPanel(summaries,entry,groupLabel) {
   const intro = english ? '<details class="summary-more"><summary>Lời giới thiệu bài này của SuttaCentral (tiếng Anh)</summary><p lang="en">'+esc(english)+'</p></details>' : '';
   const wide = shared ? '<p class="status warn">Tóm tắt chung của '+esc(groupLabel||'cả nhóm')+'</p>' : '';
   return '<details class="panel summary-panel" open><summary><h3>Tóm tắt và sơ đồ</h3></summary>'+
-    (own ? summaryBody(own,id)+intro+(shared ? '<details class="summary-more"'+(own[1].length ? '' : ' open')+'><summary>Bài này nằm ở đâu: '+esc(groupLabel)+'</summary>'+summaryBody(shared)+'</details>' : '') :
+    (own ? summaryBody(own,id)+(own[1].length?'':'<p class="meta">Bài này có tóm tắt riêng nhưng chưa có sơ đồ nội dung riêng.</p>')+intro+(shared ? '<details class="summary-more"'+(own[1].length ? '' : ' open')+'><summary>Bài này nằm ở đâu: '+esc(groupLabel)+'</summary>'+summaryBody(shared)+'</details>' : '') :
       '<p class="meta">Bài này chưa có tóm tắt riêng.</p>'+(english ? '<p lang="en" class="summary-english">'+esc(english)+'</p><p class="meta">Lời giới thiệu của SuttaCentral (CC0).</p>' : '')+
       (shared ? wide+summaryBody(shared) : ''))+summaryNote+'</details>';
 }

@@ -37,12 +37,12 @@ function save() {
 }
 const nav = [
   {hash:'#/',label:'Hôm nay',icon:'home'},
-  {hash:researchBase,label:'Tam tạng',icon:'layers',parts:[['Các bộ',researchBase],['Lộ trình 30 bài','#/lo-trinh']]},
+  {hash:researchBase,label:'Tam tạng',icon:'layers',parts:[['Các bộ',researchBase],['Bài tổng quan','#/tong-quan'],['Vi diệu pháp','#/abhidhamma'],['Lộ trình 30 bài','#/lo-trinh']]},
   {hash:'#/on-tap',label:'Học và ôn',icon:'mark',parts:[['Ôn tập','#/on-tap'],['24 duyên','#/24-duyen'],['Bài đọc','#/doc']]},
   {hash:'#/tu-sach',label:'Tủ sách',icon:'book',parts:[['Sách','#/tu-sach'],['Video','#/video']]},
   {hash:'#/de-tai',label:'Đề tài',icon:'file',parts:[['Đề tài','#/de-tai'],['Ghi chép','#/ghi-chep'],['Thiền',researchBase+'?nhom=thien'],['Thư mục chú giải',commentaryBase]]},
 ];
-const pageTitles = {'#/':'Hôm nay','#/lo-trinh':'Lộ trình 30 bài','#/on-tap':'Ôn tập','#/24-duyen':'24 duyên','#/doc':'Bài đọc','#/tu-sach':'Tủ sách','#/video':'Video','#/de-tai':'Đề tài','#/ghi-chep':'Ghi chép',[researchBase]:'Tam tạng'};
+const pageTitles = {'#/':'Hôm nay','#/lo-trinh':'Lộ trình 30 bài','#/tong-quan':'Bài tổng quan','#/abhidhamma':'Giáo trình Vi diệu pháp','#/on-tap':'Ôn tập','#/24-duyen':'24 duyên','#/doc':'Bài đọc','#/tu-sach':'Tủ sách','#/video':'Video','#/de-tai':'Đề tài','#/ghi-chep':'Ghi chép',[researchBase]:'Tam tạng'};
 /** Thiền và thư mục chú giải dùng chung đường dẫn với Tam tạng nhưng nằm ở nhóm Đề tài. */
 const navPart = current => current.catalog ? commentaryBase :
   (current.area?.group || current.group) === 'Thiền' ? researchBase+'?nhom=thien' : current.path;
@@ -86,6 +86,7 @@ function route() {
   }
   const p = Object.hasOwn(pageTitles,path) ? path : '#/';
   const params = new URLSearchParams(query);
+  if (p === '#/tong-quan' || p === '#/abhidhamma') return {path:p,id:params.get('bai')};
   if (p === '#/doc') return {path:p,id:params.get('bai') || params.get('lo-trinh')};
   if (p === '#/on-tap') return {path:p,mode:params.get('muc')||''};
   if (p === '#/24-duyen') return {path:p,id:params.get('bai')};
@@ -129,7 +130,7 @@ function render({focus=false}={}) {
   document.querySelector('#section-parts').innerHTML = reading ? '' : (group.parts||[]).map(([label,hash])=>
     '<a href="'+hash+'"'+(hash===part?' aria-current="page"':'')+'>'+label+'</a>').join('');
   document.title = (current.catalog ? 'Thư mục Theravāda' : section?.title || area?.title || pageTitles[path])+' · Học Phật | Pochacco Library';
-  pageContent.innerHTML = path==='#/24-duyen'?renderPatthanaPage(id):path==='#/on-tap'?reviewPage(current.mode):path==='#/tu-sach'?shelfPage():path==='#/doc'?studyReadingPage(id):path==='#/video'?videoPage():path==='#/de-tai'?studyProjectPage(id,studyTab):current.catalog?commentaryPage(current):path===researchBase?workspaceResearch(current):path==='#/lo-trinh'?guidePage():path==='#/ghi-chep'?notebookPage():homePage();
+  pageContent.innerHTML = path==='#/tong-quan'||path==='#/abhidhamma'?dhammaPage(path.slice(2),id):path==='#/24-duyen'?renderPatthanaPage(id):path==='#/on-tap'?reviewPage(current.mode):path==='#/tu-sach'?shelfPage():path==='#/doc'?studyReadingPage(id):path==='#/video'?videoPage():path==='#/de-tai'?studyProjectPage(id,studyTab):current.catalog?commentaryPage(current):path===researchBase?workspaceResearch(current):path==='#/lo-trinh'?guidePage():path==='#/ghi-chep'?notebookPage():homePage();
   fillLibrary();
   if(path==='#/') fillNextText();
   if(path==='#/24-duyen'&&ptView.tab==='tinh-su') fillConditionPassage(ptLessons.find(l=>l.id===id)||ptLessons[0]);
@@ -200,6 +201,7 @@ document.addEventListener('click', event => {
   if (action === 'library-retry') {loadLibrary();return;}
   if (action === 'library-quote') {quoteCondition(value);return;}
   if (action === 'summary-words') {addSummaryWords(value,button);return;}
+  if (action === 'dhamma-complete') {dhammaToggle(value);return;}
   if (action === 'canon-done') {toggleSuttaDone(value);return;}
   if (action.startsWith('pt-')) {ptClick(action,value);return;}
   if (action.startsWith('study-')) {

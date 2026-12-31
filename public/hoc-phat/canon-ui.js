@@ -145,7 +145,7 @@ function canonDetail(data,area,section,query,id,summaries) {
   const inlineRead=canonReaderMarkup(root,aligned,id,vietnameseEdition,abhi,entry[entryAt.place]);
   return '<article class="stack canon-detail"><div class="canon-title"><div><span class="status canon-code">'+esc(code)+'</span><h1>'+esc(canonName(entry))+'</h1><p class="meta">'+esc(groupLabel)+'</p></div>'+
     '<button type="button" class="btn secondary" data-action="canon-jump">Đến chánh văn ↓</button></div>'+
-    summaryPanel(summaries,entry,data.groups[group]?.startsWith('Nhóm mã')||!data.groups[group]?section.title:data.groups[group])+inlineRead+suttaDoneButton(id)+guideNeighbor(id)+
+    summaryPanel(summaries,entry,data.groups[group]?.startsWith('Nhóm mã')||!data.groups[group]?section.title:data.groups[group])+canonLocationDiagram(area,section,entry,groupLabel)+inlineRead+suttaDoneButton(id)+guideNeighbor(id)+
     '<details class="canon-edition-details"><summary>Thông tin văn bản và các bản dịch</summary><dl class="canon-fields">'+
     (vietnamese?'<div><dt>Tiếng Việt</dt><dd>'+esc(vietnamese)+'</dd></div>':'')+
     (pali?'<div><dt>Pāli</dt><dd>'+esc(pali)+'</dd></div>':'')+
@@ -154,7 +154,7 @@ function canonDetail(data,area,section,query,id,summaries) {
     (range?'<p class="meta">Ấn bản nguồn xếp các số trong dải này vào cùng một văn bản.</p>':'')+
     '<ul class="canon-editions">'+editionRows+'</ul>'+
     (area.id==='luan-su'?'':'<a class="text-button" href="'+scOrigin+'/'+encodeURIComponent(id)+'" target="_blank" rel="noopener noreferrer">Xem mục này trên SuttaCentral</a>')+'</details>'+
-    libraryBox(libraryRules[section.id]?section.id:area.id,'Bản in và sách liên quan trong thư viện')+
+    dhammaRelated(area,section)+libraryBox(libraryRules[section.id]?section.id:area.id,'Bản in và sách liên quan trong thư viện')+
     '<nav class="buttons canon-neighbors" aria-label="Các văn bản liền kề">'+neighbor(data.entries[index-1],'Mục trước')+neighbor(data.entries[index+1],'Mục sau')+'</nav></article>';
 }
 async function renderCanonWorkspace(current) {

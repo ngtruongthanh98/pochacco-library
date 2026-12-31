@@ -104,7 +104,7 @@ function workspaceResearch({area,section,tab,group,query}) {
   const content = tab === 'van-ban' ? '<div id="canon-workspace"><p class="meta" role="status">Đang tải danh sách văn bản…</p></div>' :
     tab === 'tai-lieu' ? researchSources(area,section) : tab === 'nhat-ky' ? journalCards(area,section) : researchContents(area,section);
   return '<div class="page-head"><a class="text-button" href="'+(area.group==='Thiền'?researchBase+'?nhom=thien':researchBase)+'">← '+(area.group==='Thiền'?'Thiền':'Tam tạng')+'</a><h1>'+area.title+'</h1><p class="kicker">'+area.pali+'</p><p>'+area.desc+'</p></div>'+
-    '<div class="research-grid"><section class="panel"><nav class="tabs workspace-tabs" aria-label="'+area.title+'">'+links+'</nav>'+
+    (area.group==='Tam tạng'?dhammaRelated(area,section):'')+'<div class="research-grid"><section class="panel"><nav class="tabs workspace-tabs" aria-label="'+area.title+'">'+links+'</nav>'+
     (tab !== 'muc-luc' && tab !== 'van-ban' && section ? '<p class="meta workspace-scope">Đang xem · '+section.title+'</p>' : '')+content+'</section>'+
     '<aside class="panel side-panel area-aside"><h2>'+(area.group === 'Thiền'?'Chủ đề':area.group === 'Tam tạng'?'Các mục trong tạng':'Hai bộ')+'</h2><nav aria-label="Mục con '+area.title+'"><a href="'+researchHref(area,null,tab)+'"'+(!section?' aria-current="page"':'')+'>Toàn mảng</a>'+chapterLinks+'</nav>'+(area.id==='tang-kinh'?'<div class="area-tip"><p>Đọc kèm</p>'+areaById('luan-su').chapters.map(ch=>'<a class="text-button" href="'+researchHref(areaById('luan-su'),ch,'van-ban')+'">'+ch.title+'</a>').join('')+'</div>':'')+'<p class="area-tip">'+area.focus+'</p><a class="text-button" href="'+commentaryHref(area,section)+'">Thư mục chú giải</a></aside></div>';
 }
