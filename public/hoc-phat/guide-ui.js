@@ -53,6 +53,7 @@ function homePage() {
     '<div class="intro-grid">'+homeHero()+'<section class="card queue"><h2>Việc học</h2>'+
       homeRow('#/on-tap'+(due?'?muc=on':''),'mark',due?'Ôn '+due+' thẻ':'Ôn tập',due?'Đến hạn hôm nay':reviewCards().length?'Hôm nay đã ôn xong':'Lưu thuật ngữ để ôn theo lịch')+
       homeRow('#/lo-trinh','layers','Lộ trình '+guideSteps.length+' bài',step?guideDone()+'/'+guideSteps.length+' · kế tiếp: '+step.title:'Đã đọc đủ')+
+      homeRow('#/vui-hoc','play','Vừa học vừa chơi','Hỏi đáp, ghép thẻ Pāli và nhập vai')+
       homeRow('#/24-duyen','leaf','24 duyên',lessons+'/24 bài đã học')+
       (reading && !reading.builtIn?homeRow(readingHref(reading.id),'file',reading.title,'Bài đọc của bạn'):'')+
     '</section></div>'+suttaFinder()+
