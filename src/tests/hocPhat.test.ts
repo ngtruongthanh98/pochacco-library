@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import patthanaData from '../../public/hoc-phat/patthana-data.js?raw'
+import patthanaUI from '../../public/hoc-phat/patthana-ui.js?raw'
+import patthanaCSS from '../../public/hoc-phat/patthana.css?raw'
+import sharedCSS from '../../public/hoc-phat/styles.css?raw'
 import reviewData from '../../public/hoc-phat/review-data.js?raw'
 
 // Trang Học Phật là các tệp script thuần, nên nạp thẳng để thử.
@@ -90,4 +93,39 @@ describe('gộp dữ liệu giữa hai máy', () => {
 it('đủ tên và số trang bản in của 24 duyên; tám tên khác với tên dùng ở bài học', () => {
   expect(Object.keys(api.ptPrinted.names)).toEqual(api.ptLessons.map((l: any) => l.id))
   expect(api.ptLessons.map(api.ptOtherName).filter(Boolean)).toEqual(['Liên tiếp duyên', 'Đồng sanh duyên', 'Cố hưởng duyên', 'Quả duyên', 'Thực duyên', 'Thiền duyên', 'Đạo duyên', 'Ly duyên'])
+})
+
+describe('font Unicode của trình đọc 24 duyên', () => {
+  it('dùng font đọc chung cho Pāḷi, bản dịch và tiêu đề Pāḷi', () => {
+    expect(patthanaCSS).toMatch(/\.pt-pali-title\{[^}]*font:[^;}]*var\(--serif\)/)
+    expect(patthanaCSS).toMatch(/\.pt-pali,\.pt-translation\{[^}]*font:[^;}]*var\(--serif\)/)
+    expect(patthanaCSS).toMatch(/\.pt-text-source\{[^}]*font-family:var\(--sans\)/)
+    expect(sharedCSS).toContain('fonts/noto-serif-reader.woff2')
+    expect(sharedCSS).toContain('fonts/noto-sans-regular.woff')
+    expect(sharedCSS).toContain('fonts/noto-sans-bold.woff')
+  })
+  it('giữ nguyên dấu tiếng Việt trong cả 24 bản diễn nghĩa', () => {
+    const reader = new Function(`
+      const esc = x => String(x ?? '')
+      ${patthanaData}\n${patthanaUI}
+      return {ptLessons, ptLanguageContent, ptView}
+    `)()
+    for (const lesson of reader.ptLessons) {
+      const html = reader.ptLanguageContent(lesson)
+      expect(html).toContain('class="pt-text-source" lang="vi"')
+      expect(html).toContain('VIỆT DỊCH DIỄN NGHĨA · BIÊN SOẠN MỚI')
+      expect(html).toContain(lesson.viText)
+      expect(lesson.viText).toBe(lesson.viText.normalize('NFC'))
+      expect(html).not.toContain('\uFFFD')
+    }
+    expect(reader.ptLessons.find((l: any) => l.id === 'anantara').viText).toBe(
+      'Nhãn thức và các tâm sở tương ưng, khi đã diệt, làm điều kiện cho ý giới và các tâm sở tiếp theo.',
+    )
+    reader.ptView.tab = 'pali'
+    expect(reader.ptLanguageContent(reader.ptLessons[3])).toContain('lang="pi" class="pt-pali"')
+    reader.ptView.tab = 'en'
+    expect(reader.ptLanguageContent(reader.ptLessons[3])).toContain('class="pt-text-source" lang="en"')
+    reader.ptView.tab = 'tinh-su'
+    expect(reader.ptLanguageContent(reader.ptLessons[3])).toContain('class="pt-text-source" lang="vi"')
+  })
 })

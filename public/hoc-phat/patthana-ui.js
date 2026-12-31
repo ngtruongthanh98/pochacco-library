@@ -33,15 +33,15 @@ function ptLanguageTabs() {
    '</div>';
 }
 function ptLanguageContent(l) {
-  if(ptView.tab==="pali") return '<div class="pt-text-source"><p class="kicker">PACCAYANIDDESA · CÂU PĀḶI TIÊU BIỂU</p>'+
+  if(ptView.tab==="pali") return '<div class="pt-text-source" lang="vi"><p class="kicker">PACCAYANIDDESA · CÂU PĀḶI TIÊU BIỂU</p>'+
     '<blockquote lang="pi" class="pt-pali">'+esc(l.paliText)+'</blockquote>'+
     '<p class="pt-source-note">Một đoạn tiêu biểu để học thuật ngữ, không phải toàn bộ nguyên văn của duyên này. Xin đối chiếu văn bản Pāḷi chuẩn trước khi trích dẫn nghiên cứu.</p></div>';
   if(ptView.tab==="en") return '<div class="pt-text-source" lang="en"><p class="kicker">ENGLISH · STUDY TRANSLATION</p>'+
     '<p class="pt-translation">'+esc(l.enText)+'</p><p class="pt-source-note">Editorial study translation; not quoted from another English edition.</p></div>';
-  if(ptView.tab==="tinh-su") return '<div class="pt-text-source"><p class="kicker">BỘ VỊ TRÍ · TRƯỞNG LÃO TỊNH SỰ DỊCH</p>'+
+  if(ptView.tab==="tinh-su") return '<div class="pt-text-source" lang="vi"><p class="kicker">BỘ VỊ TRÍ · TRƯỞNG LÃO TỊNH SỰ DỊCH</p>'+
     (ptOtherName(l)?'<p>Trong bản in, duyên này mang tên <strong>'+esc(ptOtherName(l))+'</strong>. Ban ấn hành ghi chú (tr. 8) rằng về sau Trưởng lão đổi một số từ.</p>':'')+
     '<div id="pt-tinh-su"></div><div class="pt-source-links">'+ptSourceLink(ptSourceLinks[0])+'</div></div>';
-  return '<div class="pt-text-source"><p class="kicker">VIỆT DỊCH DIỄN NGHĨA · BIÊN SOẠN MỚI</p>'+
+  return '<div class="pt-text-source" lang="vi"><p class="kicker">VIỆT DỊCH DIỄN NGHĨA · BIÊN SOẠN MỚI</p>'+
     '<p class="pt-translation">'+esc(l.viText)+'</p>'+
     '<p class="pt-source-note">Để nghiên cứu cách dịch thuật ngữ của Trưởng lão Tịnh Sự, mở tab “Bản dịch Tịnh Sự” để đối chiếu tài liệu nguồn.</p></div>';
 }
