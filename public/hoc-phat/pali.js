@@ -31,12 +31,28 @@ const paliCourse = (() => {
     return '<div class="pi-bar">'+(attached?'<a target="_blank" rel="noreferrer" href="https://drive.google.com/file/d/'+saved.pdf+'/view#page='+(n?lessons[n-1].start:1)+'">Mở PDF trên Drive ↗</a>'+button('detach','Bỏ liên kết trên máy này'):button('attach','Gắn PDF từ Drive'))+'</div>'+
       '<p class="pi-hint">Cổ ngữ Pāli (Đại cương) · NS. TS. Thích Tịnh Vân · '+(n?'trang '+range(n):'394 trang, phụ lục từ trang 382')+'</p>';
   }
+  const read = n => saved['read'+n]===true;
+  const practiceHref = n => href(n)+'&muc=luyen';
+  function theory(n,l){
+    const t=l.theory;
+    const rows=t.rows.map((row,i)=>'<tr>'+row.map((cell,j)=>{
+      const tag=i&&j?'td':'th';
+      return '<'+tag+(i?(j?'':' scope="row"'):' scope="col"')+'>'+esc(cell)+'</'+tag+'>';
+    }).join('')+'</tr>');
+    return '<article class="pi-box pi-theory"><h2>'+esc(t.title)+'</h2><p>'+esc(t.rule)+'</p>'+
+      '<table aria-label="Bảng mẫu bài '+n+'"><thead>'+rows[0]+'</thead><tbody>'+rows.slice(1).join('')+'</tbody></table>'+
+      '<h2>Phân tích câu mẫu</h2><div class="pi-example"><p lang="pi">'+esc(l.pi)+'</p><p>'+esc(l.vi)+'</p></div>'+
+      '<p>'+esc(t.analysis)+'</p><h2>Tự kiểm tra</h2><p>'+esc(t.question)+'</p>'+
+      '<details><summary>Xem lời giải</summary><p>'+esc(t.answer)+'</p></details>'+
+      '<div class="pi-bar">'+button('read',read(n)?'✓ Đã đọc lý thuyết':'Đánh dấu đã đọc',read(n)?'pi-ok':'','aria-pressed="'+read(n)+'"')+
+      link(practiceHref(n),'Sang luyện tập →','pi-primary')+'</div></article>';
+  }
   function catalogue(){
     const done=lessons.filter((_,i)=>score(i+1)===7).length;
     const next=lessons.findIndex((_,i)=>score(i+1)!==7)+1;
     const resume=lessons[saved.last-1] && score(saved.last)!==7?Number(saved.last):next||1;
-    return '<h1>Cổ ngữ Pāli</h1><div class="pi-box"><h2>'+done+' / 28 bài đã hoàn thành</h2><progress max="28" value="'+done+'"></progress>'+
-      '<p>Đọc câu mẫu, rồi làm đúng câu hỏi, ghép bốn đôi thẻ và xếp lại câu để hoàn thành mỗi bài.</p><div class="pi-bar">'+
+    return '<h1>Cổ ngữ Pāli</h1><div class="pi-box"><h2>'+done+' / 28 bài đã luyện xong</h2><progress max="28" value="'+done+'"></progress>'+
+      '<p>Đã đọc lý thuyết '+lessons.filter((_,i)=>read(i+1)).length+'/28 bài. Hoàn thành ba hoạt động để ghi nhận kết quả luyện tập.</p><div class="pi-bar">'+
       link(href(resume),(done===28?'Ôn lại':saved.last?'Học tiếp':'Bắt đầu')+' bài '+resume,'pi-primary')+link('#/doc?bai=pali','Thuật ngữ Bộ Vị Trí')+'</div>'+
       pdf(0)+'</div><label for="pi-find">Tìm theo số bài, từ Pāli hoặc nghĩa tiếng Việt</label><input type="search" id="pi-find" placeholder="Ví dụ: cakkhu, con mắt, 15"><div id="pi-results">'+list('')+'</div>';
   }
@@ -47,7 +63,7 @@ const paliCourse = (() => {
       for(let n=a;n<=b;n++){
         const l=lessons[n-1];
         if(q && (/^\d+$/.test(q)?Number(q)!==n:!normalize(JSON.stringify(l)).includes(q)))continue;
-        rows+='<a href="'+href(n)+'"><strong>'+String(n).padStart(2,'0')+'</strong><span>'+esc(l.title)+'<small>Tr. '+range(n)+' · '+(score(n)===7?'✓ Hoàn thành':count(n)+'/3 hoạt động')+'</small></span></a>';
+        rows+='<a href="'+href(n)+'"><strong>'+String(n).padStart(2,'0')+'</strong><span>'+esc(l.title)+'<small>Tr. '+range(n)+' · '+(read(n)?'✓ Đã đọc':'Lý thuyết')+' · '+(score(n)===7?'✓ Hoàn thành':count(n)+'/3 hoạt động')+'</small></span></a>';
       }
       return rows?'<h2>'+title+'</h2><div class="pi-list">'+rows+'</div>':'';
     }).join('')||'<p>Không tìm thấy bài phù hợp.</p>';
@@ -88,10 +104,12 @@ const paliCourse = (() => {
     if(!Number.isInteger(n)||!lessons[n-1])html=catalogue();
     else{
       saved.last=n;save();start(n,[0,1,2].find(i=>!(score(n)&(1<<i)))??0);
-      const l=round.l;
+      const l=round.l, practice=params.get('muc')==='luyen';
       html='<div class="pi-bar">'+link('#/pali','← 28 bài')+(n>1?link(href(n-1),'Bài trước'):'')+(n<28?link(href(n+1),'Bài sau'):'')+'</div><h1>Bài '+n+' · '+esc(l.title)+'</h1>'+
-      '<article class="pi-box"><p>'+esc(l.note)+'</p><div class="pi-example"><p lang="pi">'+esc(l.pi)+'</p><details><summary>Xem nghĩa tiếng Việt</summary>'+esc(l.vi)+'</details></div><details><summary>Ôn bốn từ và cụm từ</summary>'+l.pairs.map(([a,b])=>'<p><b lang="pi">'+esc(a)+'</b> — '+esc(b)+'</p>').join('')+'</details></article>'+
-      '<section class="pi-box"><strong id="pi-score">'+count(n)+'/3 hoạt động</strong><div id="pi-exercise">'+exercise()+'</div></section>'+pdf(n);
+      '<nav class="pi-bar pi-sections" aria-label="Phần bài học">'+link(href(n),'Lý thuyết'+(read(n)?' ✓':''),practice?'':'pi-primary')+
+      link(practiceHref(n),'Luyện tập · '+count(n)+'/3',practice?'pi-primary':'')+'</nav>'+
+      (practice?'<article class="pi-box"><p>'+esc(l.note)+'</p><div class="pi-example"><p lang="pi">'+esc(l.pi)+'</p><details><summary>Xem nghĩa tiếng Việt</summary>'+esc(l.vi)+'</details></div><details><summary>Ôn bốn từ và cụm từ</summary>'+l.pairs.map(([a,b])=>'<p><b lang="pi">'+esc(a)+'</b> — '+esc(b)+'</p>').join('')+'</details></article>'+
+      '<section class="pi-box"><strong id="pi-score">'+count(n)+'/3 hoạt động</strong><div id="pi-exercise">'+exercise()+'</div></section>':theory(n,l))+pdf(n);
     }
     return '<section class="pi-course">'+html+'<p class="pi-hint">Bài học và ví dụ biên soạn theo giáo trình. '+(persistent?'Tiến độ và liên kết PDF lưu trên trình duyệt này.':'Trình duyệt đang chặn lưu. Tiến độ chỉ giữ trong lượt xem này.')+'</p></section>';
   }
@@ -102,6 +120,16 @@ const paliCourse = (() => {
     const btn=e.target.closest('[data-pi]');
     if(!btn||btn.disabled)return;
     const [cmd,v]=btn.dataset.pi.split('-'),i=Number(v);
+    if(cmd==='read'){
+      const n=round.n;
+      saved['read'+n]=!read(n);save();
+      btn.textContent=read(n)?'✓ Đã đọc lý thuyết':'Đánh dấu đã đọc';
+      btn.classList.toggle('pi-ok',read(n));
+      btn.setAttribute('aria-pressed',String(read(n)));
+      document.querySelector('.pi-sections a').textContent='Lý thuyết'+(read(n)?' ✓':'');
+      if(!persistent)notify('Chỉ lưu trong lượt xem này.');
+      return;
+    }
     if(cmd==='attach'||cmd==='detach'){
       if(cmd==='attach'){
         const url=prompt('Dán liên kết PDF dạng https://drive.google.com/file/d/…/view');
@@ -138,6 +166,7 @@ const paliCourse = (() => {
     }
     const host=document.querySelector('#pi-exercise');
     host.innerHTML=exercise();
+    document.querySelector('.pi-sections a:last-child').textContent='Luyện tập · '+count(r.n)+'/3';
     document.querySelector('#pi-score').textContent=count(r.n)+'/3 hoạt động';
     (host.querySelector('[data-pi="'+btn.dataset.pi+'"]:not(:disabled)')||host.querySelector('[data-pi="reset"]')||host.querySelector('button')).focus({preventScroll:true});
   });
