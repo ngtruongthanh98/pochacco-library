@@ -58,3 +58,7 @@
 .pi-case-note+.pi-case-note{border-top:none}
 .pi-case-note details{margin-block:10px}
 @media(max-width:560px){.pi-theory .pi-case-table{table-layout:fixed}.pi-case-table th:first-child{width:34%}.pi-theory .pi-case-table td,.pi-theory .pi-case-table th{padding:8px 4px}.pi-case-note>summary{font-size:1rem}}
+.pi-theory .pi-topics,.pi-theory .pi-case-table{table-layout:fixed;overflow-wrap:anywhere}
+.pi-theory th details{border:none;margin:0}
+.pi-theory th summary{padding:0;font-size:inherit}
+.pi-theory .pi-topics th:first-child{width:43%}

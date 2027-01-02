@@ -213,22 +213,22 @@ const paliLessons = [
         [
           "Cụm từ",
           "Từ chính",
-          "Quan hệ"
+          "Cách của từng từ"
         ],
         [
           "purisassa goṇo",
           "goṇo",
-          "chủ cách"
+          "6. Sở thuộc + 1. Chủ"
         ],
         [
           "purisassa goṇaṃ",
           "goṇaṃ",
-          "đối cách"
+          "6. Sở thuộc + 2. Đối"
         ],
         [
           "gāme goṇo",
           "goṇo",
-          "ở trong làng"
+          "7. Định sở + 1. Chủ"
         ]
       ],
       "analysis": "Đọc goṇo carati trước để thấy “con bò đi lại”. Purisassa xác định chủ của con bò, còn gāme cho biết nơi nó đi lại.",
@@ -248,7 +248,33 @@ const paliLessons = [
         "pitfall": "Hai từ cùng có -assa không nhất thiết cùng bổ nghĩa cho một danh từ. Hãy thử các cách ghép và dùng ngữ cảnh để chọn.",
         "q": "Nếu có nhiều người buôn cùng sở hữu một con bò, viết “con bò của những người buôn” thế nào ở chủ cách?",
         "a": "Vāṇijānaṃ goṇo. Chỉ người sở hữu chuyển sang số nhiều. Con bò vẫn là một nên giữ goṇo."
-      }
+      },
+      "topics": [
+        {
+          "title": "Tìm từ chính trước",
+          "pi": "Kassakassa putto āgacchati.",
+          "vi": "Con trai của người nông dân đi đến.",
+          "explain": "Hãy che kassakassa rồi đọc putto āgacchati. Câu vẫn đủ ý “người con đi đến”. Mở lại từ đã che và hỏi “con của ai?”. Kassakassa ở cách 6, bổ nghĩa cho putto.",
+          "q": "Ai đang đi đến, người cha hay người con?",
+          "a": "Người con. Putto ở cách 1, còn người cha chỉ được nhắc đến để xác định đó là con ai."
+        },
+        {
+          "title": "Đổi vai của cả cụm",
+          "pi": "Ahaṃ kassakassa puttaṃ passāmi.",
+          "vi": "Tôi thấy con trai của người nông dân.",
+          "explain": "Passāmi đã cho biết người nhìn là tôi. Hỏi “thấy ai?” để tìm puttaṃ ở cách 2. So với câu trên, chỉ từ chính putto đổi thành puttaṃ vì quan hệ cha con vẫn giữ nguyên.",
+          "q": "Đổi thành “tôi thấy con bò của người nông dân” thế nào?",
+          "a": "Ahaṃ kassakassa goṇaṃ passāmi. Thay đúng vị trí của puttaṃ bằng goṇaṃ, giữ kassakassa."
+        },
+        {
+          "title": "Phân biệt nơi chốn và sở hữu",
+          "pi": "Kassakassa goṇo gāme carati.",
+          "vi": "Con bò của người nông dân đi lại trong làng.",
+          "explain": "Gạch dưới goṇo carati rồi nối từng chi tiết về đúng chỗ. Kassakassa trả lời “bò của ai?” (6), còn gāme cho biết “đi lại ở đâu?” (7).",
+          "q": "Nếu đưa gāme lên đầu, con bò thuộc về ai?",
+          "a": "Vẫn thuộc về người nông dân. Vị trí của gāme chỉ thay đổi điều được nêu trước."
+        }
+      ]
     }
   },
   {
@@ -324,7 +350,33 @@ const paliLessons = [
         "pitfall": "Dễ lẫn pacāma với pacatha vì cả hai đều số nhiều. Hãy hỏi người nói có tự kể mình trong nhóm làm việc hay đang nói với nhóm ấy.",
         "q": "Đổi thành “Bạn nấu cơm”, rồi thành “Họ nấu cơm”.",
         "a": "Tvaṃ bhattaṃ pacasi. Te bhattaṃ pacanti. Cùng một đối tượng, hai chủ ngữ đòi hai đuôi động từ khác nhau."
-      }
+      },
+      "topics": [
+        {
+          "title": "Nhận người nói qua đuôi từ",
+          "pi": "Gāmaṃ gacchāmi.",
+          "vi": "Tôi đi đến làng.",
+          "explain": "Đọc từ cuối trước. Với gacchāmi, phần -āmi cho biết một người đang nói về chính mình. Có thể thêm ahaṃ để nhấn mạnh. Gāmaṃ ở cách 2 chỉ đích đến.",
+          "q": "Đổi “tôi” thành “chúng tôi” thì thay gì?",
+          "a": "Gāmaṃ gacchāma. Đổi -āmi thành -āma. Số ngôi làng vẫn như cũ."
+        },
+        {
+          "title": "Một người nghe hay cả nhóm?",
+          "pi": "Tvaṃ dhammaṃ suṇāsi.",
+          "vi": "Bạn nghe Pháp.",
+          "explain": "Hình dung mình đang nói với một người. Tvaṃ đi với suṇāsi. Khi quay sang cả lớp, đổi đồng thời đại từ thành tumhe và động từ thành suṇātha.",
+          "q": "Tumhe dhammaṃ suṇāsi sai ở đâu theo mẫu này?",
+          "a": "Tumhe là nhiều người nghe nên dùng suṇātha. Dhammaṃ là điều họ nghe, không chi phối động từ."
+        },
+        {
+          "title": "Tìm chủ ngữ bằng số",
+          "pi": "Dārakā phalaṃ khādanti.",
+          "vi": "Các cậu bé ăn một quả.",
+          "explain": "Có hai danh từ nhưng chỉ dārakā ở cách 1 số nhiều. Đuôi -nti trong khādanti phù hợp với nhóm ấy. Phalaṃ ở cách 2 số ít cho biết thứ được ăn.",
+          "q": "Một cậu bé ăn nhiều quả thì dùng khādati hay khādanti?",
+          "a": "Dārako phalāni khādati. Số quả tăng nhưng chủ ngữ chỉ còn một người."
+        }
+      ]
     }
   },
   {
@@ -405,7 +457,33 @@ const paliLessons = [
         "pitfall": "Đừng viết vikkiṇānti theo phép cộng máy móc. Trong mẫu ở trang 35, ngôi ba số nhiều là vikkiṇanti với a ngắn.",
         "q": "Viết “Các thương nhân mua trái cây” rồi đổi thành “Tôi mua trái cây”.",
         "a": "Vāṇijā phalāni kiṇanti. Ahaṃ phalāni kiṇāmi. Ở câu sau, ā dài xuất hiện trước mi."
-      }
+      },
+      "topics": [
+        {
+          "title": "Nhìn từ phía người mua",
+          "pi": "Ahaṃ pupphāni kiṇāmi.",
+          "vi": "Tôi mua hoa.",
+          "explain": "Hình dung hoa đi từ quầy hàng về phía mình. Kiṇāti nghĩa là mua. Thay đuôi chỉ người ấy bằng đuôi người nói để được kiṇāmi. Pupphāni là hoa, cách 2 số nhiều.",
+          "q": "Nếu người mua là bạn đang đối thoại thì sao?",
+          "a": "Tvaṃ pupphāni kiṇāsi. Đổi người mua, giữ nguyên món hàng."
+        },
+        {
+          "title": "Đổi chiều giao dịch",
+          "pi": "Ahaṃ pupphāni vikkiṇāmi.",
+          "vi": "Tôi bán hoa.",
+          "explain": "Bây giờ hoa đi từ mình tới khách. Đặt kiṇāmi cạnh vikkiṇāmi và đọc rõ hai chữ k trong từ thứ hai. Cả hai đều kết thúc bằng -āmi vì người thực hiện vẫn là tôi.",
+          "q": "Vikkiṇāsi có nghĩa là “tôi bán” không?",
+          "a": "Là “bạn bán”. Phần đầu cho biết chiều giao dịch, phần cuối cho biết ai bán."
+        },
+        {
+          "title": "Theo dõi hai người trong một cảnh",
+          "pi": "Vāṇijo phalaṃ vikkiṇāti. Dārakā phalaṃ kiṇanti.",
+          "vi": "Người buôn bán một quả. Các cậu bé mua quả ấy.",
+          "explain": "Đọc riêng mỗi câu. Vāṇijo là một người nên đi với -ti. Dārakā là nhiều người nên đi với -nti. Cùng một vật có thể là đối tượng của cả hai hành động.",
+          "q": "Nếu có nhiều người bán và một cậu bé mua thì sao?",
+          "a": "Vāṇijā phalaṃ vikkiṇanti. Dārako phalaṃ kiṇāti. Hai động từ đổi số độc lập."
+        }
+      ]
     }
   },
   {
@@ -449,27 +527,27 @@ const paliLessons = [
           "Số nhiều"
         ],
         [
-          "Chủ",
+          "1. Chủ",
           "aggi",
           "aggī, aggayo"
         ],
         [
-          "Đối",
+          "2. Đối",
           "aggiṃ",
           "aggī, aggayo"
         ],
         [
-          "Sử dụng",
+          "3. Sử dụng",
           "agginā",
           "aggīhi"
         ],
         [
-          "Sở thuộc",
+          "6. Sở thuộc",
           "aggino, aggissa",
           "aggīnaṃ"
         ],
         [
-          "Định sở",
+          "7. Định sở",
           "aggimhi",
           "aggīsu"
         ]
@@ -491,7 +569,72 @@ const paliLessons = [
         "pitfall": "Với mẫu nara ta gặp narena, còn ở mẫu aggi ta gặp agginā. Hai hình thức khác nhau vẫn có thể đảm nhiệm cùng một cách.",
         "q": "Dịch “Kavi aggiṃ passati”, sau đó đổi người nhìn thành nhiều nhà thơ.",
         "a": "Nhà thơ nhìn thấy lửa. Có thể viết Kavayo aggiṃ passanti. Kavayo là chủ cách số nhiều của kavi, còn aggiṃ giữ nguyên."
-      }
+      },
+      "topics": [
+        {
+          "title": "Một ngọn lửa đổi vai",
+          "pi": "Aggi jalati. Ahaṃ aggiṃ passāmi.",
+          "vi": "Lửa cháy. Tôi thấy lửa.",
+          "explain": "Trong câu đầu, chính lửa cháy nên dùng aggi (1). Sang câu sau, tôi là người thấy. Lửa trở thành vật được thấy nên thêm ṃ thành aggiṃ (2). Giữ nguyên i của thân từ.",
+          "q": "“Nhà thơ thấy lửa” dùng kavi hay kaviṃ?",
+          "a": "Kavi aggiṃ passati. Kavi cùng mẫu với aggi và giữ vai chủ ngữ."
+        },
+        {
+          "title": "Dùng lửa hay tránh xa lửa?",
+          "pi": "So agginā bhattaṃ pacati.",
+          "vi": "Người ấy dùng lửa nấu cơm.",
+          "explain": "Hỏi “nấu bằng gì?” để chọn cách 3. Agginā cũng có thể là cách 5. Khi ý câu là rời xa một nguồn, hãy thử thay bằng aggimhā để nhìn rõ quan hệ ấy.",
+          "q": "Aggimhā dūre nghĩa là gần lửa hay xa lửa?",
+          "a": "Xa lửa. Dūre nghĩa là ở xa, còn aggimhā (5) nêu mốc để tính khoảng cách."
+        },
+        {
+          "title": "Đọc đuôi trùng nhau",
+          "pi": "Kavino putto muniṃ passati.",
+          "vi": "Con trai nhà thơ thấy vị tu sĩ.",
+          "explain": "Kavino và kavissa đều có thể chỉ người sở hữu. Ở đây putto cần lời giải thích “con ai?” nên chọn cách 6. Khi có động từ cho tặng, hãy kiểm tra thêm nghĩa “cho ai?” của cách 4.",
+          "q": "So kavino pupphaṃ deti. Kavino có vai trò nào theo nghĩa “tặng hoa cho nhà thơ”?",
+          "a": "Cách 4. Pupphaṃ là vật được trao, nhà thơ là người nhận. Chính quan hệ với deti giúp chọn cách."
+        }
+      ],
+      "refs": [
+        {
+          "title": "aggi · lửa",
+          "forms": [
+            [
+              "aggi",
+              "aggī, aggayo"
+            ],
+            [
+              "aggiṃ",
+              "aggī, aggayo"
+            ],
+            [
+              "agginā",
+              "aggībhi, aggīhi"
+            ],
+            [
+              "aggino, aggissa",
+              "aggīnaṃ"
+            ],
+            [
+              "agginā, aggimhā, aggismā",
+              "aggībhi, aggīhi"
+            ],
+            [
+              "aggino, aggissa",
+              "aggīnaṃ"
+            ],
+            [
+              "aggimhi, aggismiṃ",
+              "aggīsu"
+            ],
+            [
+              "aggi",
+              "aggī, aggayo"
+            ]
+          ]
+        }
+      ]
     }
   },
   {
@@ -572,7 +715,33 @@ const paliLessons = [
         "pitfall": "Chữ a đầu từ chưa đủ để kết luận đó là quá khứ. Ngược lại, dạng gacchiṃ không có a- vẫn có thể là quá khứ.",
         "q": "Viết lại câu hôm qua với chủ ngữ so, rồi lược từ chỉ thời gian.",
         "a": "So hīyo gāmaṃ agacchi. Rút gọn thành So gāmaṃ agacchi. Việc đi vẫn đã xảy ra, chỉ không còn biết chính xác ngày."
-      }
+      },
+      "topics": [
+        {
+          "title": "Gắn mốc thời gian",
+          "pi": "Hīyo so bhattaṃ paci.",
+          "vi": "Hôm qua người ấy nấu cơm.",
+          "explain": "Hīyo đặt sự việc vào hôm qua. Đối chiếu pacati với paci để thấy động từ cũng thay đổi. Không phải mọi dạng quá khứ đều cần thêm a ở đầu.",
+          "q": "Bỏ hīyo thì còn biết sự việc đã xảy ra không?",
+          "a": "Có. Paci vẫn là dạng quá khứ, chỉ mất thông tin cụ thể “hôm qua”."
+        },
+        {
+          "title": "Giữ người nói khi đổi thời",
+          "pi": "Ahaṃ gāmaṃ agacchiṃ.",
+          "vi": "Tôi đã đi đến làng.",
+          "explain": "Đặt gacchāmi và agacchiṃ cạnh nhau. Cả hai chỉ tôi, nhưng trong mẫu quá khứ này ta nhận ra a- đầu từ và -iṃ cuối từ. Đừng gắn thêm -āmi vào agacchiṃ.",
+          "q": "Nếu kể về người ấy thì đổi ra sao?",
+          "a": "So gāmaṃ agacchi. Trong mẫu này agacchi khác agacchiṃ ở âm ṃ cuối."
+        },
+        {
+          "title": "Tách hai chuyến đi",
+          "pi": "Hīyo mayaṃ agacchimhā. Ajja so gacchati.",
+          "vi": "Hôm qua chúng tôi đã đi. Hôm nay người ấy đi.",
+          "explain": "Đọc từng cặp mốc thời gian và động từ. Agacchimhā cho biết nhóm có người kể trong đó. Gacchati thuộc câu thứ hai, có chủ ngữ riêng là so.",
+          "q": "Thay nhóm hôm qua bằng một mình người kể thì sao?",
+          "a": "Hīyo ahaṃ agacchiṃ. Chỉ sửa câu đầu vì chuyến đi hôm nay vẫn thuộc về người ấy."
+        }
+      ]
     }
   },
   {
@@ -616,22 +785,22 @@ const paliLessons = [
           "Người nghe"
         ],
         [
-          "Chủ thể",
+          "1. Chủ thể",
           "ahaṃ",
           "tvaṃ"
         ],
         [
-          "Đối tượng",
+          "2. Đối tượng",
           "maṃ",
           "taṃ"
         ],
         [
-          "Tác nhân",
+          "3. Sử dụng",
           "mayā",
           "tayā"
         ],
         [
-          "Sở hữu",
+          "6. Sở hữu",
           "mama",
           "tava"
         ]
@@ -653,7 +822,33 @@ const paliLessons = [
         "pitfall": "Đừng dịch me ở mọi nơi là “của tôi”. Trong câu trao tặng, nó có thể chỉ người nhận. Cũng cần phân biệt te dạng ngắn với te làm chủ ngữ “họ”.",
         "q": "Thay “của tôi” bằng “của bạn” theo dạng đầy đủ, rồi thử dạng ngắn.",
         "a": "Ayaṃ tava putto. Dạng ngắn là Ayaṃ te putto. Ở đây te theo sau ayaṃ và đi với danh từ chỉ người con."
-      }
+      },
+      "topics": [
+        {
+          "title": "Đảo người nhìn và người được nhìn",
+          "pi": "Ahaṃ taṃ passāmi. Tvaṃ maṃ passasi.",
+          "vi": "Tôi thấy bạn. Bạn thấy tôi.",
+          "explain": "Thử chỉ tay về mình khi đọc ahaṃ và maṃ. Cùng chỉ một người nhưng ahaṃ làm chủ ngữ (1), maṃ là đối tượng (2). Phía người nghe có cặp tvaṃ và taṃ tương ứng.",
+          "q": "Bỏ tvaṃ trong câu sau thì ai thấy ai?",
+          "a": "Maṃ passasi vẫn là “bạn thấy tôi”. -si cho biết người nhìn, maṃ cho biết người được nhìn."
+        },
+        {
+          "title": "Đi cùng một người",
+          "pi": "So mayā saddhiṃ gacchati.",
+          "vi": "Người ấy đi cùng tôi.",
+          "explain": "Khoanh cả cụm mayā saddhiṃ. Khi mang nghĩa cùng với, saddhiṃ đi cùng cách 3. Dù có mặt trong chuyến đi, tôi không phải chủ ngữ ngữ pháp của gacchati.",
+          "q": "Muốn nói “người ấy đi cùng bạn” thì thay từ nào?",
+          "a": "Thay mayā bằng tayā. So tayā saddhiṃ gacchati. Động từ vẫn theo so."
+        },
+        {
+          "title": "Dạng ngắn me, te",
+          "pi": "Ayaṃ me bhātā. Ayaṃ te putto.",
+          "vi": "Đây là anh tôi. Đây là con trai bạn.",
+          "explain": "Đọc me như mama và te như tava khi chúng xác định quan hệ thân thuộc (6). Các dạng ngắn này đứng sau một từ khác. Khi cần đặt sở hữu ở đầu, dùng dạng đầy đủ.",
+          "q": "Viết “con tôi đi” với từ sở hữu ở đầu thế nào?",
+          "a": "Mama putto gacchati. Dùng mama ở đầu. Cũng có thể viết Putto me gacchati."
+        }
+      ]
     }
   },
   {
@@ -729,7 +924,33 @@ const paliLessons = [
         "pitfall": "Không phải động từ nào cũng cho phép ghép thẳng -issati vào dạng hiện tại sau khi bỏ -ti. Hãy ghi theo cặp như āgacchati và āgamissati.",
         "q": "Giữ nhiều con chim nhưng đổi người quan sát thành “tôi sẽ thấy những con chim”.",
         "a": "Ahaṃ pakkhino passissāmi. Lúc này pakkhino là đối tượng số nhiều, còn động từ chia theo ahaṃ."
-      }
+      },
+      "topics": [
+        {
+          "title": "Tìm dấu hiệu vị lai",
+          "pi": "So sve pacissati.",
+          "vi": "Ngày mai người ấy sẽ nấu.",
+          "explain": "So sánh pacati và pacissati. Phần -issa- giúp nhận ra vị lai ở mẫu này, còn -ti vẫn chỉ một người được nói đến. Sve bổ sung mốc ngày mai.",
+          "q": "Pacissati có tự mang nghĩa “ngày mai” không?",
+          "a": "Chỉ cho biết sẽ nấu. Chính sve mới xác định ngày mai."
+        },
+        {
+          "title": "Thay số người cùng làm",
+          "pi": "Mayaṃ bhattaṃ pacissāma.",
+          "vi": "Chúng tôi sẽ nấu cơm.",
+          "explain": "Đọc chậm pacissāmi rồi pacissāma. Giữ phần nói về việc sẽ nấu và đổi đuôi từ một người sang nhóm có người nói. Đừng nhầm với pacāma ở hiện tại.",
+          "q": "Nếu nói với cả nhóm “các bạn sẽ nấu cơm” thì sao?",
+          "a": "Tumhe bhattaṃ pacissatha. Người nghe số nhiều dùng -tha trong mẫu này."
+        },
+        {
+          "title": "Nhận ra thân từ thay đổi",
+          "pi": "Dārako sve gāmaṃ gamissati.",
+          "vi": "Ngày mai cậu bé sẽ đi đến làng.",
+          "explain": "Tra theo cặp gacchati và gamissati. Ở dạng này phần trước -issa- là gam-, vì vậy học cả cặp sẽ giúp nhận ra động từ đi khi đọc văn bản.",
+          "q": "Nhiều cậu bé cùng đi ngày mai thì viết thế nào?",
+          "a": "Dārakā sve gāmaṃ gamissanti. Đổi cả chủ ngữ và đuôi động từ, giữ nguyên đích đến."
+        }
+      ]
     }
   },
   {
@@ -769,8 +990,8 @@ const paliLessons = [
       "rows": [
         [
           "Nghĩa",
-          "Chủ cách",
-          "Đối cách"
+          "1. Chủ cách",
+          "2. Đối cách"
         ],
         [
           "Bậc thầy",
@@ -805,7 +1026,109 @@ const paliLessons = [
         "pitfall": "Hai người cùng đi nhưng cụm “cùng cha” không tự biến chủ ngữ thành số nhiều. Nếu nối hai chủ thể bằng ca, động từ có thể phải đổi.",
         "q": "Thay người cha bằng bậc thầy và giữ nguyên đích đến.",
         "a": "Putto garunā saddhiṃ gāmaṃ gacchati. Garu thuộc mẫu đuôi u nên dùng garunā."
-      }
+      },
+      "topics": [
+        {
+          "title": "Thầy là người dạy hay người được kính lễ?",
+          "pi": "Garu dhammaṃ deseti. Ahaṃ garuṃ vandāmi.",
+          "vi": "Thầy giảng Pháp. Tôi đảnh lễ thầy.",
+          "explain": "Trong câu đầu, hỏi ai giảng để tìm garu (1). Trong câu sau, vandāmi đã chứa ý “tôi đảnh lễ”. Người được kính lễ ở cách 2 nên dùng garuṃ.",
+          "q": "Đổi thành “tôi đi cùng thầy” thì dùng dạng nào?",
+          "a": "Ahaṃ garunā saddhiṃ gacchāmi. Cụm chỉ người đồng hành cần cách 3."
+        },
+        {
+          "title": "Nhận ra phần -ar- của từ thân tộc",
+          "pi": "Pitā puttaṃ passati. Putto pitaraṃ passati.",
+          "vi": "Cha thấy con. Con thấy cha.",
+          "explain": "Ghi thành cặp pitā và pitaraṃ. Với từ chỉ cha, dạng cách 2 để lộ phần -ar- mà cách 1 không có. Vì vậy đừng lấy pitā rồi thêm ṃ theo mẫu garu.",
+          "q": "“Tôi đảnh lễ cha” viết thế nào?",
+          "a": "Pitaraṃ vandāmi. Dù cha là người đáng kính, vai ngữ pháp vẫn là đối tượng của hành động."
+        },
+        {
+          "title": "Áp dụng với anh em",
+          "pi": "Bhātā pitarā saddhiṃ āgacchati.",
+          "vi": "Người anh đến cùng cha.",
+          "explain": "Tách pitarā saddhiṃ thành một cụm. Pitarā (3) khác pitaraṃ (2) ở cuối từ. Chủ ngữ còn lại là bhātā, vì thế dùng động từ số ít.",
+          "q": "Đổi thành “cha đến cùng người anh” thế nào?",
+          "a": "Pitā bhātarā saddhiṃ āgacchati. Cả hai từ chỉ người đổi cách khi đổi vai."
+        }
+      ],
+      "refs": [
+        {
+          "title": "garu · bậc thầy",
+          "forms": [
+            [
+              "garu",
+              "garū, garavo"
+            ],
+            [
+              "garuṃ",
+              "garū, garavo"
+            ],
+            [
+              "garunā",
+              "garūbhi, garūhi"
+            ],
+            [
+              "garuno, garussa",
+              "garūnaṃ"
+            ],
+            [
+              "garunā",
+              "garūbhi, garūhi"
+            ],
+            [
+              "garuno, garussa",
+              "garūnaṃ"
+            ],
+            [
+              "garumhi, garusmiṃ",
+              "garūsu"
+            ],
+            [
+              "garu",
+              "garū, garavo"
+            ]
+          ]
+        },
+        {
+          "title": "bhātu · anh, em trai",
+          "forms": [
+            [
+              "bhātā",
+              "bhātaro"
+            ],
+            [
+              "bhātaraṃ",
+              "bhātare, bhātaro"
+            ],
+            [
+              "bhātarā",
+              "bhātarebhi, bhātarehi, bhātūbhi, bhātūhi"
+            ],
+            [
+              "bhātu, bhātuno, bhātussa",
+              "bhātūnaṃ, bhātānaṃ, bhātarānaṃ"
+            ],
+            [
+              "bhātarā",
+              "bhātarebhi, bhātarehi, bhātūbhi, bhātūhi"
+            ],
+            [
+              "bhātu, bhātuno, bhātussa",
+              "bhātūnaṃ, bhātānaṃ, bhātarānaṃ"
+            ],
+            [
+              "bhātari",
+              "bhātaresu, bhātusu"
+            ],
+            [
+              "bhāta, bhātā",
+              "bhātaro"
+            ]
+          ]
+        }
+      ]
     }
   },
   {
@@ -845,8 +1168,8 @@ const paliLessons = [
       "rows": [
         [
           "Thân",
-          "Chủ cách",
-          "Đối cách"
+          "1. Chủ cách",
+          "2. Đối cách"
         ],
         [
           "dhanavant",
@@ -881,7 +1204,33 @@ const paliLessons = [
         "pitfall": "Đừng nhận ra một dạng có nguyên âm dài rồi áp cùng một bảng. Vidū có đối cách viduṃ, trong khi satimā có đối cách satimantaṃ.",
         "q": "Viết hai cách diễn đạt “Tôi thấy người có đức”, có và không có purisa.",
         "a": "Guṇavantaṃ purisaṃ passāmi hoặc Guṇavantaṃ passāmi. Cả hai đều giữ đối cách của từ chỉ đặc tính."
-      }
+      },
+      "topics": [
+        {
+          "title": "Từ tài sản đến người có tài sản",
+          "pi": "Dhanavā puriso āgacchati.",
+          "vi": "Người đàn ông giàu có đi đến.",
+          "explain": "Dhana là của cải. Khi thêm ý “có”, ta được thân tính từ dhanavant-. Trong cụm nam tính cách 1 số ít, dạng xuất hiện là dhanavā. Từ này miêu tả puriso.",
+          "q": "Nếu bỏ puriso thì hiểu thế nào?",
+          "a": "Dhanavā āgacchati là “người giàu đi đến” khi ngữ cảnh đã rõ. Tính từ đứng thay cho cả cụm."
+        },
+        {
+          "title": "Khi người ấy được nhìn thấy",
+          "pi": "Ahaṃ guṇavantaṃ purisaṃ passāmi.",
+          "vi": "Tôi thấy một người có đức.",
+          "explain": "Tìm purisaṃ (2) rồi hỏi người ấy có đặc điểm gì. Guṇa nghĩa là phẩm chất tốt. Guṇavant- nhận đuôi -aṃ theo danh từ và hiện rõ phần -vant-.",
+          "q": "Nếu người có đức là người nhìn thì mở đầu thế nào?",
+          "a": "Guṇavā puriso passati. Cả hai từ cùng trở về cách 1 số ít."
+        },
+        {
+          "title": "Gặp lại mẫu với -mant",
+          "pi": "Satimā bhikkhu nisīdati.",
+          "vi": "Vị tỳ-khưu có chánh niệm ngồi xuống.",
+          "explain": "Sati chỉ niệm. Ghép với -mant tạo ý người có niệm. Đọc theo cặp satimā và satimantaṃ như đã làm với dhanavā và dhanavantaṃ, nhưng giữ m của thân này.",
+          "q": "“Tôi đảnh lễ vị tỳ-khưu có chánh niệm” viết ra sao?",
+          "a": "Satimantaṃ bhikkhuṃ vandāmi. Hai từ cùng ở cách 2, dù đuôi nhìn khác nhau."
+        }
+      ]
     }
   },
   {
@@ -925,27 +1274,27 @@ const paliLessons = [
           "Số nhiều"
         ],
         [
-          "Chủ",
+          "1. Chủ",
           "vanitā",
           "vanitāyo"
         ],
         [
-          "Đối",
+          "2. Đối",
           "vanitaṃ",
           "vanitāyo"
         ],
         [
-          "Sử dụng",
+          "3. Sử dụng",
           "vanitāya",
           "vanitāhi"
         ],
         [
-          "Sở thuộc",
+          "6. Sở thuộc",
           "vanitāya",
           "vanitānaṃ"
         ],
         [
-          "Định sở",
+          "7. Định sở",
           "vanitāyaṃ",
           "vanitāsu"
         ]
@@ -967,7 +1316,72 @@ const paliLessons = [
         "pitfall": "Vanitā trong câu là người được nhắc tới. Nếu gọi trực tiếp người phụ nữ, dạng hô cách số ít là vanite và người nghe trở thành ngôi thứ hai.",
         "q": "Hãy chuyển lời kể thành lời yêu cầu hướng tới người thứ ba.",
         "a": "Vanitā bhattaṃ pacatu. Có thể dịch “Hãy để người phụ nữ nấu cơm”. Động từ thay đổi, hai danh từ không đổi."
-      }
+      },
+      "topics": [
+        {
+          "title": "Nhìn độ dài nguyên âm",
+          "pi": "Vanitā dārikaṃ passati.",
+          "vi": "Người phụ nữ nhìn thấy bé gái.",
+          "explain": "Đọc dài ā ở vanitā (1). Với dārikā làm đối tượng, ā cuối chuyển thành a ngắn trước ṃ thành dārikaṃ (2). Đảo vai để tự nghe sự khác biệt.",
+          "q": "Bé gái nhìn người phụ nữ thì sao?",
+          "a": "Dārikā vanitaṃ passati. Đổi cả hai danh từ, giữ động từ số ít."
+        },
+        {
+          "title": "Một hình thức, hai quan hệ",
+          "pi": "Vanitāya putto vanitāya pupphaṃ deti.",
+          "vi": "Con trai của người phụ nữ tặng hoa cho bà.",
+          "explain": "Khoanh vanitāya putto trước. Từ đầu nêu quan hệ “con của ai?” (6). Sau đó tìm vật tặng là pupphaṃ. Vanitāya thứ hai nêu người nhận (4) trong cách đọc này.",
+          "q": "Vanitāya saddhiṃ có còn mang nghĩa “của bà” không?",
+          "a": "Ở đây là “cùng với người phụ nữ”. Saddhiṃ giúp nhận ra cách 3 dù hình thức giống hệt."
+        },
+        {
+          "title": "Kể việc, chúc hay khuyên?",
+          "pi": "Sā sukhī hoti. Sā sukhī hotu.",
+          "vi": "Cô ấy hạnh phúc. Mong cô ấy được hạnh phúc.",
+          "explain": "Hoti trình bày sự việc. Khi chúc, đổi thành hotu. Một dạng khác là bhaveyya, có thể diễn đạt khả năng hoặc điều nên có. Phải xét ý người nói trước khi chọn lời dịch.",
+          "q": "Trong lời khuyên, Sā dhammaṃ suṇeyya nên dịch thế nào?",
+          "a": "“Cô ấy nên nghe Pháp.” Dạng -eyya trong ngữ cảnh này gợi lời khuyên, không khẳng định cô ấy đang nghe."
+        }
+      ],
+      "refs": [
+        {
+          "title": "vanitā · người phụ nữ",
+          "forms": [
+            [
+              "vanitā",
+              "vanitā, vanitāyo"
+            ],
+            [
+              "vanitaṃ",
+              "vanitā, vanitāyo"
+            ],
+            [
+              "vanitāya",
+              "vanitābhi, vanitāhi"
+            ],
+            [
+              "vanitāya",
+              "vanitānaṃ"
+            ],
+            [
+              "vanitāya",
+              "vanitābhi, vanitāhi"
+            ],
+            [
+              "vanitāya",
+              "vanitānaṃ"
+            ],
+            [
+              "vanitāya, vanitāyaṃ",
+              "vanitāsu"
+            ],
+            [
+              "vanite",
+              "vanitā, vanitāyo"
+            ]
+          ]
+        }
+      ]
     }
   },
   {
@@ -1043,7 +1457,72 @@ const paliLessons = [
         "pitfall": "Đừng coi -tvā là một động từ quá khứ độc lập. Nó chủ yếu cho biết thứ tự tương đối giữa hai hành động của cùng chủ thể.",
         "q": "Dịch Dārikā dhammaṃ sutvā gāmaṃ gacchati. Việc nào xảy ra trước?",
         "a": "Cô bé nghe Pháp rồi đi đến làng. Sutvā đi với dhammaṃ, còn gāmaṃ đi với gacchati."
-      }
+      },
+      "topics": [
+        {
+          "title": "Phân biệt mặt đất và vị trí",
+          "pi": "Dārikā bhūmiṃ passati. Sā bhūmiyaṃ nisīdati.",
+          "vi": "Bé gái nhìn mặt đất. Em ngồi xuống đất.",
+          "explain": "Nhìn cái gì đòi hỏi đối tượng nên dùng bhūmiṃ (2). Ngồi ở đâu đòi hỏi địa điểm nên dùng bhūmiyaṃ (7). Hãy chú ý âm ya trong dạng thứ hai.",
+          "q": "“Em ngồi trên mặt đất” có thể dùng bhūmiyā không?",
+          "a": "Có. Bhūmiyā cũng là dạng cách 7. Bhūmiyaṃ giúp người mới nhận ra nơi chốn rõ hơn."
+        },
+        {
+          "title": "Xếp hành động theo thứ tự",
+          "pi": "So nisīditvā dhammaṃ suṇāti.",
+          "vi": "Sau khi ngồi xuống, người ấy nghe Pháp.",
+          "explain": "Tìm suṇāti trước để biết động từ chính. Nisīditvā là hành động đã thực hiện trước khi nghe. Cùng một người làm hai việc nên chỉ cần nêu so một lần.",
+          "q": "Đổi thành “nghe Pháp xong rồi ngồi xuống” thế nào?",
+          "a": "So dhammaṃ sutvā nisīdati. Đưa việc nghe về dạng sutvā và chia động từ ngồi."
+        },
+        {
+          "title": "Giữ nguyên dạng -tvā khi đổi số",
+          "pi": "Te gāmaṃ gantvā bhattaṃ khādanti.",
+          "vi": "Họ đến làng rồi ăn cơm.",
+          "explain": "Chia câu ở gantvā. Gāmaṃ là đích của việc đi, bhattaṃ là vật được ăn. Chỉ khādanti mang dấu số nhiều. Gantvā giữ nguyên cho mọi ngôi trong mẫu này.",
+          "q": "Nếu chỉ mình tôi thực hiện thì sao?",
+          "a": "Ahaṃ gāmaṃ gantvā bhattaṃ khādāmi. Đổi te và khādanti, giữ gantvā."
+        }
+      ],
+      "refs": [
+        {
+          "title": "bhūmi · đất",
+          "forms": [
+            [
+              "bhūmi",
+              "bhūmī, bhūmiyo"
+            ],
+            [
+              "bhūmiṃ",
+              "bhūmī, bhūmiyo"
+            ],
+            [
+              "bhūmyā, bhūmiyā",
+              "bhūmībhi, bhūmīhi"
+            ],
+            [
+              "bhūmiyā",
+              "bhūmīnaṃ"
+            ],
+            [
+              "bhūmyā, bhūmiyā",
+              "bhūmībhi, bhūmīhi"
+            ],
+            [
+              "bhūmiyā",
+              "bhūmīnaṃ"
+            ],
+            [
+              "bhūmiyā, bhūmiyaṃ",
+              "bhūmīsu"
+            ],
+            [
+              "bhūmi",
+              "bhūmī, bhūmiyo"
+            ]
+          ]
+        }
+      ]
     }
   },
   {
@@ -1087,17 +1566,17 @@ const paliLessons = [
           "Mẹ"
         ],
         [
-          "Chủ cách",
+          "1. Chủ cách",
           "dhenu",
           "mātā"
         ],
         [
-          "Đối cách",
+          "2. Đối cách",
           "dhenuṃ",
           "mātaraṃ"
         ],
         [
-          "Sử dụng cách",
+          "3. Sử dụng cách",
           "dhenuyā",
           "mātarā"
         ]
@@ -1119,7 +1598,109 @@ const paliLessons = [
         "pitfall": "Sở thuộc cách không phải lúc nào cũng cần dịch ra chữ “của”. Trong một cụm chỉ vị trí, tiếng Việt thường chỉ cần “trước nhà”, “trên cây”.",
         "q": "Đổi câu thành “Mẹ đứng trước ngôi nhà”.",
         "a": "Mātā gehassa purato tiṭṭhati. Chỉ đổi danh từ làm chủ ngữ. Danh từ mốc và động từ số ít giữ nguyên."
-      }
+      },
+      "topics": [
+        {
+          "title": "Tìm đúng con vật trong câu",
+          "pi": "Dhenu tiṇaṃ khādati.",
+          "vi": "Con bò cái ăn cỏ.",
+          "explain": "Dhenu là danh từ nữ tính dù kết thúc bằng u. Nó đứng ở cách 1 vì chính con bò ăn. Tiṇaṃ là cỏ, cách 2. Đừng lấy đuôi u làm dấu hiệu chắc chắn của nam tính.",
+          "q": "Muốn nói “tôi thấy con bò cái” thì sao?",
+          "a": "Ahaṃ dhenuṃ passāmi. Con bò trở thành đối tượng nên dùng cách 2."
+        },
+        {
+          "title": "So hai kiểu biến cách",
+          "pi": "Dārikā mātaraṃ passati. Mātā dhenū passati.",
+          "vi": "Bé gái nhìn mẹ. Mẹ nhìn những con bò cái.",
+          "explain": "Mātā chuyển thành mātaraṃ ở cách 2 số ít, gần với pitā và pitaraṃ. Dhenū có ū dài, ở câu này là cách 2 số nhiều vì mātā đã làm chủ ngữ.",
+          "q": "Nếu mẹ chỉ nhìn một con thì đổi từ nào?",
+          "a": "Mātā dhenuṃ passati. Thay dhenū bằng dhenuṃ, giữ passati vì người nhìn vẫn là mẹ."
+        },
+        {
+          "title": "Đọc một cụm chỉ vị trí",
+          "pi": "Mātā gehassa purato tiṭṭhati.",
+          "vi": "Mẹ đứng trước nhà.",
+          "explain": "Tìm tiṭṭhati nghĩa là đứng. Purato nghĩa là phía trước và cần một mốc. Gehassa ở cách 6 nêu mốc ấy. Khi dịch cả cụm, tiếng Việt thường lược chữ “của”.",
+          "q": "“Con bò cái đứng trước mặt mẹ” viết thế nào?",
+          "a": "Dhenu mātuyā purato tiṭṭhati. Mātuyā là dạng cách 6 của từ chỉ mẹ trong cụm này."
+        }
+      ],
+      "refs": [
+        {
+          "title": "dhenu · bò cái",
+          "forms": [
+            [
+              "dhenu",
+              "dhenū, dhenuyo"
+            ],
+            [
+              "dhenuṃ",
+              "dhenū, dhenuyo"
+            ],
+            [
+              "dhenuyā",
+              "dhenūbhi, dhenūhi"
+            ],
+            [
+              "dhenuyā",
+              "dhenūnaṃ"
+            ],
+            [
+              "dhenuyā",
+              "dhenūbhi, dhenūhi"
+            ],
+            [
+              "dhenuyā",
+              "dhenūnaṃ"
+            ],
+            [
+              "dhenuyā, dhenuyaṃ",
+              "dhenūsu"
+            ],
+            [
+              "dhenu",
+              "dhenū, dhenuyo"
+            ]
+          ]
+        },
+        {
+          "title": "mātu · mẹ",
+          "forms": [
+            [
+              "mātā",
+              "mātaro"
+            ],
+            [
+              "mātaraṃ",
+              "mātare, mātaro"
+            ],
+            [
+              "mātarā, mātuyā",
+              "mātūbhi, mātūhi, mātarebhi, mātarehi"
+            ],
+            [
+              "mātuyā",
+              "mātūnaṃ, mātānaṃ, mātarānaṃ"
+            ],
+            [
+              "mātarā, mātuyā",
+              "mātūbhi, mātūhi, mātarebhi, mātarehi"
+            ],
+            [
+              "mātuyā",
+              "mātūnaṃ, mātānaṃ, mātarānaṃ"
+            ],
+            [
+              "mātuyā, mātuyaṃ, mātari",
+              "mātaresu, mātusu"
+            ],
+            [
+              "māta, mātā, māte",
+              "mātaro"
+            ]
+          ]
+        }
+      ]
     }
   },
   {
@@ -1163,22 +1744,22 @@ const paliLessons = [
           "Số nhiều"
         ],
         [
-          "Chủ",
+          "1. Chủ",
           "nayanaṃ",
           "nayanāni"
         ],
         [
-          "Đối",
+          "2. Đối",
           "nayanaṃ",
           "nayanāni"
         ],
         [
-          "Sử dụng",
+          "3. Sử dụng",
           "nayanena",
           "nayanehi"
         ],
         [
-          "Định sở",
+          "7. Định sở",
           "nayane",
           "nayanesu"
         ]
@@ -1200,7 +1781,72 @@ const paliLessons = [
         "pitfall": "Đuôi -tuṃ không nhất thiết phải dịch thành “để”. Sau động từ muốn, “muốn đi” tự nhiên hơn “muốn để đi”.",
         "q": "Dùng passituṃ để diễn đạt “Cậu bé muốn thấy con chim”.",
         "a": "Bālako sakuṇaṃ passituṃ icchati. Sakuṇaṃ là vật được thấy, còn hành động thấy là điều cậu bé muốn."
-      }
+      },
+      "topics": [
+        {
+          "title": "Cùng dạng phalaṃ, khác chức năng",
+          "pi": "Phalaṃ patati. Dārako phalaṃ khādati.",
+          "vi": "Quả rơi. Cậu bé ăn quả.",
+          "explain": "Trong câu đầu, quả là vật rơi nên phalaṃ ở cách 1. Câu sau đã có dārako làm chủ ngữ, quả là vật được ăn nên phalaṃ ở cách 2. Đặc điểm này gặp ở mẫu trung tính đuôi a.",
+          "q": "Phalaṃ dārako khādati. Đưa quả lên trước có đổi cách không?",
+          "a": "Vẫn là cách 2. Hỏi “ai ăn?” và “ăn gì?” thay vì dựa vào vị trí."
+        },
+        {
+          "title": "Khi có nhiều quả",
+          "pi": "Phalāni patanti. So phalāni gaṇhāti.",
+          "vi": "Các quả rơi. Người ấy nhặt những quả ấy.",
+          "explain": "Phalāni dùng được cho cả cách 1 và 2. Trong câu đầu patanti đi với nhiều quả. Trong câu sau gaṇhāti đi với một người. Kiểm tra số của động từ giúp gỡ chỗ trùng dạng.",
+          "q": "Nếu nhiều người nhặt một quả thì sao?",
+          "a": "Te phalaṃ gaṇhanti. Te và gaṇhanti cùng số nhiều, còn phalaṃ số ít."
+        },
+        {
+          "title": "Việc muốn làm và mục đích đi",
+          "pi": "So phalāni kiṇituṃ gāmaṃ gacchati.",
+          "vi": "Người ấy đi đến làng để mua trái cây.",
+          "explain": "Nối gāmaṃ với gacchati để được “đi đến làng”. Nối phalāni với kiṇituṃ để được “mua trái cây”. Dạng -tuṃ sau ý di chuyển nêu mục đích, còn với icchati nó nêu việc mong muốn.",
+          "q": "So phalāni kiṇituṃ icchati có nói người ấy đã đến làng chưa?",
+          "a": "Chưa. Câu chỉ nói người ấy muốn mua trái cây. Không còn động từ đi hay đích đến."
+        }
+      ],
+      "refs": [
+        {
+          "title": "nayana · mắt",
+          "forms": [
+            [
+              "nayanaṃ",
+              "nayanā, nayanāni"
+            ],
+            [
+              "nayanaṃ",
+              "nayane, nayanāni"
+            ],
+            [
+              "nayanena",
+              "nayanebhi, nayanehi"
+            ],
+            [
+              "nayanāya, nayanassa",
+              "nayanānaṃ"
+            ],
+            [
+              "nayanā, nayanamhā, nayanasmā",
+              "nayanebhi, nayanehi"
+            ],
+            [
+              "nayanassa",
+              "nayanānaṃ"
+            ],
+            [
+              "nayane, nayanamhi, nayanasmiṃ",
+              "nayanesu"
+            ],
+            [
+              "nayana, nayanā",
+              "nayanāni"
+            ]
+          ]
+        }
+      ]
     }
   },
   {
@@ -1244,22 +1890,22 @@ const paliLessons = [
           "cakkhu"
         ],
         [
-          "Chủ số ít",
+          "1. Chủ số ít",
           "aṭṭhi",
           "cakkhu"
         ],
         [
-          "Đối số ít",
+          "2. Đối số ít",
           "aṭṭhiṃ",
           "cakkhuṃ"
         ],
         [
-          "Chủ hoặc đối số nhiều",
+          "1 / 2. Chủ hoặc đối số nhiều",
           "aṭṭhīni",
           "cakkhūni"
         ],
         [
-          "Sử dụng số ít",
+          "3. Sử dụng số ít",
           "aṭṭhinā",
           "cakkhunā"
         ]
@@ -1281,7 +1927,109 @@ const paliLessons = [
         "pitfall": "Dấu ngang trên ī và ū cho biết nguyên âm dài. Bỏ dấu khi chép có thể làm người học khó nhận ra mẫu biến cách.",
         "q": "Đổi Ahaṃ aṭṭhiṃ passāmi thành câu nói về nhiều chiếc xương.",
         "a": "Ahaṃ aṭṭhīni passāmi. Người nhìn vẫn là tôi, chỉ đối tượng được thấy chuyển sang số nhiều."
-      }
+      },
+      "topics": [
+        {
+          "title": "Đừng áp mẫu phalaṃ cho mọi từ",
+          "pi": "Aṭṭhi patati. So aṭṭhiṃ passati.",
+          "vi": "Một mẩu xương rơi. Người ấy thấy mẩu xương.",
+          "explain": "Theo bảng của bài này, aṭṭhi (1) và aṭṭhiṃ (2) phân biệt ở âm cuối. Khi tra một từ trung tính, hãy xác định thêm nguyên âm cuối của thân từ trước khi chọn bảng.",
+          "q": "Thay xương bằng quả ở câu đầu thì có cần ṃ không?",
+          "a": "Có. Phalaṃ patati. Mẫu đuôi a đã học dùng phalaṃ ngay ở cách 1."
+        },
+        {
+          "title": "Một mắt hay nhiều mắt?",
+          "pi": "So cakkhuṃ ummīleti. So cakkhūni ummīleti.",
+          "vi": "Người ấy mở một mắt. Người ấy mở mắt ra, cả hai mắt.",
+          "explain": "Gạch dưới cakkhuṃ và cakkhūni. Dạng thứ hai kéo dài u thành ū trước ni. Hai mắt thuộc số nhiều trong tiếng Pāli. Người mở mắt vẫn là so nên động từ giữ số ít.",
+          "q": "Phần nào cho biết số mắt thay đổi?",
+          "a": "Cakkhuṃ chuyển thành cakkhūni. Ummīleti chỉ theo người thực hiện."
+        },
+        {
+          "title": "Mắt là phương tiện nhìn",
+          "pi": "So cakkhunā rūpaṃ passati.",
+          "vi": "Người ấy thấy hình sắc bằng mắt.",
+          "explain": "Tách hai câu hỏi. “Thấy gì?” cho rūpaṃ (2). “Bằng gì?” cho cakkhunā (3). Chữ nā đi sau u ngắn ở dạng số ít này.",
+          "q": "Nếu nhấn mạnh nhìn bằng hai mắt thì dùng dạng nào?",
+          "a": "Cakkhūhi, cách 3 số nhiều. Rūpaṃ vẫn chỉ đối tượng được nhìn."
+        }
+      ],
+      "refs": [
+        {
+          "title": "aṭṭhi · xương",
+          "forms": [
+            [
+              "aṭṭhi",
+              "aṭṭhī, aṭṭhīni"
+            ],
+            [
+              "aṭṭhiṃ",
+              "aṭṭhī, aṭṭhīni"
+            ],
+            [
+              "aṭṭhinā",
+              "aṭṭhībhi, aṭṭhīhi"
+            ],
+            [
+              "aṭṭhino, aṭṭhissa",
+              "aṭṭhīnaṃ"
+            ],
+            [
+              "aṭṭhinā, aṭṭhimhā, aṭṭhismā",
+              "aṭṭhībhi, aṭṭhīhi"
+            ],
+            [
+              "aṭṭhino, aṭṭhissa",
+              "aṭṭhīnaṃ"
+            ],
+            [
+              "aṭṭhini, aṭṭhimhi, aṭṭhismiṃ",
+              "aṭṭhisu, aṭṭhīsu"
+            ],
+            [
+              "aṭṭhi",
+              "aṭṭhī, aṭṭhīni"
+            ]
+          ]
+        },
+        {
+          "title": "cakkhu · mắt",
+          "forms": [
+            [
+              "cakkhu",
+              "cakkhū, cakkhūni"
+            ],
+            [
+              "cakkhuṃ",
+              "cakkhū, cakkhūni"
+            ],
+            [
+              "cakkhunā",
+              "cakkhūbhi, cakkhūhi"
+            ],
+            [
+              "cakkhuno, cakkhussa",
+              "cakkhūnaṃ"
+            ],
+            [
+              "cakkhunā",
+              "cakkhūbhi, cakkhūhi"
+            ],
+            [
+              "cakkhuno, cakkhussa",
+              "cakkhūnaṃ"
+            ],
+            [
+              "cakkhumhi, cakkhusmiṃ",
+              "cakkhūsu"
+            ],
+            [
+              "cakkhu",
+              "cakkhū, cakkhūni"
+            ]
+          ]
+        }
+      ]
     }
   },
   {
@@ -1325,22 +2073,22 @@ const paliLessons = [
           "Chỉ định"
         ],
         [
-          "Chủ cách nam",
+          "1. Chủ cách nam",
           "yo",
           "so"
         ],
         [
-          "Đối cách nam",
+          "2. Đối cách nam",
           "yaṃ",
           "taṃ"
         ],
         [
-          "Sử dụng cách nam",
+          "3. Sử dụng cách nam",
           "yena",
           "tena"
         ],
         [
-          "Sở thuộc cách nam",
+          "6. Sở thuộc cách nam",
           "yassa",
           "tassa"
         ]
@@ -1362,7 +2110,33 @@ const paliLessons = [
         "pitfall": "Không ép yo luôn đi với so và yaṃ luôn đi với taṃ. Hai đại từ nhận cách riêng theo động từ hoặc cấu trúc của mỗi vế.",
         "q": "Dịch Yo maṃ passati, so mama bhātā. Ai nhìn ai?",
         "a": "Người nhìn thấy tôi là anh hoặc em trai tôi. Yo làm chủ thể nhìn, maṃ là đối tượng được nhìn nên hướng nhìn đã đảo lại."
-      }
+      },
+      "topics": [
+        {
+          "title": "Ghép hai nhận xét về cùng một người",
+          "pi": "Yo paṭhati, so jānāti.",
+          "vi": "Ai đọc thì người ấy biết.",
+          "explain": "Tạm tách thành hai ý “người nào đọc” và “người ấy biết”. Yo làm chủ ngữ của paṭhati và so làm chủ ngữ của jānāti. Hai từ cùng chỉ một người và đều ở cách 1.",
+          "q": "Nếu nói về nhiều người thì đổi những gì?",
+          "a": "Ye paṭhanti, te jānanti. Cả cặp đại từ lẫn hai động từ cùng đổi số."
+        },
+        {
+          "title": "Cùng người, khác vai",
+          "pi": "Yo āgacchati, taṃ ahaṃ passāmi.",
+          "vi": "Tôi thấy người đang đi đến.",
+          "explain": "Ở vế đầu người ấy tự đi đến nên dùng yo (1). Vế sau đã có ahaṃ là người nhìn, nên người đi đến trở thành taṃ (2). Khi dịch xuôi, đưa “tôi thấy” lên trước.",
+          "q": "Có thể thay taṃ bằng so mà giữ nguyên passāmi không?",
+          "a": "Không trong nghĩa này. So là chủ cách, còn chỗ trống là đối tượng của “tôi thấy”."
+        },
+        {
+          "title": "Tìm quan hệ sở hữu trong từng vế",
+          "pi": "Yassa putto paṭhati, so tussati.",
+          "vi": "Người có con trai đang đọc thì vui.",
+          "explain": "Hỏi ai đọc trước. Putto đọc, còn yassa (6) cho biết đó là con của ai. Sang vế sau, so (1) quay lại chỉ người có con. Không tự động nối so với danh từ gần nhất.",
+          "q": "Nếu thay putto bằng dhītā, ai vui?",
+          "a": "Vẫn là người có con. Dhītā là con gái, chỉ người đọc thay đổi. Yassa vẫn quy chiếu đến người cha trong cách đọc này."
+        }
+      ]
     }
   },
   {
@@ -1401,7 +2175,7 @@ const paliLessons = [
       "rule": "Khi đại từ chỉ định bổ nghĩa cho danh từ, hai từ hòa hợp về giống, số và cách. So sánh nhóm ta chỉ đối tượng đã nhắc tới với nhóm ima thường chỉ người hoặc vật ở gần. Bảng dưới dùng chủ cách số ít.",
       "rows": [
         [
-          "Giống",
+          "Giống (cách 1)",
           "Ấy",
           "Này"
         ],
@@ -1438,7 +2212,33 @@ const paliLessons = [
         "pitfall": "Taṃ có thể có nhiều cách hiểu, kể cả “bạn” ở đối cách. Khi thiếu ngữ cảnh, nên giữ các khả năng thay vì khẳng định chỉ có một cách dịch.",
         "q": "Nếu muốn nói “Tôi thấy người đàn ông này”, dùng ayaṃ hay imaṃ?",
         "a": "Ahaṃ imaṃ purisaṃ passāmi. Cả đại từ và danh từ đều phải chuyển sang đối cách nam tính số ít."
-      }
+      },
+      "topics": [
+        {
+          "title": "Một dạng chỉ gần cho hai giống",
+          "pi": "Ayaṃ puriso gacchati. Ayaṃ vanitā gacchati.",
+          "vi": "Người đàn ông này đi. Người phụ nữ này đi.",
+          "explain": "Ayaṃ là dạng chủ cách số ít dùng được với cả nam và nữ. Muốn biết giống, nhìn danh từ đi kèm. Khi đổi sang “ấy”, hai dạng sẽ khác nhau.",
+          "q": "Đổi cả hai cụm sang “ấy” thế nào?",
+          "a": "So puriso và sā vanitā. So đi với nam, sā đi với nữ."
+        },
+        {
+          "title": "Đưa vật trung tính vào câu",
+          "pi": "Idaṃ phalaṃ patati.",
+          "vi": "Quả này rơi.",
+          "explain": "Phala là danh từ trung tính. Vì đang chỉ một quả ở gần, chọn idaṃ. Toàn cụm idaṃ phalaṃ là chủ ngữ dù cả hai từ đều tận cùng bằng ṃ.",
+          "q": "Đổi “quả này” sang “quả ấy” thì sao?",
+          "a": "Taṃ phalaṃ patati. Taṃ ở đây là cách 1 trung tính số ít."
+        },
+        {
+          "title": "Chọn cách theo hành động",
+          "pi": "Ahaṃ imaṃ purisaṃ passāmi.",
+          "vi": "Tôi nhìn thấy người đàn ông này.",
+          "explain": "Bắt đầu từ ayaṃ puriso. Khi cụm này trở thành đối tượng của passāmi, đổi cả hai thành imaṃ purisaṃ (2). Khoảng cách gần vẫn giữ nguyên.",
+          "q": "Nếu nhìn thấy người đàn ông ấy thì viết thế nào?",
+          "a": "Ahaṃ taṃ purisaṃ passāmi. Taṃ ở đây là cách 2 nam tính, khác vai với taṃ phalaṃ patati."
+        }
+      ]
     }
   },
   {
@@ -1478,7 +2278,7 @@ const paliLessons = [
       "rows": [
         [
           "Động từ",
-          "Phân từ",
+          "Phân từ (nam, cách 1)",
           "Nghĩa"
         ],
         [
@@ -1514,7 +2314,33 @@ const paliLessons = [
         "pitfall": "Đừng mặc nhiên gắn mọi hành động phụ vào chủ ngữ của động từ chính. Hãy kiểm tra sự hòa hợp của phân từ trước.",
         "q": "Dịch Ahaṃ pacantaṃ purisaṃ passāmi. Ai đang nấu?",
         "a": "Tôi thấy người đàn ông đang nấu. Pacantaṃ bổ nghĩa cho purisaṃ, còn người nói thực hiện hành động nhìn."
-      }
+      },
+      "topics": [
+        {
+          "title": "Hai việc cùng diễn ra",
+          "pi": "Pacanto puriso gāyati.",
+          "vi": "Người đàn ông vừa nấu vừa hát.",
+          "explain": "Đọc puriso gāyati trước. Pacanto trả lời “ông ấy đang làm gì khi hát?”. Nó đi với puriso ở cách 1 nam tính số ít. Động từ chính gāyati mới là nơi xác định ngôi.",
+          "q": "Đổi thành “đang đi thì hát” thế nào?",
+          "a": "Gacchanto puriso gāyati. Chỉ đổi hoạt động đi kèm."
+        },
+        {
+          "title": "Ai là người đang nấu?",
+          "pi": "Dārako pacantaṃ purisaṃ passati.",
+          "vi": "Cậu bé thấy người đàn ông đang nấu.",
+          "explain": "Nối pacantaṃ với purisaṃ vì cả hai cùng cách 2 nam tính số ít. Dārako ở cách 1 là người nhìn. Thử vẽ hai mũi tên riêng cho việc nhìn và việc nấu.",
+          "q": "Nếu chính cậu bé đang nấu và nhìn người đàn ông thì sao?",
+          "a": "Pacanto dārako purisaṃ passati. Đổi phân từ sang cách 1 để nó đi với dārako."
+        },
+        {
+          "title": "Đồng thời hay trước sau?",
+          "pi": "So gacchanto gāyati. So gantvā gāyati.",
+          "vi": "Người ấy vừa đi vừa hát. Người ấy đi xong rồi hát.",
+          "explain": "Trong câu đầu, thời gian đi và hát chồng lên nhau. Trong câu sau, gantvā đặt việc đi trước việc hát. Hãy thử vẽ hai đoạn thời gian để kiểm tra bản dịch.",
+          "q": "Câu nào phù hợp với người chỉ bắt đầu hát sau khi đi xong?",
+          "a": "Câu thứ hai. Gantvā biểu thị hành động trước, còn gacchanto diễn tả việc đang diễn ra."
+        }
+      ]
     }
   },
   {
@@ -1595,7 +2421,33 @@ const paliLessons = [
         "pitfall": "Đừng thấy -ta rồi luôn thêm “bị”. Rukkho patito có thể dịch đơn giản là “Cây đã đổ”.",
         "q": "Đổi một quả thành nhiều quả trong câu thứ hai.",
         "a": "Phalāni vāṇijena kiṇitāni. Phân từ theo số của vật được mua, còn người mua vẫn là một."
-      }
+      },
+      "topics": [
+        {
+          "title": "Trạng thái sau một biến cố",
+          "pi": "Patitaṃ phalaṃ bhūmiyaṃ hoti.",
+          "vi": "Quả đã rụng nằm trên đất.",
+          "explain": "Tìm phalaṃ làm trung tâm. Patitaṃ mô tả kết quả của patati, rơi. Vì quả có thể tự rơi, bản dịch “quả đã rụng” đủ nghĩa. Bhūmiyaṃ (7) chỉ vị trí hiện tại.",
+          "q": "Đổi sang cây đã đổ thì dùng patitaṃ hay patito?",
+          "a": "Patito rukkho. Rukkho là danh từ nam cách 1 số ít nên đổi phân từ theo."
+        },
+        {
+          "title": "Tìm người làm ra vật",
+          "pi": "Kassakena kataṃ gehaṃ passāmi.",
+          "vi": "Tôi thấy ngôi nhà do người nông dân làm.",
+          "explain": "Ghép kataṃ với gehaṃ ở cách 2. Kassakena (3) cho biết ai làm nhà. Passāmi lại cho biết người nhìn là tôi. Phân biệt hai việc giúp tránh gán việc làm nhà cho người nhìn.",
+          "q": "Bỏ kassakena thì mất thông tin nào?",
+          "a": "Mất thông tin ai làm nhà. Kataṃ vẫn mô tả ngôi nhà đã được làm."
+        },
+        {
+          "title": "Một vật và nhiều vật",
+          "pi": "Kiṇitaṃ phalaṃ. Kiṇitāni phalāni.",
+          "vi": "Quả đã mua. Những quả đã mua.",
+          "explain": "Đây là hai cụm danh từ. Khi phalaṃ đổi sang phalāni, phân từ kiṇitaṃ cũng đổi sang kiṇitāni. Thử thêm passāmi để biến từng cụm thành câu trọn ý.",
+          "q": "“Tôi thấy những quả đã mua” viết thế nào?",
+          "a": "Kiṇitāni phalāni passāmi. Động từ vẫn số ít vì chỉ có tôi nhìn."
+        }
+      ]
     }
   },
   {
@@ -1635,8 +2487,8 @@ const paliLessons = [
       "rows": [
         [
           "Giống",
-          "Chủ cách",
-          "Đối cách"
+          "1. Chủ cách",
+          "2. Đối cách"
         ],
         [
           "Nam",
@@ -1671,7 +2523,33 @@ const paliLessons = [
         "pitfall": "Hòa hợp không bắt buộc hai từ phải có phần cuối viết giống hệt nhau. Chúng cần phù hợp về giống, số và cách theo mẫu riêng của từng từ.",
         "q": "Đổi Khuddakā dārikā kīḷati thành “Tôi nhìn thấy cô bé nhỏ”.",
         "a": "Khuddakaṃ dārikaṃ passāmi. Dạng nữ tính chủ cách -ā đã chuyển sang đối cách -aṃ ở cả hai từ."
-      }
+      },
+      "topics": [
+        {
+          "title": "Tra danh từ trước tính từ",
+          "pi": "Khuddakā dārikā hasati.",
+          "vi": "Bé gái nhỏ cười.",
+          "explain": "Chọn dārikā làm mốc. Từ này thuộc nữ tính, số ít, cách 1. Tính từ khuddaka nhận ba đặc điểm ấy thành khuddakā. Đọc cả cụm như một đơn vị.",
+          "q": "Đổi sang cậu bé nhỏ thì sao?",
+          "a": "Khuddako dārako hasati. Giống thay đổi, số và cách giữ nguyên."
+        },
+        {
+          "title": "Đổi chủ ngữ thành đối tượng",
+          "pi": "Ahaṃ khuddakaṃ dārikaṃ passāmi.",
+          "vi": "Tôi thấy bé gái nhỏ.",
+          "explain": "Đặt cạnh khuddakā dārikā. Khi chuyển cả cụm sang cách 2, cả hai đuôi ā đổi thành aṃ. Hình thức khuddakaṃ riêng lẻ chưa đủ để kết luận giống.",
+          "q": "Trong khuddakaṃ phalaṃ, khuddakaṃ thuộc giống nào?",
+          "a": "Trung tính vì đi với phalaṃ. Trong khuddakaṃ dārikaṃ nó thuộc nữ tính."
+        },
+        {
+          "title": "Hòa hợp dù đuôi khác nhau",
+          "pi": "Khuddako aggi jalati.",
+          "vi": "Ngọn lửa nhỏ đang cháy.",
+          "explain": "Aggi thuộc nam tính đuôi i. Khuddako dùng mẫu tính từ đuôi a. Chúng cùng giống, số và cách nhưng đuôi chữ khác nhau do theo hai bảng biến cách khác nhau.",
+          "q": "Chuyển sang “tôi thấy ngọn lửa nhỏ” thế nào?",
+          "a": "Khuddakaṃ aggiṃ passāmi. Cả hai ở cách 2 số ít, một từ kết thúc bằng aṃ, một từ bằng iṃ."
+        }
+      ]
     }
   },
   {
@@ -1710,7 +2588,7 @@ const paliLessons = [
       "rule": "Một số số đếm có hình thức khác nhau theo giống của danh từ. Eka đi với số ít khi đếm một vật. Dve dùng chung cho cả ba giống ở chủ cách. Với ba và bốn, tra theo cột giống tương ứng.",
       "rows": [
         [
-          "Giống",
+          "Giống (cách 1)",
           "Ba",
           "Bốn"
         ],
@@ -1747,7 +2625,33 @@ const paliLessons = [
         "pitfall": "Đừng lấy hình thức của số ba để suy ra mọi số đếm. Với hai, cả ba cụm ở chủ cách đều có thể dùng dve.",
         "q": "Viết “Hai quả rơi” rồi đổi thành “Bốn quả rơi”.",
         "a": "Dve phalāni patanti. Cattāri phalāni patanti. Hai câu cùng có chủ ngữ số nhiều nên động từ giữ nguyên."
-      }
+      },
+      "topics": [
+        {
+          "title": "Đếm người nam",
+          "pi": "Tayo bhikkhū āgacchanti.",
+          "vi": "Ba vị tỳ-khưu đi đến.",
+          "explain": "Tìm bhikkhū là danh từ nam tính số nhiều ở cách 1. Chọn tayo để đếm ba người. Đọc tiếp -nti ở động từ để kiểm tra cả nhóm là chủ ngữ.",
+          "q": "Đổi thành bốn vị thì sao?",
+          "a": "Cattāro bhikkhū āgacchanti. Vẫn là nhóm nhiều người nên giữ động từ."
+        },
+        {
+          "title": "Đếm người nữ",
+          "pi": "Catasso dārikāyo paṭhanti.",
+          "vi": "Bốn bé gái đọc.",
+          "explain": "Cùng số bốn nhưng dārikāyo là nữ tính nên dùng catasso. Đối chiếu với cattāro dārakā. Cả hai cụm trong ví dụ đều là chủ cách số nhiều.",
+          "q": "Ba bé gái đọc thì dùng từ nào?",
+          "a": "Tisso dārikāyo paṭhanti. Lấy dạng nữ của số ba, giữ danh từ và động từ."
+        },
+        {
+          "title": "Đếm vật trung tính",
+          "pi": "So cattāri pupphāni gaṇhāti.",
+          "vi": "Người ấy lấy bốn bông hoa.",
+          "explain": "Pupphāni là vật được lấy nên cả cụm ở cách 2 trung tính số nhiều. Dùng cattāri. Gaṇhāti theo so, vì số hoa không quyết định số người lấy.",
+          "q": "Nếu chuyển bốn bông hoa thành chủ ngữ của “rơi” thì sao?",
+          "a": "Cattāri pupphāni patanti. Cụm trung tính giữ dạng, còn động từ theo bốn bông hoa."
+        }
+      ]
     }
   },
   {
@@ -1787,8 +2691,8 @@ const paliLessons = [
       "rows": [
         [
           "Vị trí",
-          "Số đếm nam",
-          "Số thứ tự nam"
+          "Số đếm nam (cách 1)",
+          "Số thứ tự nam (cách 1)"
         ],
         [
           "1",
@@ -1828,7 +2732,33 @@ const paliLessons = [
         "pitfall": "Nếu chỉ dịch paṭhamo là “một”, ta đánh mất thông tin thứ tự. Eko cho biết một người, paṭhamo cho biết người ấy đứng đầu.",
         "q": "Giữ nhóm tám người và đổi vị trí thành thứ ba.",
         "a": "Aṭṭhasu purisesu tatiyo. Cũng có thể viết Aṭṭhannaṃ purisānaṃ tatiyo. Chỉ từ chỉ vị trí cần thay."
-      }
+      },
+      "topics": [
+        {
+          "title": "Số lượng và thứ hạng",
+          "pi": "Dve dārakā dhāvanti. Dutiyo dārako dhāvati.",
+          "vi": "Hai cậu bé chạy. Cậu bé thứ hai chạy.",
+          "explain": "Câu đầu trả lời có mấy người chạy. Câu sau chọn một người theo vị trí trong hàng. Vì vậy dutiyo đi với danh từ và động từ số ít dù mang ý thứ hai.",
+          "q": "Muốn nói “người thứ ba” thì dùng tayo hay tatiyo?",
+          "a": "Tatiyo puriso. Tayo purisā có nghĩa ba người."
+        },
+        {
+          "title": "Đổi giống của số thứ tự",
+          "pi": "Paṭhamā dārikā paṭhati.",
+          "vi": "Bé gái đầu tiên đọc.",
+          "explain": "Paṭhama hoạt động như tính từ. Hỏi ai đứng đầu để chọn đuôi. Với dārikā dùng paṭhamā, với dārako dùng paṭhamo. Ở đây thứ tự thuộc về người đọc.",
+          "q": "“Quả đầu tiên” ở cách 1 là gì?",
+          "a": "Paṭhamaṃ phalaṃ. Danh từ trung tính số ít kéo theo dạng paṭhamaṃ."
+        },
+        {
+          "title": "Chọn một người trong nhóm",
+          "pi": "Pañcasu dārakesu tatiyo dārako hasati.",
+          "vi": "Trong năm cậu bé, cậu thứ ba cười.",
+          "explain": "Khoanh pañcasu dārakesu (7 số nhiều) làm phạm vi lựa chọn. Sau đó tìm tatiyo dārako (1 số ít). Chính người này cười nên động từ là hasati.",
+          "q": "Đổi thành cậu thứ tư trong cùng nhóm thì thay gì?",
+          "a": "Chỉ thay tatiyo bằng catuttho. Pañcasu vẫn là năm vì quy mô nhóm không đổi."
+        }
+      ]
     }
   },
   {
@@ -1909,7 +2839,33 @@ const paliLessons = [
         "pitfall": "Cả sīghaṃ và gāmaṃ đều kết thúc bằng ṃ. Hình thức gần nhau nhưng chỉ một từ trả lời câu hỏi về tốc độ.",
         "q": "Thay “nhanh” bằng “chậm rãi” và bỏ mốc hôm nay.",
         "a": "So sanikaṃ gāmaṃ gacchati. Bỏ ajja không làm mất thông tin về nơi đến."
-      }
+      },
+      "topics": [
+        {
+          "title": "Tách cách thức khỏi đối tượng",
+          "pi": "So sīghaṃ phalaṃ khādati.",
+          "vi": "Người ấy ăn quả rất nhanh.",
+          "explain": "Sīghaṃ và phalaṃ đều kết thúc bằng ṃ. Hỏi “ăn gì?” được phalaṃ (2), còn “ăn thế nào?” được sīghaṃ. Câu hỏi thứ hai giúp nhận ra trạng từ.",
+          "q": "Nếu ăn nhiều quả, sīghaṃ có đổi theo phalāni không?",
+          "a": "So sīghaṃ phalāni khādati. Trạng từ giữ nguyên vì nó bổ nghĩa cho hành động."
+        },
+        {
+          "title": "Tách thời gian khỏi nơi chốn",
+          "pi": "Te ajja idha vasanti.",
+          "vi": "Hôm nay họ ở đây.",
+          "explain": "Đọc te vasanti làm nòng cốt. Thêm ajja để giới hạn thời gian, thêm idha để chỉ nơi. Idha có chức năng chỉ chỗ như gāme nhưng là trạng từ, không cần gắn đuôi cách 7.",
+          "q": "“Ngày mai họ sẽ ở đây” thay đổi thế nào?",
+          "a": "Te sve idha vasissanti. Đổi mốc thời gian và động từ, giữ idha."
+        },
+        {
+          "title": "Một lần hay lặp lại?",
+          "pi": "So punappunaṃ pucchati.",
+          "vi": "Người ấy hỏi đi hỏi lại.",
+          "explain": "Pucchati chỉ hành động hỏi. Punappunaṃ nhấn mạnh sự lặp lại nhưng không cho con số chính xác. Phân biệt với puna là lại và sakiṃ là một lần.",
+          "q": "“Người ấy hỏi một lần” dùng từ nào?",
+          "a": "So sakiṃ pucchati. Sakiṃ xác định số lần, còn sīghaṃ chỉ tốc độ."
+        }
+      ]
     }
   },
   {
@@ -1954,12 +2910,12 @@ const paliLessons = [
         ],
         [
           "Chủ từ",
-          "chủ cách",
+          "1. Chủ cách",
           "puriso"
         ],
         [
           "Túc từ",
-          "đối cách",
+          "2. Đối cách",
           "rukkhaṃ"
         ],
         [
@@ -1985,7 +2941,33 @@ const paliLessons = [
         "pitfall": "Trật tự linh hoạt không có nghĩa là có thể tráo mọi từ tùy ý. Khi mới tập, hãy giữ các từ cùng cụm gần nhau và kiểm tra sự hòa hợp.",
         "q": "Dịch Rukkhe sakuṇā nisīdanti. Có túc từ trực tiếp không?",
         "a": "Những con chim đậu trên cây. Sakuṇā là chủ ngữ số nhiều. Rukkhe nêu nơi đậu nên câu không có túc từ trực tiếp."
-      }
+      },
+      "topics": [
+        {
+          "title": "Bắt đầu từ động từ",
+          "pi": "Gāme rukkhaṃ kassako chindati.",
+          "vi": "Người nông dân chặt cây trong làng.",
+          "explain": "Khoanh chindati, chặt. Tìm người chặt là kassako (1) rồi tìm vật bị chặt là rukkhaṃ (2). Gāme (7) cho biết sự việc xảy ra ở đâu. Dịch ba từ chính trước.",
+          "q": "Bỏ chi tiết địa điểm còn câu gì?",
+          "a": "Kassako rukkhaṃ chindati. Vẫn đủ người làm, vật chịu tác động và hành động."
+        },
+        {
+          "title": "Khôi phục chủ ngữ bị lược",
+          "pi": "Rukkhaṃ passāmi.",
+          "vi": "Tôi thấy cây.",
+          "explain": "Đừng gán vai chủ ngữ cho từ đứng đầu. Đuôi -āmi đã cho biết người nói là chủ thể. Thêm ahaṃ khi phân tích rồi đặt câu hỏi “tôi thấy gì?” để kiểm tra rukkhaṃ.",
+          "q": "Nếu chỉ đổi thành passāma thì ai nhìn?",
+          "a": "Chúng tôi. Rukkhaṃ vẫn là một cây, còn người nhìn đã thành một nhóm có người nói."
+        },
+        {
+          "title": "Khi không có vật chịu tác động",
+          "pi": "Rukkho patati.",
+          "vi": "Cây đổ.",
+          "explain": "So với chindati, động từ patati chỉ một sự việc xảy ra với chính cái cây. Rukkho ở cách 1. Câu đã đủ nghĩa dù không có danh từ ở cách 2.",
+          "q": "Rukkho gāme patati có thêm túc từ trực tiếp không?",
+          "a": "Không. Gāme (7) chỉ nơi cây đổ. Câu vẫn chỉ có một sự vật tham gia hành động rơi đổ."
+        }
+      ]
     }
   },
   {
@@ -2030,12 +3012,12 @@ const paliLessons = [
         ],
         [
           "Ai?",
-          "chủ từ",
+          "1. Chủ cách",
           "dārako"
         ],
         [
           "Cậu bé nào?",
-          "tính từ",
+          "Tính từ đi với cách 1",
           "khuddako"
         ],
         [
@@ -2045,7 +3027,7 @@ const paliLessons = [
         ],
         [
           "Ở đâu?",
-          "định sở cách",
+          "7. Định sở cách",
           "magge"
         ]
       ],
@@ -2066,7 +3048,33 @@ const paliLessons = [
         "pitfall": "Đừng chọn danh từ đầu tiên làm chủ ngữ chỉ vì nó xuất hiện trước. Kassakassa mang sở thuộc cách và phụ thuộc vào putto.",
         "q": "Giữ người cha là một nông dân, đổi thành nhiều người con cùng chơi trên đường.",
         "a": "Kassakassa puttā ajja magge kīḷanti. Đổi putto và kīḷati sang số nhiều. Quan hệ sở hữu, thời gian và nơi chốn giữ nguyên."
-      }
+      },
+      "topics": [
+        {
+          "title": "Mở rộng từ người làm",
+          "pi": "Kassakassa putto kīḷati.",
+          "vi": "Con trai người nông dân chơi.",
+          "explain": "Bắt đầu từ putto kīḷati. Thêm kassakassa (6) cạnh putto để trả lời con của ai. Cả cụm chỉ một người đang chơi nên không đổi kīḷati sang số nhiều.",
+          "q": "Thêm ý “nhỏ” cho người con thế nào?",
+          "a": "Kassakassa khuddako putto kīḷati. Khuddako cùng cách 1 với putto."
+        },
+        {
+          "title": "Chọn nơi diễn ra hay đích đến",
+          "pi": "So gāme kīḷati. So gāmaṃ gacchati.",
+          "vi": "Cậu ấy chơi trong làng. Cậu ấy đi đến làng.",
+          "explain": "Tiếng Việt đều có chữ “làng”. Hãy hình dung một điểm nằm trong làng cho gāme (7), và một mũi tên hướng tới làng cho gāmaṃ (2). Chính quan hệ với hành động quyết định cách.",
+          "q": "“Cậu bé đi trên đường” dùng magge được không?",
+          "a": "Được. Dārako magge gacchati. Con đường là nơi đang đi, không nhất thiết là đích đến."
+        },
+        {
+          "title": "Thêm từng lớp rồi dịch lại",
+          "pi": "Ajja kassakassa putto magge sīghaṃ dhāvati.",
+          "vi": "Hôm nay con trai người nông dân chạy nhanh trên đường.",
+          "explain": "Giữ putto dhāvati. Gắn kassakassa vào người con. Gắn ajja, magge và sīghaṃ vào việc chạy bằng ba câu hỏi khi nào, ở đâu và thế nào. Sau đó sắp lại theo tiếng Việt.",
+          "q": "Bỏ chi tiết về cha và tốc độ, giữ thời gian và địa điểm thì sao?",
+          "a": "Ajja putto magge dhāvati. Bỏ kassakassa và sīghaṃ vì hai từ này trả lời đúng hai câu hỏi cần lược."
+        }
+      ]
     }
   },
   {
@@ -2111,13 +3119,13 @@ const paliLessons = [
         ],
         [
           "Người nấu",
-          "puriso",
-          "purisena"
+          "1. puriso",
+          "3. purisena"
         ],
         [
           "Cơm",
-          "bhattaṃ",
-          "bhattaṃ"
+          "2. bhattaṃ",
+          "1. bhattaṃ"
         ],
         [
           "Hành động",
@@ -2142,7 +3150,33 @@ const paliLessons = [
         "pitfall": "Đổi cách hai danh từ mà giữ nguyên chindati sẽ không tạo câu thụ động đúng. Cần kiểm tra cả động từ.",
         "q": "Đổi “Người đàn ông nấu cơm” sang thụ động, rồi bỏ người nấu.",
         "a": "Puriso bhattaṃ pacati chuyển thành Bhattaṃ purisena paccati. Khi bỏ tác nhân còn Bhattaṃ paccati."
-      }
+      },
+      "topics": [
+        {
+          "title": "Theo dõi thứ được làm",
+          "pi": "Dārako pupphaṃ gaṇhāti. Pupphaṃ dārakena gayhati.",
+          "vi": "Cậu bé lấy hoa. Hoa được cậu bé lấy.",
+          "explain": "Trong câu đầu, pupphaṃ là vật được lấy (2). Sang câu sau nó làm chủ ngữ (1) nhưng vẫn giữ dạng trung tính. Hãy nhìn thêm dārakena (3) và động từ thụ động gayhati.",
+          "q": "Vì sao không thể chỉ dựa vào đuôi ṃ để nhận ra câu thụ động?",
+          "a": "Pupphaṃ có cùng hình thức ở cả hai câu. Dạng động từ và vai của người lấy mới cho thấy sự chuyển đổi."
+        },
+        {
+          "title": "Đổi số ở đúng nơi",
+          "pi": "Puriso rukkhe chindati. Rukkhā purisena chijjanti.",
+          "vi": "Người đàn ông chặt cây. Các cây được người đàn ông chặt.",
+          "explain": "Rukkhe là đối cách số nhiều trong câu đầu. Khi trở thành chủ ngữ, nó đổi thành rukkhā. Vì có nhiều cây, động từ thụ động phải là chijjanti dù chỉ có một người chặt.",
+          "q": "Nếu chỉ còn một cây thì đổi gì?",
+          "a": "Rukkho purisena chijjati. Đổi chủ ngữ và động từ về số ít, giữ nguyên người chặt."
+        },
+        {
+          "title": "Khi người làm không được nêu",
+          "pi": "Bhattaṃ paccati.",
+          "vi": "Cơm đang được nấu.",
+          "explain": "Hãy thử thêm purisena để nêu người nấu rồi bỏ đi. Câu vẫn trọn nghĩa vì trọng tâm là cơm và quá trình nấu. Khi dịch đừng tự thêm một người cụ thể nếu văn bản không nêu.",
+          "q": "Muốn nói rõ mẹ là người nấu thì thêm gì?",
+          "a": "Bhattaṃ mātarā paccati. Mātarā thuộc cách 3, chỉ người thực hiện trong câu thụ động."
+        }
+      ]
     }
   },
   {
@@ -2218,7 +3252,33 @@ const paliLessons = [
         "pitfall": "Không phải cứ gặp -māna là thụ động. Phải xét thân động từ và nghĩa của cụm. So sánh pacamāna, đang nấu, với paccamāna, đang được nấu.",
         "q": "Nếu đổi desīyamānaṃ thành desitaṃ, thông tin nào thay đổi?",
         "a": "Manussā Buddhena desitaṃ dhammaṃ suṇanti. Mọi người nghe Pháp đã được Đức Phật thuyết. Hành động nghe vẫn ở hiện tại, việc thuyết được trình bày như đã hoàn tất."
-      }
+      },
+      "topics": [
+        {
+          "title": "Việc đang được thực hiện",
+          "pi": "Ahaṃ paccamānaṃ bhattaṃ passāmi.",
+          "vi": "Tôi thấy cơm đang được nấu.",
+          "explain": "Trước tiên đọc ahaṃ bhattaṃ passāmi. Thêm paccamānaṃ để cho biết cơm ở giai đoạn nào khi tôi thấy. Phân từ đi với bhattaṃ ở cách 2 trung tính số ít.",
+          "q": "Ai đang nhìn và có biết ai đang nấu không?",
+          "a": "Người nhìn là tôi, nhận ra qua passāmi. Câu không nêu người nấu."
+        },
+        {
+          "title": "Việc đã xong",
+          "pi": "Kammaṃ kataṃ.",
+          "vi": "Công việc đã làm xong.",
+          "explain": "Từ karoti, làm, nhận ra dạng kata chỉ kết quả. Kataṃ theo kammaṃ ở cách 1 trung tính số ít. Câu ngắn này có thể dịch tự nhiên mà không cần thêm động từ “là”.",
+          "q": "Nhiều công việc đã xong thì viết thế nào?",
+          "a": "Kammāni katāni. Cả danh từ và phân từ đều sang số nhiều trung tính."
+        },
+        {
+          "title": "Việc còn phải làm",
+          "pi": "Mayā kammaṃ kātabbaṃ.",
+          "vi": "Tôi cần làm công việc ấy.",
+          "explain": "Dịch sát trước “công việc cần được làm bởi tôi”. Mayā (3) chỉ người có trách nhiệm, kammaṃ (1) là việc cần làm. Dịch xuôi rồi kiểm tra xem ý cần thiết có còn không.",
+          "q": "Thay kātabbaṃ bằng kataṃ làm thay đổi điều gì?",
+          "a": "Mayā kammaṃ kataṃ nghĩa là tôi đã làm xong việc. Nghĩa trách nhiệm chuyển thành kết quả đã có."
+        }
+      ]
     }
   },
   {
@@ -2294,7 +3354,33 @@ const paliLessons = [
         "pitfall": "Không áp dụng đối cách của dārakaṃ một cách máy móc cho mọi động từ sai bảo. Với động từ vốn đã có đối tượng, hãy xác định cả vật chịu tác động và người được nhờ làm.",
         "q": "Đổi người đưa ra yêu cầu thành người cha, rồi đổi người được yêu cầu thành nhiều cậu bé.",
         "a": "Pitā dārake nisīdāpeti. Dārake ở đối cách số nhiều. Động từ vẫn ở số ít vì người đưa ra yêu cầu chỉ có một."
-      }
+      },
+      "topics": [
+        {
+          "title": "Thêm người khiến sự việc xảy ra",
+          "pi": "Dārako sayati. Mātā dārakaṃ sayāpeti.",
+          "vi": "Đứa trẻ ngủ. Mẹ ru cho đứa trẻ ngủ.",
+          "explain": "Người ngủ vẫn là đứa trẻ. Khi thêm người khiến em ngủ, mātā trở thành chủ ngữ (1), dārako chuyển thành dārakaṃ (2). Sayāpeti diễn tả tác động của mẹ.",
+          "q": "Nếu có nhiều bà mẹ cùng làm thì động từ theo ai?",
+          "a": "Theo mātaro, những người khiến sự việc xảy ra. Dùng sayāpenti ở số nhiều."
+        },
+        {
+          "title": "Khi có hai từ cùng ở cách 2",
+          "pi": "Kassako goṇaṃ tiṇaṃ khādāpeti.",
+          "vi": "Người nông dân cho bò ăn cỏ.",
+          "explain": "Khôi phục cảnh gốc goṇo tiṇaṃ khādati. Sau khi thêm người cho ăn, goṇaṃ chỉ con vật trực tiếp ăn và tiṇaṃ chỉ thức ăn. Cả hai đều có thể ở cách 2 trong mẫu này.",
+          "q": "Nếu gặp goṇena thay cho goṇaṃ thì ai ăn cỏ?",
+          "a": "Vẫn là con bò. Với động từ có đối tượng như khādati, người hoặc vật được khiến hành động cũng có thể ở cách 3 trong cấu trúc này."
+        },
+        {
+          "title": "Nhận ra nhiều dạng sai bảo",
+          "pi": "So bhattaṃ pacati. So bhattaṃ pācāpeti.",
+          "vi": "Người ấy nấu cơm. Người ấy nhờ người khác nấu cơm.",
+          "explain": "So pacati với pācāpeti. Âm a của pac- dài thành ā và có thêm āpe. Giáo trình còn nêu pāceti với nghĩa sai khiến. Một đuôi -eti riêng lẻ chưa đủ để kết luận, hãy tra động từ gốc.",
+          "q": "Coreti là “trộm” hay “khiến trộm”?",
+          "a": "Coreti là trộm. Dạng sai khiến tương ứng là corāpeti. Hãy học theo cặp để tránh suy nghĩa chỉ từ -eti."
+        }
+      ]
     }
   }
 ];

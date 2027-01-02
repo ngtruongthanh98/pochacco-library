@@ -57,6 +57,22 @@ const paliCourse = (() => {
         '<h3>Thử xác định cách</h3><p>'+esc(c.q)+'</p><details><summary>Xem lời giải</summary><p>'+esc(c.a)+'</p></details>'+
         button('caseback-'+i,'↑ Về dòng '+(i+1)+' trong bảng nara','pi-return')+'</details>').join('');
   }
+  function detailLesson(t){
+    if(!t.topics)return '';
+    const cases=lessons[0].theory.cases;
+    const refs=(t.refs||[]).map(r=>'<details class="pi-case-note"><summary>Tra 8 cách · '+esc(r.title)+'</summary>'+
+      '<p>Chọn tên cách để xem câu hỏi gợi ý. Các dạng cùng ô được ngăn bằng dấu phẩy.</p>'+
+      '<table class="pi-case-table"><caption>'+esc(r.title)+'</caption><thead><tr><th scope="col">Cách</th><th scope="col">Số ít</th><th scope="col">Số nhiều</th></tr></thead><tbody>'+
+      r.forms.map((pair,i)=>'<tr><th scope="row"><details><summary>'+(i+1)+'. '+esc(cases[i].name)+'</summary>'+esc(cases[i].ask)+'</details></th>'+
+        pair.map(v=>'<td lang="pi">'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></details>').join('');
+    return refs+'<h2>Đọc từng ví dụ</h2><p>Chọn một mục, tự dịch câu Pāli rồi mở bản dịch để đối chiếu.</p>'+
+      '<table class="pi-topics"><thead><tr><th scope="col">Mục</th><th scope="col">Ví dụ Pāli</th></tr></thead><tbody>'+
+      t.topics.map((v,i)=>'<tr><th scope="row">'+button('topic-'+i,(i+1)+'. '+v.title,'pi-case-link','id="pi-row-'+i+'" aria-controls="pi-topic-'+i+'"')+'</th><td lang="pi">'+esc(v.pi)+'</td></tr>').join('')+'</tbody></table>'+
+      t.topics.map((v,i)=>'<details class="pi-case-note" id="pi-topic-'+i+'"'+(i===0?' open':'')+'><summary>'+(i+1)+'. '+esc(v.title)+'</summary>'+
+        '<div class="pi-example"><p lang="pi">'+esc(v.pi)+'</p><details><summary>Đối chiếu bản dịch</summary><p>'+esc(v.vi)+'</p></details></div>'+
+        '<h3>Cách phân tích</h3><p>'+esc(v.explain)+'</p><h3>Thử sức</h3><p>'+esc(v.q)+'</p>'+
+        '<details><summary>Xem lời giải</summary><p>'+esc(v.a)+'</p></details>'+button('topicback-'+i,'↑ Về mục '+(i+1)+' trong bảng ví dụ','pi-return')+'</details>').join('');
+  }
   function theory(n,l){
     const t=l.theory, g=t.guide;
     const walkthrough='<h2>'+esc(g.title)+'</h2><p>'+esc(g.intro)+'</p>'+
@@ -70,7 +86,7 @@ const paliCourse = (() => {
     }).join('')+'</tr>');
     return '<article class="pi-box pi-theory"><p class="pi-hint">Đọc kèm giáo trình · tr. '+esc(g.pages)+'</p><h2>'+esc(t.title)+'</h2><p>'+esc(t.rule)+'</p>'+
       (t.cases?caseLesson(t.cases):'<table aria-label="Bảng mẫu bài '+n+'"><thead>'+rows[0]+'</thead><tbody>'+rows.slice(1).join('')+'</tbody></table>')+
-      '<h2>Phân tích câu mẫu</h2><div class="pi-example"><p lang="pi">'+esc(l.pi)+'</p><p>'+esc(l.vi)+'</p></div>'+
+      detailLesson(t)+'<h2>Phân tích câu mẫu</h2><div class="pi-example"><p lang="pi">'+esc(l.pi)+'</p><p>'+esc(l.vi)+'</p></div>'+
       '<p>'+esc(t.analysis)+'</p>'+walkthrough+'<h2>Tự kiểm tra</h2>'+
       '<h3>1. Hiểu quy tắc</h3>'+task(t.question,t.answer)+'<h3>2. Vận dụng</h3>'+task(g.q,g.a)+
       '<div class="pi-bar">'+button('read',read(n)?'✓ Đã đọc lý thuyết':'Đánh dấu đã đọc',read(n)?'pi-ok':'','aria-pressed="'+read(n)+'"')+
@@ -149,6 +165,15 @@ const paliCourse = (() => {
     const btn=e.target.closest('[data-pi]');
     if(!btn||btn.disabled)return;
     const [cmd,v]=btn.dataset.pi.split('-'),i=Number(v);
+    if(cmd==='topic'||cmd==='topicback'){
+      const note=document.getElementById('pi-topic-'+i);
+      if(!note)return;
+      if(cmd==='topic')note.open=true;
+      const target=cmd==='topic'?note.querySelector('summary'):document.getElementById('pi-row-'+i);
+      target.focus({preventScroll:true});
+      target.scrollIntoView({block:'start'});
+      return;
+    }
     if(cmd==='case'||cmd==='caseback'){
       const note=document.getElementById('pi-case-'+i);
       if(!note)return;
