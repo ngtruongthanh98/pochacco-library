@@ -74,6 +74,7 @@ function studyReadingPage(id) {
   return '<div class="page-head"><a class="text-button" href="#/doc">← Bài đọc</a>'+
     '<p class="meta">'+esc(item.meta || studyCourses[item.course])+'</p><div class="head-split"><h1>'+esc(item.title)+'</h1>'+
     studyReadingMenu(item)+'</div>'+
+    (id==='pali'?'<a class="btn secondary" href="#/pali">Học trọn 28 bài Pāli</a>':'')+
     (item.lead?'<p>'+esc(item.lead)+'</p>':'')+'</div>'+
     '<div class="reader-grid"><article class="panel"><div class="article-section">'+
     (item.builtIn ? '<h2>'+(glossary?'Thuật ngữ đối chiếu':'Ghi chú thực hành')+'</h2><p class="meta">'+esc(item.note)+'</p>'+(item.texts?'<div class="stack">'+item.texts.map(([text,label])=>'<a class="source-item" href="'+esc(textHref(text))+'">'+esc(label)+'</a>').join('')+'</div>':'') :

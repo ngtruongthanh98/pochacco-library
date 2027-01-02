@@ -1,0 +1,145 @@
+// Mỗi bài lưu ba kết quả độc lập trên trình duyệt.
+const paliCourse = (() => {
+  const lessons = paliLessons, key = 'pochacco.pali.v1';
+  let saved = {}, persistent = true, round;
+  try {
+    const data = JSON.parse(localStorage.getItem(key));
+    if (data && typeof data === 'object' && !Array.isArray(data)) saved = data;
+  } catch { persistent = false; }
+  function save() {
+    try { localStorage.setItem(key,JSON.stringify(saved)); }
+    catch { persistent = false; }
+  }
+  function shuffle(items) {
+    const a = [...items];
+    for(let i=a.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [a[i],a[j]]=[a[j],a[i]];
+    }
+    if(a.length>1 && a.every((x,i)=>x===items[i])) a.push(a.shift());
+    return a;
+  }
+  const href = n => '#/pali?bai='+n;
+  const score = n => Number(saved[n]) & 7;
+  const count = n => [1,2,4].filter(bit=>score(n)&bit).length;
+  const range = n => lessons[n-1].start+'–'+((lessons[n]?.start||382)-1);
+  const valid = id => /^[a-zA-Z0-9_-]{20,90}$/.test(id||'');
+  const link = (url,label,cls='') => '<a class="'+cls+'" href="'+url+'">'+esc(label)+'</a>';
+  const button = (cmd,label,cls='',extra='') => '<button type="button" data-pi="'+cmd+'" class="'+cls+'" '+extra+'>'+esc(label)+'</button>';
+  function pdf(n){
+    const attached=valid(saved.pdf);
+    return '<div class="pi-bar">'+(attached?'<a target="_blank" rel="noreferrer" href="https://drive.google.com/file/d/'+saved.pdf+'/view#page='+(n?lessons[n-1].start:1)+'">Mở PDF trên Drive ↗</a>'+button('detach','Bỏ liên kết trên máy này'):button('attach','Gắn PDF từ Drive'))+'</div>'+
+      '<p class="pi-hint">Cổ ngữ Pāli (Đại cương) · NS. TS. Thích Tịnh Vân · '+(n?'trang '+range(n):'394 trang, phụ lục từ trang 382')+'</p>';
+  }
+  function catalogue(){
+    const done=lessons.filter((_,i)=>score(i+1)===7).length;
+    const next=lessons.findIndex((_,i)=>score(i+1)!==7)+1;
+    const resume=lessons[saved.last-1] && score(saved.last)!==7?Number(saved.last):next||1;
+    return '<h1>Cổ ngữ Pāli</h1><div class="pi-box"><h2>'+done+' / 28 bài đã hoàn thành</h2><progress max="28" value="'+done+'"></progress>'+
+      '<p>Đọc câu mẫu, rồi làm đúng câu hỏi, ghép bốn đôi thẻ và xếp lại câu để hoàn thành mỗi bài.</p><div class="pi-bar">'+
+      link(href(resume),(done===28?'Ôn lại':saved.last?'Học tiếp':'Bắt đầu')+' bài '+resume,'pi-primary')+link('#/doc?bai=pali','Thuật ngữ Bộ Vị Trí')+'</div>'+
+      pdf(0)+'</div><label for="pi-find">Tìm theo số bài, từ Pāli hoặc nghĩa tiếng Việt</label><input type="search" id="pi-find" placeholder="Ví dụ: cakkhu, con mắt, 15"><div id="pi-results">'+list('')+'</div>';
+  }
+  function list(query){
+    const q=normalize(query.trim());
+    return [[1,8,'Danh từ và động từ'],[9,15,'Các mẫu biến cách'],[16,23,'Đại từ, phân từ và từ bổ nghĩa'],[24,28,'Cú pháp và thể của động từ']].map(([a,b,title])=>{
+      let rows='';
+      for(let n=a;n<=b;n++){
+        const l=lessons[n-1];
+        if(q && (/^\d+$/.test(q)?Number(q)!==n:!normalize(JSON.stringify(l)).includes(q)))continue;
+        rows+='<a href="'+href(n)+'"><strong>'+String(n).padStart(2,'0')+'</strong><span>'+esc(l.title)+'<small>Tr. '+range(n)+' · '+(score(n)===7?'✓ Hoàn thành':count(n)+'/3 hoạt động')+'</small></span></a>';
+      }
+      return rows?'<h2>'+title+'</h2><div class="pi-list">'+rows+'</div>':'';
+    }).join('')||'<p>Không tìm thấy bài phù hợp.</p>';
+  }
+  function start(n,mode){
+    const l=lessons[n-1], words=l.pi.split(' ');
+    round={n,l,mode,words,order:shuffle(words.map((_,i)=>i)),picked:[],matched:[],left:null,tries:0,right:shuffle([0,1,2,3]),message:'',complete:false};
+    // Randomize the correct answer across all positions.
+    const pos=Math.floor(Math.random()*3);
+    round.choices=Math.random()<0.5?[1,2]:[2,1];
+    round.choices.splice(pos,0,0);
+  }
+  function exercise(){
+    const {n,l,mode,words,order,picked,matched,left,choices,right,complete,message,tries}=round;
+    const names=['Hỏi đáp','Ghép thẻ','Xếp câu'];
+    let html='<div class="pi-bar">'+names.map((name,i)=>button('mode-'+i,(score(n)&(1<<i)?'✓ ':'')+name,'','aria-pressed="'+(i===mode)+'"')).join('')+'</div>';
+    if(mode===0){
+      html+='<h2>'+esc(l.q)+'</h2><div class="pi-bar">'+choices.map(i=>button('answer-'+i,l.answers[i],complete&&i===0?'pi-ok':round.wrong===i?'pi-no':'',complete?'disabled':'')).join('')+'</div>';
+    }else if(mode===1){
+      html+='<h2>Ghép nghĩa · '+matched.length+'/4</h2><p>Chọn một từ bên trái rồi chọn nghĩa bên phải.</p><div class="pi-columns">'+[[0,1,2,3],right].map((arr,col)=>'<div>'+arr.map(i=>button((col?'right-':'left-')+i,l.pairs[i][col],matched.includes(i)?'pi-ok':'',(matched.includes(i)?'disabled ':'')+(col?'':'lang="pi" aria-pressed="'+(i===left)+'"'))).join('')+'</div>').join('')+'</div>';
+    }else{
+      html+='<h2>Xếp theo đúng câu mẫu</h2><p>'+esc(l.vi)+'</p><div class="pi-line" lang="pi">'+(picked.map(i=>esc(words[i])).join(' ')||'…')+'</div><div class="pi-bar">'+order.map(i=>button('word-'+i,words[i],'','lang="pi" '+(picked.includes(i)?'disabled':''))).join('')+'</div>';
+      if(!complete)html+='<div class="pi-bar">'+button('undo','Lùi một từ','',picked.length?'':'disabled')+button('check','Kiểm tra','pi-primary',picked.length===words.length?'':'disabled')+'</div>';
+    }
+    html+='<p role="status" class="pi-feedback">'+esc(message)+'</p>';
+    if(complete)html+='<div class="pi-bar">'+button('reset','Chơi lại')+(score(n)!==7?button('mode-'+[0,1,2].find(i=>!(score(n)&(1<<i))),'Hoạt động tiếp theo','pi-primary'):link(n===28?'#/pali':href(n+1),n===28?'Xem tiến độ':'Sang bài '+(n+1),'pi-primary'))+'</div>';
+    else if(tries)html+=button('reset','Làm lại');
+    return html;
+  }
+  function page(){
+    const params=new URLSearchParams(location.hash.split('?')[1]);
+    const n=Number(params.get('bai')), id=params.get('pdf');
+    if(valid(id)){
+      saved.pdf=id;save();params.delete('pdf');
+      history.replaceState(history.state,'','#/pali'+(params.size?'?'+params:''));
+    }
+    let html;
+    if(!Number.isInteger(n)||!lessons[n-1])html=catalogue();
+    else{
+      saved.last=n;save();start(n,[0,1,2].find(i=>!(score(n)&(1<<i)))??0);
+      const l=round.l;
+      html='<div class="pi-bar">'+link('#/pali','← 28 bài')+(n>1?link(href(n-1),'Bài trước'):'')+(n<28?link(href(n+1),'Bài sau'):'')+'</div><h1>Bài '+n+' · '+esc(l.title)+'</h1>'+
+      '<article class="pi-box"><p>'+esc(l.note)+'</p><div class="pi-example"><p lang="pi">'+esc(l.pi)+'</p><details><summary>Xem nghĩa tiếng Việt</summary>'+esc(l.vi)+'</details></div><details><summary>Ôn bốn từ và cụm từ</summary>'+l.pairs.map(([a,b])=>'<p><b lang="pi">'+esc(a)+'</b> — '+esc(b)+'</p>').join('')+'</details></article>'+
+      '<section class="pi-box"><strong id="pi-score">'+count(n)+'/3 hoạt động</strong><div id="pi-exercise">'+exercise()+'</div></section>'+pdf(n);
+    }
+    return '<section class="pi-course">'+html+'<p class="pi-hint">Bài học và ví dụ biên soạn theo giáo trình. '+(persistent?'Tiến độ và liên kết PDF lưu trên trình duyệt này.':'Trình duyệt đang chặn lưu. Tiến độ chỉ giữ trong lượt xem này.')+'</p></section>';
+  }
+  document.addEventListener('input',e=>{
+    if(e.target.id==='pi-find')document.querySelector('#pi-results').innerHTML=list(e.target.value);
+  });
+  document.addEventListener('click',e=>{
+    const btn=e.target.closest('[data-pi]');
+    if(!btn||btn.disabled)return;
+    const [cmd,v]=btn.dataset.pi.split('-'),i=Number(v);
+    if(cmd==='attach'||cmd==='detach'){
+      if(cmd==='attach'){
+        const url=prompt('Dán liên kết PDF dạng https://drive.google.com/file/d/…/view');
+        if(!url)return;
+        const id=url.trim().match(/^https:\/\/drive\.google\.com\/file\/d\/([\w-]+)(?:\/|$)/)?.[1];
+        if(!valid(id))return notify('Liên kết Google Drive chưa đúng định dạng.');
+        saved.pdf=id;
+      }else delete saved.pdf;
+      save();render();return;
+    }
+    const r=round;
+    r.message='';
+    const win=msg=>{r.complete=true;saved[r.n]=score(r.n)|(1<<r.mode);save();r.message=msg+(score(r.n)===7?' Đã hoàn thành bài '+r.n+'!':'');};
+    if(cmd==='mode'||cmd==='reset')start(r.n,cmd==='mode'?i:r.mode);
+    if(cmd==='answer'){
+      if(i===0)win('Đúng! '+r.l.why);
+      else {r.wrong=i;r.message='Chưa đúng. '+r.l.why;}
+    }
+    if(cmd==='left')r.left=i;
+    if(cmd==='right'){
+      if(r.left===null)r.message='Chọn từ Pāli trước nhé.';
+      else if(r.left===i){
+        r.tries++;r.matched.push(i);r.left=null;r.message='Đúng rồi!';
+        if(r.matched.length===4)win('Ghép đủ bốn đôi sau '+r.tries+' lượt.');
+      }else {r.tries++;r.message='Chưa khớp. Hãy thử nghĩa khác.';}
+    }
+    if(cmd==='word')r.picked.push(i);
+    if(cmd==='undo')r.picked.pop();
+    if(cmd==='check'){
+      r.tries++;
+      const j=r.picked.findIndex((x,k)=>r.words[x]!==r.words[k]);
+      if(j<0)win('Đúng câu mẫu! '+r.l.vi);
+      else {r.picked.length=j;r.message='Thử lại từ thứ '+(j+1)+'. Gợi ý: '+r.words[j]+'.';}
+    }
+    const host=document.querySelector('#pi-exercise');
+    host.innerHTML=exercise();
+    document.querySelector('#pi-score').textContent=count(r.n)+'/3 hoạt động';
+    (host.querySelector('[data-pi="'+btn.dataset.pi+'"]:not(:disabled)')||host.querySelector('[data-pi="reset"]')||host.querySelector('button')).focus({preventScroll:true});
+  });
+  return {page};
+})();
