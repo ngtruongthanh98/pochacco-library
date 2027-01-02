@@ -1,0 +1,1 @@
+var e=[{value:`paperback`,label:`Bìa mềm`},{value:`hardcover`,label:`Bìa cứng`},{value:`jacket`,label:`Bìa cứng có áo`},{value:`special`,label:`Bản đặc biệt`}],t=t=>e.find(e=>e.value===t)?.label,n=e=>`literal`in e?e.literal:[e.given,e.family].filter(Boolean).join(` `);export{t as n,n as r,e as t};

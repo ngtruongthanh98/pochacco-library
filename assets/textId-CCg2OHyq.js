@@ -1,0 +1,1 @@
+var e=e=>`scan-${e}`;export{e as t};

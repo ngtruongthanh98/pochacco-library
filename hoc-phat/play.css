@@ -1,0 +1,34 @@
+.hp-play{display:grid;gap:16px;max-width:1000px;margin:auto}
+.hp-grid,.hp-pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.hp-grid .card,.hp-stage,.hp-pairs>div,.hp-options,.hp-links{display:grid;gap:12px;align-content:start;min-width:0}
+.hp-grid h3,.hp-stage h2{font:700 clamp(1.25rem,2.4vw,1.55rem)/1.5 var(--serif);color:var(--red-dark)}
+.hp-stage{width:min(100%,740px);margin:auto;gap:18px}
+.hp-top,.hp-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.hp-top{justify-content:space-between}
+.hp-button{border:1.5px solid #d2b794;background:var(--white);color:var(--red-dark);padding:10px 14px;border-radius:12px;min-height:46px;font-weight:700;overflow-wrap:break-word;line-height:1.5}
+.hp-button:hover:enabled,.hp-button.chosen,.hp-button.primary{background:var(--red-dark);color:white;border-color:var(--red-dark)}
+.hp-button.primary:hover{background:var(--red)}
+.hp-options button{text-align:left;padding:14px 18px}
+.hp-feedback,.hp-clue{background:#fae8d2;border-radius:12px;padding:16px;display:grid;gap:8px}
+.hp-play .ok{background:#e7efda;color:#354d24;border-color:#91a978;opacity:1}
+.hp-links:empty{display:none}
+.hp-pairs>div{grid-template-rows:auto repeat(5,minmax(62px,1fr));text-align:center}
+.hp-pairs button{padding:8px}
+.hp-scene{height:112px;border-radius:12px;overflow:hidden;position:relative;background:linear-gradient(#f5bd7e,#ffe6ab);isolation:isolate;--hill:#97634e;--far:#c8885c;--sun:#fff6cb}
+.hp-night{background:linear-gradient(#293c59,#9b96a6);--hill:#25374b;--far:#52627b}
+.hp-bell{background:linear-gradient(#94bcbc,#f4e3bb);--hill:#2b5554;--far:#59807b}
+.hp-leaf{background:linear-gradient(#c5ce9d,#fff0be);--hill:#425b3d;--far:#80915e}
+.hp-scene:before,.hp-scene:after,.hp-scene i,.hp-scene b,.hp-scene span{content:"";display:block;position:absolute}
+.hp-scene:before{width:54px;height:54px;border-radius:50%;background:var(--sun);right:21%;top:15px;box-shadow:0 0 0 9px #fff7da30,0 0 0 18px #fff7da18}
+.hp-scene:after,.hp-scene i{bottom:0;width:100%;height:74%;background:var(--far);clip-path:polygon(0 55%,16% 19%,33% 63%,50% 34%,70% 74%,93% 25%,100% 40%,100% 100%,0 100%)}
+.hp-scene i{height:46%;background:var(--hill);z-index:1;transform:scaleX(-1)}
+.hp-scene b{left:24%;bottom:11px;width:76px;height:90px;background:var(--hill);z-index:2;clip-path:polygon(50% 0,54% 20%,62% 34%,76% 40%,61% 40%,63% 48%,88% 57%,69% 57%,71% 66%,100% 78%,75% 78%,75% 100%,25% 100%,25% 78%,0 78%,29% 66%,31% 57%,12% 57%,37% 48%,39% 40%,24% 40%,38% 34%,46% 20%)}
+.hp-scene span{left:calc(24% + 33px);bottom:14px;height:13px;width:10px;background:var(--sun);border-radius:9px 9px 0 0;z-index:3}
+.hp-bell b{clip-path:polygon(45% 13%,55% 13%,57% 22%,70% 32%,76% 49%,78% 68%,90% 79%,10% 79%,22% 68%,24% 49%,30% 32%,43% 22%)}
+.hp-bell span{bottom:21px;background:var(--hill);border-radius:50%}
+@media(max-width:680px){.hp-grid{grid-template-columns:1fr}.hp-stage{padding:14px}.hp-pairs{gap:8px}.hp-pairs button{font-size:.9rem}.hp-top strong{font-size:.94rem}.hp-scene{height:98px}}
+
+.hp-play :is(h1,h2,h3){line-height:1.5;overflow-wrap:break-word}
+.hp-play .kicker{line-height:1.6}
+.hp-pairs>div{min-width:0}
+.hp-pairs .hp-button{min-width:0;overflow-wrap:anywhere}
