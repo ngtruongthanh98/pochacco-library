@@ -34,16 +34,22 @@ const paliCourse = (() => {
   const read = n => saved['read'+n]===true;
   const practiceHref = n => href(n)+'&muc=luyen';
   function theory(n,l){
-    const t=l.theory;
+    const t=l.theory, g=t.guide;
+    const cases=t.cases?'<details class="pi-cases"><summary>Đọc tám ví dụ theo từng cách</summary>'+t.cases.map(([name,pi,vi])=>'<h3>'+esc(name)+'</h3><p lang="pi">'+esc(pi)+'</p><p>'+esc(vi)+'</p>').join('')+'</details>':'';
+    const walkthrough='<h2>'+esc(g.title)+'</h2><p>'+esc(g.intro)+'</p>'+
+      '<div class="pi-example"><p lang="pi">'+esc(g.pi)+'</p><details><summary>Đối chiếu bản dịch</summary><p>'+esc(g.vi)+'</p></details></div>'+
+      '<ol class="pi-steps">'+g.steps.map(step=>'<li>'+esc(step)+'</li>').join('')+'</ol>'+
+      '<aside class="pi-pitfall"><h3>Điểm dễ nhầm</h3><p>'+esc(g.pitfall)+'</p></aside>';
+    const task=(q,a)=>'<p>'+esc(q)+'</p><details><summary>Xem lời giải</summary><p>'+esc(a)+'</p></details>';
     const rows=t.rows.map((row,i)=>'<tr>'+row.map((cell,j)=>{
       const tag=i&&j?'td':'th';
       return '<'+tag+(i?(j?'':' scope="row"'):' scope="col"')+'>'+esc(cell)+'</'+tag+'>';
     }).join('')+'</tr>');
-    return '<article class="pi-box pi-theory"><h2>'+esc(t.title)+'</h2><p>'+esc(t.rule)+'</p>'+
-      '<table aria-label="Bảng mẫu bài '+n+'"><thead>'+rows[0]+'</thead><tbody>'+rows.slice(1).join('')+'</tbody></table>'+
+    return '<article class="pi-box pi-theory"><p class="pi-hint">Đọc kèm giáo trình · tr. '+esc(g.pages)+'</p><h2>'+esc(t.title)+'</h2><p>'+esc(t.rule)+'</p>'+
+      '<table aria-label="Bảng mẫu bài '+n+'"><thead>'+rows[0]+'</thead><tbody>'+rows.slice(1).join('')+'</tbody></table>'+cases+
       '<h2>Phân tích câu mẫu</h2><div class="pi-example"><p lang="pi">'+esc(l.pi)+'</p><p>'+esc(l.vi)+'</p></div>'+
-      '<p>'+esc(t.analysis)+'</p><h2>Tự kiểm tra</h2><p>'+esc(t.question)+'</p>'+
-      '<details><summary>Xem lời giải</summary><p>'+esc(t.answer)+'</p></details>'+
+      '<p>'+esc(t.analysis)+'</p>'+walkthrough+'<h2>Tự kiểm tra</h2>'+
+      '<h3>1. Hiểu quy tắc</h3>'+task(t.question,t.answer)+'<h3>2. Vận dụng</h3>'+task(g.q,g.a)+
       '<div class="pi-bar">'+button('read',read(n)?'✓ Đã đọc lý thuyết':'Đánh dấu đã đọc',read(n)?'pi-ok':'','aria-pressed="'+read(n)+'"')+
       link(practiceHref(n),'Sang luyện tập →','pi-primary')+'</div></article>';
   }

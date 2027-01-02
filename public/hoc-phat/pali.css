@@ -35,3 +35,15 @@
 .pi-theory .pi-example p+ p{color:var(--muted)}
 .pi-theory details{border-block:1px solid var(--line)}
 @media(max-width:520px){.pi-theory table{font-size:.9rem;table-layout:auto}.pi-theory td,.pi-theory th{padding:9px 5px;overflow-wrap:anywhere}.pi-sections a{padding-inline:6px;font-size:.95rem}.pi-theory{font-size:1rem}}
+.pi-theory{max-width:820px;margin-inline:auto}
+.pi-theory .pi-steps{padding-left:1.75em;margin-block:1.2em}
+.pi-theory .pi-steps li{padding-left:.4em;margin-bottom:.8em}
+.pi-steps li::marker{color:var(--red-dark);font-weight:700}
+.pi-theory .pi-pitfall{background:var(--paper);padding:16px 20px;border-left:4px solid var(--olive)}
+.pi-pitfall h3,.pi-cases h3{color:var(--olive)}
+.pi-pitfall p:last-child{margin-bottom:0}
+.pi-theory details+h3,.pi-cases h3{margin-top:1.3em}
+.pi-theory .pi-cases [lang=pi]{font-weight:700}
+.pi-theory .pi-example details{border:0}
+.pi-theory .pi-example details p{font-weight:400;font-size:1rem}
+.pi-theory summary{line-height:1.6}
