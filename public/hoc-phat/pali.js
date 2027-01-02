@@ -33,20 +33,43 @@ const paliCourse = (() => {
   }
   const read = n => saved['read'+n]===true;
   const practiceHref = n => href(n)+'&muc=luyen';
+  function caseLesson(cases){
+    function marked(c){
+      const [first,last]=c.pi.split(c.focus);
+      return esc(first)+'<strong>'+esc(c.focus)+'</strong>'+esc(last);
+    }
+    function table(title,headers,fields){
+      return '<table class="pi-case-table"><caption>'+title+'</caption><thead><tr><th scope="col">Cách</th>'+
+        headers.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+
+        cases.map((c,i)=>'<tr><th scope="row">'+button('case-'+i,(i+1)+'. '+c.name,'pi-case-link','aria-controls="pi-case-'+i+'"')+'</th>'+
+          fields(c).map(cell=>'<td>'+cell+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+    }
+    const endings=(c,prefix)=>[c.sg,c.pl].map(forms=>forms.split(', ').map(f=>'<span lang="pi">'+prefix+esc(f)+'</span>').join(', '));
+    return '<p>Đọc theo hàng ngang để so sánh số ít với số nhiều. Chọn tên cách ở bất kỳ bảng nào để xem bài giảng.</p>'+
+      table('Đuôi biến cách của danh từ nam tính tận cùng bằng a',['Số ít','Số nhiều'],c=>endings(c,'-'))+
+      '<p>Với <b lang="pi">nara</b> (người đàn ông), bỏ <b>a</b> cuối rồi ghép <b>nar-</b> với đuôi trong bảng. Chẳng hạn, ở cách 3 số ít, <b>nar-</b> ghép với <b>-ena</b> thành <b lang="pi">narena</b>. Các dạng ngăn bằng dấu phẩy là những cách viết có thể gặp ở cùng một ô.</p>'+
+      table('Biến cách của nara',['Số ít','Số nhiều'],c=>endings(c,'nar'))+
+      table('Nhận diện tám cách trong câu',['Câu hỏi','Ví dụ Pāli'],c=>[esc(c.ask),'<span lang="pi">'+marked(c)+'</span>'])+
+      '<h2>Giảng từng cách</h2>'+cases.map((c,i)=>
+        '<details class="pi-case-note" id="pi-case-'+i+'"'+(i===0?' open':'')+'><summary>'+(i+1)+'. '+esc(c.name)+' · <span lang="pi">'+esc(c.pali)+'</span></summary>'+
+        '<p><b>'+esc(c.ask)+'</b></p><div class="pi-example"><p lang="pi">'+marked(c)+'</p><p>'+esc(c.vi)+'</p></div><p>'+esc(c.explain)+'</p>'+
+        '<h3>So sánh</h3><p lang="pi"><b>'+esc(c.other)+'</b></p><p>'+esc(c.compare)+'</p>'+
+        '<h3>Thử xác định cách</h3><p>'+esc(c.q)+'</p><details><summary>Xem lời giải</summary><p>'+esc(c.a)+'</p></details>'+
+        button('caseback-'+i,'↑ Về dòng '+(i+1)+' trong bảng nara','pi-return')+'</details>').join('');
+  }
   function theory(n,l){
     const t=l.theory, g=t.guide;
-    const cases=t.cases?'<details class="pi-cases"><summary>Đọc tám ví dụ theo từng cách</summary>'+t.cases.map(([name,pi,vi])=>'<h3>'+esc(name)+'</h3><p lang="pi">'+esc(pi)+'</p><p>'+esc(vi)+'</p>').join('')+'</details>':'';
     const walkthrough='<h2>'+esc(g.title)+'</h2><p>'+esc(g.intro)+'</p>'+
       '<div class="pi-example"><p lang="pi">'+esc(g.pi)+'</p><details><summary>Đối chiếu bản dịch</summary><p>'+esc(g.vi)+'</p></details></div>'+
       '<ol class="pi-steps">'+g.steps.map(step=>'<li>'+esc(step)+'</li>').join('')+'</ol>'+
       '<aside class="pi-pitfall"><h3>Điểm dễ nhầm</h3><p>'+esc(g.pitfall)+'</p></aside>';
     const task=(q,a)=>'<p>'+esc(q)+'</p><details><summary>Xem lời giải</summary><p>'+esc(a)+'</p></details>';
-    const rows=t.rows.map((row,i)=>'<tr>'+row.map((cell,j)=>{
+    const rows=(t.rows||[]).map((row,i)=>'<tr>'+row.map((cell,j)=>{
       const tag=i&&j?'td':'th';
       return '<'+tag+(i?(j?'':' scope="row"'):' scope="col"')+'>'+esc(cell)+'</'+tag+'>';
     }).join('')+'</tr>');
     return '<article class="pi-box pi-theory"><p class="pi-hint">Đọc kèm giáo trình · tr. '+esc(g.pages)+'</p><h2>'+esc(t.title)+'</h2><p>'+esc(t.rule)+'</p>'+
-      '<table aria-label="Bảng mẫu bài '+n+'"><thead>'+rows[0]+'</thead><tbody>'+rows.slice(1).join('')+'</tbody></table>'+cases+
+      (t.cases?caseLesson(t.cases):'<table aria-label="Bảng mẫu bài '+n+'"><thead>'+rows[0]+'</thead><tbody>'+rows.slice(1).join('')+'</tbody></table>')+
       '<h2>Phân tích câu mẫu</h2><div class="pi-example"><p lang="pi">'+esc(l.pi)+'</p><p>'+esc(l.vi)+'</p></div>'+
       '<p>'+esc(t.analysis)+'</p>'+walkthrough+'<h2>Tự kiểm tra</h2>'+
       '<h3>1. Hiểu quy tắc</h3>'+task(t.question,t.answer)+'<h3>2. Vận dụng</h3>'+task(g.q,g.a)+
@@ -126,6 +149,15 @@ const paliCourse = (() => {
     const btn=e.target.closest('[data-pi]');
     if(!btn||btn.disabled)return;
     const [cmd,v]=btn.dataset.pi.split('-'),i=Number(v);
+    if(cmd==='case'||cmd==='caseback'){
+      const note=document.getElementById('pi-case-'+i);
+      if(!note)return;
+      if(cmd==='case')note.open=true;
+      const target=cmd==='case'?note.querySelector('summary'):document.querySelectorAll('.pi-case-table')[1].querySelectorAll('.pi-case-link')[i];
+      target.focus({preventScroll:true});
+      target.scrollIntoView({block:'start'});
+      return;
+    }
     if(cmd==='read'){
       const n=round.n;
       saved['read'+n]=!read(n);save();

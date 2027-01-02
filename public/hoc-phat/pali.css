@@ -47,3 +47,14 @@
 .pi-theory .pi-example details{border:0}
 .pi-theory .pi-example details p{font-weight:400;font-size:1rem}
 .pi-theory summary{line-height:1.6}
+.pi-case-table caption{text-align:left;font-size:1.16rem;font-weight:700;color:var(--red-dark);padding:8px 0}
+.pi-course .pi-case-link{display:block;width:100%;padding:4px 0;font-weight:700;border:none;border-radius:0;background:transparent;color:var(--red-dark);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
+.pi-course .pi-case-link:hover{text-decoration-color:currentColor}
+.pi-case-table strong,.pi-case-note strong{color:var(--red-dark)}
+.pi-case-note>summary,.pi-case-link{scroll-margin-top:95px}
+.pi-case-note>summary{font-size:1.1rem}
+.pi-case-note h3{margin-top:1.2rem;color:var(--olive)}
+.pi-case-note .pi-return{margin:12px 0}
+.pi-case-note+.pi-case-note{border-top:none}
+.pi-case-note details{margin-block:10px}
+@media(max-width:560px){.pi-theory .pi-case-table{table-layout:fixed}.pi-case-table th:first-child{width:34%}.pi-theory .pi-case-table td,.pi-theory .pi-case-table th{padding:8px 4px}.pi-case-note>summary{font-size:1rem}}

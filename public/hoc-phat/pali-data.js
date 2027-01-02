@@ -32,54 +32,7 @@ const paliLessons = [
     ],
     "theory": {
       "title": "Vì sao nara đổi đuôi?",
-      "rule": "Danh từ Pāli biến đổi theo số và cách. Số cho biết một hay nhiều, còn cách thể hiện quan hệ của danh từ với những từ khác. Với danh từ nam tính tận cùng bằng a, hãy bắt đầu từ thân nara rồi thay phần cuối theo vai trò cần diễn đạt.",
-      "rows": [
-        [
-          "Cách và chức năng",
-          "Số ít",
-          "Số nhiều"
-        ],
-        [
-          "Chủ · ai làm?",
-          "naro",
-          "narā"
-        ],
-        [
-          "Đối · đối tượng",
-          "naraṃ",
-          "nare"
-        ],
-        [
-          "Sử dụng · bởi ai?",
-          "narena",
-          "narehi"
-        ],
-        [
-          "Chỉ định · cho ai?",
-          "narāya, narassa",
-          "narānaṃ"
-        ],
-        [
-          "Xuất xứ · từ ai?",
-          "narasmā",
-          "narehi"
-        ],
-        [
-          "Sở thuộc · của ai?",
-          "narassa",
-          "narānaṃ"
-        ],
-        [
-          "Định sở · ở đâu?",
-          "nare",
-          "naresu"
-        ],
-        [
-          "Hô · gọi ai?",
-          "nara",
-          "narā"
-        ]
-      ],
+      "rule": "Cùng là người đàn ông, khi nhìn con chim ta dùng naro, khi được con chim nhìn ta dùng naraṃ. Sự thay đổi hình thức của danh từ theo vai trò trong câu gọi là biến cách. Số thứ tự 1–8 dưới đây theo giáo trình trang 6, 8 và 9. Mỗi cách có thể đi với số ít hoặc số nhiều.",
       "analysis": "Naro là người nhìn. Suriyaṃ mang đuôi đối cách vì mặt trời là vật được nhìn thấy. Passati ở số ít, hòa hợp với naro.",
       "question": "Chỉ nhìn narassa có biết ngay phải dịch “cho” hay “của” không?",
       "answer": "Chưa đủ. Trong narassa putto, từ này bổ nghĩa cho putto nên nghĩa là “con trai của người đàn ông”. Khi đi với hành động trao tặng, nó có thể chỉ người nhận.",
@@ -99,46 +52,126 @@ const paliLessons = [
         "a": "Narā rukkhe sakuṇaṃ passanti. Đổi cả naro và passati. Sakuṇaṃ vẫn chỉ một con chim."
       },
       "cases": [
-        [
-          "Paṭhamā · Chủ cách",
-          "Naro gacchati.",
-          "Người đàn ông đi. Hỏi ai đi để tìm naro."
-        ],
-        [
-          "Dutiyā · Đối cách",
-          "Naraṃ passāmi.",
-          "Tôi thấy người đàn ông. Với động từ chuyển động, đối cách còn có thể chỉ đích đến như gāmaṃ trong gāmaṃ gacchāmi."
-        ],
-        [
-          "Tatiyā · Sử dụng cách",
-          "Narena saddhiṃ gacchāmi.",
-          "Tôi đi cùng người đàn ông. Saddhiṃ giúp nhận ra quan hệ đồng hành."
-        ],
-        [
-          "Catutthī · Chỉ định cách",
-          "Narassa phalaṃ demi.",
-          "Tôi cho người đàn ông một quả. Hỏi ai nhận quả để tìm narassa."
-        ],
-        [
-          "Pañcamī · Xuất xứ cách",
-          "Gāmā āgacchāmi.",
-          "Tôi từ làng đến. So sánh gāmā, từ làng, với gāmaṃ, đến làng."
-        ],
-        [
-          "Chaṭṭhī · Sở thuộc cách",
-          "Narassa putto gacchati.",
-          "Con trai của người đàn ông đi. Narassa bổ nghĩa cho putto."
-        ],
-        [
-          "Sattamī · Định sở cách",
-          "Gāme vasāmi.",
-          "Tôi sống trong làng. Gāme cho biết nơi cư trú."
-        ],
-        [
-          "Ālapana · Hô cách",
-          "Nara, āgaccha.",
-          "Này người kia, hãy đến đây. Nara được dùng để gọi người nghe."
-        ]
+        {
+          "name": "Chủ cách",
+          "pali": "Paṭhamā",
+          "ask": "Ai hoặc cái gì làm chủ ngữ?",
+          "sg": "o",
+          "pl": "ā",
+          "pi": "Naro sakuṇaṃ passati.",
+          "focus": "Naro",
+          "vi": "Người đàn ông nhìn thấy con chim.",
+          "explain": "Đọc passati, “nhìn thấy”, rồi hỏi “ai thấy?”. Naro là người nhìn. Trong mẫu nara, thay a cuối bằng o để được naro. Khi nhiều người cùng nhìn, dùng narā và đổi động từ sang passanti.",
+          "other": "Narā sakuṇaṃ passanti.",
+          "compare": "Nhiều người đàn ông nhìn thấy một con chim. Chỉ số người nhìn thay đổi, vì thế sakuṇaṃ vẫn ở số ít.",
+          "q": "Sakuṇaṃ naro passati. Từ nào ở cách 1?",
+          "a": "Naro. Dù đứng sau sakuṇaṃ, nó vẫn là chủ ngữ. Đừng chọn từ đầu câu chỉ vì nó đứng trước."
+        },
+        {
+          "name": "Đối cách",
+          "pali": "Dutiyā",
+          "ask": "Thấy ai, thấy gì? Đi đến đâu?",
+          "sg": "aṃ",
+          "pl": "e",
+          "pi": "Sakuṇo naraṃ passati.",
+          "focus": "naraṃ",
+          "vi": "Con chim nhìn thấy người đàn ông.",
+          "explain": "So với câu ở cách 1, người và chim đã đổi vai. Sakuṇo là con chim đang nhìn. Người đàn ông trở thành đối tượng được nhìn nên dùng naraṃ. Với nhiều người được nhìn, dùng nare.",
+          "other": "Ahaṃ gāmaṃ gacchāmi.",
+          "compare": "Tôi đi đến làng. Với động từ chuyển động, đối cách còn có thể diễn tả đích đến. Hãy hỏi “đi đến đâu?” thay vì cố tìm một vật bị tác động.",
+          "q": "Nare passāmi. Có mấy người được nhìn thấy?",
+          "a": "Nhiều người. Passāmi đã cho biết người nhìn là tôi. Nare ở đây là đối cách số nhiều. Cũng có dạng nare ở cách 7 số ít, nên phải xét nghĩa của động từ."
+        },
+        {
+          "name": "Sử dụng cách",
+          "pali": "Tatiyā",
+          "ask": "Bằng gì? Với ai? Bởi ai?",
+          "sg": "ena",
+          "pl": "ebhi, ehi",
+          "pi": "Narena saddhiṃ gacchāmi.",
+          "focus": "Narena",
+          "vi": "Tôi đi cùng người đàn ông.",
+          "explain": "Gacchāmi có đuôi -mi nên người đi là tôi. Saddhiṃ nghĩa là “cùng với”, đi với narena. Ở đây người đàn ông là bạn đồng hành. Giáo trình cũng gọi cách 3 là sở dụng cách.",
+          "other": "Puriso pharasunā rukkhaṃ chindati.",
+          "compare": "Người đàn ông chặt cây bằng rìu. Rukkhaṃ trả lời “chặt gì?” nên ở cách 2. Pharasunā trả lời “bằng gì?” nên ở cách 3. Từ chỉ rìu theo mẫu khác nên không có đuôi -ena.",
+          "q": "Trong Bhattaṃ narena paccati, nên dịch narena là “cùng” hay “bởi”?",
+          "a": "“Bởi người đàn ông”. Paccati nghĩa là “được nấu”. Câu thụ động cho biết người đàn ông là tác nhân nấu cơm. Cách 3 ở đây có chức năng khác với narena saddhiṃ."
+        },
+        {
+          "name": "Chỉ định cách",
+          "pali": "Catutthī",
+          "ask": "Cho ai? Vì lợi ích của ai?",
+          "sg": "āya, assa",
+          "pl": "ānaṃ",
+          "pi": "Narassa phalaṃ demi.",
+          "focus": "Narassa",
+          "vi": "Tôi cho người đàn ông một quả.",
+          "explain": "Demi nghĩa là “tôi cho”. Tách hai câu hỏi. “Cho cái gì?” có đáp án phalaṃ, cách 2. “Cho ai?” có đáp án narassa, cách 4. Với thân nara, bảng còn ghi dạng narāya ở số ít.",
+          "other": "Narānaṃ phalaṃ demi.",
+          "compare": "Tôi cho những người đàn ông một quả. Narānaṃ chuyển người nhận sang số nhiều. Từ chỉ vật được cho vẫn là phalaṃ nên số quả không đổi.",
+          "q": "Trong Narassa putto phalaṃ khādati, narassa còn chỉ người nhận không?",
+          "a": "Không. Putto là con trai, khādati là ăn. Narassa đi với putto để nói con của ai, nên thuộc cách 6. Đuôi -assa có thể xuất hiện ở cả cách 4 và cách 6."
+        },
+        {
+          "name": "Xuất xứ cách",
+          "pali": "Pañcamī",
+          "ask": "Từ đâu? Rời khỏi ai hoặc nơi nào?",
+          "sg": "ā, amhā, asmā",
+          "pl": "ebhi, ehi",
+          "pi": "Gāmasmā āgacchāmi.",
+          "focus": "Gāmasmā",
+          "vi": "Tôi từ làng đến.",
+          "explain": "Hãy hình dung một hành trình. Tên nơi xuất phát ở cách 5. Gāma và nara cùng thuộc mẫu nam tính tận cùng bằng a, nên có thể đặt gāmasmā cạnh narasmā. Với gāma còn gặp gāmā và gāmamhā.",
+          "other": "Naro gāmasmā nagaraṃ gacchati.",
+          "compare": "Người đàn ông đi từ làng đến thành phố. Gāmasmā nêu điểm đi, cách 5. Nagaraṃ nêu điểm đến, cách 2. Naro là người di chuyển, cách 1.",
+          "q": "Đổi hướng thành “Người đàn ông đi từ thành phố đến làng” thì đổi hai từ nào?",
+          "a": "Naro nagarasmā gāmaṃ gacchati. Đổi đuôi của cả hai địa danh để đánh dấu nơi xuất phát mới và đích đến mới."
+        },
+        {
+          "name": "Sở thuộc cách",
+          "pali": "Chaṭṭhī",
+          "ask": "Của ai? Thuộc về cái gì?",
+          "sg": "assa",
+          "pl": "ānaṃ",
+          "pi": "Narassa putto gacchati.",
+          "focus": "Narassa",
+          "vi": "Con trai của người đàn ông đi.",
+          "explain": "Đọc putto gacchati trước, “người con trai đi”. Hỏi tiếp “con của ai?” để ghép narassa vào putto. Tiếng Việt thường đưa người sở hữu ra sau chữ “của”. Quan hệ này có thể là thân thuộc, không nhất thiết là sở hữu đồ vật.",
+          "other": "Narassa puttaṃ passāmi.",
+          "compare": "Tôi thấy con trai của người đàn ông. Putto đổi thành puttaṃ vì người con trở thành đối tượng được thấy. Narassa vẫn ở cách 6 vì quan hệ cha con không đổi.",
+          "q": "Trong Narassa gehaṃ passāmi, ai là người nhìn và cái gì được nhìn?",
+          "a": "Đuôi -mi cho biết tôi là người nhìn. Gehaṃ là ngôi nhà được thấy. Narassa bổ nghĩa cho gehaṃ, nên cả câu là “Tôi thấy nhà của người đàn ông”."
+        },
+        {
+          "name": "Định sở cách",
+          "pali": "Sattamī",
+          "ask": "Ở đâu? Vào lúc nào?",
+          "sg": "e, amhi, asmiṃ",
+          "pl": "esu",
+          "pi": "Naro gāme vasati.",
+          "focus": "gāme",
+          "vi": "Người đàn ông sống trong làng.",
+          "explain": "Vasati nghĩa là “sống, cư trú”. Hỏi “sống ở đâu?” để tìm gāme. Tùy nơi chốn, có thể dịch bằng “ở”, “trong” hoặc “trên”. Với cùng mẫu biến cách, ta còn gặp gāmamhi và gāmasmiṃ.",
+          "other": "Sakuṇo rukkhe nisīdati.",
+          "compare": "Con chim đậu trên cây. Rukkhe chỉ vị trí con chim đậu. So với Rukkhe passāmi, “Tôi thấy những cái cây”, cùng dạng rukkhe nhưng ở câu sau là cách 2 số nhiều.",
+          "q": "Phân biệt gāmaṃ gacchati, gāme vasati và gāmasmā āgacchati như thế nào?",
+          "a": "Gāmaṃ chỉ nơi đi đến, cách 2. Gāme chỉ nơi đang sống, cách 7. Gāmasmā chỉ nơi từ đó đi đến, cách 5. Hãy đọc động từ trước rồi xác định quan hệ với địa điểm."
+        },
+        {
+          "name": "Hô cách",
+          "pali": "Ālapana",
+          "ask": "Đang gọi trực tiếp ai?",
+          "sg": "a, ā",
+          "pl": "ā",
+          "pi": "Nara, āgaccha.",
+          "focus": "Nara",
+          "vi": "Này người kia, hãy đến đây.",
+          "explain": "Người nói đang hướng lời đến người nghe. Nara là tiếng gọi, còn āgaccha là lời yêu cầu một người đến. Trong văn bản hiện đại, dấu phẩy giúp nhận ra tiếng gọi. Khi đọc kinh, hãy dựa thêm vào tình huống đối thoại.",
+          "other": "Narā, āgacchatha.",
+          "compare": "Này các ông, hãy đến đây. Narā là tiếng gọi nhiều người, đi với lời yêu cầu số nhiều. So với Narā āgacchanti, “Những người đàn ông đi đến”, narā ở câu kể là chủ cách số nhiều.",
+          "q": "Trong Bhikkhave, āgacchatha, từ nào là tiếng gọi và vì sao không có đuôi -ā?",
+          "a": "Bhikkhave là tiếng gọi “Này các Tỳ-kheo”. Đây là dạng hô cách số nhiều của bhikkhu, thuộc mẫu khác với nara. Số 8 cho biết chức năng gọi trực tiếp, không quy định một đuôi chung cho mọi danh từ."
+        }
       ]
     }
   },
